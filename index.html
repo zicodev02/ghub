@@ -53,7 +53,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <div class="gh-spot" aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--gh-o,0);transition:opacity .3s;-webkit-mask-image:radial-gradient(220px circle at var(--gh-x,-999px) var(--gh-y,-999px),#000,transparent 75%);mask-image:radial-gradient(220px circle at var(--gh-x,-999px) var(--gh-y,-999px),#000,transparent 75%)"></div>
 <div class="gh-cur" aria-hidden="true" style="position:fixed;left:0;top:0;z-index:9999;pointer-events:none;width:var(--gh-s,12px);height:var(--gh-s,12px);margin:calc(var(--gh-s,12px) / -2) 0 0 calc(var(--gh-s,12px) / -2);background-color:var(--gh-c,#C9302C);border:2px solid var(--gh-b,#F26B5E);box-sizing:border-box;opacity:var(--gh-o,0);transform:translate(var(--gh-x,-999px),var(--gh-y,-999px));box-shadow:0 0 12px rgba(201,48,44,.6)"></div>
 
-<div class="gh-pulse" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:1056px;overflow:hidden;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent)"><canvas style="display:block"></canvas></div>
+<div class="gh-pulse" aria-hidden="true" style="position:fixed;inset:0;z-index:9997;pointer-events:none"><canvas style="display:block"></canvas></div>
 <div style="background:#2A2410;border-bottom:1px solid #5A4A12;color:#F5D26B;font-size:14px">
 <div style="max-width:none;margin:0;padding:10px 32px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between">
 <span><strong>Testnet.</strong> Running on GIWA Sepolia (chain ID 91342). GIWA mainnet has not launched; ignore any site offering a "GIWA mainnet" bridge or token.</span>
@@ -222,31 +222,47 @@ class Component extends DCLogic {
   componentWillUnmount() { clearInterval(this._iv); cancelAnimationFrame(this._raf); window.removeEventListener('resize', this._onResize); }
   startZap() {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const wrap = document.querySelector('.gh-pulse'); if (!wrap) return;
+    const wrap = document.querySelector('.gh-pulse'), root = document.querySelector('.gh-root'); if (!wrap || !root) return;
     const cv = wrap.querySelector('canvas'), ctx = cv.getContext('2d');
-    const TILE = 384, H = 1056, SEGS = 'M48 0L48 48M0 96L48 96M48 96L48 144M48 144L48 192M0 240L48 240M0 288L48 288M0 336L48 336M0 384L48 384M0 0L48 0M96 48L96 96M96 96L96 144M48 192L96 192M48 240L96 240M48 288L96 288M48 336L96 336M96 336L96 384M96 -48L96 0M144 0L144 48M144 96L144 144M96 144L144 144M96 192L144 192M96 240L144 240M144 240L144 288M144 288L144 336M96 336L144 336M144 48L192 48M144 96L192 96M192 144L192 192M144 192L192 192M192 192L192 240M144 288L192 288M192 336L192 384M192 -48L192 0M144 384L192 384M144 0L192 0M240 0L240 48M192 96L240 96M240 96L240 144M192 192L240 192M240 240L240 288M192 288L240 288M192 336L240 336M240 48L288 48M240 96L288 96M288 144L288 192M240 192L288 192M240 240L288 240M288 288L288 336M288 336L288 384M288 -48L288 0M288 48L336 48M288 96L336 96M336 192L336 240M288 240L336 240M336 288L336 336M336 336L336 384M336 -48L336 0M288 384L336 384M288 0L336 0M384 0L384 48M0 0L0 48M336 48L384 48M-48 48L0 48M384 48L384 96M0 48L0 96M336 144L384 144M-48 144L0 144M384 144L384 192M0 144L0 192M384 192L384 240M0 192L0 240M336 288L384 288M-48 288L0 288M384 336L384 384M384 -48L384 0M0 336L0 384M0 -48L0 0';
+    const TILE = 384, SEGS = 'M48 0L48 48M0 96L48 96M48 96L48 144M48 144L48 192M0 240L48 240M0 288L48 288M0 336L48 336M0 384L48 384M0 0L48 0M96 48L96 96M96 96L96 144M48 192L96 192M48 240L96 240M48 288L96 288M48 336L96 336M96 336L96 384M96 -48L96 0M144 0L144 48M144 96L144 144M96 144L144 144M96 192L144 192M96 240L144 240M144 240L144 288M144 288L144 336M96 336L144 336M144 48L192 48M144 96L192 96M192 144L192 192M144 192L192 192M192 192L192 240M144 288L192 288M192 336L192 384M192 -48L192 0M144 384L192 384M144 0L192 0M240 0L240 48M192 96L240 96M240 96L240 144M192 192L240 192M240 240L240 288M192 288L240 288M192 336L240 336M240 48L288 48M240 96L288 96M288 144L288 192M240 192L288 192M240 240L288 240M288 288L288 336M288 336L288 384M288 -48L288 0M288 48L336 48M288 96L336 96M336 192L336 240M288 240L336 240M336 288L336 336M336 336L336 384M336 -48L336 0M288 384L336 384M288 0L336 0M384 0L384 48M0 0L0 48M336 48L384 48M-48 48L0 48M384 48L384 96M0 48L0 96M336 144L384 144M-48 144L0 144M384 144L384 192M0 144L0 192M384 192L384 240M0 192L0 240M336 288L384 288M-48 288L0 288M384 336L384 384M384 -48L384 0M0 336L0 384M0 -48L0 0';
     const tileSegs = SEGS.match(/M-?\d+ -?\d+L-?\d+ -?\d+/g).map((m) => m.match(/-?\d+/g).map(Number));
-    let W = 0, adj = new Map(), nodes = [];
+    let VW = 0, VH = 0, RW = 0, RH = 0, adj = new Map(), nodes = [];
     const key = (x, y) => x + ',' + y;
     const link = (a, b) => { const k = key(a[0], a[1]); if (!adj.has(k)) adj.set(k, []); adj.get(k).push(b); };
-    const build = () => {
-      W = wrap.clientWidth; const dpr = Math.min(2, window.devicePixelRatio || 1);
-      cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    const sizeCanvas = () => {
+      VW = window.innerWidth; VH = window.innerHeight; const dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = VW * dpr; cv.height = VH * dpr; cv.style.width = VW + 'px'; cv.style.height = VH + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      adj = new Map();
-      for (let tx = 0; tx * TILE < W + TILE; tx++) for (let ty = 0; ty * TILE < H + TILE; ty++) {
+    };
+    const build = () => { // maze graph in page (root) coordinates, whole page height
+      RW = root.scrollWidth; RH = root.scrollHeight; adj = new Map();
+      for (let tx = 0; tx * TILE < RW + TILE; tx++) for (let ty = 0; ty * TILE < RH + TILE; ty++) {
         tileSegs.forEach(([x1, y1, x2, y2]) => {
           const a = [x1 + tx * TILE, y1 + ty * TILE], b = [x2 + tx * TILE, y2 + ty * TILE];
-          if (a[0] < 0 || b[0] < 0 || a[1] < 0 || b[1] < 0) return;
+          if (Math.min(a[0], b[0], a[1], b[1]) < 0 || Math.max(a[0], b[0]) > RW || Math.max(a[1], b[1]) > RH) return;
           link(a, b); link(b, a);
         });
       }
-      nodes = Array.from(adj.keys()).map((k) => k.split(',').map(Number)).filter(([x, y]) => x <= W && y <= H * 0.7);
+      nodes = Array.from(adj.keys()).map((k) => k.split(',').map(Number));
     };
-    build();
-    this._onResize = () => build(); window.addEventListener('resize', this._onResize);
+    sizeCanvas(); build();
+    this._onResize = () => { sizeCanvas(); build(); }; window.addEventListener('resize', this._onResize);
+    // text boxes in page coordinates, refreshed every 2 s, used to aim some stars at text
+    let boxes = [], boxStamp = 0;
+    const scanText = () => {
+      const rr = root.getBoundingClientRect(), out = [];
+      const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+        if (!n.textContent.trim() || !n.parentElement || n.parentElement.closest('select,option,script,style,.gh-pulse')) continue;
+        const rg = document.createRange(); rg.selectNodeContents(n);
+        Array.prototype.forEach.call(rg.getClientRects(), (r) => { if (r.width > 4 && r.left > -100) out.push([r.left - rr.left, r.top - rr.top, r.right - rr.left, r.bottom - rr.top]); });
+      }
+      boxes = out;
+    };
     const route = () => {
-      let cur = nodes[Math.floor(Math.random() * nodes.length)], prev = null; const pts = [cur], seen = new Set([key(cur[0], cur[1])]);
+      const rr = root.getBoundingClientRect(), top = -rr.top - 100, bot = -rr.top + VH + 100;
+      const pool = nodes.filter(([x, y]) => y >= top && y <= bot); if (!pool.length) return null;
+      let cur = pool[Math.floor(Math.random() * pool.length)], prev = null; const pts = [cur], seen = new Set([key(cur[0], cur[1])]);
       for (let i = 0; i < 40; i++) {
         let opts = (adj.get(key(cur[0], cur[1])) || []).filter((n) => !seen.has(key(n[0], n[1])));
         if (!opts.length) break;
@@ -255,9 +271,20 @@ class Component extends DCLogic {
       }
       return pts.length > 6 ? pts : null;
     };
-    const at = (pts, d) => { // point at distance d along polyline (48px edges)
+    const at = (pts, d) => {
       const i = Math.max(0, Math.min(pts.length - 2, Math.floor(d / 48))), t = Math.max(0, Math.min(1, d / 48 - i));
       const a = pts[i], b = pts[i + 1]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    };
+    const score = (pts) => { // how much text a route passes over
+      let hits = 0; const len = (pts.length - 1) * 48;
+      for (let d = 0; d <= len; d += 12) { const [x, y] = at(pts, d); if (boxes.some((b) => x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3])) hits++; }
+      return hits;
+    };
+    const pick = () => {
+      if (Math.random() > 0.55) return route(); // about half the stars roam freely
+      let best = null, bestScore = -1;
+      for (let i = 0; i < 8; i++) { const p = route(); if (!p) continue; const sc = score(p); if (sc > bestScore) { best = p; bestScore = sc; } }
+      return best;
     };
     const stars = []; let nextSpawn = 0, lastT = performance.now();
     const TAIL = 170, SPEED = 820;
@@ -268,7 +295,7 @@ class Component extends DCLogic {
       else if (document.caretRangeFromPoint) { const r = document.caretRangeFromPoint(x, y); if (r) { node = r.startContainer; off = r.startOffset; } }
       if (!node || node.nodeType !== 3 || !node.parentElement || node.parentElement.closest('select,option,input,textarea,.gh-pulse')) return;
       const txt = node.textContent;
-      [off - 1, off].forEach((o, j) => {
+      [off - 1, off].forEach((o) => {
         if (o < 0 || o >= txt.length || !txt[o].trim()) return;
         const rg = document.createRange(); rg.setStart(node, o); rg.setEnd(node, o + 1);
         const r = rg.getBoundingClientRect();
@@ -284,9 +311,10 @@ class Component extends DCLogic {
     const frame = (t) => {
       this._raf = requestAnimationFrame(frame);
       const dt = Math.min(0.05, (t - lastT) / 1000); lastT = t;
-      if (t > nextSpawn && stars.length < 3) { const p = route(); if (p) stars.push({ p, d: 0, len: (p.length - 1) * 48 }); nextSpawn = t + 500 + Math.random() * 1400; }
-      ctx.clearRect(0, 0, W, H);
-      const box = cv.getBoundingClientRect();
+      if (t - boxStamp > 2000) { boxStamp = t; scanText(); if (Math.abs(root.scrollHeight - RH) > 48 || Math.abs(root.scrollWidth - RW) > 48) build(); }
+      if (t > nextSpawn && stars.length < 3) { const p = pick(); if (p) stars.push({ p, d: 0, len: (p.length - 1) * 48 }); nextSpawn = t + 500 + Math.random() * 1400; }
+      ctx.clearRect(0, 0, VW, VH);
+      const rr = root.getBoundingClientRect(), ox = rr.left, oy = rr.top;
       for (let i = stars.length - 1; i >= 0; i--) {
         const s = stars[i]; s.d += SPEED * dt;
         const head = Math.min(s.d, s.len), tail = Math.max(0, s.d - TAIL);
@@ -295,14 +323,13 @@ class Component extends DCLogic {
         for (let d = tail; d < head; d += 4) {
           const a = at(s.p, d), b = at(s.p, Math.min(head, d + 4)), k = (d - (s.d - TAIL)) / TAIL;
           ctx.strokeStyle = 'rgba(242,107,94,' + (k * k * 0.95).toFixed(3) + ')'; ctx.lineWidth = 0.6 + 1.8 * k;
-          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(a[0] + ox, a[1] + oy); ctx.lineTo(b[0] + ox, b[1] + oy); ctx.stroke();
         }
         if (s.d <= s.len) {
-          const h = at(s.p, head);
+          const h = at(s.p, head), vx = h[0] + ox, vy = h[1] + oy;
           ctx.shadowColor = '#C9302C'; ctx.shadowBlur = 14; ctx.fillStyle = '#FFE3DE';
-          ctx.beginPath(); ctx.arc(h[0], h[1], 2.4, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
-          const vx = box.left + h[0], vy = box.top + h[1];
-          if (vy > 0 && vy < window.innerHeight) zap(vx, vy);
+          ctx.beginPath(); ctx.arc(vx, vy, 2.4, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+          if (vy > 0 && vy < VH) zap(vx, vy);
         }
       }
     };
