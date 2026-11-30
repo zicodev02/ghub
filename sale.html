@@ -38,6 +38,15 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #F26B
 .gh-row{transition:background-color .2s ease}
 .gh-row:hover,.gh-row:focus-visible{background-color:#1A1212}
 @media (max-width:640px){.gh-rd-x{display:none}}
+.gh-glitch{animation:gh-glitch 8s steps(1) infinite}
+@keyframes gh-glitch{0%,89%,100%{transform:none;text-shadow:none;opacity:1;clip-path:none}
+90%{transform:translateX(-3px) skewX(-6deg);text-shadow:3px 0 #C9302C,-3px 0 #CDA77B;clip-path:inset(0 0 52% 0)}
+91%{transform:translateX(3px);text-shadow:-3px 0 #C9302C,2px 0 #CDA77B;clip-path:inset(38% 0 0 0)}
+92%{transform:none;opacity:.35;clip-path:none;text-shadow:none}
+93%{opacity:1;transform:translateX(-1px);text-shadow:2px 0 #C9302C}
+94%{opacity:.75;text-shadow:none;transform:none}
+95%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.gh-glitch{animation:none}.gh-pulse{display:none}}
 @media (prefers-reduced-motion:reduce){.gh-blink{animation:none}.gh-card,.gh-card:hover,.gh-card:focus-within{transition:none;transform:none}}
 </style>
 </helmet>
@@ -82,7 +91,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #F26B
 <div style="display:flex;align-items:center;gap:16px">
 <div style="width:72px;height:72px;border-radius:18px;background:#262626" aria-hidden="true"></div>
 <div style="display:flex;flex-direction:column;gap:6px">
-<h1 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:40px;line-height:1.1">[PROJECT NAME]</h1>
+<h1 class="gh-glitch" style="animation-delay:-6.8s;margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:40px;line-height:1.1">[PROJECT NAME]</h1>
 <div style="color:#A6A6A6">$[TICKER] · Fixed-price sale · {{ roundLabel }}</div>
 </div>
 </div>

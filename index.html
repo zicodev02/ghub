@@ -37,6 +37,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .gh-row{transition:background-color .2s ease}
 .gh-row:hover,.gh-row:focus-visible{background-color:#1A1212}
 @media (max-width:640px){.gh-rd-x{display:none}}
+.gh-glitch{animation:gh-glitch 8s steps(1) infinite}
+@keyframes gh-glitch{0%,89%,100%{transform:none;text-shadow:none;opacity:1;clip-path:none}
+90%{transform:translateX(-3px) skewX(-6deg);text-shadow:3px 0 #C9302C,-3px 0 #CDA77B;clip-path:inset(0 0 52% 0)}
+91%{transform:translateX(3px);text-shadow:-3px 0 #C9302C,2px 0 #CDA77B;clip-path:inset(38% 0 0 0)}
+92%{transform:none;opacity:.35;clip-path:none;text-shadow:none}
+93%{opacity:1;transform:translateX(-1px);text-shadow:2px 0 #C9302C}
+94%{opacity:.75;text-shadow:none;transform:none}
+95%{opacity:1}}
+.gh-pulse g.c path{fill:none;stroke:#F26B5E;stroke-width:1.5;stroke-linecap:square}
+.gh-pulse g.g path{fill:none;stroke:#C9302C;stroke-width:7;stroke-linecap:round;opacity:.28}
+@keyframes gh-p0{from{stroke-dashoffset:90}to{stroke-dashoffset:-960}}
+@keyframes gh-p1{from{stroke-dashoffset:90}to{stroke-dashoffset:-720}}
+@keyframes gh-p2{from{stroke-dashoffset:90}to{stroke-dashoffset:-720}}
+@keyframes gh-p3{from{stroke-dashoffset:90}to{stroke-dashoffset:-1104}}
+@keyframes gh-p4{from{stroke-dashoffset:90}to{stroke-dashoffset:-672}}
+@keyframes gh-p5{from{stroke-dashoffset:90}to{stroke-dashoffset:-1056}}
+@media (prefers-reduced-motion:reduce){.gh-glitch{animation:none}.gh-pulse{display:none}}
 @media (prefers-reduced-motion:reduce){.gh-blink{animation:none}.gh-card,.gh-card:hover,.gh-card:focus-within{transition:none;transform:none}}
 </style>
 </helmet>
@@ -44,6 +61,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <div class="gh-spot" aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--gh-o,0);transition:opacity .3s;-webkit-mask-image:radial-gradient(220px circle at var(--gh-x,-999px) var(--gh-y,-999px),#000,transparent 75%);mask-image:radial-gradient(220px circle at var(--gh-x,-999px) var(--gh-y,-999px),#000,transparent 75%)"></div>
 <div class="gh-cur" aria-hidden="true" style="position:fixed;left:0;top:0;z-index:9999;pointer-events:none;width:var(--gh-s,12px);height:var(--gh-s,12px);margin:calc(var(--gh-s,12px) / -2) 0 0 calc(var(--gh-s,12px) / -2);background-color:var(--gh-c,#C9302C);border:2px solid var(--gh-b,#F26B5E);box-sizing:border-box;opacity:var(--gh-o,0);transform:translate(var(--gh-x,-999px),var(--gh-y,-999px));box-shadow:0 0 12px rgba(201,48,44,.6)"></div>
 
+<div class="gh-pulse" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:1056px;overflow:hidden;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent)"><svg width="1920" height="1056" viewBox="0 0 1920 1056" style="display:block"><g class="g"><path d="M384 624 L432 624 L480 624 L528 624 L528 672 L528 720 L480 720 L432 720 L384 720 L384 768 L384 816 L384 864 L432 864 L432 912 L432 960 L480 960 L528 960 L576 960 L624 960 L672 960 L672 912" style="stroke-dasharray:90 1160;animation:gh-p0 8.7s linear -4.4s infinite"></path>
+<path d="M1680 720 L1632 720 L1584 720 L1536 720 L1536 768 L1536 816 L1536 864 L1584 864 L1584 912 L1584 960 L1632 960 L1680 960 L1728 960 L1776 960 L1824 960 L1824 912" style="stroke-dasharray:90 920;animation:gh-p1 6.5s linear -5.3s infinite"></path>
+<path d="M288 144 L288 192 L240 192 L192 192 L144 192 L96 192 L48 192 L48 144 L48 96 L0 96 L0 48 L0 0 L0 -48 L48 -48 L96 -48 L144 -48" style="stroke-dasharray:90 920;animation:gh-p2 6.5s linear -5.3s infinite"></path>
+<path d="M720 144 L768 144 L768 192 L768 240 L816 240 L864 240 L912 240 L912 288 L912 336 L864 336 L816 336 L768 336 L768 384 L768 432 L768 480 L816 480 L816 528 L816 576 L864 576 L912 576 L960 576 L1008 576 L1056 576 L1056 528" style="stroke-dasharray:90 1304;animation:gh-p3 10.0s linear -3.6s infinite"></path>
+<path d="M1152 144 L1152 192 L1152 240 L1200 240 L1248 240 L1296 240 L1296 288 L1296 336 L1248 336 L1200 336 L1152 336 L1152 384 L1152 432 L1152 480 L1200 480" style="stroke-dasharray:90 872;animation:gh-p4 6.1s linear -4.9s infinite"></path>
+<path d="M1488 576 L1488 624 L1440 624 L1392 624 L1392 672 L1344 672 L1296 672 L1296 720 L1248 720 L1200 720 L1152 720 L1152 768 L1152 816 L1152 864 L1200 864 L1200 912 L1200 960 L1248 960 L1296 960 L1344 960 L1392 960 L1440 960 L1440 912" style="stroke-dasharray:90 1256;animation:gh-p5 9.6s linear -0.9s infinite"></path></g><g class="c"><path d="M384 624 L432 624 L480 624 L528 624 L528 672 L528 720 L480 720 L432 720 L384 720 L384 768 L384 816 L384 864 L432 864 L432 912 L432 960 L480 960 L528 960 L576 960 L624 960 L672 960 L672 912" style="stroke-dasharray:90 1160;animation:gh-p0 8.7s linear -4.4s infinite"></path>
+<path d="M1680 720 L1632 720 L1584 720 L1536 720 L1536 768 L1536 816 L1536 864 L1584 864 L1584 912 L1584 960 L1632 960 L1680 960 L1728 960 L1776 960 L1824 960 L1824 912" style="stroke-dasharray:90 920;animation:gh-p1 6.5s linear -5.3s infinite"></path>
+<path d="M288 144 L288 192 L240 192 L192 192 L144 192 L96 192 L48 192 L48 144 L48 96 L0 96 L0 48 L0 0 L0 -48 L48 -48 L96 -48 L144 -48" style="stroke-dasharray:90 920;animation:gh-p2 6.5s linear -5.3s infinite"></path>
+<path d="M720 144 L768 144 L768 192 L768 240 L816 240 L864 240 L912 240 L912 288 L912 336 L864 336 L816 336 L768 336 L768 384 L768 432 L768 480 L816 480 L816 528 L816 576 L864 576 L912 576 L960 576 L1008 576 L1056 576 L1056 528" style="stroke-dasharray:90 1304;animation:gh-p3 10.0s linear -3.6s infinite"></path>
+<path d="M1152 144 L1152 192 L1152 240 L1200 240 L1248 240 L1296 240 L1296 288 L1296 336 L1248 336 L1200 336 L1152 336 L1152 384 L1152 432 L1152 480 L1200 480" style="stroke-dasharray:90 872;animation:gh-p4 6.1s linear -4.9s infinite"></path>
+<path d="M1488 576 L1488 624 L1440 624 L1392 624 L1392 672 L1344 672 L1296 672 L1296 720 L1248 720 L1200 720 L1152 720 L1152 768 L1152 816 L1152 864 L1200 864 L1200 912 L1200 960 L1248 960 L1296 960 L1344 960 L1392 960 L1440 960 L1440 912" style="stroke-dasharray:90 1256;animation:gh-p5 9.6s linear -0.9s infinite"></path></g></svg></div>
 <div style="background:#2A2410;border-bottom:1px solid #5A4A12;color:#F5D26B;font-size:14px">
 <div style="max-width:none;margin:0;padding:10px 32px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between">
 <span><strong>Testnet.</strong> Running on GIWA Sepolia (chain ID 91342). GIWA mainnet has not launched; ignore any site offering a "GIWA mainnet" bridge or token.</span>
@@ -79,7 +107,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 <section style="max-width:1100px;margin:0 auto;padding:80px 24px 96px;display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;letter-spacing:.08em;color:#CDA77B"><span style="width:7px;height:7px;background:#C9302C" aria-hidden="true"></span>{{ t.eyebrow }}</div>
-<h1 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;font-size:46px;line-height:1.08;letter-spacing:0;max-width:620px">{{ t.h1a }}<br>{{ t.h1b }}</h1>
+<h1 class="gh-glitch" style="animation-delay:-6.8s;margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;font-size:46px;line-height:1.08;letter-spacing:0;max-width:620px">{{ t.h1a }}<br>{{ t.h1b }}</h1>
 <p style="margin:0;font-size:18px;line-height:1.55;color:#A6A6A6;max-width:470px">{{ t.sub }}</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
 <a href="create.html" style="background:#C9302C;color:#FFFFFF;border-radius:6px;padding:12px 18px;font-weight:500;font-size:15px">{{ t.launch }}</a>
@@ -99,7 +127,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <section id="sales" style="max-width:1100px;margin:0 auto;padding:0 24px 80px;display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
 <div style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;color:#F26B5E">01</span><span style="width:18px;height:1px;background:#5A4A12" aria-hidden="true"></span>Sales board</div>
-<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">Token sales</h2>
+<h2 class="gh-glitch" style="animation-delay:-2.5s;margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">Token sales</h2>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:8px" role="group" aria-label="Filter by status">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
@@ -173,7 +201,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <div style="max-width:1100px;margin:0 auto;padding:72px 24px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
 <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;color:#F26B5E">02</span><span style="width:18px;height:1px;background:#5A4A12" aria-hidden="true"></span>For project teams</div>
-<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">Launch your token in four steps</h2>
+<h2 class="gh-glitch" style="animation-delay:-4.5s;margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">Launch your token in four steps</h2>
 <p style="margin:0;color:#A6A6A6;font-size:17px;line-height:1.6;max-width:520px">Deploy an ERC-20, set price and caps, choose vesting, and lock liquidity. Every term is written on-chain and shown to buyers before they commit.</p>
 <div><a href="create.html" style="display:inline-block;background:#C9302C;color:#FFFFFF;border-radius:6px;padding:14px 24px;font-weight:600">Start a launch</a></div>
 </div>
@@ -188,7 +216,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 <section id="how" style="max-width:1100px;margin:0 auto;padding:72px 24px;display:flex;flex-direction:column;gap:32px">
 <div style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;color:#F26B5E">03</span><span style="width:18px;height:1px;background:#5A4A12" aria-hidden="true"></span>How it works</div>
-<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">How buying works</h2>
+<h2 class="gh-glitch" style="animation-delay:-6.5s;margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">How buying works</h2>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:20px">
 <div style="flex:1 1 230px;display:flex;flex-direction:column;gap:8px"><div style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:40px;color:#CDA77B">1</div><div style="font-weight:600;font-size:18px">Connect on GIWA</div><div style="color:#A6A6A6;line-height:1.5">Connect a wallet. We prompt you to add or switch to the GIWA network.</div></div>
