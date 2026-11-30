@@ -31,6 +31,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #F26B
 .gh-lang:has(select:focus-visible){border-color:#CDA77B !important}
 .gh-root button,.gh-root select{text-transform:inherit}
 .gh-root input,.gh-root textarea,.gh-root [style*="monospace"]{text-transform:none}
+.gh-blink{animation:gh-blink 1.2s steps(1) infinite}
+@keyframes gh-blink{50%{opacity:.15}}
+.gh-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.gh-card:hover,.gh-card:focus-within{transform:scale(1.025);border-color:#C9302C !important;box-shadow:0 10px 32px rgba(201,48,44,.18)}
+.gh-row{transition:background-color .2s ease}
+.gh-row:hover,.gh-row:focus-visible{background-color:#1A1212}
+@media (max-width:640px){.gh-rd-x{display:none}}
+@media (prefers-reduced-motion:reduce){.gh-blink{animation:none}.gh-card,.gh-card:hover,.gh-card:focus-within{transition:none;transform:none}}
 </style>
 </helmet>
 <div class="gh-root" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:relative;isolation:isolate;background-color:#0C0C0C;color:#F2F2F2;font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif;min-height:100vh">
@@ -49,13 +57,23 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #F26B
 <nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:28px;font-size:15px;font-weight:500">
 <a href="./">{{ t.explore }}</a><a href="create.html">{{ t.launch }}</a>
 </nav>
-<div style="display:flex;align-items:center;gap:10px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
 <label class="gh-lang" style="{{ netPill }}"><span style="{{ netDot }}" aria-hidden="true"></span><span style="position:absolute;left:-9999px">Network</span><select onChange="{{ noop }}" value="giwa-sepolia" style="background:transparent;color:inherit;border:0;font-size:14px;font-weight:600;min-height:42px;padding:0 4px;text-transform:inherit"><option value="giwa-sepolia" style="background:#141414;color:#F2F2F2">{{ netLabel }}</option><option value="soon" disabled="disabled" style="background:#141414;color:#6B6B6B">{{ t.soon }}</option></select></label>
 <label class="gh-lang" style="display:flex;align-items:center;gap:8px;border:1px solid #363636;border-radius:6px;padding:0 6px 0 12px;min-height:44px;color:#A6A6A6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"></path></svg><span style="position:absolute;left:-9999px">Language</span><select onChange="{{ setLang }}" value="{{ lang }}" style="background:transparent;color:#F2F2F2;border:0;font-size:14px;font-weight:600;min-height:42px;padding:0 4px;text-transform:none"><sc-for list="{{ langs }}" as="lg" hint-placeholder-count="6"><option value="{{ lg.code }}" style="background:#141414;color:#F2F2F2">{{ lg.label }}</option></sc-for></select></label>
 <button onClick="{{ walletAction }}" style="{{ walletStyle }}">{{ walletLabel }}</button>
 </div>
 </div>
 </header>
+<div aria-label="Network readout" style="border-bottom:1px solid #262626;background:rgba(20,8,8,.72)">
+<div style="padding:8px 32px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:12px;font-weight:500;letter-spacing:.12em;color:#6B6B6B;font-variant-numeric:tabular-nums">
+<span style="display:flex;align-items:center;gap:8px;color:#F26B5E;font-weight:600"><span class="gh-blink" style="width:7px;height:7px;background:#C9302C" aria-hidden="true"></span>On air</span>
+<span>Block <span style="color:#F2F2F2">#{{ rd.block }}</span></span>
+<span>Gas <span style="color:#F2F2F2">{{ rd.gas }} gwei</span></span>
+<span>GIWA time <span style="color:#CDA77B">{{ rd.time }} UTC</span></span>
+<span class="gh-rd-x">Ch 91342 · Sepolia</span>
+<span style="margin-left:auto;display:flex;gap:22px"><span class="gh-rd-x">Rec <span style="color:#F2F2F2">{{ rd.rec }}</span></span><span style="color:#5A5A5A">Demo feed</span></span>
+</div>
+</div>
 
 <main style="max-width:1200px;margin:0 auto;padding:40px 24px 80px;display:flex;flex-direction:column;gap:32px">
 <a href="./" style="font-size:14px">← All sales</a>
@@ -79,21 +97,20 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #F26B
 <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
 
 <div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;color:#F26B5E">01</span><span style="width:18px;height:1px;background:#5A4A12" aria-hidden="true"></span>Progress</div>
 <section style="background:#141414;border:1px solid #262626;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:28px">{{ raisedText }} ETH</span><span style="color:#A6A6A6;align-self:flex-end">of {{ hardCap }} ETH hard cap</span></div>
 <div style="position:relative;height:12px;background:#262626;border-radius:999px"><div style="{{ barStyle }}"></div><div style="{{ softMark }}" aria-hidden="true"></div></div>
 <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:#A6A6A6"><span>Soft cap {{ softCap }} ETH (white marker)</span><span>{{ timeText }}</span></div>
 </section>
 
-<section style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
-<div style="background:#141414;border:1px solid #262626;border-radius:14px;padding:18px"><div style="color:#CDA77B;font-size:13px">Price</div><div style="font-weight:600;margin-top:4px">{{ priceText }} ETH</div></div>
-<div style="background:#141414;border:1px solid #262626;border-radius:14px;padding:18px"><div style="color:#CDA77B;font-size:13px">Per wallet</div><div style="font-weight:600;margin-top:4px">{{ minBuy }}–{{ maxBuy }} ETH</div></div>
-<div style="background:#141414;border:1px solid #262626;border-radius:14px;padding:18px"><div style="color:#CDA77B;font-size:13px">For sale</div><div style="font-weight:600;margin-top:4px">[TOKENS FOR SALE]</div></div>
-<div style="background:#141414;border:1px solid #262626;border-radius:14px;padding:18px"><div style="color:#CDA77B;font-size:13px">Starts</div><div style="font-weight:600;margin-top:4px">[START DATE, UTC]</div></div>
-<div style="background:#141414;border:1px solid #262626;border-radius:14px;padding:18px"><div style="color:#CDA77B;font-size:13px">Ends</div><div style="font-weight:600;margin-top:4px">[END DATE, UTC]</div></div>
-<div style="background:#141414;border:1px solid #262626;border-radius:14px;padding:18px"><div style="color:#CDA77B;font-size:13px">Liquidity lock</div><div style="font-weight:600;margin-top:4px">[LOCK PERIOD]</div></div>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;color:#F26B5E">02</span><span style="width:18px;height:1px;background:#5A4A12" aria-hidden="true"></span>Spec sheet</div>
+<section aria-label="Sale terms" style="background:#141414;border:1px solid #262626;border-radius:18px;padding:12px 28px 16px;display:flex;flex-wrap:wrap;gap:0 40px">
+<dl style="margin:0;flex:1 1 260px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #262626"><dt style="color:#CDA77B;font-size:13px;letter-spacing:.08em">Raise</dt><dd style="margin:0;font-weight:600;text-align:right">{{ softCap }}–{{ hardCap }} ETH</dd></div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #262626"><dt style="color:#CDA77B;font-size:13px;letter-spacing:.08em">Price</dt><dd style="margin:0;font-weight:600;text-align:right">{{ priceText }} ETH</dd></div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #262626"><dt style="color:#CDA77B;font-size:13px;letter-spacing:.08em">Per wallet</dt><dd style="margin:0;font-weight:600;text-align:right">{{ minBuy }}–{{ maxBuy }} ETH</dd></div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #262626"><dt style="color:#CDA77B;font-size:13px;letter-spacing:.08em">For sale</dt><dd style="margin:0;font-weight:600;text-align:right">[TOKENS FOR SALE]</dd></div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #262626"><dt style="color:#CDA77B;font-size:13px;letter-spacing:.08em">Vesting</dt><dd style="margin:0;font-weight:600;text-align:right">[TGE %] at TGE, then monthly</dd></div></dl>
+<dl style="margin:0;flex:1 1 260px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #262626"><dt style="color:#CDA77B;font-size:13px;letter-spacing:.08em">Network</dt><dd style="margin:0;font-weight:600;text-align:right">GIWA Sepolia · 91342</dd></div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #262626"><dt style="color:#CDA77B;font-size:13px;letter-spacing:.08em">Starts</dt><dd style="margin:0;font-weight:600;text-align:right">[START DATE, UTC]</dd></div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #262626"><dt style="color:#CDA77B;font-size:13px;letter-spacing:.08em">Ends</dt><dd style="margin:0;font-weight:600;text-align:right">[END DATE, UTC]</dd></div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #262626"><dt style="color:#CDA77B;font-size:13px;letter-spacing:.08em">Liquidity lock</dt><dd style="margin:0;font-weight:600;text-align:right">[LOCK PERIOD]</dd></div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #262626"><dt style="color:#CDA77B;font-size:13px;letter-spacing:.08em">Round</dt><dd style="margin:0;font-weight:600;text-align:right">{{ roundLabel }}</dd></div></dl>
 </section>
 
+<div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;color:#F26B5E">03</span><span style="width:18px;height:1px;background:#5A4A12" aria-hidden="true"></span>Details</div>
 <div role="tablist" aria-label="Sale details" style="display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid #262626;padding-bottom:12px">
 <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
 <button role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
@@ -207,11 +224,38 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #F26B
 </sc-if>
 </aside>
 </div>
+
+<section aria-label="Next launch" style="display:flex;flex-direction:column;gap:14px;margin-top:24px">
+<div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;color:#F26B5E">04</span><span style="width:18px;height:1px;background:#5A4A12" aria-hidden="true"></span>Next launch</div>
+<a href="sale.html" class="gh-card" style="background:#141414;border:1px solid #262626;border-radius:18px;padding:24px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;color:#F2F2F2">
+<div style="width:56px;height:56px;border-radius:14px;background:#262626;flex:none" aria-hidden="true"></div>
+<div style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-size:24px">[PROJECT C]</span><span style="color:#A6A6A6;font-size:14px">$[TKC] · Fixed-price sale · Allowlist round</span></div>
+<dl style="margin:0;display:flex;flex-wrap:wrap;gap:12px 32px">
+<div><dt style="color:#CDA77B;font-size:12px;letter-spacing:.08em">Starts</dt><dd style="margin:4px 0 0;font-weight:600">[DATE, UTC]</dd></div>
+<div><dt style="color:#CDA77B;font-size:12px;letter-spacing:.08em">Hard cap</dt><dd style="margin:4px 0 0;font-weight:600">[HARD CAP] ETH</dd></div>
+<div><dt style="color:#CDA77B;font-size:12px;letter-spacing:.08em">Price</dt><dd style="margin:4px 0 0;font-weight:600">[PRICE] ETH</dd></div>
+</dl>
+<span style="font-size:12px;font-weight:600;color:#CDA77B;border:1px solid #CDA77B;border-radius:999px;padding:4px 10px">Upcoming</span>
+<span style="color:#F26B5E;font-weight:600">View →</span>
+</a>
+</section>
 </main>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"phase":{"editor":"enum","options":["live","claim","refund"],"default":"live","section":"Demo"},"price":{"editor":"float","default":0.0005,"min":0.000001,"step":0.0001,"section":"Demo"},"$preview":{"width":1360,"height":2000}}'>
 class Component extends DCLogic {
+  componentDidMount() { this._t0 = Date.now(); this._iv = setInterval(() => this.setState({ tick: Date.now() }), 1000); }
+  componentWillUnmount() { clearInterval(this._iv); }
+  readout() {
+    const now = Date.now(), p = (n) => String(n).padStart(2, '0'), d = new Date(now);
+    const up = Math.floor((now - (this._t0 || now)) / 1000);
+    return {
+      block: Math.floor((now - Date.UTC(2026, 0, 1)) / 1000).toLocaleString('en-US'),
+      gas: (0.0011 + 0.0003 * Math.sin(now / 7000)).toFixed(4),
+      time: p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()) + ':' + p(d.getUTCSeconds()),
+      rec: p(Math.floor(up / 3600)) + ':' + p(Math.floor(up / 60) % 60) + ':' + p(up % 60)
+    };
+  }
   constructor(props) {
     super(props);
     this.state = { wallet: 'none', amount: '', committed: 0, step: 'form', tab: 'about' };
@@ -276,6 +320,7 @@ class Component extends DCLogic {
         st.setProperty('--gh-s', txt ? '0px' : hot ? '22px' : '12px');
         st.setProperty('--gh-c', hot ? 'transparent' : '#C9302C'); st.setProperty('--gh-b', hot ? '#F2F2F2' : '#F26B5E');
       },
+      rd: this.readout(),
       onLeave: (e) => { e.currentTarget.style.setProperty('--gh-o', '0'); },
       walletLabel,
       walletAction: () => this.setState({ wallet: s.wallet === 'none' ? 'wrong' : s.wallet }),
