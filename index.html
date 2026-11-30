@@ -44,7 +44,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 54%{opacity:1;transform:translateX(-1px);text-shadow:2px 0 #C9302C}
 72%{opacity:.75;text-shadow:none;transform:none}
 90%,100%{opacity:1;transform:none;text-shadow:none;clip-path:none}}
-.gh-zch{position:fixed;z-index:9998;pointer-events:none;white-space:pre;background:#0C0C0C;animation:gh-zap .42s steps(1) 1 forwards}
+.gh-zch{position:fixed;z-index:9998;pointer-events:none;white-space:pre;background:#0C0C0C;animation:gh-zap .92s steps(1) 1 forwards}
 @media (prefers-reduced-motion:reduce){.gh-zap{animation:none}.gh-pulse{display:none}}
 @media (prefers-reduced-motion:reduce){.gh-blink{animation:none}.gh-card,.gh-card:hover,.gh-card:focus-within{transition:none;transform:none}}
 </style>
@@ -274,11 +274,11 @@ class Component extends DCLogic {
         const r = rg.getBoundingClientRect();
         if (!r.width || x < r.left - 3 || x > r.right + 3 || y < r.top - 3 || y > r.bottom + 3) return;
         const k = o + '@' + (node.__ghid || (node.__ghid = Math.random()));
-        const now = performance.now(); if (now - (hot.get(k) || 0) < 600) return; hot.set(k, now);
+        const now = performance.now(); if (now - (hot.get(k) || 0) < 1100) return; hot.set(k, now);
         const cs = getComputedStyle(node.parentElement), el = document.createElement('span');
         el.className = 'gh-zch'; el.textContent = txt[o];
         el.style.cssText += ';left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;line-height:' + r.height + 'px;font:' + cs.font + ';letter-spacing:' + cs.letterSpacing + ';color:' + cs.color + ';text-transform:' + cs.textTransform;
-        document.body.appendChild(el); setTimeout(() => el.remove(), 450);
+        document.body.appendChild(el); setTimeout(() => el.remove(), 950);
       });
     };
     const frame = (t) => {
