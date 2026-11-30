@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sale · GHUB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;700&amp;family=Russo+One&amp;display=swap">
+<style>
+.gh-root{background-image:url(assets/maze.svg);background-size:384px 384px}
+.gh-spot{background-image:radial-gradient(260px circle at var(--gh-x,-999px) var(--gh-y,-999px),rgba(201,48,44,.14),transparent 70%),url(assets/maze-glow.svg);background-size:100% 100%,384px 384px;background-position:0 0,var(--gh-bx,0) var(--gh-by,0);background-repeat:no-repeat,repeat}
+body{margin:0;background:#0C0C0C}
+a{color:#A6A6A6;text-decoration:none}a:hover{color:#CDA77B}
+button,input{font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #F26B5E;outline-offset:2px}
+.gh-root{cursor:none}
+.gh-root a,.gh-root button,.gh-root label,.gh-root select{cursor:none}
+.gh-root input,.gh-root textarea{cursor:text}
+.gh-cur{transition:width .15s,height .15s,margin .15s,background-color .15s}
+@media (hover:none),(pointer:coarse){.gh-cur,.gh-spot{display:none}.gh-root,.gh-root a,.gh-root button,.gh-root label,.gh-root select{cursor:auto}}
+@media (prefers-reduced-motion:reduce){.gh-cur{transition:none}}
+.gh-root{text-transform:uppercase}
+.gh-lang select:focus,.gh-lang select:focus-visible{outline:none}
+.gh-lang:has(select:focus-visible){border-color:#CDA77B !important}
+.gh-root button,.gh-root select{text-transform:inherit}
+.gh-root input,.gh-root textarea,.gh-root [style*="monospace"]{text-transform:none}
+</style>
+</helmet>
+<div class="gh-root" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:relative;isolation:isolate;background-color:#0C0C0C;color:#F2F2F2;font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif;min-height:100vh">
+<div class="gh-spot" aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--gh-o,0);transition:opacity .3s;-webkit-mask-image:radial-gradient(220px circle at var(--gh-x,-999px) var(--gh-y,-999px),#000,transparent 75%);mask-image:radial-gradient(220px circle at var(--gh-x,-999px) var(--gh-y,-999px),#000,transparent 75%)"></div>
+<div class="gh-cur" aria-hidden="true" style="position:fixed;left:0;top:0;z-index:9999;pointer-events:none;width:var(--gh-s,12px);height:var(--gh-s,12px);margin:calc(var(--gh-s,12px) / -2) 0 0 calc(var(--gh-s,12px) / -2);background-color:var(--gh-c,#C9302C);border:2px solid var(--gh-b,#F26B5E);box-sizing:border-box;opacity:var(--gh-o,0);transform:translate(var(--gh-x,-999px),var(--gh-y,-999px));box-shadow:0 0 12px rgba(201,48,44,.6)"></div>
+
+<div style="background:#2A2410;border-bottom:1px solid #5A4A12;color:#F5D26B;font-size:14px">
+<div style="max-width:none;margin:0;padding:10px 32px"><strong>Testnet.</strong> Running on GIWA Sepolia (chain ID 91342). Tokens and ETH here have no value.</div>
+</div>
+
+<header style="border-bottom:1px solid #262626">
+<div style="max-width:none;margin:0;padding:16px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<a href="./" aria-label="GHUB home" style="display:flex;align-items:center;gap:16px;color:#F2F2F2">
+<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" style="border-radius:10px;flex:none"><rect width="48" height="48" fill="#140808"></rect><rect x="18" y="6" width="12" height="6" fill="#CDA77B"></rect><path d="M14 13H34L41 22H7Z" fill="#C9302C"></path><path d="M2 21Q24 27 46 21L43 29H5Z" fill="#C9302C"></path><rect x="10" y="32" width="28" height="4" fill="#C9302C" opacity=".55"></rect><rect x="10" y="39" width="28" height="4" fill="#C9302C" opacity=".3"></rect></svg><svg viewBox="0 0 219 41" role="img" aria-label="GHUB" style="display:block;height:30px;width:auto;color:#FBEDEC;overflow:visible;filter:drop-shadow(0 0 7px rgba(201,48,44,.55))" fill="currentColor"><path d="M0 0H44L38 7H14V33H31V18H44V40H0Z"></path><path transform="translate(58 0)" d="M0 0H12V16.5H32V0H44V40H32V23.5H12V40H0Z"></path><path transform="translate(116 0) scale(0.66667)" d="M0 0H18V50H48V0H66V60H0Z"></path><path fill-rule="evenodd" transform="translate(174 0) scale(0.72727)" d="M0 0H56V21H61V55H0ZM16 7V21H45V7ZM16 29V48H45V29Z"></path></svg>
+</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:28px;font-size:15px;font-weight:500">
+<a href="./">{{ t.explore }}</a><a href="create.html">{{ t.launch }}</a>
+</nav>
+<div style="display:flex;align-items:center;gap:10px">
+<label class="gh-lang" style="{{ netPill }}"><span style="{{ netDot }}" aria-hidden="true"></span><span style="position:absolute;left:-9999px">Network</span><select onChange="{{ noop }}" value="giwa-sepolia" style="background:transparent;color:inherit;border:0;font-size:14px;font-weight:600;min-height:42px;padding:0 4px;text-transform:inherit"><option value="giwa-sepolia" style="background:#141414;color:#F2F2F2">{{ netLabel }}</option><option value="soon" disabled="disabled" style="background:#141414;color:#6B6B6B">{{ t.soon }}</option></select></label>
+<label class="gh-lang" style="display:flex;align-items:center;gap:8px;border:1px solid #363636;border-radius:6px;padding:0 6px 0 12px;min-height:44px;color:#A6A6A6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"></path></svg><span style="position:absolute;left:-9999px">Language</span><select onChange="{{ setLang }}" value="{{ lang }}" style="background:transparent;color:#F2F2F2;border:0;font-size:14px;font-weight:600;min-height:42px;padding:0 4px;text-transform:none"><sc-for list="{{ langs }}" as="lg" hint-placeholder-count="6"><option value="{{ lg.code }}" style="background:#141414;color:#F2F2F2">{{ lg.label }}</option></sc-for></select></label>
+<button onClick="{{ walletAction }}" style="{{ walletStyle }}">{{ walletLabel }}</button>
+</div>
+</div>
+</header>
+
+<main style="max-width:1200px;margin:0 auto;padding:40px 24px 80px;display:flex;flex-direction:column;gap:32px">
+<a href="./" style="font-size:14px">← All sales</a>
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:20px;justify-content:space-between">
+<div style="display:flex;align-items:center;gap:16px">
+<div style="width:72px;height:72px;border-radius:18px;background:#262626" aria-hidden="true"></div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<h1 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:40px;line-height:1.1">[PROJECT NAME]</h1>
+<div style="color:#A6A6A6">$[TICKER] · Fixed-price sale · {{ roundLabel }}</div>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<span style="{{ statusChip }}">{{ statusLabel }}</span>
+<a href="#" style="border:1px solid #363636;border-radius:999px;padding:8px 14px;font-size:14px">Website</a>
+<a href="#" style="border:1px solid #363636;border-radius:999px;padding:8px 14px;font-size:14px">X</a>
+<a href="#" style="border:1px solid #363636;border-radius:999px;padding:8px 14px;font-size:14px">Docs</a>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<section style="background:#141414;border:1px solid #262626;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:28px">{{ raisedText }} ETH</span><span style="color:#A6A6A6;align-self:flex-end">of {{ hardCap }} ETH hard cap</span></div>
+<div style="position:relative;height:12px;background:#262626;border-radius:999px"><div style="{{ barStyle }}"></div><div style="{{ softMark }}" aria-hidden="true"></div></div>
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:#A6A6A6"><span>Soft cap {{ softCap }} ETH (white marker)</span><span>{{ timeText }}</span></div>
+</section>
+
+<section style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+<div style="background:#141414;border:1px solid #262626;border-radius:14px;padding:18px"><div style="color:#CDA77B;font-size:13px">Price</div><div style="font-weight:600;margin-top:4px">{{ priceText }} ETH</div></div>
+<div style="background:#141414;border:1px solid #262626;border-radius:14px;padding:18px"><div style="color:#CDA77B;font-size:13px">Per wallet</div><div style="font-weight:600;margin-top:4px">{{ minBuy }}–{{ maxBuy }} ETH</div></div>
+<div style="background:#141414;border:1px solid #262626;border-radius:14px;padding:18px"><div style="color:#CDA77B;font-size:13px">For sale</div><div style="font-weight:600;margin-top:4px">[TOKENS FOR SALE]</div></div>
+<div style="background:#141414;border:1px solid #262626;border-radius:14px;padding:18px"><div style="color:#CDA77B;font-size:13px">Starts</div><div style="font-weight:600;margin-top:4px">[START DATE, UTC]</div></div>
+<div style="background:#141414;border:1px solid #262626;border-radius:14px;padding:18px"><div style="color:#CDA77B;font-size:13px">Ends</div><div style="font-weight:600;margin-top:4px">[END DATE, UTC]</div></div>
+<div style="background:#141414;border:1px solid #262626;border-radius:14px;padding:18px"><div style="color:#CDA77B;font-size:13px">Liquidity lock</div><div style="font-weight:600;margin-top:4px">[LOCK PERIOD]</div></div>
+</section>
+
+<div role="tablist" aria-label="Sale details" style="display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid #262626;padding-bottom:12px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+<button role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{ tabAbout }}" hint-placeholder-val="{{ true }}">
+<section style="display:flex;flex-direction:column;gap:14px;color:#A6A6A6;line-height:1.7;font-size:16px">
+<h2 style="margin:0;color:#F2F2F2;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">About the project</h2>
+<p style="margin:0">[Project description supplied by the team: what it does, who it is for, what the raise funds.]</p>
+<p style="margin:0">[Team, backers and audit details, with links.]</p>
+</section>
+</sc-if>
+
+<sc-if value="{{ tabVesting }}" hint-placeholder-val="{{ false }}">
+<section style="display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Vesting for buyers</h2>
+<div style="display:flex;align-items:flex-end;gap:6px;height:140px;padding:12px;background:#141414;border:1px solid #262626;border-radius:14px" role="img" aria-label="Unlock schedule: share unlocked at TGE, then equal monthly unlocks">
+<sc-for list="{{ vestBars }}" as="b" hint-placeholder-count="7">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end"><div style="{{ b.style }}"></div><span style="font-size:11px;color:#A6A6A6">{{ b.label }}</span></div>
+</sc-for>
+</div>
+<p style="margin:0;color:#A6A6A6">[TGE %] unlocked at token generation, then the rest in equal monthly unlocks over [N] months. Claim from this page as each unlock opens.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{ tabToken }}" hint-placeholder-val="{{ false }}">
+<section style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Token</h2>
+<dl style="margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<div style="background:#141414;border:1px solid #262626;border-radius:12px;padding:16px"><dt style="color:#CDA77B;font-size:13px">Total supply</dt><dd style="margin:4px 0 0;font-weight:600">[TOTAL SUPPLY]</dd></div>
+<div style="background:#141414;border:1px solid #262626;border-radius:12px;padding:16px"><dt style="color:#CDA77B;font-size:13px">Sold in this sale</dt><dd style="margin:4px 0 0;font-weight:600">[SALE %]</dd></div>
+<div style="background:#141414;border:1px solid #262626;border-radius:12px;padding:16px"><dt style="color:#CDA77B;font-size:13px">Added to liquidity</dt><dd style="margin:4px 0 0;font-weight:600">[LP %] of raise</dd></div>
+<div style="background:#141414;border:1px solid #262626;border-radius:12px;padding:16px"><dt style="color:#CDA77B;font-size:13px">Listing price</dt><dd style="margin:4px 0 0;font-weight:600">[LISTING PRICE] ETH</dd></div>
+</dl>
+</section>
+</sc-if>
+
+<sc-if value="{{ tabContracts }}" hint-placeholder-val="{{ false }}">
+<section style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Contracts</h2>
+<p style="margin:0;color:#A6A6A6">Check these on the explorer before you buy. Never send ETH to an address you got elsewhere.</p>
+<div style="background:#141414;border:1px solid #262626;border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><span style="color:#A6A6A6">Token</span><a href="https://sepolia-explorer.giwa.io" style="font-family:ui-monospace,monospace;color:#F2F2F2">0x[TOKEN ADDRESS]</a></div>
+<div style="background:#141414;border:1px solid #262626;border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><span style="color:#A6A6A6">Sale</span><a href="https://sepolia-explorer.giwa.io" style="font-family:ui-monospace,monospace;color:#F2F2F2">0x[SALE ADDRESS]</a></div>
+<div style="background:#141414;border:1px solid #262626;border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><span style="color:#A6A6A6">Liquidity locker</span><a href="https://sepolia-explorer.giwa.io" style="font-family:ui-monospace,monospace;color:#F2F2F2">0x[LOCKER ADDRESS]</a></div>
+</section>
+</sc-if>
+</div>
+
+<aside aria-label="Buy" style="flex:1 1 340px;background:#141414;border:1px solid #262626;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px">
+
+<sc-if value="{{ showBuy }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:22px">Commit ETH</h2>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;font-size:14px;color:#A6A6A6"><label for="amt">Amount</label><span>Balance {{ balanceText }} ETH</span></div>
+<div style="display:flex;align-items:center;gap:8px;background:#0C0C0C;border:1px solid {{ inputBorder }};border-radius:12px;padding:6px 6px 6px 14px">
+<input id="amt" inputmode="decimal" placeholder="0.0" value="{{ amount }}" onInput="{{ onAmount }}" aria-describedby="amt-help" style="flex:1;min-width:0;background:transparent;border:0;color:#F2F2F2;font-size:24px;font-weight:600;padding:8px 0;outline:none">
+<span style="color:#A6A6A6;font-weight:600">ETH</span>
+<button onClick="{{ setMax }}" style="background:#262626;color:#F2F2F2;border:0;border-radius:8px;padding:10px 12px;font-weight:600;min-height:44px">Max</button>
+</div>
+<div id="amt-help" style="{{ helpStyle }}">{{ helpText }}</div>
+</div>
+<div style="background:#0C0C0C;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:14px">
+<div style="display:flex;justify-content:space-between"><span style="color:#A6A6A6">You receive</span><span style="font-weight:600">{{ receiveText }} $[TICKER]</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#A6A6A6">Unlocked at TGE</span><span>{{ tgeText }}</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#A6A6A6">Already committed</span><span>{{ committedText }} ETH</span></div>
+</div>
+<button onClick="{{ primaryAction }}" disabled="{{ primaryDisabled }}" style="background:#C9302C;color:#FFFFFF;border:0;border-radius:6px;padding:16px;font-weight:600;font-size:16px;min-height:52px">{{ primaryLabel }}</button>
+<p style="margin:0;font-size:13px;color:#A6A6A6;line-height:1.5">Refunded in full if the soft cap is not reached by the end date.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ showPending }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;padding:24px 0" role="status">
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#262626" stroke-width="4"></circle><path d="M20 4a16 16 0 0 1 16 16" fill="none" stroke="#F26B5E" stroke-width="4" stroke-linecap="round"></path></svg>
+<div style="font-weight:600">Confirm in your wallet</div>
+<div style="color:#A6A6A6;font-size:14px">Committing {{ amount }} ETH. Mocked: this demo confirms in a moment.</div>
+<button onClick="{{ confirmTx }}" style="background:transparent;color:#F2F2F2;border:1px solid #363636;border-radius:6px;padding:12px 18px;font-weight:600;min-height:44px">Simulate confirmation</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ showDone }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px" role="status">
+<div style="display:flex;align-items:center;gap:10px"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="#F26B5E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-weight:600;font-size:18px">Committed</span></div>
+<div style="color:#A6A6A6;font-size:14px;line-height:1.5">You've committed {{ committedText }} ETH for {{ owedText }} $[TICKER]. Claim opens when the sale ends.</div>
+<a href="https://sepolia-explorer.giwa.io" style="font-size:14px;text-decoration:underline">View transaction on explorer</a>
+<button onClick="{{ again }}" style="background:transparent;color:#F2F2F2;border:1px solid #363636;border-radius:6px;padding:12px;font-weight:600;min-height:44px">Commit more</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ showClaim }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:22px">Your tokens</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<div style="background:#0C0C0C;border-radius:12px;padding:14px"><div style="color:#CDA77B;font-size:13px">Claimable now</div><div style="font-weight:600;margin-top:4px">[CLAIMABLE]</div></div>
+<div style="background:#0C0C0C;border-radius:12px;padding:14px"><div style="color:#CDA77B;font-size:13px">Still vesting</div><div style="font-weight:600;margin-top:4px">[LOCKED]</div></div>
+</div>
+<div style="color:#A6A6A6;font-size:14px">Next unlock [DATE]</div>
+<button style="background:#C9302C;color:#FFFFFF;border:0;border-radius:6px;padding:16px;font-weight:600;font-size:16px;min-height:52px">Claim tokens</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ showRefund }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:22px">Soft cap missed</h2>
+<p style="margin:0;color:#A6A6A6;line-height:1.5">This sale didn't reach its soft cap, so every commitment can be refunded in full.</p>
+<div style="background:#0C0C0C;border-radius:12px;padding:14px;display:flex;justify-content:space-between"><span style="color:#A6A6A6">Refundable</span><span style="font-weight:600">[YOUR COMMITMENT] ETH</span></div>
+<button style="background:#FFB4A8;color:#0C0C0C;border:0;border-radius:6px;padding:16px;font-weight:600;font-size:16px;min-height:52px">Claim refund</button>
+</div>
+</sc-if>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"phase":{"editor":"enum","options":["live","claim","refund"],"default":"live","section":"Demo"},"price":{"editor":"float","default":0.0005,"min":0.000001,"step":0.0001,"section":"Demo"},"$preview":{"width":1360,"height":2000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { wallet: 'none', amount: '', committed: 0, step: 'form', tab: 'about' };
+  }
+  renderVals() {
+    const s = this.state;
+    const phase = this.props.phase ?? 'live';
+    const price = this.props.price ?? 0.0005;
+    const minBuy = 0.05, maxBuy = 2, balance = 3.2, hardCap = 100, softCap = 30, tge = 0.25;
+    const raised = 64.2 + s.committed;
+    const fmt = (n, d) => Number(n).toLocaleString('en-US', { maximumFractionDigits: d });
+    const amt = parseFloat(s.amount);
+    const room = Math.max(0, maxBuy - s.committed);
+    let err = '';
+    if (s.amount !== '' && (isNaN(amt) || amt <= 0)) err = 'Enter a number above 0.';
+    else if (!isNaN(amt) && amt > balance) err = 'More than your wallet balance.';
+    else if (!isNaN(amt) && amt > room) err = 'Over your wallet cap. You can add up to ' + fmt(room, 4) + ' ETH.';
+    else if (!isNaN(amt) && s.committed === 0 && amt < minBuy) err = 'Minimum first commit is ' + minBuy + ' ETH.';
+    const valid = s.amount !== '' && !err;
+
+    let primaryLabel, primaryAction, primaryDisabled = false;
+    if (s.wallet === 'none') { primaryLabel = 'Connect wallet'; primaryAction = () => this.setState({ wallet: 'wrong' }); }
+    else if (s.wallet === 'wrong') { primaryLabel = 'Switch to GIWA Sepolia'; primaryAction = () => this.setState({ wallet: 'ok' }); }
+    else { primaryLabel = valid ? 'Commit ' + fmt(amt, 4) + ' ETH' : 'Enter an amount'; primaryDisabled = !valid; primaryAction = () => this.setState({ step: 'pending' }); }
+
+    const tabOn = 'background:#262626;color:#F2F2F2;border:0;border-radius:6px;padding:10px 16px;font-weight:600;min-height:44px';
+    const tabOff = 'background:transparent;color:#A6A6A6;border:0;border-radius:6px;padding:10px 16px;font-weight:600;min-height:44px';
+    const tabs = [['about','About'],['vesting','Vesting'],['token','Token'],['contracts','Contracts']].map(([id, label]) => ({
+      label, sel: s.tab === id ? 'true' : 'false', style: s.tab === id ? tabOn : tabOff, pick: () => this.setState({ tab: id })
+    }));
+    const vestBars = ['TGE','M1','M2','M3','M4','M5','M6'].map((label, i) => {
+      const pct = Math.round((tge + (1 - tge) * i / 6) * 100);
+      return { label, style: 'width:100%;max-width:40px;height:' + pct + '%;background:' + (i === 0 ? '#F26B5E' : '#5A5A5A') + ';border-radius:6px 6px 0 0' };
+    });
+
+    const walletLabel = s.wallet === 'none' ? ({en:'Connect wallet',ko:'지갑 연결',ja:'ウォレット接続',zh:'连接钱包',es:'Conectar billetera',vi:'Kết nối ví'})[(this.state && this.state.lang) || 'en'] : '0x[YOUR]…[ADDR]';
+    const pct = Math.min(100, raised / hardCap * 100);
+    const status = { live: ['LIVE', 'background:#C9302C;color:#FFFFFF'], claim: ['ENDED · CLAIMING', 'background:#262626;color:#F2F2F2'], refund: ['REFUNDING', 'background:#3A1E1A;color:#FFB4A8'] }[phase];
+
+    const L = (this.state && this.state.lang) || 'en';
+    const T = {
+      en: { soon: 'More networks soon', sales: 'Sales', how: 'How it works', docs: 'Docs', explore: 'Explore sales', launch: 'Launch a token', connect: 'Connect wallet', eyebrow: 'Launchpad · GIWA', h1a: 'The hub for all', h1b: 'launches on GIWA', sub: 'Fair launches on GIWA. One-click deploy, bonding curves, and automatic graduation into locked liquidity.', browse: 'Browse sales' },
+      ko: { soon: '더 많은 네트워크 곧 지원', sales: '세일', how: '이용 방법', docs: '문서', explore: '세일 둘러보기', launch: '토큰 런치', connect: '지갑 연결', eyebrow: '런치패드 · GIWA', h1a: 'GIWA의 모든 런치를', h1b: '위한 허브', sub: 'GIWA의 공정한 런치. 원클릭 배포, 본딩 커브, 잠긴 유동성으로의 자동 졸업.', browse: '세일 둘러보기' },
+      ja: { soon: '他のネットワークは近日対応', sales: 'セール', how: '使い方', docs: 'ドキュメント', explore: 'セールを見る', launch: 'トークンをローンチ', connect: 'ウォレット接続', eyebrow: 'ローンチパッド · GIWA', h1a: 'GIWAのすべての', h1b: 'ローンチが集まるハブ', sub: 'GIWAでのフェアローンチ。ワンクリックでデプロイ、ボンディングカーブ、ロックされた流動性への自動移行。', browse: 'セールを見る' },
+      zh: { soon: '更多网络即将推出', sales: '发售', how: '使用方法', docs: '文档', explore: '浏览发售', launch: '发行代币', connect: '连接钱包', eyebrow: '发射台 · GIWA', h1a: 'GIWA 上所有', h1b: '发行的中心', sub: 'GIWA 上的公平发行。一键部署、联合曲线，并自动迁移至锁定流动性。', browse: '浏览发售' },
+      es: { soon: 'Más redes pronto', sales: 'Ventas', how: 'Cómo funciona', docs: 'Docs', explore: 'Ver ventas', launch: 'Lanzar un token', connect: 'Conectar billetera', eyebrow: 'Launchpad · GIWA', h1a: 'El centro de todos', h1b: 'los lanzamientos en GIWA', sub: 'Lanzamientos justos en GIWA. Despliegue en un clic, curvas de vinculación y graduación automática a liquidez bloqueada.', browse: 'Ver ventas' },
+      vi: { soon: 'Sắp có thêm mạng', sales: 'Đợt bán', how: 'Cách hoạt động', docs: 'Tài liệu', explore: 'Xem đợt bán', launch: 'Ra mắt token', connect: 'Kết nối ví', eyebrow: 'Launchpad · GIWA', h1a: 'Trung tâm cho mọi', h1b: 'dự án ra mắt trên GIWA', sub: 'Ra mắt công bằng trên GIWA. Triển khai một chạm, đường cong liên kết và tự động chuyển sang thanh khoản bị khóa.', browse: 'Xem đợt bán' }
+    }[L] || {};
+    return {
+      t: T, lang: L,
+      langs: [['en','English'],['ko','한국어'],['ja','日本語'],['zh','简体中文'],['es','Español'],['vi','Tiếng Việt']].map(([code, label]) => ({ code, label })),
+      noop: () => {},
+      setLang: (e) => this.setState({ lang: e.target.value }),
+      onMove: (e) => {
+        const el = e.currentTarget, r = el.getBoundingClientRect(), st = el.style;
+        st.setProperty('--gh-x', e.clientX + 'px'); st.setProperty('--gh-y', e.clientY + 'px');
+        st.setProperty('--gh-bx', r.left + 'px'); st.setProperty('--gh-by', r.top + 'px');
+        st.setProperty('--gh-o', '1');
+        const t = e.target && e.target.closest ? e.target : null;
+        const hot = t && t.closest('a,button,select,label,[role=tab]');
+        const txt = t && t.closest('input:not([type=checkbox]):not([type=range]),textarea');
+        st.setProperty('--gh-s', txt ? '0px' : hot ? '22px' : '12px');
+        st.setProperty('--gh-c', hot ? 'transparent' : '#C9302C'); st.setProperty('--gh-b', hot ? '#F2F2F2' : '#F26B5E');
+      },
+      onLeave: (e) => { e.currentTarget.style.setProperty('--gh-o', '0'); },
+      walletLabel,
+      walletAction: () => this.setState({ wallet: s.wallet === 'none' ? 'wrong' : s.wallet }),
+      walletStyle: s.wallet === 'none'
+        ? 'background:#C9302C;color:#FFFFFF;border:0;border-radius:6px;padding:12px 20px;font-weight:600;font-size:15px;min-height:44px'
+        : 'background:#141414;color:#F2F2F2;border:1px solid #363636;border-radius:6px;padding:12px 20px;font-weight:600;font-size:15px;min-height:44px;font-family:ui-monospace,monospace',
+      netLabel: s.wallet === 'wrong' ? 'Wrong network' : 'GIWA Sepolia',
+      netPill: 'display:flex;align-items:center;gap:8px;border:1px solid ' + (s.wallet === 'wrong' ? '#FFB4A8' : '#363636') + ';border-radius:6px;padding:0 6px 0 12px;min-height:44px;color:' + (s.wallet === 'wrong' ? '#FFB4A8' : '#F2F2F2'),
+      netDot: 'flex:none;width:8px;height:8px;border-radius:99px;background:' + (s.wallet === 'wrong' ? '#FFB4A8' : '#F5D26B'),
+      roundLabel: 'Public round',
+      statusLabel: status[0],
+      statusChip: 'font-size:13px;font-weight:600;border-radius:999px;padding:8px 14px;' + status[1],
+      raisedText: fmt(raised, 2), hardCap, softCap,
+      barStyle: 'width:' + pct + '%;height:12px;background:' + (phase === 'refund' ? '#FFB4A8' : '#F26B5E') + ';border-radius:999px',
+      softMark: 'position:absolute;left:' + (softCap / hardCap * 100) + '%;top:-4px;width:2px;height:20px;background:#F2F2F2',
+      timeText: phase === 'live' ? 'Ends in [COUNTDOWN]' : 'Ended [END DATE]',
+      priceText: fmt(price, 8), minBuy, maxBuy,
+      tabs, tabAbout: s.tab === 'about', tabVesting: s.tab === 'vesting', tabToken: s.tab === 'token', tabContracts: s.tab === 'contracts', vestBars,
+      showBuy: phase === 'live' && s.step === 'form',
+      showPending: phase === 'live' && s.step === 'pending',
+      showDone: phase === 'live' && s.step === 'done',
+      showClaim: phase === 'claim', showRefund: phase === 'refund',
+      amount: s.amount,
+      onAmount: (e) => this.setState({ amount: e.target.value.replace(',', '.') }),
+      setMax: () => this.setState({ amount: String(Math.min(balance, room)) }),
+      balanceText: s.wallet === 'none' ? '–' : fmt(balance, 4),
+      inputBorder: err ? '#FFB4A8' : '#363636',
+      helpText: err || ('Min ' + minBuy + ' ETH, max ' + maxBuy + ' ETH per wallet.'),
+      helpStyle: 'font-size:13px;color:' + (err ? '#FFB4A8' : '#A6A6A6'),
+      receiveText: valid ? fmt(amt / price, 2) : '0',
+      tgeText: valid ? fmt(amt / price * tge, 2) + ' (' + tge * 100 + '%)' : '–',
+      committedText: fmt(s.committed, 4),
+      owedText: fmt(s.committed / price, 2),
+      primaryLabel, primaryAction, primaryDisabled,
+      confirmTx: () => this.setState({ step: 'done', committed: s.committed + amt, amount: '' }),
+      again: () => this.setState({ step: 'form' })
+    };
+  }
+}
+</script>
+</body>
+</html>

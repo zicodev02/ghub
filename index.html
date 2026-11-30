@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GHUB Launchpad</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;700&amp;family=Russo+One&amp;display=swap">
+<style>
+.gh-root{background-image:url(assets/maze.svg);background-size:384px 384px}
+.gh-spot{background-image:radial-gradient(260px circle at var(--gh-x,-999px) var(--gh-y,-999px),rgba(201,48,44,.14),transparent 70%),url(assets/maze-glow.svg);background-size:100% 100%,384px 384px;background-position:0 0,var(--gh-bx,0) var(--gh-by,0);background-repeat:no-repeat,repeat}
+body{margin:0;background:#0C0C0C}
+a{color:#A6A6A6;text-decoration:none}a:hover{color:#CDA77B}
+button,input,select{font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #F26B5E;outline-offset:2px}
+.gh-root{cursor:none}
+.gh-root a,.gh-root button,.gh-root label,.gh-root select{cursor:none}
+.gh-root input,.gh-root textarea{cursor:text}
+.gh-cur{transition:width .15s,height .15s,margin .15s,background-color .15s}
+@media (hover:none),(pointer:coarse){.gh-cur,.gh-spot{display:none}.gh-root,.gh-root a,.gh-root button,.gh-root label,.gh-root select{cursor:auto}}
+@media (prefers-reduced-motion:reduce){.gh-cur{transition:none}}
+.gh-root{text-transform:uppercase}
+.gh-lang select:focus,.gh-lang select:focus-visible{outline:none}
+.gh-lang:has(select:focus-visible){border-color:#CDA77B !important}
+.gh-root button,.gh-root select{text-transform:inherit}
+.gh-root input,.gh-root textarea,.gh-root [style*="monospace"]{text-transform:none}
+</style>
+</helmet>
+<div class="gh-root" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:relative;isolation:isolate;background-color:#0C0C0C;color:#F2F2F2;font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif;min-height:100vh">
+<div class="gh-spot" aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--gh-o,0);transition:opacity .3s;-webkit-mask-image:radial-gradient(220px circle at var(--gh-x,-999px) var(--gh-y,-999px),#000,transparent 75%);mask-image:radial-gradient(220px circle at var(--gh-x,-999px) var(--gh-y,-999px),#000,transparent 75%)"></div>
+<div class="gh-cur" aria-hidden="true" style="position:fixed;left:0;top:0;z-index:9999;pointer-events:none;width:var(--gh-s,12px);height:var(--gh-s,12px);margin:calc(var(--gh-s,12px) / -2) 0 0 calc(var(--gh-s,12px) / -2);background-color:var(--gh-c,#C9302C);border:2px solid var(--gh-b,#F26B5E);box-sizing:border-box;opacity:var(--gh-o,0);transform:translate(var(--gh-x,-999px),var(--gh-y,-999px));box-shadow:0 0 12px rgba(201,48,44,.6)"></div>
+
+<div style="background:#2A2410;border-bottom:1px solid #5A4A12;color:#F5D26B;font-size:14px">
+<div style="max-width:none;margin:0;padding:10px 32px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between">
+<span><strong>Testnet.</strong> Running on GIWA Sepolia (chain ID 91342). GIWA mainnet has not launched; ignore any site offering a "GIWA mainnet" bridge or token.</span>
+<a href="https://docs.giwa.io/giwa-chain/en/get-started/connect-to-giwa" style="color:#F5D26B;text-decoration:underline">Official network info</a>
+</div>
+</div>
+
+<header style="border-bottom:1px solid #262626">
+<div style="max-width:none;margin:0;padding:16px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<a href="./" aria-label="GHUB home" style="display:flex;align-items:center;gap:16px;color:#F2F2F2">
+<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" style="border-radius:10px;flex:none"><rect width="48" height="48" fill="#140808"></rect><rect x="18" y="6" width="12" height="6" fill="#CDA77B"></rect><path d="M14 13H34L41 22H7Z" fill="#C9302C"></path><path d="M2 21Q24 27 46 21L43 29H5Z" fill="#C9302C"></path><rect x="10" y="32" width="28" height="4" fill="#C9302C" opacity=".55"></rect><rect x="10" y="39" width="28" height="4" fill="#C9302C" opacity=".3"></rect></svg><svg viewBox="0 0 219 41" role="img" aria-label="GHUB" style="display:block;height:30px;width:auto;color:#FBEDEC;overflow:visible;filter:drop-shadow(0 0 7px rgba(201,48,44,.55))" fill="currentColor"><path d="M0 0H44L38 7H14V33H31V18H44V40H0Z"></path><path transform="translate(58 0)" d="M0 0H12V16.5H32V0H44V40H32V23.5H12V40H0Z"></path><path transform="translate(116 0) scale(0.66667)" d="M0 0H18V50H48V0H66V60H0Z"></path><path fill-rule="evenodd" transform="translate(174 0) scale(0.72727)" d="M0 0H56V21H61V55H0ZM16 7V21H45V7ZM16 29V48H45V29Z"></path></svg>
+</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:28px;font-size:15px;font-weight:500">
+<a href="#sales">{{ t.sales }}</a><a href="#how">{{ t.how }}</a><a href="https://docs.giwa.io">{{ t.docs }}</a>
+</nav>
+<div style="display:flex;align-items:center;gap:10px">
+<label class="gh-lang" style="display:flex;align-items:center;gap:8px;border:1px solid #363636;border-radius:6px;padding:0 6px 0 12px;min-height:44px;color:#A6A6A6"><span style="width:8px;height:8px;border-radius:99px;background:#F5D26B;flex:none" aria-hidden="true"></span><span style="position:absolute;left:-9999px">Network</span><select onChange="{{ noop }}" value="giwa-sepolia" style="background:transparent;color:#F2F2F2;border:0;font-size:14px;font-weight:600;min-height:42px;padding:0 4px;text-transform:inherit"><option value="giwa-sepolia" style="background:#141414;color:#F2F2F2">GIWA Sepolia</option><option value="soon" disabled="disabled" style="background:#141414;color:#6B6B6B">{{ t.soon }}</option></select></label>
+<label class="gh-lang" style="display:flex;align-items:center;gap:8px;border:1px solid #363636;border-radius:6px;padding:0 6px 0 12px;min-height:44px;color:#A6A6A6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"></path></svg><span style="position:absolute;left:-9999px">Language</span><select onChange="{{ setLang }}" value="{{ lang }}" style="background:transparent;color:#F2F2F2;border:0;font-size:14px;font-weight:600;min-height:42px;padding:0 4px;text-transform:none"><sc-for list="{{ langs }}" as="lg" hint-placeholder-count="6"><option value="{{ lg.code }}" style="background:#141414;color:#F2F2F2">{{ lg.label }}</option></sc-for></select></label>
+<button style="background:transparent;color:#F2F2F2;border:1px solid #363636;border-radius:6px;padding:12px 18px;font-weight:500;font-size:15px;min-height:44px">{{ t.connect }}</button>
+</div>
+</div>
+</header>
+
+<section style="max-width:1100px;margin:0 auto;padding:80px 24px 96px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;letter-spacing:.08em;color:#CDA77B"><span style="width:7px;height:7px;background:#C9302C" aria-hidden="true"></span>{{ t.eyebrow }}</div>
+<h1 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;font-size:46px;line-height:1.08;letter-spacing:0;max-width:620px">{{ t.h1a }}<br>{{ t.h1b }}</h1>
+<p style="margin:0;font-size:18px;line-height:1.55;color:#A6A6A6;max-width:470px">{{ t.sub }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+<a href="create.html" style="background:#C9302C;color:#FFFFFF;border-radius:6px;padding:12px 18px;font-weight:500;font-size:15px">{{ t.launch }}</a>
+<a href="#sales" style="border:1px solid #363636;color:#F2F2F2;border-radius:6px;padding:12px 18px;font-weight:500;font-size:15px">{{ t.browse }}</a>
+</div>
+</section>
+
+<section aria-label="Platform totals" style="max-width:1100px;margin:0 auto;padding:0 24px 96px">
+<div style="border-top:1px solid #262626;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))">
+<div style="padding:28px 24px 8px 0;border-right:1px solid #262626"><div style="font-family:'Russo One','Noto Sans KR',sans-serif;font-size:34px">1,284</div><div style="color:#CDA77B;font-size:14px;margin-top:6px">Tokens launched</div></div>
+<div style="padding:28px 24px 8px;border-right:1px solid #262626"><div style="font-family:'Russo One','Noto Sans KR',sans-serif;font-size:34px">42.8 ETH</div><div style="color:#CDA77B;font-size:14px;margin-top:6px">Curve volume</div></div>
+<div style="padding:28px 24px 8px;border-right:1px solid #262626"><div style="font-family:'Russo One','Noto Sans KR',sans-serif;font-size:34px">18.6k</div><div style="color:#CDA77B;font-size:14px;margin-top:6px">Unique traders</div></div>
+<div style="padding:28px 24px 8px"><div style="font-family:'Russo One','Noto Sans KR',sans-serif;font-size:34px">67</div><div style="color:#CDA77B;font-size:14px;margin-top:6px">Graduated pools</div></div>
+</div>
+</section>
+
+<section id="sales" style="max-width:1100px;margin:0 auto;padding:0 24px 80px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">Token sales</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px" role="group" aria-label="Filter by status">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button onClick="{{ t.pick }}" style="{{ t.style }}" aria-pressed="{{ t.pressed }}">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<label for="q" style="position:absolute;left:-9999px">Search sales</label>
+<input id="q" type="search" placeholder="Search by name or ticker" value="{{ query }}" onInput="{{ onQuery }}" style="flex:1 1 280px;background:#141414;border:1px solid #363636;border-radius:6px;padding:12px 14px;color:#F2F2F2;font-size:15px;min-height:20px">
+<label style="display:flex;align-items:center;gap:8px;color:#A6A6A6;font-size:14px">Sort
+<select onChange="{{ onSort }}" style="background:#141414;border:1px solid #363636;border-radius:6px;padding:12px;color:#F2F2F2;font-size:14px;min-height:44px">
+<option value="ending">Ending soonest</option>
+<option value="raised">Most raised</option>
+<option value="new">Newest</option>
+</select>
+</label>
+<label style="display:flex;align-items:center;gap:8px;color:#A6A6A6;font-size:14px;min-height:44px"><input type="checkbox" checked="{{ openOnly }}" onChange="{{ toggleOpen }}" style="width:18px;height:18px;accent-color:#F26B5E">Open to everyone (no allowlist)</label>
+</div>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+<div style="background:#141414;border:1px dashed #363636;border-radius:18px;padding:40px;text-align:center;color:#A6A6A6">No sales match. Clear the search or switch tabs.</div>
+</sc-if>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<sc-for list="{{shown}}" as="p" hint-placeholder-count="3">
+<div style="flex:1 1 320px;max-width:386px;background:#141414;border:1px solid #262626;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:6px;background:#262626" aria-hidden="true"></div><div><div style="font-weight:600">{{p.name}}</div><div style="color:#A6A6A6;font-size:13px">{{p.ticker}} · {{p.round}}</div></div></div>
+<span style="{{ p.chip }}">{{p.status}}</span>
+</div>
+<p style="margin:0;color:#A6A6A6;font-size:15px;line-height:1.5">One-line pitch for the project goes here.</p>
+<div style="height:8px;background:#262626;border-radius:999px"><div style="{{ p.bar }}"></div></div>
+<div style="display:flex;justify-content:space-between;font-size:14px;color:#A6A6A6"><span>{{p.left}}</span><span>{{p.right}}</span></div>
+<a href="sale.html" style="border:1px solid #363636;color:#F2F2F2;border-radius:6px;padding:12px;font-weight:600;text-align:center">{{p.cta}}</a>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="background:#101010;border-top:1px solid #262626;border-bottom:1px solid #262626">
+<div style="max-width:1100px;margin:0 auto;padding:72px 24px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:16px">
+<div style="font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B">FOR PROJECT TEAMS</div>
+<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">Launch your token in four steps</h2>
+<p style="margin:0;color:#A6A6A6;font-size:17px;line-height:1.6;max-width:520px">Deploy an ERC-20, set price and caps, choose vesting, and lock liquidity. Every term is written on-chain and shown to buyers before they commit.</p>
+<div><a href="create.html" style="display:inline-block;background:#C9302C;color:#FFFFFF;border-radius:6px;padding:14px 24px;font-weight:600">Start a launch</a></div>
+</div>
+<ol style="flex:1 1 420px;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<li style="background:#141414;border:1px solid #262626;border-radius:16px;padding:20px"><div style="color:#CDA77B;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em">01</div><div style="font-weight:600;margin-top:6px">Token</div><div style="color:#A6A6A6;font-size:14px;margin-top:4px">Name, ticker, supply</div></li>
+<li style="background:#141414;border:1px solid #262626;border-radius:16px;padding:20px"><div style="color:#CDA77B;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em">02</div><div style="font-weight:600;margin-top:6px">Sale terms</div><div style="color:#A6A6A6;font-size:14px;margin-top:4px">Price, caps, window, allowlist</div></li>
+<li style="background:#141414;border:1px solid #262626;border-radius:16px;padding:20px"><div style="color:#CDA77B;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em">03</div><div style="font-weight:600;margin-top:6px">Vesting and liquidity</div><div style="color:#A6A6A6;font-size:14px;margin-top:4px">TGE unlock, lock period</div></li>
+<li style="background:#141414;border:1px solid #262626;border-radius:16px;padding:20px"><div style="color:#CDA77B;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em">04</div><div style="font-weight:600;margin-top:6px">Review and deploy</div><div style="color:#A6A6A6;font-size:14px;margin-top:4px">One wallet signature</div></li>
+</ol>
+</div>
+</section>
+
+<section id="how" style="max-width:1100px;margin:0 auto;padding:72px 24px;display:flex;flex-direction:column;gap:32px">
+<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">How buying works</h2>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<div style="flex:1 1 230px;display:flex;flex-direction:column;gap:8px"><div style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:40px;color:#CDA77B">1</div><div style="font-weight:600;font-size:18px">Connect on GIWA</div><div style="color:#A6A6A6;line-height:1.5">Connect a wallet. We prompt you to add or switch to the GIWA network.</div></div>
+<div style="flex:1 1 230px;display:flex;flex-direction:column;gap:8px"><div style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:40px;color:#CDA77B">2</div><div style="font-weight:600;font-size:18px">Check the terms</div><div style="color:#A6A6A6;line-height:1.5">Price, caps, vesting and contract addresses are on each sale page.</div></div>
+<div style="flex:1 1 230px;display:flex;flex-direction:column;gap:8px"><div style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:40px;color:#CDA77B">3</div><div style="font-weight:600;font-size:18px">Commit ETH</div><div style="color:#A6A6A6;line-height:1.5">Contribute during the window, between the minimum and your wallet cap.</div></div>
+<div style="flex:1 1 230px;display:flex;flex-direction:column;gap:8px"><div style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:40px;color:#CDA77B">4</div><div style="font-weight:600;font-size:18px">Claim or refund</div><div style="color:#A6A6A6;line-height:1.5">Claim tokens as they unlock, or take a full refund if the soft cap is missed.</div></div>
+</div>
+</section>
+
+<footer id="risk" style="border-top:1px solid #262626">
+<div style="max-width:1100px;margin:0 auto;padding:40px 24px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between">
+<p style="margin:0;max-width:760px;color:#A6A6A6;font-size:14px;line-height:1.6"><strong style="color:#F2F2F2">Risk warning.</strong> Crypto assets are volatile and early-stage tokens can lose all value. Only participate with funds you can afford to lose. Nothing here is financial advice. Availability may be restricted in your jurisdiction. Always check that a sale's contract address matches the one shown here.</p>
+<div style="display:flex;gap:24px;font-size:14px"><a href="#">Terms</a><a href="#">Privacy</a><a href="https://docs.giwa.io">GIWA docs</a></div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":2600}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'live', query: '', sort: 'ending', openOnly: false }; }
+  renderVals() {
+    const s = this.state;
+    const on = 'background:#C9302C;color:#FFFFFF;border:1px solid #C9302C;border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px';
+    const off = 'background:transparent;color:#A6A6A6;border:1px solid #363636;border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px';
+    const tabs = [['live','Live'],['upcoming','Upcoming'],['ended','Ended']].map(([id,label]) => ({
+      label, style: s.tab === id ? on : off, pressed: s.tab === id ? 'true' : 'false', pick: () => this.setState({ tab: id })
+    }));
+    const chips = {
+      live: 'font-size:12px;font-weight:600;color:#FFFFFF;background:#C9302C;border-radius:999px;padding:5px 10px',
+      upcoming: 'font-size:12px;font-weight:600;color:#CDA77B;border:1px solid #CDA77B;border-radius:999px;padding:4px 10px',
+      ended: 'font-size:12px;font-weight:600;color:#A6A6A6;border:1px solid #363636;border-radius:999px;padding:4px 10px',
+      failed: 'font-size:12px;font-weight:600;color:#FFB4A8;border:1px solid #FFB4A8;border-radius:999px;padding:4px 10px'
+    };
+    const bar = (pct, c) => 'width:' + pct + '%;height:8px;background:' + c + ';border-radius:999px';
+    const data = [
+      { st:'live', name:'[PROJECT A]', ticker:'$[TKA]', allow:false, pct:58 },
+      { st:'live', name:'[PROJECT B]', ticker:'$[TKB]', allow:true, pct:22 },
+      { st:'upcoming', name:'[PROJECT C]', ticker:'$[TKC]', allow:true, pct:0 },
+      { st:'upcoming', name:'[PROJECT D]', ticker:'$[TKD]', allow:false, pct:0 },
+      { st:'upcoming', name:'[PROJECT E]', ticker:'$[TKE]', allow:false, pct:0 },
+      { st:'ended', name:'[PROJECT F]', ticker:'$[TKF]', allow:false, pct:100 },
+      { st:'ended', name:'[PROJECT G]', ticker:'$[TKG]', allow:false, pct:18, failed:true }
+    ];
+    const q = s.query.trim().toLowerCase();
+    let rows = data.filter(d => d.st === s.tab)
+      .filter(d => !s.openOnly || !d.allow)
+      .filter(d => !q || (d.name + d.ticker).toLowerCase().includes(q));
+    if (s.sort === 'raised') rows = rows.slice().sort((a, b) => b.pct - a.pct);
+    const shown = rows.map(d => {
+      const k = d.failed ? 'failed' : d.st;
+      const status = { live:'LIVE', upcoming:'UPCOMING', ended:'FILLED', failed:'REFUNDING' }[k];
+      return {
+        name: d.name, ticker: d.ticker, round: d.allow ? 'Allowlist round' : 'Public round',
+        status, chip: chips[k],
+        bar: d.st === 'upcoming' ? 'width:0;height:8px' : bar(d.pct, d.failed ? '#FFB4A8' : d.st === 'ended' ? '#5A5A5A' : '#F26B5E'),
+        left: d.st === 'upcoming' ? 'Starts [DATE]' : '[RAISED] ETH',
+        right: d.st === 'upcoming' ? 'Hard cap [HARD CAP] ETH' : d.failed ? 'Soft cap missed' : 'of [HARD CAP] ETH',
+        cta: { live:'Open sale', upcoming:'View details', ended:'View results', failed:'Claim refund' }[k]
+      };
+    });
+    const L = (this.state && this.state.lang) || 'en';
+    const T = {
+      en: { soon: 'More networks soon', sales: 'Sales', how: 'How it works', docs: 'Docs', explore: 'Explore sales', launch: 'Launch a token', connect: 'Connect wallet', eyebrow: 'Launchpad · GIWA', h1a: 'The hub for all', h1b: 'launches on GIWA', sub: 'Fair launches on GIWA. One-click deploy, bonding curves, and automatic graduation into locked liquidity.', browse: 'Browse sales' },
+      ko: { soon: '더 많은 네트워크 곧 지원', sales: '세일', how: '이용 방법', docs: '문서', explore: '세일 둘러보기', launch: '토큰 런치', connect: '지갑 연결', eyebrow: '런치패드 · GIWA', h1a: 'GIWA의 모든 런치를', h1b: '위한 허브', sub: 'GIWA의 공정한 런치. 원클릭 배포, 본딩 커브, 잠긴 유동성으로의 자동 졸업.', browse: '세일 둘러보기' },
+      ja: { soon: '他のネットワークは近日対応', sales: 'セール', how: '使い方', docs: 'ドキュメント', explore: 'セールを見る', launch: 'トークンをローンチ', connect: 'ウォレット接続', eyebrow: 'ローンチパッド · GIWA', h1a: 'GIWAのすべての', h1b: 'ローンチが集まるハブ', sub: 'GIWAでのフェアローンチ。ワンクリックでデプロイ、ボンディングカーブ、ロックされた流動性への自動移行。', browse: 'セールを見る' },
+      zh: { soon: '更多网络即将推出', sales: '发售', how: '使用方法', docs: '文档', explore: '浏览发售', launch: '发行代币', connect: '连接钱包', eyebrow: '发射台 · GIWA', h1a: 'GIWA 上所有', h1b: '发行的中心', sub: 'GIWA 上的公平发行。一键部署、联合曲线，并自动迁移至锁定流动性。', browse: '浏览发售' },
+      es: { soon: 'Más redes pronto', sales: 'Ventas', how: 'Cómo funciona', docs: 'Docs', explore: 'Ver ventas', launch: 'Lanzar un token', connect: 'Conectar billetera', eyebrow: 'Launchpad · GIWA', h1a: 'El centro de todos', h1b: 'los lanzamientos en GIWA', sub: 'Lanzamientos justos en GIWA. Despliegue en un clic, curvas de vinculación y graduación automática a liquidez bloqueada.', browse: 'Ver ventas' },
+      vi: { soon: 'Sắp có thêm mạng', sales: 'Đợt bán', how: 'Cách hoạt động', docs: 'Tài liệu', explore: 'Xem đợt bán', launch: 'Ra mắt token', connect: 'Kết nối ví', eyebrow: 'Launchpad · GIWA', h1a: 'Trung tâm cho mọi', h1b: 'dự án ra mắt trên GIWA', sub: 'Ra mắt công bằng trên GIWA. Triển khai một chạm, đường cong liên kết và tự động chuyển sang thanh khoản bị khóa.', browse: 'Xem đợt bán' }
+    }[L] || {};
+    return {
+      t: T, lang: L,
+      langs: [['en','English'],['ko','한국어'],['ja','日本語'],['zh','简体中文'],['es','Español'],['vi','Tiếng Việt']].map(([code, label]) => ({ code, label })),
+      noop: () => {},
+      setLang: (e) => this.setState({ lang: e.target.value }),
+      onMove: (e) => {
+        const el = e.currentTarget, r = el.getBoundingClientRect(), st = el.style;
+        st.setProperty('--gh-x', e.clientX + 'px'); st.setProperty('--gh-y', e.clientY + 'px');
+        st.setProperty('--gh-bx', r.left + 'px'); st.setProperty('--gh-by', r.top + 'px');
+        st.setProperty('--gh-o', '1');
+        const t = e.target && e.target.closest ? e.target : null;
+        const hot = t && t.closest('a,button,select,label,[role=tab]');
+        const txt = t && t.closest('input:not([type=checkbox]):not([type=range]),textarea');
+        st.setProperty('--gh-s', txt ? '0px' : hot ? '22px' : '12px');
+        st.setProperty('--gh-c', hot ? 'transparent' : '#C9302C'); st.setProperty('--gh-b', hot ? '#F2F2F2' : '#F26B5E');
+      },
+      onLeave: (e) => { e.currentTarget.style.setProperty('--gh-o', '0'); },
+      tabs, shown, empty: shown.length === 0, query: s.query, openOnly: s.openOnly,
+      onQuery: (e) => this.setState({ query: e.target.value }),
+      onSort: (e) => this.setState({ sort: e.target.value }),
+      toggleOpen: () => this.setState({ openOnly: !s.openOnly })
+    };
+  }
+}
+</script>
+</body>
+</html>
