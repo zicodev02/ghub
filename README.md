@@ -20,5 +20,6 @@ then open http://localhost:8000.
 
 ## Deploy
 
-Import this repository on Vercel with the default settings (Framework preset
-"Other", no build command). Every push to `main` redeploys automatically.
+Hosted on GitHub Pages from `main` (root): https://zicodev02.github.io/ghub/
+Every push to `main` republishes in a minute or two. All paths are relative so
+the site works under the `/ghub/` subpath. `.nojekyll` skips Jekyll processing.
