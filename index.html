@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;700&amp;family=Russo+One&amp;display=swap">
 <style>
 .gh-root{background-image:none}
-.gh-spot{background-image:radial-gradient(180px circle at var(--gh-x,-999px) var(--gh-y,-999px),rgba(201,48,44,.14),transparent 70%),url(assets/maze-glow.svg);background-size:100% 100%,384px 384px;background-position:0 0,var(--gh-bx,0) var(--gh-by,0);background-repeat:no-repeat,repeat}
+.gh-spot{background-image:radial-gradient(180px circle at var(--gh-x,-999px) var(--gh-y,-999px),var(--gh-gl,rgba(201,48,44,.14)),transparent 70%),var(--gh-mz,url(assets/maze-glow.svg));background-size:100% 100%,384px 384px;background-position:0 0,var(--gh-bx,0) var(--gh-by,0);background-repeat:no-repeat,repeat}
 body{margin:0;background:#0C0C0C}
 a{color:#A6A6A6;text-decoration:none}a:hover{color:#CDA77B}
 button,input,select{font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif}
@@ -596,11 +596,13 @@ class Component extends DCLogic {
         st.setProperty('--gh-x', e.clientX + 'px'); st.setProperty('--gh-y', e.clientY + 'px');
         st.setProperty('--gh-bx', r.left + 'px'); st.setProperty('--gh-by', r.top + 'px');
         st.setProperty('--gh-o', '1');
+        const ph = document.getElementById('prehype'), pr = ph && ph.getBoundingClientRect(), inPh = !!pr && e.clientX >= pr.left && e.clientX <= pr.right && e.clientY >= pr.top && e.clientY <= pr.bottom;
+        st.setProperty('--gh-mz', inPh ? 'url(assets/maze-glow-white.svg)' : 'url(assets/maze-glow.svg)'); st.setProperty('--gh-gl', inPh ? 'rgba(255,255,255,.08)' : 'rgba(201,48,44,.14)'); // white maze inside the Pre-hype box
         const t = e.target && e.target.closest ? e.target : null;
         const hot = t && t.closest('a,button,select,label,[role=tab]');
         const txt = t && t.closest('input:not([type=checkbox]):not([type=range]),textarea');
         st.setProperty('--gh-s', txt ? '0px' : hot ? '22px' : '12px');
-        st.setProperty('--gh-c', hot ? 'transparent' : '#C9302C'); st.setProperty('--gh-b', hot ? '#F2F2F2' : '#F26B5E');
+        st.setProperty('--gh-c', hot ? 'transparent' : inPh ? '#FFFFFF' : '#C9302C'); st.setProperty('--gh-b', hot ? '#F2F2F2' : inPh ? '#B57BFF' : '#F26B5E');
       },
       ...this.filterVals(),
       rd: this.readout(),
