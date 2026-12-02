@@ -138,7 +138,7 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 <canvas class="gh-bolt" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2"></canvas>
 <div style="position:relative;max-width:1100px;margin:0 auto;padding:64px 24px 0">
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
-<div style="display:flex;flex-direction:column;gap:12px;max-width:620px"><div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#C9B3FF"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;color:#B57BFF">01</span><span style="width:18px;height:1px;background:#6A4AA8" aria-hidden="true"></span>{{ t.phEyebrow }}</div>
+<div style="display:flex;flex-direction:column;gap:12px;max-width:620px"><div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;color:#B57BFF">01</span><span style="width:18px;height:1px;background:#6A4AA8" aria-hidden="true"></span>{{ t.phEyebrow }}</div>
 <h2 id="ph-title" style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">{{ t.phTitle }}</h2>
 <p style="margin:0;color:#A6A6A6;font-size:16px;line-height:1.6">{{ t.phSub }}</p>
 </div>
@@ -155,9 +155,9 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 <span style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:.08em;color:#0E0820;background:linear-gradient(90deg,#B57BFF,#7FA2FF);border-radius:999px;padding:4px 9px"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke-linecap="square"></path></svg>{{ t.phVetted }}</span>
 </div>
 <div style="border-top:1px solid #262626;padding-top:12px;display:flex;flex-direction:column;gap:4px">
-<span style="font-size:11px;letter-spacing:.12em;color:#6B6B6B">{{ t.phLiveIn }}</span>
+<span style="font-size:11px;letter-spacing:.12em;color:#CDA77B">{{ t.phLiveIn }}</span>
 <span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-size:26px;color:#D2A8FF;text-shadow:0 0 14px rgba(170,100,255,.65);font-variant-numeric:tabular-nums">{{ f.countdown }}</span>
-<span style="font-size:13px;color:#8FB0FF;letter-spacing:.06em">{{ f.when }}</span>
+<span style="font-size:13px;color:#CDA77B;letter-spacing:.06em">{{ f.when }}</span>
 </div>
 <span style="color:#F2F2F2;font-size:14px;font-weight:600">{{ t.phView }} →</span>
 </a>
@@ -165,7 +165,7 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 </div>
 <div style="position:relative;max-width:1100px;margin:0 auto;padding:0 24px 64px">
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;border-top:1px solid #262626;padding-top:24px">
-<div style="display:flex;flex-direction:column;gap:6px;max-width:640px"><span style="font-weight:600">{{ t.phApplyTitle }}</span><span style="color:#A6A6A6;font-size:14px;line-height:1.6">{{ t.phApplyText }}</span></div>
+<div style="display:flex;flex-direction:column;gap:6px;max-width:640px"><span style="font-weight:600;color:#CDA77B">{{ t.phApplyTitle }}</span><span style="color:#A6A6A6;font-size:14px;line-height:1.6">{{ t.phApplyText }}</span></div>
 <a href="#" title="Application form coming soon" class="gh-phbtn" style="background:linear-gradient(90deg,#7B3DFF,#B04BFF);color:#FFFFFF;border-radius:6px;padding:12px 20px;font-weight:600;font-size:15px;white-space:nowrap;box-shadow:0 0 24px rgba(140,70,255,.45)">{{ t.phApply }}</a>
 </div>
 </div>
@@ -302,12 +302,12 @@ class Component extends DCLogic {
       for (const [len, f] of segs) { if (d <= len) return f(d); d -= len; } return segs[0][1](0);
     };
     const jag = (b) => { // rebuild the jagged path so the bolt crackles
-      const main = []; for (let d = 0; d <= b.len; d += 9) { const [x, y, nx, ny] = at(b.s + d), j = (Math.random() - .3) * 9 * Math.sin(Math.PI * d / b.len); main.push([x + nx * j, y + ny * j]); }
+      const main = []; for (let d = 0; d <= b.len; d += 9) { const [x, y, nx, ny] = at(b.s + d), j = (Math.random() - .5) * 5 * Math.sin(Math.PI * d / b.len); main.push([x + nx * j, y + ny * j]); }
       const arcs = []; for (let k = 0; k < b.nArc; k++) { const i = 2 + Math.floor(Math.random() * Math.max(1, main.length - 4)), o = main[Math.min(i, main.length - 1)], [, , nx, ny] = at(b.s + i * 9);
         let x = o[0], y = o[1]; const pts = [[x, y]], n = 3 + Math.floor(Math.random() * 4); for (let m = 0; m < n; m++) { x += nx * (6 + Math.random() * 10) + (Math.random() - .5) * 14; y += ny * (6 + Math.random() * 10) + (Math.random() - .5) * 14; pts.push([x, y]); } arcs.push(pts); }
       b.paths = [main].concat(arcs);
     };
-    const spawn = (t) => { const b = { s: Math.random() * per(), len: 70 + Math.random() * 170, nArc: Math.floor(Math.random() * 3), born: t, life: 360 + Math.random() * 260, last: 0 }; jag(b); bolts.push(b); };
+    const spawn = (t) => { const b = { s: Math.random() * per(), len: 70 + Math.random() * 170, nArc: 0, born: t, life: 360 + Math.random() * 260, last: 0 }; jag(b); bolts.push(b); };
     const draw = (t) => {
       raf = vis ? requestAnimationFrame(draw) : 0;
       if (t > next) { spawn(t); if (Math.random() < .35) spawn(t); next = t + 1100 + Math.random() * 2600; }
