@@ -72,7 +72,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:22px;font-size:15px;font-weight:500">
 <a href="#sales">{{ t.sales }}</a><a href="#how">{{ t.how }}</a><a href="https://docs.giwa.io">{{ t.docs }}</a>
 </nav>
-<form class="gh-search" role="search" action="./#sales" method="get" onSubmit="{{ onSearch }}" style="flex:1 1 150px;min-width:0;max-width:300px;display:flex;align-items:center;gap:10px;border:1px solid #363636;border-radius:6px;padding:0 10px 0 12px;min-height:44px;background:#141414;color:#A6A6A6"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none"><rect x="2" y="2" width="8" height="8"></rect><path d="M10 10l4 4" stroke-linecap="square"></path></svg><label for="gh-q" style="position:absolute;left:-9999px">{{ t.search }}</label><input id="gh-q" type="search" name="q" autocomplete="off" placeholder="{{ t.search }}" value="{{ query }}" onInput="{{ onQuery }}" style="flex:1;width:0;min-width:0;background:transparent;border:0;color:#F2F2F2;font-size:14px;padding:0;min-height:42px;outline:none"><kbd aria-hidden="true" style="font-family:inherit;font-size:11px;color:#6B6B6B;border:1px solid #363636;border-radius:4px;padding:1px 6px">/</kbd></form>
+<form class="gh-search" role="search" title="Press / to search" action="./#sales" method="get" onSubmit="{{ onSearch }}" style="position:relative;flex:1 1 150px;min-width:0;max-width:300px;display:flex;align-items:center;gap:10px;border:1px solid #363636;border-radius:6px;padding:0 6px 0 12px;min-height:44px;background:#141414;color:#A6A6A6"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none"><rect x="2" y="2" width="8" height="8"></rect><path d="M10 10l4 4" stroke-linecap="square"></path></svg><label for="gh-q" style="position:absolute;left:-9999px">{{ t.search }}</label><input id="gh-q" type="search" name="q" autocomplete="off" placeholder="{{ t.search }}" value="{{ query }}" onInput="{{ onQuery }}" style="flex:1;width:0;min-width:0;background:transparent;border:0;color:#F2F2F2;font-size:14px;padding:0;min-height:42px;outline:none"><button type="button" onClick="{{ toggleFilters }}" aria-expanded="{{ filtersOpenStr }}" aria-controls="gh-filters" aria-label="Filters" title="Filters" style="{{ filterBtn }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2h14v2H1zM4 7h8v2H4zM6.5 12h3v2h-3z"></path></svg></button><input type="hidden" name="status" value="{{ fStatusVal }}"><input type="hidden" name="sort" value="{{ fSortVal }}"><input type="hidden" name="open" value="{{ fOpenStr }}"><sc-if value="{{ filtersOpen }}" hint-placeholder-val="{{ false }}"><div id="gh-filters" role="group" aria-label="Filters" style="position:absolute;top:calc(100% + 8px);right:-1px;width:290px;z-index:9998;background:#141414;border:1px solid #363636;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 16px 40px rgba(0,0,0,.6);color:#F2F2F2;text-transform:uppercase"><div style="font-size:12px;font-weight:600;letter-spacing:.12em;color:#CDA77B">Status</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:-6px"><sc-for list="{{ statusOpts }}" as="o" hint-placeholder-count="4"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" style="{{ o.style }}">{{ o.label }}</button></sc-for></div><label style="display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:.12em;color:#CDA77B">Sort</span><select value="{{ fSortVal }}" onChange="{{ fSetSort }}" style="background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:0 10px;color:#F2F2F2;font-size:14px;min-height:40px"><option value="ending">Ending soonest</option><option value="raised">Most raised</option><option value="new">Newest</option></select></label><label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#A6A6A6;min-height:32px"><input type="checkbox" checked="{{ fOpenVal }}" onChange="{{ fToggleOpen }}" style="width:16px;height:16px;accent-color:#F26B5E">Open to everyone (no allowlist)</label><div style="display:flex;gap:8px;justify-content:flex-end;border-top:1px solid #262626;padding-top:12px"><button type="button" onClick="{{ fReset }}" style="background:transparent;color:#A6A6A6;border:1px solid #363636;border-radius:6px;padding:0 14px;min-height:36px;font-weight:600">Reset</button><button type="submit" style="background:#C9302C;color:#FFFFFF;border:0;border-radius:6px;padding:0 16px;min-height:36px;font-weight:600">Apply</button></div></div></sc-if></form>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
 <label class="gh-lang" style="display:flex;align-items:center;gap:8px;border:1px solid #363636;border-radius:6px;padding:0 6px 0 12px;min-height:44px;color:#A6A6A6"><span style="width:8px;height:8px;border-radius:99px;background:#F5D26B;flex:none" aria-hidden="true"></span><span style="position:absolute;left:-9999px">Network</span><select onChange="{{ noop }}" value="giwa-sepolia" style="width:136px;background:transparent;color:#F2F2F2;border:0;font-size:14px;font-weight:600;min-height:42px;padding:0 4px;text-transform:inherit"><option value="giwa-sepolia" style="background:#141414;color:#F2F2F2">GIWA Sepolia</option><option value="soon" disabled="disabled" style="background:#141414;color:#6B6B6B">{{ t.soon }}</option></select></label>
 <label class="gh-lang" style="display:flex;align-items:center;gap:8px;border:1px solid #363636;border-radius:6px;padding:0 6px 0 12px;min-height:44px;color:#A6A6A6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"></path></svg><span style="position:absolute;left:-9999px">Language</span><select onChange="{{ setLang }}" value="{{ lang }}" style="background:transparent;color:#F2F2F2;border:0;font-size:14px;font-weight:600;min-height:42px;padding:0 4px;text-transform:none"><sc-for list="{{ langs }}" as="lg" hint-placeholder-count="6"><option value="{{ lg.code }}" style="background:#141414;color:#F2F2F2">{{ lg.label }}</option></sc-for></select></label>
@@ -126,7 +126,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <label for="q" style="position:absolute;left:-9999px">Search sales</label>
 <input id="q" type="search" placeholder="Search by name or ticker" value="{{ query }}" onInput="{{ onQuery }}" style="flex:1 1 280px;background:#141414;border:1px solid #363636;border-radius:6px;padding:12px 14px;color:#F2F2F2;font-size:15px;min-height:20px">
 <label style="display:flex;align-items:center;gap:8px;color:#A6A6A6;font-size:14px">Sort
-<select onChange="{{ onSort }}" style="background:#141414;border:1px solid #363636;border-radius:6px;padding:12px;color:#F2F2F2;font-size:14px;min-height:44px">
+<select value="{{ sort }}" onChange="{{ onSort }}" style="background:#141414;border:1px solid #363636;border-radius:6px;padding:12px;color:#F2F2F2;font-size:14px;min-height:44px">
 <option value="ending">Ending soonest</option>
 <option value="raised">Most raised</option>
 <option value="new">Newest</option>
@@ -223,8 +223,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":2600}}'>
 class Component extends DCLogic {
-  componentDidMount() { try { const q0 = new URLSearchParams(location.search).get('q'); if (q0) { this.setState({ query: q0 }); setTimeout(() => { const el = document.getElementById('sales'); if (el) el.scrollIntoView(); }, 200); } } catch (e) {} this._onKey = (e) => { const a = document.activeElement; if (e.key === '/' && !(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) { const q = document.getElementById('gh-q'); if (q) { e.preventDefault(); q.focus(); } } }; window.addEventListener('keydown', this._onKey); this._t0 = Date.now(); this._iv = setInterval(() => this.setState({ tick: Date.now() }), 1000); this.loadEth(); this._ev = setInterval(() => this.loadEth(), 60000); setTimeout(() => this.startZap(), 300); }
-  componentWillUnmount() { window.removeEventListener('keydown', this._onKey); clearInterval(this._iv); clearInterval(this._ev); cancelAnimationFrame(this._raf); window.removeEventListener('resize', this._onResize); }
+  componentDidMount() { try { const u = new URLSearchParams(location.search), q0 = u.get('q') || '', st0 = u.get('status'); const patch = {}; if (q0) patch.query = q0; if (st0 && /^(all|live|upcoming|ended)$/.test(st0)) patch.tab = st0; else if (q0) patch.tab = 'all'; if (/^(ending|raised|new)$/.test(u.get('sort') || '')) patch.sort = u.get('sort'); if (u.get('open')) patch.openOnly = true; if (Object.keys(patch).length) { this.setState(patch); setTimeout(() => { const el = document.getElementById('sales'); if (el) el.scrollIntoView(); }, 200); } } catch (e) {} this._onKey = (e) => { if (e.key === 'Escape' && this.state.filtersOpen) this.setState({ filtersOpen: false }); const a = document.activeElement; if (e.key === '/' && !(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) { const q = document.getElementById('gh-q'); if (q) { e.preventDefault(); q.focus(); } } }; window.addEventListener('keydown', this._onKey); this._onDown = (e) => { if (this.state.filtersOpen && !(e.target.closest && e.target.closest('.gh-search'))) this.setState({ filtersOpen: false }); }; document.addEventListener('mousedown', this._onDown); this._t0 = Date.now(); this._iv = setInterval(() => this.setState({ tick: Date.now() }), 1000); this.loadEth(); this._ev = setInterval(() => this.loadEth(), 60000); setTimeout(() => this.startZap(), 300); }
+  componentWillUnmount() { window.removeEventListener('keydown', this._onKey); document.removeEventListener('mousedown', this._onDown); clearInterval(this._iv); clearInterval(this._ev); cancelAnimationFrame(this._raf); window.removeEventListener('resize', this._onResize); }
   startZap() {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const wrap = document.querySelector('.gh-pulse'), root = document.querySelector('.gh-root'); if (!wrap || !root) return;
@@ -348,6 +348,27 @@ class Component extends DCLogic {
         .then((j) => { const usd = parseFloat(j && j.data && j.data.amount); if (!usd) throw new Error('no price'); this.setState({ eth: { usd, chg: (this.state.eth && this.state.eth.chg) } }); })
         .catch(() => {}));
   }
+  filterVals() {
+    const home = true, s = this.state;
+    const K = home ? { st: 'tab', so: 'sort', op: 'openOnly' } : { st: 'fStatus', so: 'fSort', op: 'fOpen' };
+    const def = home ? 'live' : 'all';
+    const st = s[K.st] || def, so = s[K.so] || 'ending', op = !!s[K.op];
+    const pill = 'border-radius:999px;padding:0 12px;font-size:13px;font-weight:600;min-height:32px;';
+    const on = pill + 'background:#C9302C;color:#FFFFFF;border:1px solid #C9302C';
+    const off = pill + 'background:transparent;color:#A6A6A6;border:1px solid #363636';
+    const set = (k, v) => this.setState({ [K[k]]: v });
+    const dirty = st !== def || so !== 'ending' || op;
+    return {
+      filtersOpen: !!s.filtersOpen, filtersOpenStr: s.filtersOpen ? 'true' : 'false',
+      toggleFilters: () => this.setState({ filtersOpen: !s.filtersOpen }),
+      fStatusVal: st, fSortVal: so, fOpenVal: op, fOpenStr: op ? '1' : '',
+      statusOpts: [['all', 'All'], ['live', 'Live'], ['upcoming', 'Upcoming'], ['ended', 'Ended']].map(([id, label]) => ({ label, style: st === id ? on : off, pressed: st === id ? 'true' : 'false', pick: () => set('st', id) })),
+      fSetSort: (e) => set('so', e.target.value),
+      fToggleOpen: () => set('op', !op),
+      fReset: () => this.setState({ [K.st]: def, [K.so]: 'ending', [K.op]: false }),
+      filterBtn: 'display:flex;align-items:center;justify-content:center;width:30px;height:30px;flex:none;border-radius:4px;padding:0;border:1px solid ' + (s.filtersOpen || dirty ? '#CDA77B' : '#363636') + ';background:' + (s.filtersOpen ? '#262626' : 'transparent') + ';color:' + (s.filtersOpen || dirty ? '#CDA77B' : '#A6A6A6')
+    };
+  }
   readout() {
     const now = Date.now(), p = (n) => String(n).padStart(2, '0'), d = new Date(now);
     const up = Math.floor((now - (this._t0 || now)) / 1000);
@@ -366,7 +387,7 @@ class Component extends DCLogic {
     const s = this.state;
     const on = 'background:#C9302C;color:#FFFFFF;border:1px solid #C9302C;border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px';
     const off = 'background:transparent;color:#A6A6A6;border:1px solid #363636;border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px';
-    const tabs = [['live','Live'],['upcoming','Upcoming'],['ended','Ended']].map(([id,label]) => ({
+    const tabs = [['all','All'],['live','Live'],['upcoming','Upcoming'],['ended','Ended']].map(([id,label]) => ({
       label, style: s.tab === id ? on : off, pressed: s.tab === id ? 'true' : 'false', pick: () => this.setState({ tab: id })
     }));
     const chips = {
@@ -386,7 +407,7 @@ class Component extends DCLogic {
       { st:'ended', name:'[PROJECT G]', ticker:'$[TKG]', allow:false, pct:18, failed:true }
     ];
     const q = s.query.trim().toLowerCase();
-    let rows = data.filter(d => q || d.st === s.tab)
+    let rows = data.filter(d => s.tab === 'all' || d.st === s.tab)
       .filter(d => !s.openOnly || !d.allow)
       .filter(d => !q || (d.name + d.ticker).toLowerCase().includes(q));
     if (s.sort === 'raised') rows = rows.slice().sort((a, b) => b.pct - a.pct);
@@ -433,11 +454,12 @@ class Component extends DCLogic {
         st.setProperty('--gh-s', txt ? '0px' : hot ? '22px' : '12px');
         st.setProperty('--gh-c', hot ? 'transparent' : '#C9302C'); st.setProperty('--gh-b', hot ? '#F2F2F2' : '#F26B5E');
       },
+      ...this.filterVals(),
       rd: this.readout(),
       onLeave: (e) => { e.currentTarget.style.setProperty('--gh-o', '0'); },
-      tabs, shown, empty: shown.length === 0, query: s.query, openOnly: s.openOnly,
-      onQuery: (e) => this.setState({ query: e.target.value }),
-      onSearch: (e) => { e.preventDefault(); const el = document.getElementById('sales'); if (el) el.scrollIntoView({ behavior: 'smooth' }); },
+      sort: s.sort, tabs, shown, empty: shown.length === 0, query: s.query, openOnly: s.openOnly,
+      onQuery: (e) => { const v = e.target.value; this.setState(v && !s.query && s.tab === 'live' ? { query: v, tab: 'all' } : { query: v }); },
+      onSearch: (e) => { e.preventDefault(); this.setState({ filtersOpen: false }); const el = document.getElementById('sales'); if (el) el.scrollIntoView({ behavior: 'smooth' }); },
       onSort: (e) => this.setState({ sort: e.target.value }),
       toggleOpen: () => this.setState({ openOnly: !s.openOnly })
     };
