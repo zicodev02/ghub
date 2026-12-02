@@ -135,6 +135,7 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 </section>
 
 <section id="prehype" class="gh-ph" aria-labelledby="ph-title" style="margin:0 clamp(12px,2.5vw,32px) 96px;position:relative;overflow:hidden;border:1px solid #9D4DFF;border-radius:20px">
+<canvas class="gh-bolt" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2"></canvas>
 <div style="position:relative;max-width:1100px;margin:0 auto;padding:64px 24px 0">
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
 <div style="display:flex;flex-direction:column;gap:12px;max-width:620px"><div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#C9B3FF"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;color:#B57BFF">01</span><span style="width:18px;height:1px;background:#6A4AA8" aria-hidden="true"></span>{{ t.phEyebrow }}</div>
@@ -283,8 +284,53 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":2600}}'>
 class Component extends DCLogic {
-  componentDidMount() { try { const u = new URLSearchParams(location.search), q0 = u.get('q') || '', st0 = u.get('status'); const patch = {}; if (q0) patch.query = q0; if (st0 && /^(all|live|upcoming|ended)$/.test(st0)) patch.tab = st0; else if (q0) patch.tab = 'all'; if (/^(ending|raised|new)$/.test(u.get('sort') || '')) patch.sort = u.get('sort'); if (u.get('open')) patch.openOnly = true; if (/^(utility|meme|custom)$/.test(u.get('type') || '')) { patch.dType = u.get('type'); if (!st0) patch.tab = 'all'; } const dt = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/; if (dt.test(u.get('from') || '')) patch.dFrom = u.get('from'); if (dt.test(u.get('to') || '')) patch.dTo = u.get('to'); if ((patch.dFrom || patch.dTo) && !st0) patch.tab = 'all'; if (Object.keys(patch).length) { this.setState(patch); setTimeout(() => { const el = document.getElementById('sales'); if (el) el.scrollIntoView(); }, 200); } } catch (e) {} this._onKey = (e) => { if (e.key === 'Escape' && this.state.filtersOpen) this.setState({ filtersOpen: false }); const a = document.activeElement; if (e.key === '/' && !(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) { const q = document.getElementById('gh-q'); if (q) { e.preventDefault(); q.focus(); } } }; window.addEventListener('keydown', this._onKey); this._onDown = (e) => { if (this.state.filtersOpen && !(e.target.closest && e.target.closest('.gh-search'))) this.setState({ filtersOpen: false }); }; document.addEventListener('mousedown', this._onDown); this._t0 = Date.now(); this._iv = setInterval(() => this.setState({ tick: Date.now() }), 1000); this.loadEth(); this._ev = setInterval(() => this.loadEth(), 60000); setTimeout(() => this.startZap(), 300); }
+  componentDidMount() { try { const u = new URLSearchParams(location.search), q0 = u.get('q') || '', st0 = u.get('status'); const patch = {}; if (q0) patch.query = q0; if (st0 && /^(all|live|upcoming|ended)$/.test(st0)) patch.tab = st0; else if (q0) patch.tab = 'all'; if (/^(ending|raised|new)$/.test(u.get('sort') || '')) patch.sort = u.get('sort'); if (u.get('open')) patch.openOnly = true; if (/^(utility|meme|custom)$/.test(u.get('type') || '')) { patch.dType = u.get('type'); if (!st0) patch.tab = 'all'; } const dt = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/; if (dt.test(u.get('from') || '')) patch.dFrom = u.get('from'); if (dt.test(u.get('to') || '')) patch.dTo = u.get('to'); if ((patch.dFrom || patch.dTo) && !st0) patch.tab = 'all'; if (Object.keys(patch).length) { this.setState(patch); setTimeout(() => { const el = document.getElementById('sales'); if (el) el.scrollIntoView(); }, 200); } } catch (e) {} this._onKey = (e) => { if (e.key === 'Escape' && this.state.filtersOpen) this.setState({ filtersOpen: false }); const a = document.activeElement; if (e.key === '/' && !(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) { const q = document.getElementById('gh-q'); if (q) { e.preventDefault(); q.focus(); } } }; window.addEventListener('keydown', this._onKey); this._onDown = (e) => { if (this.state.filtersOpen && !(e.target.closest && e.target.closest('.gh-search'))) this.setState({ filtersOpen: false }); }; document.addEventListener('mousedown', this._onDown); this._t0 = Date.now(); this._iv = setInterval(() => this.setState({ tick: Date.now() }), 1000); this.loadEth(); this._ev = setInterval(() => this.loadEth(), 60000); setTimeout(() => this.startZap(), 300); setTimeout(() => this.startBolts(), 400); }
   componentWillUnmount() { window.removeEventListener('keydown', this._onKey); document.removeEventListener('mousedown', this._onDown); clearInterval(this._iv); clearInterval(this._ev); cancelAnimationFrame(this._raf); window.removeEventListener('resize', this._onResize); }
+  startBolts() { // occasional lightning crackles along the Pre-hype border
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const sec = document.getElementById('prehype'), cv = sec && sec.querySelector('.gh-bolt'); if (!cv) return;
+    const ctx = cv.getContext('2d'); let W = 0, H = 0, vis = false, raf = 0, next = 0; const bolts = [], R = 20;
+    const size = () => { const dpr = Math.min(2, window.devicePixelRatio || 1); W = sec.clientWidth; H = sec.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    // point and inward normal at distance d along the rounded-rect border
+    const per = () => 2 * (W + H - 4 * R) + 2 * Math.PI * R;
+    const at = (d) => {
+      const L = per(); d = ((d % L) + L) % L; const sx = W - 2 * R, sy = H - 2 * R, q = Math.PI * R / 2;
+      const segs = [[sx, (t) => [R + t, 0.5, 0, 1]], [q, (t) => { const a = -Math.PI / 2 + t / R; return [W - R + Math.cos(a) * (R - .5), R + Math.sin(a) * (R - .5), -Math.cos(a), -Math.sin(a)]; }],
+        [sy, (t) => [W - .5, R + t, -1, 0]], [q, (t) => { const a = t / R; return [W - R + Math.cos(a) * (R - .5), H - R + Math.sin(a) * (R - .5), -Math.cos(a), -Math.sin(a)]; }],
+        [sx, (t) => [W - R - t, H - .5, 0, -1]], [q, (t) => { const a = Math.PI / 2 + t / R; return [R + Math.cos(a) * (R - .5), H - R + Math.sin(a) * (R - .5), -Math.cos(a), -Math.sin(a)]; }],
+        [sy, (t) => [.5, H - R - t, 1, 0]], [q, (t) => { const a = Math.PI + t / R; return [R + Math.cos(a) * (R - .5), R + Math.sin(a) * (R - .5), -Math.cos(a), -Math.sin(a)]; }]];
+      for (const [len, f] of segs) { if (d <= len) return f(d); d -= len; } return segs[0][1](0);
+    };
+    const jag = (b) => { // rebuild the jagged path so the bolt crackles
+      const main = []; for (let d = 0; d <= b.len; d += 9) { const [x, y, nx, ny] = at(b.s + d), j = (Math.random() - .3) * 9 * Math.sin(Math.PI * d / b.len); main.push([x + nx * j, y + ny * j]); }
+      const arcs = []; for (let k = 0; k < b.nArc; k++) { const i = 2 + Math.floor(Math.random() * Math.max(1, main.length - 4)), o = main[Math.min(i, main.length - 1)], [, , nx, ny] = at(b.s + i * 9);
+        let x = o[0], y = o[1]; const pts = [[x, y]], n = 3 + Math.floor(Math.random() * 4); for (let m = 0; m < n; m++) { x += nx * (6 + Math.random() * 10) + (Math.random() - .5) * 14; y += ny * (6 + Math.random() * 10) + (Math.random() - .5) * 14; pts.push([x, y]); } arcs.push(pts); }
+      b.paths = [main].concat(arcs);
+    };
+    const spawn = (t) => { const b = { s: Math.random() * per(), len: 70 + Math.random() * 170, nArc: Math.floor(Math.random() * 3), born: t, life: 360 + Math.random() * 260, last: 0 }; jag(b); bolts.push(b); };
+    const draw = (t) => {
+      raf = vis ? requestAnimationFrame(draw) : 0;
+      if (t > next) { spawn(t); if (Math.random() < .35) spawn(t); next = t + 1100 + Math.random() * 2600; }
+      ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'miter'; ctx.lineCap = 'round';
+      for (let i = bolts.length - 1; i >= 0; i--) {
+        const b = bolts[i], age = (t - b.born) / b.life; if (age >= 1) { bolts.splice(i, 1); continue; }
+        if (t - b.last > 70) { b.last = t; jag(b); }
+        const a = (age < .15 ? age / .15 : 1 - (age - .15) / .85) * (.75 + Math.random() * .25);
+        b.paths.forEach((pts, pi) => {
+          for (let pass = 0; pass < 2; pass++) {
+            ctx.beginPath(); pts.forEach(([x, y], k) => (k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+            if (pass === 0) { ctx.shadowColor = '#9D4DFF'; ctx.shadowBlur = 14; ctx.strokeStyle = 'rgba(157,77,255,' + a.toFixed(3) + ')'; ctx.lineWidth = pi ? 2.6 : 4; }
+            else { ctx.shadowColor = '#B9C8FF'; ctx.shadowBlur = 6; ctx.strokeStyle = 'rgba(238,232,255,' + a.toFixed(3) + ')'; ctx.lineWidth = pi ? 1 : 1.6; }
+            ctx.stroke();
+          }
+        });
+        ctx.shadowBlur = 0;
+      }
+    };
+    size(); window.addEventListener('resize', size);
+    if (window.ResizeObserver) new ResizeObserver(size).observe(sec);
+    new IntersectionObserver((es) => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(draw); if (!vis) { bolts.length = 0; ctx.clearRect(0, 0, W, H); } }).observe(sec);
+  }
   startZap() {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const wrap = document.querySelector('.gh-pulse'), root = document.querySelector('.gh-root'); if (!wrap || !root) return;
