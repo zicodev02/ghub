@@ -301,7 +301,7 @@ class Component extends DCLogic {
       return best;
     };
     const stars = []; let nextSpawn = 0, lastT = performance.now();
-    const TAIL = 170, SPEED = 820;
+    const TAIL = 240, SPEED = 560;
     const hot = new Map();
     const zap = (x, y) => {
       let node, off;
@@ -333,16 +333,17 @@ class Component extends DCLogic {
         const s = stars[i]; s.d += SPEED * dt;
         const head = Math.min(s.d, s.len), tail = Math.max(0, s.d - TAIL);
         if (tail >= s.len) { stars.splice(i, 1); continue; }
-        ctx.lineCap = 'round';
-        for (let d = tail; d < head; d += 4) {
+        ctx.lineCap = 'butt';
+        for (let pass = 0; pass < 2; pass++) for (let d = tail; d < head; d += 4) {
           const a = at(s.p, d), b = at(s.p, Math.min(head, d + 4)), k = (d - (s.d - TAIL)) / TAIL;
-          ctx.strokeStyle = 'rgba(242,107,94,' + (k * k * 0.95).toFixed(3) + ')'; ctx.lineWidth = 0.6 + 1.8 * k;
+          if (pass === 0) { ctx.strokeStyle = 'rgba(201,48,44,' + (k * k * 0.22).toFixed(3) + ')'; ctx.lineWidth = 4 + 8 * k; }
+          else { ctx.strokeStyle = 'rgba(242,107,94,' + (k * k * 0.95).toFixed(3) + ')'; ctx.lineWidth = 1 + 2.6 * k; }
           ctx.beginPath(); ctx.moveTo(a[0] + ox, a[1] + oy); ctx.lineTo(b[0] + ox, b[1] + oy); ctx.stroke();
         }
         if (s.d <= s.len) {
           const h = at(s.p, head), vx = h[0] + ox, vy = h[1] + oy;
-          ctx.shadowColor = '#C9302C'; ctx.shadowBlur = 14; ctx.fillStyle = '#FFE3DE';
-          ctx.beginPath(); ctx.arc(vx, vy, 2.4, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+          ctx.shadowColor = '#C9302C'; ctx.shadowBlur = 24; ctx.fillStyle = '#FFE3DE';
+          ctx.beginPath(); ctx.arc(vx, vy, 3.4, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
           if (vy > 0 && vy < VH) zap(vx, vy);
         }
       }
