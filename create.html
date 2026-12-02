@@ -231,7 +231,8 @@ class Component extends DCLogic {
       fReset: () => this.setState({ [K.st]: def, [K.so]: 'ending', [K.op]: false, dFrom: '', dTo: '' }),
       pasteCA: () => {
         const inp = document.getElementById('gh-q');
-        const fail = () => { if (inp) { inp.placeholder = 'Press Ctrl+V or ⌘V to paste'; inp.focus(); } };
+        if (inp && inp.dataset.hint === '1') { inp.dataset.hint = ''; if (inp.placeholder === 'Press Ctrl+V or ⌘V to paste') { inp.placeholder = inp.dataset.ph; return; } }
+        const fail = () => { if (inp) { inp.dataset.ph = inp.placeholder; inp.dataset.hint = '1'; inp.placeholder = 'Press Ctrl+V or ⌘V to paste'; inp.focus(); } };
         const use = (txt) => {
           const m = (txt || '').match(/0x[a-fA-F0-9]{40}/), v = (m ? m[0] : (txt || '').trim()).slice(0, 80);
           if (!v) return fail();
