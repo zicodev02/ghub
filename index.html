@@ -30,8 +30,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .gh-soc{color:#A6A6A6;transition:color .15s,border-color .15s}.gh-soc:hover,.gh-soc:focus-visible{color:#CDA77B;border-color:#CDA77B !important}
 @media (max-width:1439px){header > div{padding-left:24px !important;padding-right:24px !important;gap:12px !important}header nav{gap:16px !important}}
 @media (max-width:1439px){.gh-socs{gap:5px}.gh-socs > *{width:20px !important;height:20px !important;border-radius:4px !important}.gh-socs svg{width:11px;height:11px}.gh-logo{height:51px !important}}
-.gh-ph{background-color:#07040F;background-image:radial-gradient(ellipse 45% 70% at 12% 20%,rgba(139,61,255,.32),transparent 70%),radial-gradient(ellipse 40% 60% at 88% 30%,rgba(61,91,255,.28),transparent 70%),radial-gradient(ellipse 50% 60% at 60% 110%,rgba(192,75,255,.25),transparent 70%),repeating-linear-gradient(97deg,transparent 0 46px,rgba(160,110,255,.07) 46px 47px,transparent 47px 91px),repeating-linear-gradient(84deg,transparent 0 63px,rgba(110,140,255,.06) 63px 64px,transparent 64px 120px)}
-.gh-card.gh-phc:hover,.gh-card.gh-phc:focus-within,.gh-card.gh-phc:focus-visible{border-color:#B57BFF !important;box-shadow:0 10px 36px rgba(139,61,255,.35)}
+.gh-ph{background:transparent;box-shadow:0 0 22px rgba(157,77,255,.35),inset 0 0 22px rgba(157,77,255,.12)}
+.gh-card.gh-phc:hover,.gh-card.gh-phc:focus-within,.gh-card.gh-phc:focus-visible{border-color:#B57BFF !important;box-shadow:0 0 26px rgba(157,77,255,.45)}
 .gh-phbtn:hover{filter:brightness(1.12)}
 .gh-search:focus-within{border-color:#CDA77B !important}
 .gh-search input::placeholder{color:#6B6B6B;text-transform:uppercase}
@@ -122,33 +122,33 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 </div>
 </section>
 
-<section id="prehype" class="gh-ph" aria-labelledby="ph-title" style="margin:0 0 96px;position:relative;overflow:hidden;border-top:1px solid rgba(160,100,255,.35);border-bottom:1px solid rgba(160,100,255,.35)">
+<section id="prehype" class="gh-ph" aria-labelledby="ph-title" style="margin:0 0 96px;position:relative;overflow:hidden;border-top:1px solid #9D4DFF;border-bottom:1px solid #9D4DFF">
 <div style="position:relative;max-width:1100px;margin:0 auto;padding:64px 24px;display:flex;flex-direction:column;gap:28px">
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
 <div style="display:flex;flex-direction:column;gap:12px;max-width:620px"><div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#C9B3FF"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;color:#B57BFF">01</span><span style="width:18px;height:1px;background:#6A4AA8" aria-hidden="true"></span>{{ t.phEyebrow }}</div>
 <h2 id="ph-title" style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">{{ t.phTitle }}</h2>
-<p style="margin:0;color:#B9AED6;font-size:16px;line-height:1.6">{{ t.phSub }}</p>
+<p style="margin:0;color:#A6A6A6;font-size:16px;line-height:1.6">{{ t.phSub }}</p>
 </div>
-<span style="font-size:12px;font-weight:600;letter-spacing:.1em;color:#E8DDFF;border:1px solid rgba(201,179,255,.55);background:rgba(40,20,80,.55);border-radius:999px;padding:6px 12px">{{ t.phSponsored }}</span>
+<span style="font-size:12px;font-weight:600;letter-spacing:.1em;color:#E8DDFF;border:1px solid #9D4DFF;background:rgba(157,77,255,.12);border-radius:999px;padding:6px 12px">{{ t.phSponsored }}</span>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
 <sc-for list="{{ featured }}" as="f" hint-placeholder-count="3">
-<a href="sale.html" class="gh-card gh-phc" style="background:rgba(14,8,30,.78);border:1px solid rgba(150,95,255,.35);backdrop-filter:blur(2px);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;color:#F2F2F2">
+<a href="sale.html" class="gh-card gh-phc" style="background:#141414;border:1px solid rgba(157,77,255,.7);box-shadow:0 0 14px rgba(157,77,255,.18);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;color:#F2F2F2">
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-<div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#3A1F6E,#1E2A6E)" aria-hidden="true"></div><div><div style="font-weight:600">{{ f.name }}</div><div style="color:#A99CCB;font-size:13px">{{ f.ticker }} · {{ f.type }}</div></div></div>
+<div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:8px;background:#262626" aria-hidden="true"></div><div><div style="font-weight:600">{{ f.name }}</div><div style="color:#A6A6A6;font-size:13px">{{ f.ticker }} · {{ f.type }}</div></div></div>
 <span style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:.08em;color:#0E0820;background:linear-gradient(90deg,#B57BFF,#7FA2FF);border-radius:999px;padding:4px 9px"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke-linecap="square"></path></svg>{{ t.phVetted }}</span>
 </div>
-<div style="border-top:1px solid rgba(150,95,255,.22);padding-top:12px;display:flex;flex-direction:column;gap:4px">
-<span style="font-size:11px;letter-spacing:.12em;color:#8F82B5">{{ t.phLiveIn }}</span>
+<div style="border-top:1px solid #262626;padding-top:12px;display:flex;flex-direction:column;gap:4px">
+<span style="font-size:11px;letter-spacing:.12em;color:#6B6B6B">{{ t.phLiveIn }}</span>
 <span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-size:26px;color:#D2A8FF;text-shadow:0 0 14px rgba(170,100,255,.65);font-variant-numeric:tabular-nums">{{ f.countdown }}</span>
 <span style="font-size:13px;color:#8FB0FF;letter-spacing:.06em">{{ f.when }}</span>
 </div>
-<span style="color:#E8DDFF;font-size:14px;font-weight:600">{{ t.phView }} →</span>
+<span style="color:#F2F2F2;font-size:14px;font-weight:600">{{ t.phView }} →</span>
 </a>
 </sc-for>
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;border-top:1px solid rgba(150,95,255,.22);padding-top:24px">
-<div style="display:flex;flex-direction:column;gap:6px;max-width:640px"><span style="font-weight:600">{{ t.phApplyTitle }}</span><span style="color:#B9AED6;font-size:14px;line-height:1.6">{{ t.phApplyText }}</span></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;border-top:1px solid #262626;padding-top:24px">
+<div style="display:flex;flex-direction:column;gap:6px;max-width:640px"><span style="font-weight:600">{{ t.phApplyTitle }}</span><span style="color:#A6A6A6;font-size:14px;line-height:1.6">{{ t.phApplyText }}</span></div>
 <a href="#" title="Application form coming soon" class="gh-phbtn" style="background:linear-gradient(90deg,#7B3DFF,#B04BFF);color:#FFFFFF;border-radius:6px;padding:12px 20px;font-weight:600;font-size:15px;white-space:nowrap;box-shadow:0 0 24px rgba(140,70,255,.45)">{{ t.phApply }}</a>
 </div>
 </div>
