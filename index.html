@@ -204,6 +204,38 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 90%,100%{opacity:1;transform:none;text-shadow:none;clip-path:none}}
 @media (prefers-reduced-motion:reduce){.gh-zap{animation:none}.gh-pulse{display:none}}
 @media (prefers-reduced-motion:reduce){.gh-blink{animation:none}.gh-card,.gh-card:hover,.gh-card:focus-within{transition:none;transform:none}}
+
+.gh-cmp{gap:14px}
+.gh-cmp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
+.gh-cmp-seg,.gh-cmp-grp>div{display:flex;gap:6px;flex-wrap:wrap}
+.gh-cmp-add{display:flex;gap:8px;flex-wrap:wrap}
+.gh-cmp-in{flex:1 1 320px;display:flex;align-items:center;gap:8px;border:1px solid #363636;border-radius:8px;background:#0F0F0F;padding:0 6px 0 12px;color:#6B6B6B;min-height:44px}
+.gh-cmp-in:focus-within{border-color:#C9302C}
+.gh-cmp-in input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#F2F2F2;font-size:14px;letter-spacing:.04em;padding:10px 0}
+.gh-cmp-in input::placeholder{color:#6B6B6B}
+.gh-cmp-paste{background:#1C1C1C;border:1px solid #363636;color:#A6A6A6;border-radius:6px;padding:6px 10px;font-weight:600;font-size:12px;letter-spacing:.06em}
+.gh-cmp-paste:hover{color:#F2F2F2;border-color:#6B6B6B}
+.gh-cmp-go{background:#C9302C;border:1px solid #C9302C;color:#FFFFFF;border-radius:8px;padding:10px 18px;font-weight:600;font-size:14px;min-height:44px}
+.gh-cmp-go:hover{filter:brightness(1.12)}
+.gh-cmp-err{font-size:13px;color:#FFB4A8;margin-top:-6px}
+.gh-cmp-quick{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.gh-cmp-ql{font-size:11px;letter-spacing:.12em;color:#6B6B6B;margin-right:4px}
+.gh-cmp-ctl{display:flex;flex-wrap:wrap;gap:10px 24px;padding-top:12px;border-top:1px solid #222}
+.gh-cmp-grp{display:flex;align-items:center;gap:10px}
+.gh-cmp-grp>span{font-size:11px;letter-spacing:.12em;color:#6B6B6B}
+.gh-cmp-cv{position:relative}
+.gh-cmp canvas{width:100%;height:380px;display:block;cursor:crosshair}
+.gh-cmp-empty{position:absolute;inset:0;display:grid;place-items:center;color:#6B6B6B;font-size:14px;letter-spacing:.06em;pointer-events:none}
+.gh-cmp-lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}.gh-cmp-cn b{text-transform:none}
+.gh-cmp-chip{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border:1px solid #2A2A2A;border-radius:10px;background:#101010;min-width:0}
+.gh-cmp-chip>i{flex:none;width:12px;height:12px;border-radius:3px}
+.gh-cmp-cn{display:flex;flex-direction:column;min-width:0;flex:1}
+.gh-cmp-cn b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gh-cmp-cn span{font-size:11px;color:#6B6B6B;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gh-cmp-v{font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gh-cmp-chip button{flex:none;width:28px;height:28px;border-radius:6px;border:1px solid #2A2A2A;background:transparent;color:#A6A6A6;font-size:14px;line-height:1;display:grid;place-items:center;padding:0}
+.gh-cmp-chip button:hover{color:#F2F2F2;border-color:#6B6B6B}
+@media (max-width:640px){.gh-cmp canvas{height:300px}.gh-cmp-go{flex:1}}
 </style>
 </helmet>
 <div class="gh-root" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:relative;isolation:isolate;background-color:#0C0C0C;color:#F2F2F2;font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif;min-height:100vh">
@@ -360,11 +392,20 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 <section id="markets" style="max-width:1100px;margin:0 auto;padding:0 24px 80px;display:flex;flex-direction:column;gap:20px">
 <div style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;color:#F26B5E">02</span><span style="width:18px;height:1px;background:#5A4A12" aria-hidden="true"></span>Markets</div>
 <h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">All markets</h2><p style="margin:0;color:#6B6B6B;font-size:13px;letter-spacing:.06em">Sample data · trading opens with GHUB contracts on GIWA</p></div>
-<div class="gh-chart">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px"><div><div style="font-weight:600">Market caps · top 12</div><div class="gh-sub">Hover a line to see it, click to open the market. A square marks a launch inside the window.</div></div>
-<div style="display:flex;gap:6px"><sc-for list="{{ tfs }}" as="f" hint-placeholder-count="4"><button onClick="{{ f.pick }}" style="{{ f.style }}" aria-pressed="{{ f.pressed }}">{{ f.label }}</button></sc-for></div></div>
-<canvas id="gh-chart" aria-label="Market cap chart of the top 12 markets (sample data)"></canvas>
-<div class="gh-lg"><sc-for list="{{ legend }}" as="l" hint-placeholder-count="12"><span><i style="{{ l.sw }}"></i>{{ l.name }}</span></sc-for></div>
+<div class="gh-chart gh-cmp">
+<div class="gh-cmp-head"><div><div style="font-weight:600;font-size:17px">Compare charts</div><div class="gh-sub">Add tokens by contract address or ticker. Each price line is layered on one chart so you can see how they moved side by side.</div></div>
+<div class="gh-cmp-seg" role="group" aria-label="Line up charts by"><sc-for list="{{ cmpXs }}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{ o.pick }}" style="{{ o.style }}" aria-pressed="{{ o.pressed }}">{{ o.label }}</button></sc-for></div></div>
+<form class="gh-cmp-add" onSubmit="{{ cmpAdd }}"><div class="gh-cmp-in"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg><input id="gh-cmpq" value="{{ cmpQ }}" onChange="{{ cmpSetQ }}" placeholder="Paste a CA or type a ticker, e.g. $DOGE" aria-label="Contract address or ticker to add" autocomplete="off" spellcheck="false"><button type="button" class="gh-cmp-paste" onClick="{{ cmpPaste }}">Paste</button></div><button type="submit" class="gh-cmp-go">Add to chart</button></form>
+<div class="gh-cmp-err" role="status" style="{{ cmpErrS }}">{{ cmpErr }}</div>
+<div class="gh-cmp-quick"><span class="gh-cmp-ql">Quick add</span><sc-for list="{{ cmpQuick }}" as="q" hint-placeholder-count="9"><button type="button" onClick="{{ q.add }}" style="{{ q.style }}" title="{{ q.title }}">{{ q.label }}</button></sc-for></div>
+<div class="gh-cmp-ctl">
+<div class="gh-cmp-grp"><span>Range</span><div role="group" aria-label="Range"><sc-for list="{{ cmpWins }}" as="o" hint-placeholder-count="5"><button type="button" onClick="{{ o.pick }}" style="{{ o.style }}" aria-pressed="{{ o.pressed }}">{{ o.label }}</button></sc-for></div></div>
+<div class="gh-cmp-grp"><span>Show</span><div role="group" aria-label="Show"><sc-for list="{{ cmpYs }}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{ o.pick }}" style="{{ o.style }}" aria-pressed="{{ o.pressed }}">{{ o.label }}</button></sc-for></div></div>
+<div class="gh-cmp-grp"><span>Scale</span><div role="group" aria-label="Scale"><sc-for list="{{ cmpScs }}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{ o.pick }}" style="{{ o.style }}" aria-pressed="{{ o.pressed }}">{{ o.label }}</button></sc-for></div></div>
+</div>
+<div class="gh-cmp-cv"><canvas id="gh-chart" aria-label="Comparison chart of the selected tokens (sample data)"></canvas><div class="gh-cmp-empty" style="{{ cmpEmptyS }}">Add a token above to start comparing.</div></div>
+<div class="gh-cmp-lg"><sc-for list="{{ cmpLg }}" as="l" hint-placeholder-count="4"><div class="gh-cmp-chip" style="{{ l.cs }}"><i style="{{ l.sw }}" aria-hidden="true"></i><div class="gh-cmp-cn"><b>{{ l.ticker }}</b><span>{{ l.sub }}</span></div><span class="gh-cmp-v" style="{{ l.vs }}">{{ l.val }}</span><button type="button" onClick="{{ l.toggle }}" aria-label="{{ l.eyeL }}" title="{{ l.eyeL }}">{{ l.eye }}</button><button type="button" onClick="{{ l.remove }}" aria-label="{{ l.rmL }}" title="Remove">×</button></div></sc-for></div>
+<div class="gh-sub">{{ cmpNote }}</div>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
 <div style="display:flex;flex-wrap:wrap;gap:8px" role="group" aria-label="Market lists"><sc-for list="{{ mkTabs }}" as="m" hint-placeholder-count="5"><button onClick="{{ m.pick }}" style="{{ m.style }}" aria-pressed="{{ m.pressed }}">{{ m.label }} <span style="opacity:.6;font-size:12px">{{ m.count }}</span></button></sc-for></div>
@@ -481,33 +522,137 @@ class Component extends DCLogic {
     const TKN = [['Magpie Mainframe', 'MAGPIE'], ['Frostbite Frogs', 'FROG'], ['Paperclip Empire', 'CLIP'], ['Gochujang Gold', 'GOCHU'], ['Sleepy Satellite', 'SLEEPY'], ['Rooftop Radio', 'RADIO'], ['Pixel Tortoise', 'PXTRT'], ['Han River Ducks', 'DUCKS'], ['Crimson Abacus', 'ABACUS'], ['Moonlit Mackerel', 'MACK'], ['Thunder Dumpling', 'DUMPL'], ['Velcro Vortex', 'VORTEX'], ['Lazy Lighthouse', 'LIGHT'], ['Bamboo Byte', 'BBYTE'], ['Origami Owl', 'OWL'], ['Cactus Courier', 'CACTI'], ['Snow Leopard Labs', 'SNOWL'], ['Glitter Goblin', 'GOBLIN'], ['Marble Marmot', 'MRMT'], ['Rocket Radish', 'RADISH'], ['Tofu Titan', 'TOFU'], ['Cobalt Kite', 'KITE'], ['Jellyfish Jet', 'JFJET'], ['Sundial Swap', 'SUNDL']];
     return R.map((r, i) => { const n = String(i + 1).padStart(2, '0'); return { name: TKN[i][0], ticker: '$' + TKN[i][1], mc: r[0], ch: r[1], vol: r[2], holders: r[3], grad: r[4], fee: r[5], age: r[6], trend: r[7], v1h: r[8], c1h: r[9] }; });
   }
-  startChart() { // sample market-cap lines for the top 12, drawn on a canvas
-    const cv = document.getElementById('gh-chart'); if (!cv) return;
-    const ctx = cv.getContext('2d'), COLS = this.mkCols(), top = this.mkData().sort((a, b) => b.mc - a.mc).slice(0, 12);
-    const WIN = { '24h': 24, '7d': 168, '30d': 720, 'All': 2400 }, N = 72; let last = '', hover = -1, lines = [];
-    const rng = (seed) => { let r = seed % 2147483646 + 1; return () => (r = r * 16807 % 2147483647) / 2147483647; };
-    const series = (m, i, tf) => { const w = WIN[tf], st = m.age < w ? Math.round(N * (1 - m.age / w)) : 0, rnd = rng((i + 1) * 9973 + w), pts = []; let v = 1;
-      for (let k = st; k < N; k++) { v *= 1 + (rnd() - 0.47) * 0.09; pts.push([k, v]); } const f = m.mc / pts[pts.length - 1][1]; return { st, pts: pts.map(([k, y]) => [k, y * f]) }; };
-    const draw = () => {
-      const tf = (this.state && this.state.chartTf) || '7d', W = cv.clientWidth, H = cv.clientHeight; if (!W) return;
-      const k = tf + W + 'x' + H + ':' + hover; if (k === last) return; last = k;
-      const dpr = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = H * dpr; } ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      const L = 52, Rm = 12, T = 10, B = 26, lo = Math.log10(8e3), hi = Math.log10(4e7), X = (i) => L + (W - L - Rm) * i / (N - 1), Y = (v) => T + (H - T - B) * (1 - (Math.log10(Math.max(v, 8e3)) - lo) / (hi - lo));
-      ctx.font = '11px Chakra Petch, sans-serif'; ctx.fillStyle = '#6B6B6B'; ctx.strokeStyle = '#222'; ctx.lineWidth = 1;
-      [1e4, 1e5, 1e6, 1e7].forEach((v) => { const y = Math.round(Y(v)) + .5; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(W - Rm, y); ctx.stroke(); ctx.fillText('$' + (v >= 1e6 ? v / 1e6 + 'M' : v / 1e3 + 'K'), 6, y + 4); });
-      const lab = { '24h': ['24h ago', 'Now'], '7d': ['7d ago', 'Now'], '30d': ['30d ago', 'Now'], 'All': ['Launch', 'Now'] }[tf]; ctx.fillText(lab[0], L, H - 8); ctx.fillText(lab[1], W - Rm - 24, H - 8);
-      lines = top.map((m, i) => { const sr = series(m, i, tf); return { m, i, pts: sr.pts.map(([k2, v]) => [X(k2), Y(v), v]), launched: sr.st > 0 }; });
-      lines.forEach((ln) => { const hot = hover === ln.i, dim = hover >= 0 && !hot; ctx.globalAlpha = dim ? .18 : 1; ctx.strokeStyle = COLS[ln.i]; ctx.lineWidth = hot ? 2.6 : 1.5; ctx.beginPath(); ln.pts.forEach(([x, y], j) => (j ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
-        if (ln.launched) { const [x, y] = ln.pts[0]; ctx.fillStyle = COLS[ln.i]; ctx.fillRect(x - 3.5, y - 3.5, 7, 7); } });
-      ctx.globalAlpha = 1;
-      if (hover >= 0) { const ln = lines.find((l) => l.i === hover), [x, y, v] = ln.pts[ln.pts.length - 1], t = ln.m.ticker + '  ' + (v >= 1e6 ? '$' + (v / 1e6).toFixed(2) + 'M' : '$' + Math.round(v / 1e3) + 'K');
-        ctx.font = '600 12px Chakra Petch, sans-serif'; const tw = ctx.measureText(t).width + 16; const bx = Math.min(W - tw - 4, Math.max(L, x - tw - 8)); ctx.fillStyle = 'rgba(12,12,12,.92)'; ctx.strokeStyle = COLS[hover]; ctx.beginPath(); ctx.rect(bx, y - 26, tw, 22); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#F2F2F2'; ctx.fillText(t, bx + 8, y - 11); }
+  cmpVals(on, off) {
+    const s = this.state, cat = this.cmpCatalog(), list = s.cmp || [], hide = s.cmpHide || {};
+    const PAL = ['#B57BFF', '#5CD68A', '#FFD98A', '#7FA2FF', '#FF6AD5', '#9AE6E0', '#E8A35C', '#F2F2F2'];
+    const seg = (cur, def, key, opts) => opts.map(([k, label]) => ({ label, style: (cur || def) === k ? on : off, pressed: (cur || def) === k ? 'true' : 'false', pick: () => this.setState({ [key]: k }) }));
+    const add = (id) => { if (!id) return false; const L = this.state.cmp || []; if (L.some((x) => x.id === id)) { this.setState({ cmpErr: cat[id].ticker + ' is already on the chart.', cmpHide: Object.assign({}, this.state.cmpHide, { [id]: false }) }); return true; }
+      if (L.length >= 8) { this.setState({ cmpErr: 'Up to 8 tokens at once. Remove one to add another.' }); return true; }
+      const c = PAL.find((p) => !L.some((x) => x.c === p)) || PAL[L.length % PAL.length]; this.setState({ cmp: L.concat([{ id, c }]), cmpQ: '', cmpErr: '' }); return true; };
+    const tryAdd = (q) => { const id = this.cmpFind(q); if (!add(id)) this.setState({ cmpErr: q.trim() ? 'No token found for "' + q.trim().slice(0, 42) + '". Paste a contract address (0x and 40 characters) or a ticker.' : 'Paste a contract address or type a ticker first.' }); };
+    const v = this.cmpView(), fmtM = (x) => x >= 1e9 ? '$' + +(x / 1e9).toFixed(2) + 'B' : x >= 1e6 ? '$' + +(x / 1e6).toFixed(2) + 'M' : '$' + +(x / 1e3).toFixed(1) + 'K';
+    const qOn = 'background:#1C1C1C;color:#6B6B6B;border:1px solid #2A2A2A;border-radius:999px;padding:5px 11px;font-weight:600;font-size:12px', qOff = 'background:transparent;color:#D9D9D9;border:1px solid #363636;border-radius:999px;padding:5px 11px;font-weight:600;font-size:12px';
+    const quick = ['MAGPIE', 'FROG', 'CLIP', 'GOCHU', 'DUMPL', 'DOGE', 'SHIB', 'PEPE', 'BONK', 'WIF'].filter((id) => cat[id]);
+    return {
+      cmpQ: s.cmpQ || '', cmpErr: s.cmpErr || '', cmpErrS: s.cmpErr ? '' : 'display:none',
+      cmpSetQ: (e) => this.setState({ cmpQ: e.target.value, cmpErr: '' }),
+      cmpAdd: (e) => { e.preventDefault(); tryAdd(this.state.cmpQ || ''); },
+      cmpPaste: () => { const use = (t) => { const m = (t || '').match(/0x[a-fA-F0-9]{40}/); const q = m ? m[0] : (t || '').trim().slice(0, 60); this.setState({ cmpQ: q }); if (q) tryAdd(q); }; try { navigator.clipboard.readText().then(use, () => { const el = document.getElementById('gh-cmpq'); if (el) el.focus(); }); } catch (x) { const el = document.getElementById('gh-cmpq'); if (el) el.focus(); } },
+      cmpQuick: quick.map((id) => { const inC = list.some((x) => x.id === id); return { label: (inC ? '✓ ' : '+ ') + cat[id].ticker, title: cat[id].name + (cat[id].src === 'ext' ? ' (sample series)' : ' on GHUB (sample)'), style: inC ? qOn : qOff, add: () => add(id) }; }),
+      cmpXs: seg(s.cmpX, 'launch', 'cmpX', [['launch', 'Since launch'], ['date', 'By date']]),
+      cmpWins: seg(s.cmpWin, '30d', 'cmpWin', (s.cmpX || 'launch') === 'launch' ? [['24h', 'First 24h'], ['7d', 'First 7d'], ['30d', 'First 30d'], ['1y', 'First year'], ['All', 'All']] : [['24h', '24h'], ['7d', '7d'], ['30d', '30d'], ['1y', '1y'], ['All', 'All']]),
+      cmpYs: seg(s.cmpY, 'mult', 'cmpY', [['mult', 'Change (x)'], ['mc', 'Market cap']]),
+      cmpScs: seg(s.cmpSc, 'log', 'cmpSc', [['log', 'Log'], ['lin', 'Linear']]),
+      cmpEmptyS: v.ser.some((q) => q.pts.length) ? 'display:none' : '',
+      cmpLg: list.filter((it) => cat[it.id]).map((it) => { const c = cat[it.id], hid = !!hide[it.id], q = v.ser.find((x) => x.it.id === it.id), lp = q && q.pts.length ? q.pts[q.pts.length - 1][1] : null;
+        const val = hid ? 'Hidden' : lp == null ? 'Not live yet' : v.mult ? (lp >= 1 ? '+' : '') + Math.round((lp - 1) * 100).toLocaleString('en-US') + '%' : fmtM(lp);
+        return { ticker: c.ticker, sub: (c.src === 'ghub' ? 'GHUB · ' : c.src === 'ext' ? 'Sample · ' : 'CA · ') + c.name, val, vs: 'color:' + (hid || lp == null ? '#6B6B6B' : !v.mult ? '#F2F2F2' : lp >= 1 ? '#5CD68A' : '#FF8A80'),
+          cs: hid ? 'opacity:.5' : '', sw: 'background:' + it.c, eye: hid ? '◌' : '●', eyeL: (hid ? 'Show ' : 'Hide ') + c.ticker, rmL: 'Remove ' + c.ticker,
+          toggle: () => this.setState({ cmpHide: Object.assign({}, this.state.cmpHide, { [it.id]: !hid }) }),
+          remove: () => this.setState({ cmp: (this.state.cmp || []).filter((x) => x.id !== it.id) }) }; }),
+      cmpNote: (v.mult ? (v.byLaunch ? 'Change is measured from each token\'s launch price.' : 'Change is measured from the start of the range, or from launch if a token launched inside it.') : 'Market cap in USD.') + ' All price lines are sample data until GHUB trading is live; DOGE, SHIB, PEPE, BONK and WIF are illustrative, not real prices.'
     };
-    cv.addEventListener('mousemove', (e) => { const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top; let best = -1, bd = 14;
-      lines.forEach((ln) => ln.pts.forEach(([x, y], j) => { if (j && Math.abs(x - mx) < 8) { const d = Math.abs(y - my); if (d < bd) { bd = d; best = ln.i; } } })); hover = best; cv.style.cursor = best >= 0 ? 'pointer' : 'crosshair'; draw(); });
-    cv.addEventListener('mouseleave', () => { hover = -1; draw(); });
-    cv.addEventListener('click', () => { if (hover >= 0) location.href = 'sale.html'; });
-    this._chIv = setInterval(draw, 250); draw();
+  }
+  cmpCatalog() { // sources the comparison chart can draw (all sample data until trading is live)
+    if (this._cmpCat) return this._cmpCat;
+    const H = 3600000, D = 24 * H, now = Math.floor(Date.now() / H) * H;
+    const hs = (t) => { let h = 2166136261; for (const c of t) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
+    const caOf = (t) => { let x = '0x', h = hs(t); for (let k = 0; k < 40; k++) { h = Math.imul(h ^ (h >>> 13), 1103515245) + 12345 >>> 0; x += (h >>> 20 & 15).toString(16); } return x; };
+    const cat = {};
+    this.mkData().forEach((m) => { const id = m.ticker.slice(1); cat[id] = { id, ticker: m.ticker, name: m.name, src: 'ghub', ca: caOf(m.ticker), launch: now - m.age * H, s0: 4200 + hs(id) % 2600, s1: m.mc, vol: .05 }; });
+    [['DOGE', 'Dogecoin', Date.UTC(2013, 11, 6), 9e6, 2.4e10, .022], ['SHIB', 'Shiba Inu', Date.UTC(2020, 7, 1), 4e5, 8e9, .03], ['PEPE', 'Pepe', Date.UTC(2023, 3, 14), 6e5, 4e9, .035], ['BONK', 'Bonk', Date.UTC(2022, 11, 25), 3e6, 1.6e9, .035], ['WIF', 'dogwifhat', Date.UTC(2023, 10, 20), 2e5, 1.1e9, .04]]
+      .forEach(([id, name, launch, s0, s1, vol]) => { cat[id] = { id, ticker: '$' + id, name, src: 'ext', launch, s0, s1, vol }; });
+    this._cmpNow = now; this._cmpHs = hs; this._cmpSer = {};
+    return (this._cmpCat = cat);
+  }
+  cmpFind(q) { // ticker, name or contract address -> catalog id (unknown CAs get a sample series)
+    const cat = this.cmpCatalog(), v = (q || '').trim(); if (!v) return null;
+    const ca = (v.match(/0x[a-fA-F0-9]{40}/) || [])[0];
+    if (ca) { const hit = Object.values(cat).find((c) => c.ca && c.ca.toLowerCase() === ca.toLowerCase()); if (hit) return hit.id;
+      const id = 'CA' + ca.slice(2, 8).toUpperCase(), h = this._cmpHs(ca.toLowerCase()), D = 86400000;
+      cat[id] = { id, ticker: ca.slice(0, 6) + '…' + ca.slice(-4), name: 'Unlisted contract', src: 'ca', ca, launch: this._cmpNow - (20 + h % 500) * D, s0: 2e4 + h % 9e4, s1: (2e4 + h % 9e4) * Math.exp(((h >>> 9) % 1000 / 1000 - .4) * 5), vol: .04 }; return id; }
+    const t = v.replace(/^\$/, '').toUpperCase();
+    if (cat[t]) return t;
+    const byName = Object.values(cat).find((c) => c.name.toUpperCase() === v.toUpperCase() || c.name.toUpperCase().startsWith(v.toUpperCase()) && v.length >= 3);
+    return byName ? byName.id : null;
+  }
+  cmpSeries(id) { // [[time, mcap]]: hourly for the first 30 days, then daily; a seeded random walk pinned to launch and current value
+    const c = this.cmpCatalog()[id]; if (!c) return null; if (this._cmpSer[id]) return this._cmpSer[id];
+    const H = 3600000, now = this._cmpNow, ts = [];
+    for (let t = c.launch; t <= now; t += (t - c.launch < 720 * H ? H : 24 * H)) ts.push(t);
+    if (ts[ts.length - 1] < now) ts.push(now);
+    let r = this._cmpHs(id) % 2147483646 + 1; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647;
+    const w = [0]; for (let k = 1; k < ts.length; k++) { const dt = (ts[k] - ts[k - 1]) / H, z = Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(6.2832 * rnd()); w.push(w[k - 1] + z * c.vol * Math.sqrt(dt) * (dt > 1 ? .3 : 1) + (k < 48 ? .02 : 0)); }
+    const a = Math.log(c.s0), b = Math.log(c.s1), span = ts[ts.length - 1] - ts[0] || 1, wN = w[w.length - 1];
+    return (this._cmpSer[id] = ts.map((t, k) => [t, Math.exp(a + w[k] + (b - a - wN) * (t - ts[0]) / span)]));
+  }
+  cmpView() { // what the chart and legend show for the current settings
+    const s = this.state || {}, H = 3600000, D = 24 * H, now = (this.cmpCatalog(), this._cmpNow);
+    const WIN = { '24h': D, '7d': 7 * D, '30d': 30 * D, '1y': 365 * D, 'All': Infinity }, win = WIN[s.cmpWin || '30d'], byLaunch = (s.cmpX || 'launch') === 'launch', mult = (s.cmpY || 'mult') === 'mult';
+    const items = (s.cmp || []).filter((it) => !(s.cmpHide || {})[it.id]);
+    const ser = items.map((it) => { const c = this.cmpCatalog()[it.id], all = this.cmpSeries(it.id); if (!c || !all) return null;
+      const pts = byLaunch ? all.filter(([t]) => t - c.launch <= win).map(([t, v]) => [t - c.launch, v]) : all.filter(([t]) => t >= now - win);
+      if (!pts.length) return { it, c, pts: [] };
+      const base = byLaunch ? all[0][1] : pts[0][1];
+      return { it, c, pts: pts.map(([x, v]) => [x, mult ? v / base : v]), launchIn: !byLaunch && c.launch >= now - win };
+    }).filter(Boolean);
+    let x0, x1;
+    if (byLaunch) { x0 = 0; x1 = isFinite(win) ? win : Math.max(D, ...ser.map((q) => q.pts.length ? q.pts[q.pts.length - 1][0] : 0)); }
+    else { x1 = now; x0 = isFinite(win) ? now - win : Math.min(now - D, ...ser.map((q) => q.pts.length ? q.pts[0][0] : now)); }
+    return { ser, x0, x1, byLaunch, mult, log: (s.cmpSc || 'log') === 'log' };
+  }
+  startChart() { // multi-token comparison chart, drawn on a canvas
+    const cv = document.getElementById('gh-chart'); if (!cv) return;
+    const ctx = cv.getContext('2d'); let last = '', hx = -1;
+    const fmtM = (v) => v >= 1e9 ? '$' + +(v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? '$' + +(v / 1e6).toFixed(2) + 'M' : v >= 1e3 ? '$' + +(v / 1e3).toFixed(1) + 'K' : '$' + Math.round(v);
+    const fmtX = (v) => v >= 100 ? Math.round(v).toLocaleString('en-US') + 'x' : v >= 10 ? +v.toFixed(1) + 'x' : v >= .1 ? +v.toFixed(2) + 'x' : +v.toPrecision(2) + 'x';
+    const dur = (ms) => { const h = ms / 3600000; return h < 48 ? Math.round(h) + 'h' : h < 24 * 60 ? Math.round(h / 24) + 'd' : h < 24 * 730 ? Math.round(h / 720) + 'mo' : +(h / 8760).toFixed(1) + 'y'; };
+    const dLab = (t, span) => { const d = new Date(t); return span > 2 * 365 * 864e5 ? String(d.getFullYear()) : span > 60 * 864e5 ? d.toLocaleDateString('en-US', { month: 'short', year: '2-digit' }) : span > 2 * 864e5 ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : String(d.getHours()).padStart(2, '0') + ':00'; };
+    const draw = () => {
+      const s = this.state || {}, W = cv.clientWidth, Hh = cv.clientHeight; if (!W) return;
+      const key = JSON.stringify([s.cmp, s.cmpHide, s.cmpWin, s.cmpX, s.cmpY, s.cmpSc, W, Hh, hx]); if (key === last) return; last = key;
+      const dpr = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(Hh * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, Hh);
+      const v = this.cmpView(), L = 62, Rm = 14, T = 12, B = 28, pw = W - L - Rm, ph = Hh - T - B;
+      const ser = v.ser.filter((q) => q.pts.length); if (!ser.length) return;
+      // thin each series to about one point per pixel
+      ser.forEach((q) => { const st = Math.max(1, Math.floor(q.pts.length / pw)); q.dp = q.pts.filter((_, k) => k % st === 0 || k === q.pts.length - 1); });
+      let lo = Infinity, hi = -Infinity; ser.forEach((q) => q.dp.forEach(([, y]) => { if (y < lo) lo = y; if (y > hi) hi = y; }));
+      if (v.mult) { lo = Math.min(lo, 1); hi = Math.max(hi, 1); }
+      const f = v.log ? (y) => Math.log10(Math.max(y, 1e-9)) : (y) => y; let fl = f(lo), fh = f(hi); if (fh - fl < 1e-6) { fh += .5; fl -= .5; } const pad = (fh - fl) * .06; fl -= pad; fh += pad; if (!v.log && lo >= 0) fl = Math.max(0, fl);
+      const X = (x) => L + pw * (x - v.x0) / (v.x1 - v.x0 || 1), Y = (y) => T + ph * (1 - (f(y) - fl) / (fh - fl));
+      // y grid
+      let ticks = [];
+      if (v.log) { const a = Math.floor(fl), b = Math.ceil(fh), few = b - a <= 3; for (let e = a; e <= b; e++) [1, 2, 5].forEach((m) => { if (m === 1 || few) { const y = m * Math.pow(10, e), ly = f(y); if (ly >= fl && ly <= fh) ticks.push(y); } }); }
+      else { const raw = (fh - fl) / 5, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 5, 10].map((m) => m * mag).find((m) => m >= raw); for (let y = Math.ceil(fl / step) * step; y <= fh; y += step) ticks.push(y); }
+      ctx.font = '11px Chakra Petch, sans-serif'; ctx.lineWidth = 1;
+      ticks.forEach((y) => { const py = Math.round(Y(y)) + .5; ctx.strokeStyle = '#222'; ctx.beginPath(); ctx.moveTo(L, py); ctx.lineTo(W - Rm, py); ctx.stroke(); ctx.fillStyle = '#6B6B6B'; const t = v.mult ? fmtX(y) : fmtM(y); ctx.fillText(t, L - 8 - ctx.measureText(t).width, py + 4); });
+      if (v.mult) { const py = Math.round(Y(1)) + .5; ctx.strokeStyle = '#6B6B6B'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(L, py); ctx.lineTo(W - Rm, py); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = '#A6A6A6'; ctx.fillText(v.byLaunch ? 'launch price' : 'start of range', L + 6, py - 6); }
+      // x labels
+      ctx.fillStyle = '#6B6B6B'; const nx = Math.max(2, Math.min(6, Math.floor(pw / 120)));
+      for (let k = 0; k <= nx; k++) { const xv = v.x0 + (v.x1 - v.x0) * k / nx, t = v.byLaunch ? (k === 0 ? 'Launch' : '+' + dur(xv)) : (k === nx ? 'Now' : dLab(xv, v.x1 - v.x0)), tw = ctx.measureText(t).width; ctx.fillText(t, Math.min(W - Rm - tw, Math.max(L, X(xv) - (k ? tw / 2 : 0))), Hh - 8); }
+      // lines
+      ser.forEach((q) => { ctx.strokeStyle = q.it.c; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.beginPath(); q.dp.forEach(([x, y], k) => (k ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)))); ctx.stroke();
+        const [ex, ey] = q.dp[q.dp.length - 1]; ctx.fillStyle = q.it.c; ctx.beginPath(); ctx.arc(X(ex), Y(ey), 3.2, 0, 6.2832); ctx.fill();
+        if (q.launchIn) { const [lx, ly] = q.dp[0]; ctx.fillRect(X(lx) - 3.5, Y(ly) - 3.5, 7, 7); } });
+      // hover readout
+      if (hx >= L && hx <= W - Rm) {
+        const xv = v.x0 + (hx - L) / pw * (v.x1 - v.x0); ctx.strokeStyle = 'rgba(242,242,242,.35)'; ctx.beginPath(); ctx.moveTo(Math.round(hx) + .5, T); ctx.lineTo(Math.round(hx) + .5, T + ph); ctx.stroke();
+        const rows = []; ser.forEach((q) => { const p = q.pts; if (xv < p[0][0] || xv > p[p.length - 1][0]) return; let lo2 = 0, hi2 = p.length - 1; while (hi2 - lo2 > 1) { const m = (lo2 + hi2) >> 1; if (p[m][0] < xv) lo2 = m; else hi2 = m; } const pt = Math.abs(p[lo2][0] - xv) < Math.abs(p[hi2][0] - xv) ? p[lo2] : p[hi2];
+          ctx.fillStyle = q.it.c; ctx.beginPath(); ctx.arc(X(pt[0]), Y(pt[1]), 4, 0, 6.2832); ctx.fill(); rows.push([q.c.ticker, pt[1], q.it.c]); });
+        if (rows.length) { rows.sort((a, b) => b[1] - a[1]);
+          const head = v.byLaunch ? dur(xv) + ' after launch' : new Date(xv).toLocaleString('en-US', { month: 'short', day: 'numeric', year: (v.x1 - v.x0) > 300 * 864e5 ? 'numeric' : undefined, hour: (v.x1 - v.x0) <= 31 * 864e5 ? '2-digit' : undefined });
+          const txt = (r) => r[0] + '  ' + (v.mult ? fmtX(r[1]) + '  (' + (r[1] >= 1 ? '+' : '') + Math.round((r[1] - 1) * 100).toLocaleString('en-US') + '%)' : fmtM(r[1]));
+          ctx.font = '600 12px Chakra Petch, sans-serif'; const bw = Math.max(ctx.measureText(head).width, ...rows.map((r) => ctx.measureText(txt(r)).width + 16)) + 20, bh = 26 + rows.length * 18;
+          const bx = hx + 14 + bw > W - Rm ? hx - 14 - bw : hx + 14; ctx.fillStyle = 'rgba(12,12,12,.94)'; ctx.strokeStyle = '#363636'; ctx.beginPath(); ctx.rect(bx, T + 6, bw, bh); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#A6A6A6'; ctx.fillText(head, bx + 10, T + 23);
+          rows.forEach((r, k) => { ctx.fillStyle = r[2]; ctx.fillRect(bx + 10, T + 33 + k * 18, 8, 8); ctx.fillStyle = '#F2F2F2'; ctx.fillText(txt(r), bx + 26, T + 41 + k * 18); }); }
+      }
+    };
+    this._cmpDraw = draw;
+    cv.addEventListener('mousemove', (e) => { hx = e.clientX - cv.getBoundingClientRect().left; draw(); });
+    cv.addEventListener('mouseleave', () => { hx = -1; draw(); });
+    this._chIv = setInterval(draw, 200); draw();
   }
   startBolts() { // occasional lightning crackles along the Pre-hype border
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -741,7 +886,7 @@ class Component extends DCLogic {
       rec: p(Math.floor(up / 3600)) + ':' + p(Math.floor(up / 60) % 60) + ':' + p(up % 60)
     };
   }
-  constructor(props) { super(props); this.state = { tab: 'live', query: '', sort: 'ending', openOnly: false, view: 'grid', phOpen: false }; }
+  constructor(props) { super(props); this.state = { tab: 'live', query: '', sort: 'ending', openOnly: false, view: 'grid', phOpen: false, cmp: [{ id: 'MAGPIE', c: '#B57BFF' }, { id: 'GOCHU', c: '#5CD68A' }, { id: 'DUMPL', c: '#FFD98A' }, { id: 'DOGE', c: '#7FA2FF' }] }; }
   renderVals() {
     const s = this.state;
     const on = 'background:#C9302C;color:#FFFFFF;border:1px solid #C9302C;border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px';
@@ -993,7 +1138,7 @@ class Component extends DCLogic {
       safetyChips, socialChips, tagChips, fMax, fRanges, fPresets, fInc: F.inc || '', fExc: F.exc || '', setInc: setF('inc'), setExc: setF('exc'), fCountTxt: fCount ? String(fCount) : '', fCountS: fCount ? 'display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:999px;background:#C9302C;color:#fff;font-size:11px;padding:0 5px' : 'display:none',
       fBtnS: 'display:flex;align-items:center;gap:8px;background:' + (fCount ? 'rgba(201,48,44,.14)' : 'transparent') + ';color:' + (fCount ? '#F2F2F2' : '#A6A6A6') + ';border:1px solid ' + (fCount ? '#C9302C' : '#363636') + ';border-radius:6px;padding:0 12px;min-height:44px;font-weight:600;font-size:13px;letter-spacing:.04em;white-space:nowrap',
       toggleLd: () => this.setState({ ldOpen: !s.ldOpen, fOpen: false }), setLFrom: (e) => this.setState({ lFrom: e.target.value }), setLTo: (e) => this.setState({ lTo: e.target.value }), ldClear: () => this.setState({ lFrom: '', lTo: '' }), ldDone: () => this.setState({ ldOpen: false }), ldBad: !!(s.lFrom && s.lTo && s.lFrom > s.lTo),
-      peekList: shown.filter((x) => s.peek && x.name === s.peek).map((x) => Object.assign({}, x, { peekPos: 'left:' + s.pkL + 'px;top:' + s.pkT + 'px;width:' + s.pkW + 'px' })), trending, moving, trades, trTitle, trPfp, trIni, trHeadCls, trHint, trEmpty: trades.length === 0, tfs, legend, mkTabs, mkRows, mkEmpty: mkRows.length === 0, mkQ: s.mkQ || '', mkPage, mkPages, mkPrevDis: mkPage <= 1, mkNextDis: mkPage >= mkPages,
+      peekList: shown.filter((x) => s.peek && x.name === s.peek).map((x) => Object.assign({}, x, { peekPos: 'left:' + s.pkL + 'px;top:' + s.pkT + 'px;width:' + s.pkW + 'px' })), trending, moving, trades, trTitle, trPfp, trIni, trHeadCls, trHint, trEmpty: trades.length === 0, tfs, legend, ...this.cmpVals(tfOn, tfOff), mkTabs, mkRows, mkEmpty: mkRows.length === 0, mkQ: s.mkQ || '', mkPage, mkPages, mkPrevDis: mkPage <= 1, mkNextDis: mkPage >= mkPages,
       mkSetQ: (e) => this.setState({ mkQ: e.target.value, mkPg: 1 }), mkSetSort: (e) => this.setState({ mkSort: e.target.value, mkPg: 1 }), mkSetFee: (e) => this.setState({ mkFee: e.target.value, mkPg: 1 }),
       mkPrev: () => this.setState({ mkPg: Math.max(1, mkPage - 1) }), mkNext: () => this.setState({ mkPg: Math.min(mkPages, mkPage + 1) }),
       phPrev: () => { const r = document.getElementById('gh-phrow'); if (r) r.scrollBy({ left: -316, behavior: 'smooth' }); },
