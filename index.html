@@ -38,8 +38,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .gh-card.gh-phc:hover,.gh-card.gh-phc:focus-within,.gh-card.gh-phc:focus-visible{border-color:#B57BFF !important;box-shadow:0 0 26px rgba(157,77,255,.45)}
 .gh-phbtn:hover{filter:brightness(1.12)}
 .gh-herobtns{display:inline-grid;gap:12px;margin-top:8px;align-self:flex-start;max-width:100%}
-.gh-phtoggle{justify-self:start;display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:6px;border:1px solid #B57BFF;background:linear-gradient(90deg,#5B21D6,#8B3DFF 55%,#B04BFF);color:#FFFFFF;font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 0 22px rgba(140,70,255,.4),inset 0 1px 0 rgba(255,255,255,.25);transition:filter .2s,box-shadow .2s}
-.gh-phtoggle:hover{filter:brightness(1.1);box-shadow:0 0 32px rgba(157,77,255,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+.gh-phtoggle{justify-self:start;display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:6px;border:0;background:linear-gradient(90deg,#5B21D6,#8B3DFF 55%,#B04BFF);color:#FFFFFF;font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 0 18px rgba(140,70,255,.35);transition:filter .2s,box-shadow .2s}
+.gh-phtoggle:hover{filter:brightness(1.1);box-shadow:0 0 28px rgba(157,77,255,.55)}
 .gh-phtg-l{display:flex;align-items:center;gap:10px;min-width:0}
 .gh-phtg-dot{width:6px;height:6px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 10px #FFFFFF;animation:gh-blink 1.4s steps(1) infinite;flex:none}
 .gh-phtg-t{font-weight:600;font-size:13px;white-space:nowrap}
@@ -92,6 +92,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .gh-hype::before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:1;background:conic-gradient(from var(--gh-ang),rgba(205,167,123,.25) 0deg,rgba(205,167,123,.25) 200deg,#C9302C 260deg,#FFD98A 320deg,#FFF4D6 340deg,rgba(205,167,123,.25) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:gh-spin 3.2s linear infinite}
 .gh-hype.gh-ath::before{animation-delay:-1.6s}
 @keyframes gh-spin{to{--gh-ang:360deg}}
+.gh-hype .gh-mc{transform-origin:80% 70%;font-size:15px}
 .gh-hype.gh-ath .gh-tk,.gh-hype.gh-ath .gh-hbadge,.gh-hype.gh-ath .gh-mq-a,.gh-hype.gh-ath .gh-mq-b{animation-delay:-.6s}
 @media (prefers-reduced-motion:reduce){.gh-hype::before,.gh-hype,.gh-hype .gh-mq-a,.gh-hype .gh-mq-b,.gh-hype .gh-hbadge,.gh-hype .gh-tk{animation:none !important}}
 .gh-phrow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;margin:28px 0;padding:14px max(24px,calc((100% - 1052px) / 2)) 18px;scroll-padding-inline:max(24px,calc((100% - 1052px) / 2));scrollbar-width:thin;scrollbar-color:#5B2FA8 transparent;overscroll-behavior-x:contain}
@@ -242,7 +243,7 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 <div style="display:flex;flex-wrap:wrap;gap:6px" aria-label="Safety checks"><span style="{{ p.tAuditS }}">{{ p.tAudit }}</span><span style="{{ p.tKycS }}">{{ p.tKyc }}</span><span style="{{ p.tLockS }}">{{ p.tLock }}</span></div>
 <div style="font-size:13px;color:#CDA77B;letter-spacing:.06em">{{p.when}}</div>
 <div style="height:8px;background:#262626;border-radius:999px"><div style="{{ p.bar }}"></div></div>
-<div style="display:flex;justify-content:space-between;font-size:14px;color:#A6A6A6"><span>{{p.left}}</span><span>{{p.right}}</span></div>
+<div style="display:flex;justify-content:space-between;font-size:14px;color:#A6A6A6"><span>{{p.left}}</span><span class="gh-tk gh-mc">{{p.right}}</span></div>
 <a href="sale.html" style="border:1px solid #363636;color:#F2F2F2;border-radius:6px;padding:12px;font-weight:600;text-align:center">{{p.cta}}</a>
 </div>
 </sc-for>
