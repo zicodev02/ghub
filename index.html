@@ -407,15 +407,12 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 <div class="gh-cmp-lg"><sc-for list="{{ cmpLg }}" as="l" hint-placeholder-count="4"><div class="gh-cmp-chip" style="{{ l.cs }}"><i style="{{ l.sw }}" aria-hidden="true"></i><div class="gh-cmp-cn"><b>{{ l.ticker }}</b><span>{{ l.sub }}</span></div><span class="gh-cmp-v" style="{{ l.vs }}">{{ l.val }}</span><button type="button" onClick="{{ l.toggle }}" aria-label="{{ l.eyeL }}" title="{{ l.eyeL }}">{{ l.eye }}</button><button type="button" onClick="{{ l.remove }}" aria-label="{{ l.rmL }}" title="Remove">×</button></div></sc-for></div>
 <div class="gh-sub">{{ cmpNote }}</div>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
-<div style="display:flex;flex-wrap:wrap;gap:8px" role="group" aria-label="Market lists"><sc-for list="{{ mkTabs }}" as="m" hint-placeholder-count="5"><button onClick="{{ m.pick }}" style="{{ m.style }}" aria-pressed="{{ m.pressed }}">{{ m.label }} <span style="opacity:.6;font-size:12px">{{ m.count }}</span></button></sc-for></div>
-<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><input value="{{ mkQ }}" onChange="{{ mkSetQ }}" placeholder="Search markets" aria-label="Search markets" style="box-sizing:border-box;background:#141414;border:1px solid #363636;border-radius:6px;color:#F2F2F2;padding:10px 12px;font-size:14px;min-height:44px;width:180px"><select onChange="{{ mkSetSort }}" aria-label="Sort markets" style="background:#141414;border:1px solid #363636;border-radius:6px;color:#F2F2F2;padding:0 10px;font-size:14px;min-height:44px"><option value="mc">Market cap</option><option value="vol">Volume</option><option value="ch">24h change</option><option value="holders">Holders</option></select><select onChange="{{ mkSetFee }}" aria-label="Fee route" style="background:#141414;border:1px solid #363636;border-radius:6px;color:#F2F2F2;padding:0 10px;font-size:14px;min-height:44px"><option value="any">Any fee route</option><option value="creator">Pays creator</option><option value="holders">Pays holders</option><option value="wallet">Pays a wallet</option><option value="split">Split fees</option></select></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between"><div style="font-weight:600">Tokens on the chart <span class="gh-sub">{{ cmpCountTxt }}</span></div><span class="gh-sub">Updates as you add, hide or remove tokens above.</span></div>
 <div class="gh-mkw"><div class="gh-mkt">
 <div class="gh-mkr gh-mkh"><span>#</span><span>Token</span><span>Pair</span><span>24h</span><span>Market cap</span><span>Volume 24h</span><span>Holders</span><span>Graduation</span></div>
-<sc-for list="{{ mkRows }}" as="r" hint-placeholder-count="10"><a href="sale.html" class="gh-mkr"><span class="gh-mut">{{ r.rank }}</span><span style="display:flex;align-items:center;gap:10px;min-width:0"><span style="width:28px;height:28px;border-radius:6px;background:#262626;flex:none" aria-hidden="true"></span><span style="min-width:0"><span style="display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }} <span class="gh-sub">{{ r.ticker }}</span></span><span class="gh-fee" style="{{ r.feeS }}">{{ r.fee }}</span></span></span><span class="gh-sub">{{ r.pair }}</span><span style="{{ r.chS }}">{{ r.ch }}</span><span>{{ r.mc }}</span><span>{{ r.vol }}</span><span>{{ r.holders }}</span><span style="display:flex;flex-direction:column;gap:5px"><span style="height:6px;background:#262626;border-radius:999px;display:block"><span style="{{ r.gradBar }}"></span></span><span class="gh-sub">{{ r.gradL }}</span></span></a></sc-for>
-<sc-if value="{{ mkEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:28px 18px;color:#A6A6A6">No markets match. Try another tab or clear the search.</div></sc-if>
+<sc-for list="{{ cmpRows }}" as="r" hint-placeholder-count="4"><a href="{{ r.href }}" class="gh-mkr" style="{{ r.rowS }}"><span class="gh-mut">{{ r.rank }}</span><span style="display:flex;align-items:center;gap:10px;min-width:0"><span style="{{ r.sw }}" aria-hidden="true"></span><span style="min-width:0"><span style="display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }} <span class="gh-sub">{{ r.ticker }}</span></span><span class="gh-fee" style="{{ r.feeS }}">{{ r.fee }}</span></span></span><span class="gh-sub">{{ r.pair }}</span><span style="{{ r.chS }}">{{ r.ch }}</span><span>{{ r.mc }}</span><span>{{ r.vol }}</span><span>{{ r.holders }}</span><span style="display:flex;flex-direction:column;gap:5px"><span style="height:6px;background:#262626;border-radius:999px;display:block"><span style="{{ r.gradBar }}"></span></span><span class="gh-sub">{{ r.gradL }}</span></span></a></sc-for>
+<sc-if value="{{ cmpTblEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:36px 18px;color:#A6A6A6;text-align:center">No tokens yet. Add a token to the chart above and it will show here.</div></sc-if>
 </div></div>
-<div style="display:flex;justify-content:flex-end;align-items:center;gap:12px;font-size:14px;color:#A6A6A6"><button onClick="{{ mkPrev }}" disabled="{{ mkPrevDis }}" style="background:transparent;border:1px solid #363636;color:#F2F2F2;border-radius:6px;padding:8px 14px;min-height:40px">Previous</button><span>Page {{ mkPage }} of {{ mkPages }}</span><button onClick="{{ mkNext }}" disabled="{{ mkNextDis }}" style="background:transparent;border:1px solid #363636;color:#F2F2F2;border-radius:6px;padding:8px 14px;min-height:40px">Next</button></div>
 </section>
 
 <section id="products" style="max-width:1100px;margin:0 auto;padding:0 24px 96px;display:flex;flex-direction:column;gap:24px">
@@ -532,6 +529,7 @@ class Component extends DCLogic {
     const tryAdd = (q) => { const id = this.cmpFind(q); if (!add(id)) this.setState({ cmpErr: q.trim() ? 'No token found for "' + q.trim().slice(0, 42) + '". Paste a contract address (0x and 40 characters) or a ticker.' : 'Paste a contract address or type a ticker first.' }); };
     const v = this.cmpView(), fmtM = (x) => x >= 1e9 ? '$' + +(x / 1e9).toFixed(2) + 'B' : x >= 1e6 ? '$' + +(x / 1e6).toFixed(2) + 'M' : '$' + +(x / 1e3).toFixed(1) + 'K';
     const qOn = 'background:#1C1C1C;color:#6B6B6B;border:1px solid #2A2A2A;border-radius:999px;padding:5px 11px;font-weight:600;font-size:12px', qOff = 'background:transparent;color:#D9D9D9;border:1px solid #363636;border-radius:999px;padding:5px 11px;font-weight:600;font-size:12px';
+    const MK = this.mkData(), FEES = { creator: ['Pays creator', '#CDA77B'], holders: ['Pays holders', '#5CD68A'], wallet: ['Pays a wallet', '#8FB0FF'], split: ['Split fees', '#D2A8FF'] };
     const quick = ['MAGPIE', 'FROG', 'CLIP', 'GOCHU', 'DUMPL', 'DOGE', 'SHIB', 'PEPE', 'BONK', 'WIF'].filter((id) => cat[id]);
     return {
       cmpQ: s.cmpQ || '', cmpErr: s.cmpErr || '', cmpErrS: s.cmpErr ? '' : 'display:none',
@@ -550,6 +548,16 @@ class Component extends DCLogic {
           cs: hid ? 'opacity:.5' : '', sw: 'background:' + it.c, eye: hid ? '◌' : '●', eyeL: (hid ? 'Show ' : 'Hide ') + c.ticker, rmL: 'Remove ' + c.ticker,
           toggle: () => this.setState({ cmpHide: Object.assign({}, this.state.cmpHide, { [it.id]: !hid }) }),
           remove: () => this.setState({ cmp: (this.state.cmp || []).filter((x) => x.id !== it.id) }) }; }),
+      cmpCountTxt: list.length ? '· ' + list.length : '',
+      cmpTblEmpty: list.length === 0,
+      cmpRows: list.filter((it) => cat[it.id]).map((it, i) => { const c = cat[it.id], m = c.src === 'ghub' ? MK.find((x) => x.ticker === c.ticker) : null, ser = this.cmpSeries(it.id), nowV = ser[ser.length - 1][1];
+        let k = ser.length - 1; while (k > 0 && ser[k][0] > ser[ser.length - 1][0] - 864e5) k--; const ch = m ? m.ch : (nowV / ser[k][1] - 1) * 100;
+        return { rank: i + 1, name: c.name, ticker: c.ticker, href: c.src === 'ghub' ? 'sale.html' : '#markets', rowS: hide[it.id] ? 'opacity:.45' : '',
+          sw: 'width:28px;height:28px;border-radius:6px;flex:none;background:' + it.c + ';box-shadow:inset 0 0 0 2px rgba(0,0,0,.35)',
+          fee: m ? FEES[m.fee][0] : c.src === 'ext' ? 'Sample line' : 'Unlisted CA', feeS: m ? 'color:' + FEES[m.fee][1] + ';border:1px solid ' + FEES[m.fee][1] + '55' : 'color:#6B6B6B;border:1px solid #36363699',
+          pair: m ? c.ticker.replace('$', '') + ' / ETH' : '—', ch: (ch >= 0 ? '+' : '') + ch.toFixed(1) + '%', chS: 'color:' + (ch >= 0 ? '#5CD68A' : '#FF8A80'),
+          mc: fmtM(m ? m.mc : nowV), vol: m ? fmtM(m.vol) : '—', holders: m ? m.holders.toLocaleString('en-US') : '—',
+          gradBar: m ? 'display:block;height:6px;border-radius:999px;width:' + Math.min(100, m.grad) + '%;background:' + (m.grad >= 100 ? '#5CD68A' : '#CDA77B') : 'display:none', gradL: m ? (m.grad >= 100 ? 'Graduated' : m.grad + '%') : '—' }; }),
       cmpNote: (v.mult ? (v.byLaunch ? 'Change is measured from each token\'s launch price.' : 'Change is measured from the start of the range, or from launch if a token launched inside it.') : 'Market cap in USD.') + ' All price lines are sample data until GHUB trading is live; DOGE, SHIB, PEPE, BONK and WIF are illustrative, not real prices.'
     };
   }
@@ -888,7 +896,7 @@ class Component extends DCLogic {
       rec: p(Math.floor(up / 3600)) + ':' + p(Math.floor(up / 60) % 60) + ':' + p(up % 60)
     };
   }
-  constructor(props) { super(props); this.state = { tab: 'live', query: '', sort: 'ending', openOnly: false, view: 'grid', phOpen: false, cmp: [{ id: 'MAGPIE', c: '#B57BFF' }, { id: 'GOCHU', c: '#5CD68A' }, { id: 'DUMPL', c: '#FFD98A' }, { id: 'DOGE', c: '#7FA2FF' }] }; }
+  constructor(props) { super(props); this.state = { tab: 'live', query: '', sort: 'ending', openOnly: false, view: 'grid', phOpen: false, cmp: [] }; }
   renderVals() {
     const s = this.state;
     const on = 'background:#C9302C;color:#FFFFFF;border:1px solid #C9302C;border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px';
