@@ -243,6 +243,32 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 .gh-cmp-zoom button[disabled]{opacity:.35;cursor:default}
 .gh-cmp-hint{font-size:11px;letter-spacing:.06em;color:#6B6B6B;text-align:center;margin-top:-6px}
 @media (hover:none){.gh-cmp-hint{display:none !important}}
+.gh-cmp-cv{display:flex;gap:14px;align-items:stretch}
+.gh-cmp-plot{flex:1;min-width:0;position:relative}
+.gh-cmp-zoom{right:14px}
+.gh-pad{flex:none;width:150px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 10px;border-radius:26px;background:linear-gradient(180deg,#1E1E1E,#121212);border:1px solid #2E2E2E;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 28px rgba(0,0,0,.45);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.gh-pad-top{display:flex;align-items:center;gap:7px;font-family:'Russo One',sans-serif;font-size:10px;letter-spacing:.2em;color:#6B6B6B}
+.gh-pad-led{width:6px;height:6px;border-radius:50%;background:#F26B5E;box-shadow:0 0 8px #F26B5E}
+.gh-dpad{display:grid;grid-template-columns:repeat(3,36px);grid-template-rows:repeat(3,36px)}
+.gh-dp{display:grid;place-items:center;padding:0;border:0;background:#2A2A2A;color:#A6A6A6;box-shadow:inset 0 -3px 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+.gh-dp:hover{color:#F2F2F2}.gh-dp:active{background:#C9302C;color:#FFFFFF;box-shadow:inset 0 2px 4px rgba(0,0,0,.5)}
+.gh-dp-u{grid-area:1/2;border-radius:8px 8px 0 0}.gh-dp-l{grid-area:2/1;border-radius:8px 0 0 8px}.gh-dp-c{grid-area:2/2;border-radius:0}.gh-dp-r{grid-area:2/3;border-radius:0 8px 8px 0}.gh-dp-d{grid-area:3/2;border-radius:0 0 8px 8px}
+.gh-dp-c i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3A3A3A,#1A1A1A);box-shadow:inset 0 0 0 1px #444}
+.gh-dp-c:active i{background:#FFFFFF}
+.gh-pad-ab{display:flex;gap:14px;transform:rotate(-14deg);margin-top:2px}
+.gh-ab{width:42px;height:42px;border-radius:50%;border:0;display:grid;place-items:center;font-size:20px;color:#FFFFFF;box-shadow:inset 0 -4px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.18),0 4px 10px rgba(0,0,0,.4)}
+.gh-ab b{transform:rotate(14deg);line-height:1}
+.gh-ab-a{background:radial-gradient(circle at 40% 30%,#F26B5E,#C9302C 70%)}
+.gh-ab-b{background:radial-gradient(circle at 40% 30%,#4A4A4A,#262626 70%);color:#E6E6E6}
+.gh-ab:active{transform:translateY(2px);box-shadow:inset 0 2px 5px rgba(0,0,0,.5)}
+.gh-pad-ab-l{display:flex;gap:30px;font-size:10px;letter-spacing:.16em;color:#6B6B6B;margin-top:-6px;transform:rotate(-14deg)}
+.gh-pad-pills{display:flex;gap:8px}
+.gh-pad-pills button{border:0;border-radius:999px;background:#2A2A2A;color:#A6A6A6;font-size:10px;font-weight:600;letter-spacing:.14em;padding:5px 11px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.4)}
+.gh-pad-pills button:hover:not([disabled]){color:#F2F2F2}.gh-pad-pills button[disabled]{opacity:.4;cursor:default}
+.gh-pad-help{font-size:10px;letter-spacing:.08em;color:#555;text-align:center;line-height:1.5;margin-top:auto}
+.gh-dp:focus-visible,.gh-ab:focus-visible,.gh-pad-pills button:focus-visible{outline:2px solid #F26B5E;outline-offset:2px}
+@media (max-width:760px){.gh-cmp-cv{flex-direction:column}.gh-pad{width:auto;flex-direction:row;flex-wrap:wrap;justify-content:center;border-radius:20px;gap:16px}.gh-pad-top,.gh-pad-help,.gh-pad-ab-l{display:none}}
+.gh-cmp-zoomp{right:178px}@media (max-width:760px){.gh-cmp-zoomp{right:14px}}
 </style>
 </helmet>
 <div class="gh-root" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:relative;isolation:isolate;background-color:#0C0C0C;color:#F2F2F2;font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif;min-height:100vh">
@@ -410,7 +436,7 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 <div class="gh-cmp-grp"><span>Show</span><div role="group" aria-label="Show"><sc-for list="{{ cmpYs }}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{ o.pick }}" style="{{ o.style }}" aria-pressed="{{ o.pressed }}">{{ o.label }}</button></sc-for></div></div>
 <div class="gh-cmp-grp"><span>Scale</span><div role="group" aria-label="Scale"><sc-for list="{{ cmpScs }}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{ o.pick }}" style="{{ o.style }}" aria-pressed="{{ o.pressed }}">{{ o.label }}</button></sc-for></div></div>
 </div>
-<div class="gh-cmp-cv"><div class="gh-cmp-zoom" style="{{ cmpZoomS }}" role="group" aria-label="Zoom"><button type="button" onClick="{{ cmpZoomOut }}" aria-label="Zoom out" title="Zoom out">−</button><button type="button" onClick="{{ cmpZoomIn }}" aria-label="Zoom in" title="Zoom in">+</button><button type="button" onClick="{{ cmpZoomReset }}" disabled="{{ cmpUnzoomed }}" class="gh-cmp-zr">Reset zoom</button></div><canvas id="gh-chart" aria-label="Comparison chart of the selected tokens (sample data)"></canvas><div class="gh-cmp-empty" style="{{ cmpEmptyS }}">Add a token above to start comparing.</div></div>
+<div class="gh-cmp-cv"><div class="gh-cmp-zoom gh-cmp-zoomp" style="{{ cmpZoomS }}" role="group" aria-label="Zoom"><button type="button" onClick="{{ cmpZoomOut }}" aria-label="Zoom out" title="Zoom out">−</button><button type="button" onClick="{{ cmpZoomIn }}" aria-label="Zoom in" title="Zoom in">+</button><button type="button" onClick="{{ cmpZoomReset }}" disabled="{{ cmpUnzoomed }}" class="gh-cmp-zr">Reset zoom</button></div><div class="gh-cmp-plot"><canvas id="gh-chart" aria-label="Comparison chart of the selected tokens (sample data)"></canvas></div><div class="gh-pad" style="{{ cmpZoomS }}" role="group" aria-label="Chart controls"><div class="gh-pad-top"><span class="gh-pad-led" aria-hidden="true"></span>Controls</div><div class="gh-dpad"><button type="button" class="gh-dp gh-dp-u" onPointerDown="{{ cmpPadUp }}" onKeyDown="{{ cmpPadUpK }}" aria-label="Zoom in" title="Zoom in"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3l6 8H2z" fill="currentColor"></path></svg></button><button type="button" class="gh-dp gh-dp-l" onPointerDown="{{ cmpPadLeft }}" onKeyDown="{{ cmpPadLeftK }}" aria-label="Pan left" title="Pan left"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8l8-6v12z" fill="currentColor"></path></svg></button><button type="button" class="gh-dp gh-dp-c" onClick="{{ cmpZoomReset }}" aria-label="Reset zoom" title="Reset zoom"><i aria-hidden="true"></i></button><button type="button" class="gh-dp gh-dp-r" onPointerDown="{{ cmpPadRight }}" onKeyDown="{{ cmpPadRightK }}" aria-label="Pan right" title="Pan right"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8L5 14V2z" fill="currentColor"></path></svg></button><button type="button" class="gh-dp gh-dp-d" onPointerDown="{{ cmpPadDown }}" onKeyDown="{{ cmpPadDownK }}" aria-label="Zoom out" title="Zoom out"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13L2 5h12z" fill="currentColor"></path></svg></button></div><div class="gh-pad-ab"><button type="button" class="gh-ab gh-ab-b" onPointerDown="{{ cmpPadDown }}" onKeyDown="{{ cmpPadDownK }}" aria-label="Zoom out" title="Zoom out"><b>−</b></button><button type="button" class="gh-ab gh-ab-a" onPointerDown="{{ cmpPadUp }}" onKeyDown="{{ cmpPadUpK }}" aria-label="Zoom in" title="Zoom in"><b>+</b></button></div><div class="gh-pad-ab-l" aria-hidden="true"><span>Out</span><span>In</span></div><div class="gh-pad-pills"><button type="button" onClick="{{ cmpZoomReset }}" disabled="{{ cmpUnzoomed }}">Reset</button><button type="button" onClick="{{ cmpPadFit }}" title="Show the full range">All</button></div><div class="gh-pad-help" aria-hidden="true">▲▼ zoom · ◀▶ pan<br>hold to repeat</div></div><div class="gh-cmp-empty" style="{{ cmpEmptyS }}">Add a token above to start comparing.</div></div>
 <div class="gh-cmp-hint" style="{{ cmpZoomS }}">Drag across the chart to zoom in · Shift + drag to pan · Ctrl/⌘ + scroll or pinch to zoom · Double-click to reset</div>
 <div class="gh-cmp-lg"><sc-for list="{{ cmpLg }}" as="l" hint-placeholder-count="4"><div class="gh-cmp-chip" style="{{ l.cs }}"><i style="{{ l.sw }}" aria-hidden="true"></i><div class="gh-cmp-cn"><b>{{ l.ticker }}</b><span>{{ l.sub }}</span></div><span class="gh-cmp-v" style="{{ l.vs }}">{{ l.val }}</span><button type="button" onClick="{{ l.toggle }}" aria-label="{{ l.eyeL }}" title="{{ l.eyeL }}">{{ l.eye }}</button><button type="button" onClick="{{ l.remove }}" aria-label="{{ l.rmL }}" title="Remove">×</button></div></sc-for></div>
 <div class="gh-sub">{{ cmpNote }}</div>
@@ -557,6 +583,7 @@ class Component extends DCLogic {
           toggle: () => this.setState({ cmpHide: Object.assign({}, this.state.cmpHide, { [it.id]: !hid }) }),
           remove: () => this.setState({ cmp: (this.state.cmp || []).filter((x) => x.id !== it.id), cmpZ: null }) }; }),
       cmpZoomS: list.length ? '' : 'display:none', cmpUnzoomed: !s.cmpZ,
+      ...this.cmpPadVals(),
       cmpZoomIn: () => this.cmpZoomBy(.5, .6), cmpZoomOut: () => this.cmpZoomBy(.5, 1 / .6), cmpZoomReset: () => this.setState({ cmpZ: null }),
       cmpCountTxt: list.length ? '· ' + list.length : '',
       cmpTblEmpty: list.length === 0,
@@ -570,6 +597,16 @@ class Component extends DCLogic {
           gradBar: m ? 'display:block;height:6px;border-radius:999px;width:' + Math.min(100, m.grad) + '%;background:' + (m.grad >= 100 ? '#5CD68A' : '#CDA77B') : 'display:none', gradL: m ? (m.grad >= 100 ? 'Graduated' : m.grad + '%') : '—' }; }),
       cmpNote: (v.mult ? (v.byLaunch ? 'Change is measured from each token\'s launch price.' : 'Change is measured from the start of the range, or from launch if a token launched inside it.') : 'Market cap in USD.') + ' All price lines are sample data until GHUB trading is live; DOGE, SHIB, PEPE, BONK and WIF are illustrative, not real prices.'
     };
+  }
+  cmpPanBy(d) { // slide the zoomed window by d (fraction of its width)
+    const z = this.state.cmpZ; if (!z) return; const w = z[1] - z[0]; let a = Math.max(0, Math.min(1 - w, z[0] + d * w)); this.setState({ cmpZ: [a, a + w] });
+  }
+  cmpPadVals() { // gamepad buttons: fire on press, repeat while held
+    const stop = () => { clearTimeout(this._padT); clearInterval(this._padI); window.removeEventListener('pointerup', stop); window.removeEventListener('pointercancel', stop); };
+    const hold = (fn) => (e) => { if (e && e.button) return; if (e && e.preventDefault) e.preventDefault(); stop(); fn(); this._padT = setTimeout(() => { this._padI = setInterval(fn, 110); }, 380); window.addEventListener('pointerup', stop); window.addEventListener('pointercancel', stop); };
+    const key = (fn) => (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } };
+    const up = () => this.cmpZoomBy(.5, .8), dn = () => this.cmpZoomBy(.5, 1.25), lf = () => this.cmpPanBy(-.12), rt = () => this.cmpPanBy(.12);
+    return { cmpPadUp: hold(up), cmpPadUpK: key(up), cmpPadDown: hold(dn), cmpPadDownK: key(dn), cmpPadLeft: hold(lf), cmpPadLeftK: key(lf), cmpPadRight: hold(rt), cmpPadRightK: key(rt), cmpPadFit: () => this.setState({ cmpZ: null, cmpWin: 'All' }) };
   }
   cmpZoomBy(c, f) { // zoom the time axis around fraction c (0..1) of the current view
     const z = this.state.cmpZ || [0, 1], w = Math.min(1, Math.max(.002, (z[1] - z[0]) * f));
@@ -634,7 +671,7 @@ class Component extends DCLogic {
     const ctx = cv.getContext('2d'); let last = '', hx = -1;
     const fmtM = (v) => v >= 1e9 ? '$' + +(v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? '$' + +(v / 1e6).toFixed(2) + 'M' : v >= 1e3 ? '$' + +(v / 1e3).toFixed(1) + 'K' : '$' + Math.round(v);
     const fmtX = (v) => v >= 100 ? Math.round(v).toLocaleString('en-US') + 'x' : v >= 10 ? +v.toFixed(1) + 'x' : v >= .1 ? +v.toFixed(2) + 'x' : +v.toPrecision(2) + 'x';
-    const dur = (ms) => { const h = ms / 3600000; return h < 48 ? Math.round(h) + 'h' : h < 24 * 60 ? Math.round(h / 24) + 'd' : h < 24 * 730 ? Math.round(h / 720) + 'mo' : +(h / 8760).toFixed(1) + 'y'; };
+    const dur = (ms) => { const h = ms / 3600000; return h < 48 ? Math.round(h) + 'h' : h < 24 * 60 ? Math.round(h / 24) + 'd' : h < 24 * 365 ? Math.round(h / 720) + 'mo' : +(h / 8760).toFixed(1) + 'y'; };
     const dLab = (t, span) => { const d = new Date(t); return span > 2 * 365 * 864e5 ? String(d.getFullYear()) : span > 60 * 864e5 ? d.toLocaleDateString('en-US', { month: 'short', year: '2-digit' }) : span > 2 * 864e5 ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : String(d.getHours()).padStart(2, '0') + ':00'; };
     const draw = () => {
       const s = this.state || {}, W = cv.clientWidth, Hh = cv.clientHeight; if (!W) return;
