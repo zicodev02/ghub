@@ -450,6 +450,17 @@ class Component extends DCLogic {
         let f = Math.exp(drift + z * vol);
         if (Math.random() < .05) f *= Math.random() < .55 ? 1 + Math.random() * .25 : 1 - Math.random() * .18;
         this.mc[d.name] = Math.max(9000, Math.min(9e7, this.mc[d.name] * f));
+        if (this.vol && d.name in this.vol) {
+          const z2 = (Math.random() + Math.random() + Math.random() - 1.5) / .5, base = this.mc[d.name] * (this._vf[d.name] || .2);
+          let v = this.vol[d.name] * Math.exp(z2 * (d.hype ? .14 : .09) + (d.hype === 'pump' ? .02 : 0));
+          v += (base - v) * .06; if (Math.random() < .06) v *= 1.4 + Math.random() * .8;
+          this.vol[d.name] = Math.max(800, v);
+        }
+        if (this.hold && d.name in this.hold) {
+          let hc = this.hold[d.name]; const g = (d.hype ? .012 : .004) + (Math.random() - .35) * .03;
+          hc = hc * (1 + g); if (Math.random() < .05) hc *= 1.06 + Math.random() * .08;
+          this.hold[d.name] = Math.max(25, Math.round(hc));
+        }
       }
       const freeze = !!(s.hov || s.peek) || s.view === 'list' || !!s.query;
       const before = freeze || reduce ? null : first();
@@ -825,8 +836,10 @@ class Component extends DCLogic {
     const fmc = (v) => v >= 1e6 ? (v / 1e6).toFixed(v >= 1e7 ? 1 : 2).replace(/\.?0+$/, '') + 'M' : Math.round(v / 1e3) + 'K';
     const hsh = (nm) => { let h = 7; for (const ch of nm) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
     const mcOf = (d) => d.mc ? (this.mc[d.name] || pmc(d.mc)) : 0;
-    const volOf = (d) => mcOf(d) * (.08 + hsh(d.name) % 30 / 100);
-    const holdOf = (d) => d.mc ? Math.max(40, Math.round(mcOf(d) / (180 + (hsh(d.name) >>> 5) % 700))) : 0;
+    if (!this.vol) { this.vol = {}; this.hold = {}; this._vf = {}; }
+    data.forEach((d) => { if (d.mc && !(d.name in this.vol)) { const vf = .08 + hsh(d.name) % 30 / 100, m0 = this.mc[d.name] || pmc(d.mc); this._vf[d.name] = vf; this.vol[d.name] = m0 * vf; this.hold[d.name] = Math.max(40, Math.round(m0 / (180 + (hsh(d.name) >>> 5) % 700))); } });
+    const volOf = (d) => d.mc ? (this.vol[d.name] || 0) : 0;
+    const holdOf = (d) => d.mc ? (this.hold[d.name] || 0) : 0;
     const fN = (v) => v >= 1e3 ? (v / 1e3).toFixed(1).replace(/\.0$/, '') + 'K' : v.toLocaleString('en-US');
     const ago = (t) => { const h = Math.round((Date.now() - t) / 36e5); return h < 1 ? 'just now' : h < 24 ? h + 'h ago' : Math.round(h / 24) + 'd ago'; };
     const sk = s.sk || 'mc', sd = s.sd || -1;
