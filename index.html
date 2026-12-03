@@ -38,11 +38,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .gh-card.gh-phc:hover,.gh-card.gh-phc:focus-within,.gh-card.gh-phc:focus-visible{border-color:#B57BFF !important;box-shadow:0 0 26px rgba(157,77,255,.45)}
 .gh-phbtn:hover{filter:brightness(1.12)}
 .gh-herobtns{display:inline-grid;gap:12px;margin-top:8px;align-self:flex-start;max-width:100%}
-.gh-phtoggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border-radius:6px;border:1px solid #B57BFF;background:linear-gradient(90deg,#5B21D6,#8B3DFF 55%,#B04BFF);color:#FFFFFF;font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 0 22px rgba(140,70,255,.4),inset 0 1px 0 rgba(255,255,255,.25);transition:filter .2s,box-shadow .2s}
+.gh-phtoggle{justify-self:start;display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:6px;border:1px solid #B57BFF;background:linear-gradient(90deg,#5B21D6,#8B3DFF 55%,#B04BFF);color:#FFFFFF;font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 0 22px rgba(140,70,255,.4),inset 0 1px 0 rgba(255,255,255,.25);transition:filter .2s,box-shadow .2s}
 .gh-phtoggle:hover{filter:brightness(1.1);box-shadow:0 0 32px rgba(157,77,255,.6),inset 0 1px 0 rgba(255,255,255,.3)}
 .gh-phtg-l{display:flex;align-items:center;gap:10px;min-width:0}
-.gh-phtg-dot{width:8px;height:8px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 10px #FFFFFF;animation:gh-blink 1.4s steps(1) infinite;flex:none}
-.gh-phtg-t{font-weight:600;font-size:15px;white-space:nowrap}
+.gh-phtg-dot{width:6px;height:6px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 10px #FFFFFF;animation:gh-blink 1.4s steps(1) infinite;flex:none}
+.gh-phtg-t{font-weight:600;font-size:13px;white-space:nowrap}
 .gh-phtg-r{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;letter-spacing:.1em;flex:none}
 .gh-phtg-c{transition:transform .25s}
 .gh-phtoggle.gh-on .gh-phtg-c{transform:rotate(180deg)}
@@ -185,7 +185,7 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 <a href="create.html" style="background:#C9302C;color:#FFFFFF;border-radius:6px;padding:12px 18px;font-weight:500;font-size:15px;text-align:center">{{ t.launch }}</a>
 <a href="#sales" style="border:1px solid #363636;color:#F2F2F2;border-radius:6px;padding:12px 18px;font-weight:500;font-size:15px;text-align:center">{{ t.browse }}</a>
 </div>
-<a href="prehype.html" class="gh-phtoggle"><span class="gh-phtg-l"><span class="gh-phtg-dot" aria-hidden="true"></span><span class="gh-phtg-t">{{ t.phTitle }}</span></span><span class="gh-phtg-r">{{ t.phOpenL }}<svg class="gh-phtg-c" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 3l5 5-5 5"></path></svg></span></a>
+<a href="prehype.html" class="gh-phtoggle"><span class="gh-phtg-l"><span class="gh-phtg-dot" aria-hidden="true"></span><span class="gh-phtg-t">{{ t.phTitle }}</span></span></a>
 </div>
 </section>
 
