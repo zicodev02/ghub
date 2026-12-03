@@ -64,7 +64,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @media (prefers-reduced-motion:reduce){.gh-acttrack{animation:none}}
 .gh-mq{display:none}
 .gh-hype{position:relative;border-color:#5A4A12 !important;box-shadow:0 0 0 1px rgba(205,167,123,.15),0 0 28px rgba(242,180,90,.14);animation:gh-hglow 2.4s ease-in-out infinite}
-.gh-hype .gh-mq{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.gh-hype .gh-mq{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .gh-mq rect{x:5px;y:5px;width:calc(100% - 10px);height:calc(100% - 10px);rx:13px;fill:none;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:0 14}
 .gh-grid-c .gh-mq rect{rx:9px}
 .gh-mq-a{stroke:#FFD98A;filter:drop-shadow(0 0 3px #F5B54A);animation:gh-chase .5s steps(2) infinite}
@@ -85,9 +85,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .gh-hype .gh-mq-b{animation:gh-chase2 .32s steps(2) infinite,gh-bulb2 1.2s steps(1) infinite}
 @keyframes gh-bulb{0%{stroke:#FFD98A}25%{stroke:#FFFFFF}50%{stroke:#5CFFB0}75%{stroke:#FFD98A}}
 @keyframes gh-bulb2{0%{stroke:#F26B5E}25%{stroke:#FF6AD5}50%{stroke:#F26B5E}75%{stroke:#FFFFFF}}
-.gh-hype{animation:gh-hglow 1.2s ease-in-out infinite !important}
+.gh-hype{animation:gh-hglow 3s ease-in-out infinite !important}
+@property --gh-ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.gh-hype::before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:1;background:conic-gradient(from var(--gh-ang),rgba(205,167,123,.25) 0deg,rgba(205,167,123,.25) 200deg,#C9302C 260deg,#FFD98A 320deg,#FFF4D6 340deg,rgba(205,167,123,.25) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:gh-spin 3.2s linear infinite}
+.gh-hype.gh-ath::before{animation-delay:-1.6s}
+@keyframes gh-spin{to{--gh-ang:360deg}}
 .gh-hype.gh-ath .gh-tk,.gh-hype.gh-ath .gh-hbadge,.gh-hype.gh-ath .gh-mq-a,.gh-hype.gh-ath .gh-mq-b{animation-delay:-.6s}
-@media (prefers-reduced-motion:reduce){.gh-hype,.gh-hype .gh-mq-a,.gh-hype .gh-mq-b,.gh-hype .gh-hbadge,.gh-hype .gh-tk{animation:none !important}}
+@media (prefers-reduced-motion:reduce){.gh-hype::before,.gh-hype,.gh-hype .gh-mq-a,.gh-hype .gh-mq-b,.gh-hype .gh-hbadge,.gh-hype .gh-tk{animation:none !important}}
 .gh-phrow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;margin:28px 0;padding:14px max(24px,calc((100% - 1052px) / 2)) 18px;scroll-padding-inline:max(24px,calc((100% - 1052px) / 2));scrollbar-width:thin;scrollbar-color:#5B2FA8 transparent;overscroll-behavior-x:contain}
 .gh-phrow::after{content:"";flex:0 0 1px}
 .gh-phrow::-webkit-scrollbar{height:6px}.gh-phrow::-webkit-scrollbar-thumb{background:#5B2FA8;border-radius:3px}
