@@ -46,12 +46,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .gh-mq-b{stroke:#F26B5E;stroke-dashoffset:7;filter:drop-shadow(0 0 3px #C9302C);animation:gh-chase2 .5s steps(2) infinite}
 @keyframes gh-chase{from{stroke-dashoffset:0}to{stroke-dashoffset:-14}}
 @keyframes gh-chase2{from{stroke-dashoffset:7}to{stroke-dashoffset:-7}}
-@keyframes gh-hglow{0%,100%{box-shadow:0 0 0 1px rgba(205,167,123,.15),0 0 22px rgba(242,180,90,.10)}50%{box-shadow:0 0 0 1px rgba(205,167,123,.3),0 0 36px rgba(242,180,90,.24)}}
+@keyframes gh-hglow{0%,100%{box-shadow:0 0 0 1px rgba(205,167,123,.15),0 0 22px rgba(242,180,90,.10)}50%{box-shadow:0 0 0 1px rgba(205,167,123,.45),0 0 46px rgba(242,180,90,.38)}}
 .gh-hbadge{display:none}
 .gh-hype .gh-hbadge{display:inline-flex;align-items:center;gap:6px;position:absolute;top:-13px;left:22px;z-index:1;font-family:'Russo One','Noto Sans KR',sans-serif;font-size:12px;letter-spacing:.08em;color:#1A0E00;background:linear-gradient(180deg,#FFE4A3,#F2B24A);border:1px solid #FFE9B8;border-radius:6px;padding:4px 10px;box-shadow:0 0 14px rgba(245,181,74,.6);animation:gh-hblink 1s steps(1) infinite;white-space:nowrap}
 .gh-hype.gh-pump .gh-hbadge{color:#FFFFFF;background:linear-gradient(180deg,#F26B5E,#C9302C);border-color:#FFB4A8;box-shadow:0 0 14px rgba(242,107,94,.65)}
 @keyframes gh-hblink{0%,100%{filter:none}50%{filter:brightness(1.35) saturate(1.2)}}
-@media (prefers-reduced-motion:reduce){.gh-hype,.gh-mq-a,.gh-mq-b,.gh-hype .gh-hbadge{animation:none}}
+.gh-hype .gh-tk{font-weight:700;animation:gh-tkc 1.2s steps(1) infinite}
+@keyframes gh-tkc{0%{color:#FFD98A;text-shadow:0 0 8px #F5B54A}20%{color:#FF5A4E;text-shadow:0 0 8px #FF3B2F}40%{color:#FFFFFF;text-shadow:0 0 10px #FFFFFF}60%{color:#5CFFB0;text-shadow:0 0 8px #22E08A}80%{color:#FF6AD5;text-shadow:0 0 8px #FF2EC4}}
+.gh-hype .gh-hbadge{animation:gh-hbc 1.2s steps(1) infinite !important}
+@keyframes gh-hbc{0%{background:linear-gradient(180deg,#FFE4A3,#F2B24A);color:#1A0E00;box-shadow:0 0 16px rgba(245,181,74,.8)}20%{background:linear-gradient(180deg,#FF7A6E,#D8271B);color:#FFFFFF;box-shadow:0 0 16px rgba(255,59,47,.8)}40%{background:#FFFFFF;color:#1A0E00;box-shadow:0 0 18px rgba(255,255,255,.8)}60%{background:linear-gradient(180deg,#8CFFC8,#1FCB7C);color:#04150C;box-shadow:0 0 16px rgba(34,224,138,.8)}80%{background:linear-gradient(180deg,#FF9BE4,#E02DB0);color:#FFFFFF;box-shadow:0 0 16px rgba(255,46,196,.8)}}
+.gh-hype .gh-mq-a{animation:gh-chase .32s steps(2) infinite,gh-bulb 1.2s steps(1) infinite}
+.gh-hype .gh-mq-b{animation:gh-chase2 .32s steps(2) infinite,gh-bulb2 1.2s steps(1) infinite}
+@keyframes gh-bulb{0%{stroke:#FFD98A}25%{stroke:#FFFFFF}50%{stroke:#5CFFB0}75%{stroke:#FFD98A}}
+@keyframes gh-bulb2{0%{stroke:#F26B5E}25%{stroke:#FF6AD5}50%{stroke:#F26B5E}75%{stroke:#FFFFFF}}
+.gh-hype{animation:gh-hglow 1.2s ease-in-out infinite !important}
+.gh-hype.gh-ath .gh-tk,.gh-hype.gh-ath .gh-hbadge,.gh-hype.gh-ath .gh-mq-a,.gh-hype.gh-ath .gh-mq-b{animation-delay:-.6s}
+@media (prefers-reduced-motion:reduce){.gh-hype,.gh-hype .gh-mq-a,.gh-hype .gh-mq-b,.gh-hype .gh-hbadge,.gh-hype .gh-tk{animation:none !important}}
 .gh-phrow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;margin:28px 0;padding:14px max(24px,calc((100% - 1052px) / 2)) 18px;scroll-padding-inline:max(24px,calc((100% - 1052px) / 2));scrollbar-width:thin;scrollbar-color:#5B2FA8 transparent;overscroll-behavior-x:contain}
 .gh-phrow::after{content:"";flex:0 0 1px}
 .gh-phrow::-webkit-scrollbar{height:6px}.gh-phrow::-webkit-scrollbar-thumb{background:#5B2FA8;border-radius:3px}
@@ -228,7 +238,7 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 <div class="{{ p.cardCls }}" style="flex:1 1 320px;max-width:386px;background:#141414;border:1px solid #262626;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px">
 <svg class="gh-mq" aria-hidden="true"><rect class="gh-mq-a"></rect><rect class="gh-mq-b"></rect></svg><span class="gh-hbadge">{{ p.hypeLabel }}</span>
 <div style="display:flex;justify-content:space-between;align-items:center">
-<div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:6px;background:#262626" aria-hidden="true"></div><div><div style="font-weight:600">{{p.name}}</div><div style="color:#A6A6A6;font-size:13px">{{p.ticker}} · {{p.round}}</div></div></div>
+<div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:6px;background:#262626" aria-hidden="true"></div><div><div style="font-weight:600">{{p.name}}</div><div style="color:#A6A6A6;font-size:13px"><span class="gh-tk">{{p.ticker}}</span> · {{p.round}}</div></div></div>
 <div style="display:flex;align-items:center;gap:6px"><span class="gh-phchip" style="{{ p.phChip }}">Pre-hype</span><span style="{{ p.chip }}">{{p.status}}</span></div>
 </div>
 <p style="margin:0;color:#A6A6A6;font-size:15px;line-height:1.5">One-line pitch for the project goes here.</p>
@@ -246,7 +256,7 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 <a href="sale.html" class="{{ p.gridCls }}" style="background:#141414;border:1px solid #262626;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;color:#F2F2F2">
 <svg class="gh-mq" aria-hidden="true"><rect class="gh-mq-a"></rect><rect class="gh-mq-b"></rect></svg><span class="gh-hbadge">{{ p.hypeLabel }}</span>
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div style="width:32px;height:32px;border-radius:6px;background:#262626" aria-hidden="true"></div><span style="{{ p.chip }}">{{p.status}}</span></div>
-<div><div style="font-weight:600">{{p.name}}</div><div style="color:#A6A6A6;font-size:13px">{{p.ticker}}</div></div>
+<div><div style="font-weight:600">{{p.name}}</div><div style="color:#A6A6A6;font-size:13px"><span class="gh-tk">{{p.ticker}}</span></div></div>
 <div style="height:6px;background:#262626;border-radius:999px"><div style="{{ p.bar }}"></div></div>
 <div style="font-size:12px;color:#CDA77B;letter-spacing:.06em">{{p.when}}</div>
 </a>
