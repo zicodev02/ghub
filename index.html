@@ -280,6 +280,10 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 .gh-stk.gh-on .gh-stk-k{transition:none}.gh-stk.gh-on .gh-stk-k::after{opacity:.9}
 .gh-dp b{font-size:17px;line-height:1}
 @media (max-width:760px){.gh-cmp-cv{flex-wrap:wrap;justify-content:center}.gh-cmp-plot{order:-1;flex:1 1 100%}.gh-ctl{width:auto;flex:1 1 140px;flex-direction:row;flex-wrap:wrap;gap:12px}.gh-ctl-h{display:none}}
+.gh-cmp-tr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}.gh-cmp-head>div:first-child{flex:1 1 360px;min-width:0}
+.gh-cmp-shot{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#F2F2F2;border:1px solid #363636;border-radius:6px;padding:6px 12px;font-weight:600;font-size:13px;min-height:34px}
+.gh-cmp-shot:hover:not([disabled]){border-color:#C9302C}
+.gh-cmp-shot[disabled]{opacity:.4;cursor:default}
 </style>
 </helmet>
 <div class="gh-root" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:relative;isolation:isolate;background-color:#0C0C0C;color:#F2F2F2;font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif;min-height:100vh">
@@ -438,7 +442,7 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 <h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">All markets</h2><p style="margin:0;color:#6B6B6B;font-size:13px;letter-spacing:.06em">Sample data · trading opens with GHUB contracts on GIWA</p></div>
 <div class="gh-chart gh-cmp">
 <div class="gh-cmp-head"><div><div style="font-weight:600;font-size:17px">Compare charts</div><div class="gh-sub">Add tokens by contract address or ticker. Each price line is layered on one chart so you can see how they moved side by side.</div></div>
-<div class="gh-cmp-seg" role="group" aria-label="Line up charts by"><sc-for list="{{ cmpXs }}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{ o.pick }}" style="{{ o.style }}" aria-pressed="{{ o.pressed }}">{{ o.label }}</button></sc-for></div></div>
+<div class="gh-cmp-tr"><div class="gh-cmp-seg" role="group" aria-label="Line up charts by"><sc-for list="{{ cmpXs }}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{ o.pick }}" style="{{ o.style }}" aria-pressed="{{ o.pressed }}">{{ o.label }}</button></sc-for></div><button type="button" class="gh-cmp-shot" onClick="{{ cmpShot }}" disabled="{{ cmpShotDis }}" title="{{ cmpShotT }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h3l1.2-2h3.6L11 5h3v8H2z"></path><circle cx="8" cy="9" r="2.4"></circle></svg>Screenshot</button></div></div>
 <form class="gh-cmp-add" onSubmit="{{ cmpAdd }}"><div class="gh-cmp-in"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg><input id="gh-cmpq" value="{{ cmpQ }}" onChange="{{ cmpSetQ }}" placeholder="Paste a CA or type a ticker, e.g. $DOGE" aria-label="Contract address or ticker to add" autocomplete="off" spellcheck="false"><button type="button" class="gh-cmp-paste" onClick="{{ cmpPaste }}">Paste</button></div><button type="submit" class="gh-cmp-go">Add to chart</button></form>
 <div class="gh-cmp-err" role="status" style="{{ cmpErrS }}">{{ cmpErr }}</div>
 <div class="gh-cmp-quick"><span class="gh-cmp-ql">Quick add</span><sc-for list="{{ cmpQuick }}" as="q" hint-placeholder-count="9"><button type="button" onClick="{{ q.add }}" style="{{ q.style }}" title="{{ q.title }}">{{ q.label }}</button></sc-for></div>
@@ -593,6 +597,7 @@ class Component extends DCLogic {
           cs: hid ? 'opacity:.5' : '', sw: 'background:' + it.c, eye: hid ? '◌' : '●', eyeL: (hid ? 'Show ' : 'Hide ') + c.ticker, rmL: 'Remove ' + c.ticker,
           toggle: () => this.setState({ cmpHide: Object.assign({}, this.state.cmpHide, { [it.id]: !hid }) }),
           remove: () => this.setState({ cmp: (this.state.cmp || []).filter((x) => x.id !== it.id), cmpZ: null, cmpYZ: null }) }; }),
+      cmpShotDis: !list.length, cmpShotT: list.length ? 'Download a picture of this chart' : 'Add a token first', cmpShot: () => this.cmpShot(),
       cmpZoomS: list.length ? '' : 'display:none', cmpUnzoomed: !s.cmpZ && !s.cmpYZ,
       ...this.cmpPadVals(),
       cmpZoomIn: () => this.cmpZoomBy(.5, .6), cmpZoomOut: () => this.cmpZoomBy(.5, 1 / .6), cmpZoomReset: () => this.setState({ cmpZ: null, cmpYZ: null }),
@@ -611,6 +616,48 @@ class Component extends DCLogic {
   }
   cmpPanBy(d) { // slide the zoomed window by d (fraction of its width)
     const z = this.state.cmpZ; if (!z) return; const w = z[1] - z[0]; let a = Math.max(0, Math.min(1 - w, z[0] + d * w)); this.setState({ cmpZ: [a, a + w] });
+  }
+  cmpShot() { // download a PNG of the chart with labelled lines, axes and a legend
+    const cv = document.getElementById('gh-chart'); if (!cv || !cv.width || !this._ends) return;
+    const s = this.state, cat = this.cmpCatalog(), v = this.cmpView(), dpr = cv.width / cv.clientWidth, W = cv.clientWidth, H = cv.clientHeight, P = 28;
+    const fmtM = (x) => x >= 1e9 ? '$' + +(x / 1e9).toFixed(2) + 'B' : x >= 1e6 ? '$' + +(x / 1e6).toFixed(2) + 'M' : x >= 1e3 ? '$' + +(x / 1e3).toFixed(1) + 'K' : '$' + Math.round(x);
+    const pct = (r) => (r >= 1 ? '+' : '') + Math.round((r - 1) * 100).toLocaleString('en-US') + '%';
+    const items = v.ser.filter((q) => q.pts.length).map((q) => { const c = cat[q.it.id], full = this.cmpSeries(q.it.id), last = q.pts[q.pts.length - 1][1];
+      return { c, col: q.it.c, id: q.it.id, val: v.mult ? fmtX(last) : fmtM(last), now: fmtM(full[full.length - 1][1]), since: pct(full[full.length - 1][1] / full[0][1]) }; });
+    function fmtX(x) { return x >= 100 ? Math.round(x).toLocaleString('en-US') + 'x' : +x.toFixed(2) + 'x'; }
+    const cols = W > 700 ? 2 : 1, rowH = 46, legH = Math.ceil(items.length / cols) * rowH + 24, headH = 84, footH = 44;
+    const out = document.createElement('canvas'), OW = W + P * 2, OH = headH + H + legH + footH; out.width = OW * 2; out.height = OH * 2;
+    const g = out.getContext('2d'); g.scale(2, 2); g.fillStyle = '#0C0C0C'; g.fillRect(0, 0, OW, OH);
+    g.fillStyle = '#141414'; g.strokeStyle = '#262626'; g.beginPath(); g.rect(.5, .5, OW - 1, OH - 1); g.fill(); g.stroke();
+    // header
+    g.fillStyle = '#F26B5E'; g.font = '20px Russo One, sans-serif'; g.fillText('GHUB', P, 40); const gw = g.measureText('GHUB').width;
+    g.fillStyle = '#F2F2F2'; g.font = '600 18px Chakra Petch, sans-serif'; g.fillText('Compare charts', P + gw + 12, 40);
+    const winL = { '24h': '24h', '7d': '7d', '30d': '30d', '1y': '1 year', 'All': 'All' }[s.cmpWin || 'All'];
+    const sub = [v.byLaunch ? 'Since launch' : 'By date', (v.byLaunch ? 'Range: first ' : 'Range: ') + winL + ((s.cmpZ || s.cmpYZ) ? ' (zoomed)' : ''), v.mult ? 'Change from start' : 'Market cap (USD)', v.log ? 'Log scale' : 'Linear scale'].join('  ·  ');
+    g.fillStyle = '#A6A6A6'; g.font = '13px Chakra Petch, sans-serif'; g.fillText(sub.toUpperCase(), P, 64);
+    const stamp = new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }); g.fillText(stamp, OW - P - g.measureText(stamp).width, 40);
+    // chart (axes and lines as drawn on the page)
+    g.drawImage(cv, 0, 0, cv.width, cv.height, P, headH, W, H);
+    // line labels at each line's end, nudged apart so they don't overlap
+    const lab = this._ends.map((e) => { const it = items.find((x) => x.id === e.id); return it ? Object.assign({}, e, { t: it.c.ticker + '  ' + it.val }) : null; }).filter(Boolean).sort((a, b) => a.y - b.y);
+    g.font = '600 12px Chakra Petch, sans-serif';
+    const top = this._plot.T + 10, bot = this._plot.T + this._plot.ph - 10; let prev = -1e9; lab.forEach((l) => { l.ly = Math.max(l.y, prev + 20, top); prev = l.ly; });
+    for (let k = lab.length - 1; k >= 0; k--) { const lim = k === lab.length - 1 ? bot : lab[k + 1].ly - 20; if (lab[k].ly > lim) lab[k].ly = lim; }
+    lab.forEach((l) => { const tw = g.measureText(l.t).width + 14, right = l.x + 12 + tw > this._plot.L + this._plot.pw, bx = P + (right ? l.x - 12 - tw : l.x + 12), by = headH + l.ly - 10;
+      g.strokeStyle = l.c; g.globalAlpha = .6; g.beginPath(); g.moveTo(P + l.x, headH + l.y); g.lineTo(right ? bx + tw : bx, by + 10); g.stroke(); g.globalAlpha = 1;
+      g.fillStyle = 'rgba(12,12,12,.92)'; g.strokeStyle = l.c; g.beginPath(); g.rect(bx, by, tw, 20); g.fill(); g.stroke(); g.fillStyle = '#F2F2F2'; g.fillText(l.t, bx + 7, by + 14); });
+    // legend
+    const ly0 = headH + H + 12; items.forEach((it, k) => { const cw = (OW - P * 2) / cols, x = P + (k % cols) * cw, y = ly0 + Math.floor(k / cols) * rowH;
+      g.fillStyle = '#101010'; g.strokeStyle = '#2A2A2A'; g.beginPath(); g.rect(x, y, cw - 10, rowH - 8); g.fill(); g.stroke();
+      g.fillStyle = it.col; g.fillRect(x + 12, y + 13, 12, 12);
+      g.fillStyle = '#F2F2F2'; g.font = '700 14px Chakra Petch, sans-serif'; g.fillText(it.c.ticker, x + 34, y + 18); const tw = g.measureText(it.c.ticker).width;
+      g.fillStyle = '#8F8F8F'; g.font = '12px Chakra Petch, sans-serif'; g.fillText(it.c.name + (it.c.src === 'ghub' ? ' · GHUB' : it.c.src === 'ext' ? ' · sample line' : ' · unlisted CA'), x + 34 + tw + 8, y + 18);
+      g.fillText('Market cap now ' + it.now + '  ·  since launch ' + it.since, x + 34, y + 33); });
+    // footer
+    g.fillStyle = '#6B6B6B'; g.font = '11px Chakra Petch, sans-serif'; g.fillText('SAMPLE DATA. NOT REAL PRICES. GIWA SEPOLIA TESTNET DEMO. NOT FINANCIAL ADVICE.', P, OH - 18);
+    const site = 'zicodev02.github.io/ghub'; g.fillText(site.toUpperCase(), OW - P - g.measureText(site.toUpperCase()).width, OH - 18);
+    const name = 'ghub-compare-' + new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '') + '.png';
+    out.toBlob((b) => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png');
   }
   cmpZoomXY(f) { // zoom both axes around the centre
     const z = this.state.cmpZ || [0, 1], yz = this.state.cmpYZ || [0, 1], fit = (r, min, lo, hi) => { const w = Math.max(min, (r[1] - r[0]) * f), c = (r[0] + r[1]) / 2; let a = c - w / 2; if (lo != null) a = Math.max(lo, Math.min(hi - w, a)); return [a, a + w]; };
@@ -707,7 +754,7 @@ class Component extends DCLogic {
       const key = JSON.stringify([s.cmp, s.cmpHide, s.cmpWin, s.cmpX, s.cmpY, s.cmpSc, s.cmpZ, s.cmpYZ, this._cyLive, this._czLive, this._sel, W, Hh, hx]); if (key === last) return; last = key;
       const dpr = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(Hh * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, Hh);
-      const v = this.cmpView(), L = 84, Rm = 14, T = 12, B = 50, pw = W - L - Rm, ph = Hh - T - B; this._plot = { L, pw };
+      const v = this.cmpView(), L = 84, Rm = 14, T = 12, B = 50, pw = W - L - Rm, ph = Hh - T - B; this._plot = { L, pw, T, ph }; const ends = []; this._ends = ends;
       const ser = v.ser.filter((q) => q.pts.length); if (!ser.length) return;
       // thin each series to about one point per pixel
       ser.forEach((q) => { const st = Math.max(1, Math.floor(q.pts.length / pw)); q.dp = q.pts.filter((_, k) => k % st === 0 || k === q.pts.length - 1); });
@@ -731,7 +778,7 @@ class Component extends DCLogic {
       // lines
       ctx.save(); ctx.beginPath(); ctx.rect(L, T - 4, pw + 4, ph + 8); ctx.clip();
       ser.forEach((q) => { ctx.strokeStyle = q.it.c; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.beginPath(); q.dp.forEach(([x, y], k) => (k ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)))); ctx.stroke();
-        const [ex, ey] = q.dp[q.dp.length - 1]; ctx.fillStyle = q.it.c; ctx.beginPath(); ctx.arc(X(ex), Y(ey), 3.2, 0, 6.2832); ctx.fill();
+        const [ex, ey] = q.dp[q.dp.length - 1]; ends.push({ x: Math.min(L + pw, Math.max(L, X(ex))), y: Math.min(T + ph, Math.max(T, Y(ey))), c: q.it.c, id: q.it.id }); ctx.fillStyle = q.it.c; ctx.beginPath(); ctx.arc(X(ex), Y(ey), 3.2, 0, 6.2832); ctx.fill();
         if (q.launchIn) { const [lx, ly] = q.dp[0]; ctx.fillRect(X(lx) - 3.5, Y(ly) - 3.5, 7, 7); } });
       ctx.restore();
       if (this._sel) { const a = Math.max(L, Math.min(this._sel[0], this._sel[1])), b = Math.min(W - Rm, Math.max(this._sel[0], this._sel[1])); ctx.fillStyle = 'rgba(201,48,44,.12)'; ctx.fillRect(a, T, b - a, ph); ctx.strokeStyle = 'rgba(242,107,94,.7)'; ctx.strokeRect(a + .5, T + .5, b - a - 1, ph - 1); }
