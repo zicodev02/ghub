@@ -750,10 +750,12 @@ class Component extends DCLogic {
     };
     const route = () => {
       const rr = root.getBoundingClientRect(), top = -rr.top - 100, bot = -rr.top + VH + 100;
-      const pool = nodes.filter(([x, y]) => y >= top && y <= bot); if (!pool.length) return null;
+      const nogo = Array.prototype.map.call(document.querySelectorAll('.gh-cmp-cv'), (el) => { const r = el.getBoundingClientRect(); return [r.left - rr.left - 10, r.top - rr.top - 10, r.right - rr.left + 10, r.bottom - rr.top + 10]; }); // never run through the compare chart's plot
+      const ok = ([x, y]) => !nogo.some((b) => x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]);
+      const pool = nodes.filter(([x, y]) => y >= top && y <= bot && ok([x, y])); if (!pool.length) return null;
       let cur = pool[Math.floor(Math.random() * pool.length)], prev = null; const pts = [cur], seen = new Set([key(cur[0], cur[1])]);
       for (let i = 0; i < 40; i++) {
-        let opts = (adj.get(key(cur[0], cur[1])) || []).filter((n) => !seen.has(key(n[0], n[1])));
+        let opts = (adj.get(key(cur[0], cur[1])) || []).filter((n) => !seen.has(key(n[0], n[1])) && ok(n));
         if (!opts.length) break;
         if (prev) { const dx = cur[0] - prev[0], dy = cur[1] - prev[1]; const st = opts.filter((n) => n[0] - cur[0] === dx && n[1] - cur[1] === dy); if (st.length && Math.random() < 0.85) opts = st; }
         const n = opts[Math.floor(Math.random() * opts.length)]; seen.add(key(n[0], n[1])); prev = cur; cur = n; pts.push(n);
