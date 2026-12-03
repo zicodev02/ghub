@@ -173,6 +173,112 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 90%,100%{opacity:1;transform:none;text-shadow:none;clip-path:none}}
 @media (prefers-reduced-motion:reduce){.gh-zap{animation:none}.gh-pulse{display:none}}
 @media (prefers-reduced-motion:reduce){.gh-blink{animation:none}.gh-card,.gh-card:hover,.gh-card:focus-within{transition:none;transform:none}}
+
+/* Pre-hype redesign */
+.gh-phin{max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px;box-sizing:border-box}
+.gh-phback{display:inline-flex;align-items:center;gap:8px;color:#A6A6A6;font-size:14px;font-weight:600;letter-spacing:.06em}
+.gh-phhero{position:relative;overflow:hidden;max-width:1288px;margin:0 auto 88px;border:1px solid rgba(157,77,255,.8);border-radius:22px;box-sizing:border-box}
+@media (max-width:1336px){.gh-phhero{margin-left:24px;margin-right:24px}}
+.gh-phhero::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px)}
+.gh-phgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center;padding:64px 56px}
+.gh-phlive,.gh-phnext{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:600;letter-spacing:.14em;color:#E2C6FF}
+.gh-phrec{width:8px;height:8px;border-radius:50%;background:#C77DFF;box-shadow:0 0 10px #B57BFF;animation:gh-phblink 1.6s steps(1) infinite}
+@keyframes gh-phblink{50%{opacity:.25}}
+.gh-phh1{margin:18px 0 0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;font-size:clamp(52px,7.4vw,104px);line-height:.92;letter-spacing:.01em;background:linear-gradient(180deg,#FFFFFF 0%,#E2C6FF 45%,#9D4DFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px rgba(157,77,255,.45))}
+.gh-phlead{margin:18px 0 0;font-size:20px;font-weight:600;color:#F2F2F2;line-height:1.4}
+.gh-phsub{margin:12px 0 0;color:#A6A6A6;font-size:15px;line-height:1.65;max-width:520px}
+.gh-phctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.gh-phbtn{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;padding:13px 22px;font-weight:600;font-size:15px;white-space:nowrap;min-height:46px;box-sizing:border-box;transition:filter .15s,box-shadow .15s,border-color .15s}
+.gh-phbtnp{background:linear-gradient(90deg,#7B3DFF,#B04BFF);color:#FFFFFF !important;box-shadow:0 0 24px rgba(140,70,255,.45)}
+.gh-phbtnp:hover{filter:brightness(1.12);box-shadow:0 0 34px rgba(140,70,255,.65)}
+.gh-phbtng{border:1px solid #4A3570;color:#E2C6FF !important;background:rgba(157,77,255,.06)}
+.gh-phbtng:hover{border-color:#B57BFF}
+.gh-phstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:40px;border-top:1px solid #2A2238}
+.gh-phstats div{display:flex;flex-direction:column;gap:4px;padding:18px 16px 0 0}
+.gh-phstats div+div{padding-left:18px;border-left:1px solid #2A2238}
+.gh-phstats b{font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;font-size:24px;color:#F2F2F2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gh-phstats div>span{font-size:12px;letter-spacing:.08em;color:#8F8F8F}
+.gh-phtv{display:block;color:#F2F2F2 !important;border-radius:26px;padding:14px 14px 0;background:linear-gradient(180deg,#1C1626,#120E19);border:1px solid #3A2C52;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(157,77,255,.18),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .3s ease,box-shadow .3s ease}
+.gh-phtv:hover{transform:translateY(-4px);box-shadow:0 36px 90px rgba(0,0,0,.65),0 0 80px rgba(157,77,255,.32),inset 0 1px 0 rgba(255,255,255,.06)}
+.gh-phscr{position:relative;overflow:hidden;border-radius:18px;padding:26px 26px 22px;background:radial-gradient(ellipse 90% 70% at 50% 40%,#24123F 0%,#120A20 60%,#08060C 100%);box-shadow:inset 0 0 50px rgba(0,0,0,.75),inset 0 0 0 1px rgba(181,123,255,.25);display:flex;flex-direction:column;gap:16px}
+.gh-phscr::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;animation:gh-phflick 6s steps(1) infinite}
+@keyframes gh-phflick{0%,100%{opacity:1}47%{opacity:.75}48%{opacity:1}83%{opacity:.85}}
+.gh-phscr>*{position:relative;z-index:1}
+.gh-phscr-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.gh-phspon{font-size:11px;font-weight:600;letter-spacing:.1em;color:#E8DDFF;border:1px solid #9D4DFF;background:rgba(157,77,255,.12);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.gh-phid{display:flex;align-items:center;gap:14px;min-width:0}
+.gh-phpfp{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-family:'Russo One','Noto Sans KR',sans-serif;font-size:15px;color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.gh-phpfpl{width:60px;height:60px;border-radius:14px;font-size:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 24px rgba(157,77,255,.4)}
+.gh-phname{font-weight:700;font-size:17px;line-height:1.25}
+.gh-phpfpl+div .gh-phname{font-size:24px;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400}
+.gh-phtk{color:#A6A6A6;font-size:13px;margin-top:2px}
+.gh-phpitch{margin:0;color:#BDB5C9;font-size:14px;line-height:1.6;text-transform:none}
+.gh-phcd{display:flex;align-items:flex-start;gap:6px}
+.gh-phcd div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border-radius:10px;background:rgba(8,4,16,.65);border:1px solid rgba(181,123,255,.3)}
+.gh-phcd b{font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;font-size:clamp(28px,3.2vw,42px);line-height:1;color:#E9D6FF;text-shadow:0 0 16px rgba(170,100,255,.8);font-variant-numeric:tabular-nums}
+.gh-phcd div>span{font-size:10px;letter-spacing:.16em;color:#8F86A0}
+.gh-phcd i{font-style:normal;font-family:'Russo One',sans-serif;font-size:28px;color:#6A4AA8;padding-top:12px}
+.gh-phwhen{font-size:13px;letter-spacing:.08em;color:#CDA77B}
+.gh-phchks{display:flex;flex-wrap:wrap;gap:6px}
+.gh-phchks>span{display:inline-flex;align-items:center;gap:5px}
+.gh-phscr-foot,.gh-phc-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid rgba(181,123,255,.18);padding-top:14px;font-size:12px;letter-spacing:.06em;color:#8F86A0}
+.gh-phgo{color:#F2F2F2;font-size:14px;font-weight:600;letter-spacing:.04em}
+.gh-phtvbase{display:flex;justify-content:space-between;align-items:center;padding:10px 10px 12px;font-family:'Russo One',sans-serif;font-size:11px;letter-spacing:.2em;color:#5E5070}
+.gh-phknobs{display:flex;gap:8px}.gh-phknobs i{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#4A3B60,#1A1424);box-shadow:0 0 0 1px #3A2C52}
+.gh-phknobs i:first-child{background:radial-gradient(circle,#C77DFF,#6A2FD0);box-shadow:0 0 8px #9D4DFF}
+.gh-phsec{margin-bottom:88px}
+.gh-phhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:28px}
+.gh-phhead h2,.gh-phapply h2{margin:10px 0 0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;font-size:32px;color:#F2F2F2}
+.gh-pheb{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B}
+.gh-pheb span{font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;color:#B57BFF}
+.gh-pheb i{width:18px;height:1px;background:#6A4AA8}
+.gh-phnote{font-size:12px;letter-spacing:.08em;color:#6B6B6B}
+.gh-phlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gh-phc{display:flex;flex-direction:column;gap:16px;padding:22px;border-radius:16px;background:linear-gradient(180deg,#17121F,#121014);border:1px solid #33264A;color:#F2F2F2 !important;box-sizing:border-box}
+.gh-card.gh-phc:hover,.gh-card.gh-phc:focus-visible{border-color:#B57BFF !important;box-shadow:0 0 30px rgba(157,77,255,.35)}
+.gh-phc-top{display:flex;justify-content:space-between;align-items:center}
+.gh-phch{font-family:'Russo One',sans-serif;font-size:12px;letter-spacing:.16em;color:#7A6A92}
+.gh-phvet{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:.08em;color:#0E0820;background:linear-gradient(90deg,#B57BFF,#7FA2FF);border-radius:999px;padding:4px 9px}
+.gh-phc .gh-phpitch{flex:1}
+.gh-phc-cd{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:12px;background:rgba(8,4,16,.6);border:1px solid rgba(181,123,255,.22)}
+.gh-phc-cd>span{font-size:11px;letter-spacing:.12em;color:#CDA77B}
+.gh-phc-cd b{font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;font-size:26px;color:#D2A8FF;text-shadow:0 0 14px rgba(170,100,255,.6);font-variant-numeric:tabular-nums}
+.gh-phc-cd .gh-phc-w{font-size:12px;letter-spacing:.06em}
+.gh-phslot{align-items:flex-start;justify-content:center;border:1.5px dashed #5B3E8A;background:rgba(157,77,255,.04);transition:border-color .2s,background .2s}
+.gh-phslot:hover{border-color:#B57BFF;background:rgba(157,77,255,.1)}
+.gh-phslot b{font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;font-size:24px}
+.gh-phslot>span{color:#A6A6A6;font-size:14px;line-height:1.6}
+.gh-phslot .gh-phgo{color:#E2C6FF}
+.gh-phslot-plus{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:28px;color:#E2C6FF !important;border:1px solid #5B3E8A}
+.gh-phtl-wrap{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#5B2FA8 transparent;border:1px solid #262626;border-radius:16px;background:#111013}
+.gh-phtl{position:relative;min-width:860px;height:200px;margin:0 40px}
+.gh-phtl-line{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,#B57BFF,#5B2FA8 60%,#2A2238);box-shadow:0 0 12px rgba(157,77,255,.5)}
+.gh-phtl-now{position:absolute;left:0;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center}
+.gh-phtl-now i{width:14px;height:14px;border-radius:50%;background:#C77DFF;box-shadow:0 0 0 4px rgba(199,125,255,.2),0 0 14px #B57BFF;animation:gh-phblink 1.6s steps(1) infinite}
+.gh-phtl-now>span{position:absolute;top:22px;font-size:11px;letter-spacing:.14em;color:#E2C6FF}
+.gh-phm{position:absolute;top:50%;z-index:1;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;color:#F2F2F2 !important;white-space:nowrap}
+.gh-phm i{position:absolute;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:2px;transform:rotate(45deg);background:#141014;border:2px solid #B57BFF}
+.gh-phm b{font-size:14px}.gh-phm>span{font-size:11px;letter-spacing:.06em;color:#8F86A0}
+.gh-phm::before{content:'';position:absolute;left:50%;width:1px;background:#3A2C52}
+.gh-phm-up{top:auto;bottom:50%;padding-bottom:30px}.gh-phm-up i{bottom:-6px}.gh-phm-up::before{bottom:0;height:24px}
+.gh-phm-dn{top:50%;padding-top:30px}.gh-phm-dn i{top:-6px}.gh-phm-dn::before{top:0;height:24px}
+.gh-phm:hover i{background:#B57BFF;box-shadow:0 0 12px #B57BFF}
+.gh-phsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gh-phsteps div{padding:24px;border-radius:16px;border:1px solid #262626;background:#121212;display:flex;flex-direction:column;gap:10px}
+.gh-phstep{font-family:'Russo One',sans-serif;font-size:36px;line-height:1;color:transparent;-webkit-text-stroke:1px #9D4DFF}
+.gh-phsteps b{font-size:18px}
+.gh-phsteps p{margin:0;color:#A6A6A6;font-size:14px;line-height:1.65;text-transform:none}
+.gh-phfine{margin:18px 0 0;color:#8F8F8F;font-size:13px;line-height:1.6}
+.gh-phfine b{color:#E2C6FF}
+.gh-phapply{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px;padding:44px;border-radius:20px;border:1px solid rgba(157,77,255,.55);background:radial-gradient(ellipse 60% 120% at 100% 50%,rgba(139,61,255,.22),transparent 70%),#120E18}
+.gh-phapply>div:first-child{max-width:640px}
+.gh-phapply p{margin:12px 0 0;color:#A6A6A6;font-size:15px;line-height:1.65}
+.gh-phapply-r{display:flex;flex-direction:column;align-items:center;gap:10px}
+.gh-phapply-r>span{font-size:12px;letter-spacing:.06em;color:#6B6B6B}
+.gh-phbig{padding:16px 30px;font-size:16px}
+@media (max-width:1060px){.gh-phgrid{grid-template-columns:1fr;gap:40px;padding:48px 32px}.gh-phlist,.gh-phsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.gh-phhero{margin-left:12px;margin-right:12px}.gh-phin{padding-left:16px;padding-right:16px}.gh-phgrid{padding:36px 18px}.gh-phlist,.gh-phsteps{grid-template-columns:1fr}.gh-phstats b{font-size:19px}.gh-phstats div+div{padding-left:12px}.gh-phscr{padding:20px 16px 18px}.gh-phcd i{display:none}.gh-phapply{padding:28px 20px}.gh-phapply-r{align-items:stretch;width:100%}}
+@media (prefers-reduced-motion:reduce){.gh-phrec,.gh-phtl-now i,.gh-phscr::after{animation:none}.gh-phtv,.gh-phtv:hover{transition:none;transform:none}}
 </style>
 </helmet>
 <div class="gh-root" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:relative;isolation:isolate;background-color:#0C0C0C;color:#F2F2F2;font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif;min-height:100vh">
@@ -216,42 +322,83 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 </div>
 </div>
 
-<div class="gh-phwrap gh-phopen" style="padding-top:56px">
-<div style="max-width:1100px;margin:0 auto 20px;padding:0 24px"><a href="./" style="display:inline-flex;align-items:center;gap:8px;color:#A6A6A6;font-size:14px;font-weight:600;letter-spacing:.06em">← Back to all launches</a></div>
-<section id="prehype" class="gh-ph" aria-labelledby="ph-title" style="margin:0 clamp(12px,2.5vw,32px) 96px;position:relative;overflow:hidden;border:1px solid rgba(157,77,255,.8);border-radius:20px">
+<div class="gh-phwrap gh-phopen">
+<div class="gh-phin" style="padding-top:36px;padding-bottom:18px"><a href="./" class="gh-phback">← Back to all launches</a></div>
+
+<section id="prehype" class="gh-ph gh-phhero" aria-labelledby="ph-title">
 <canvas class="gh-bolt" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2"></canvas>
-<div style="position:relative;max-width:1100px;margin:0 auto;padding:64px 24px 0">
-<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
-<div style="display:flex;flex-direction:column;gap:12px;max-width:620px"><div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;color:#B57BFF">01</span><span style="width:18px;height:1px;background:#6A4AA8" aria-hidden="true"></span>{{ t.phEyebrow }}</div>
-<h2 id="ph-title" style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">{{ t.phTitle }}</h2>
-<p style="margin:0;color:#A6A6A6;font-size:16px;line-height:1.6">{{ t.phSub }}</p>
+<div class="gh-phgrid">
+<div class="gh-phl">
+<div class="gh-phlive"><span class="gh-phrec" aria-hidden="true"></span>Now broadcasting · Ch 91342</div>
+<h1 id="ph-title" class="gh-phh1">Pre-hype</h1>
+<p class="gh-phlead">Vetted launches on GIWA, featured before they go live.</p>
+<p class="gh-phsub">{{ t.phSub }}</p>
+<div class="gh-phctas"><a href="#ph-apply" class="gh-phbtn gh-phbtnp">{{ t.phApply }}</a><a href="#ph-how" class="gh-phbtn gh-phbtng">How featuring works</a></div>
+<div class="gh-phstats">
+<div><b>{{ phCount }}</b><span>Featured launches</span></div>
+<div><b>{{ spot.short }}</b><span>Until the next one</span></div>
+<div><b>3 checks</b><span>Contract, team, tokenomics</span></div>
 </div>
-<div style="display:flex;align-items:center;gap:12px"><span style="font-size:12px;font-weight:600;letter-spacing:.1em;color:#E8DDFF;border:1px solid #9D4DFF;background:rgba(157,77,255,.12);border-radius:999px;padding:6px 12px">{{ t.phSponsored }}</span>
-<div style="display:flex;gap:8px"><button type="button" class="gh-pharr" aria-label="Scroll left" onClick="{{ phPrev }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3L5 8l5 5"></path></svg></button><button type="button" class="gh-pharr" aria-label="Scroll right" onClick="{{ phNext }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3l5 5-5 5"></path></svg></button></div>
 </div>
+<a href="sale.html" class="gh-phtv" aria-label="Next up: {{ spot.name }}">
+<div class="gh-phscr">
+<div class="gh-phscr-top"><span class="gh-phnext"><span class="gh-phrec" aria-hidden="true"></span>Next up</span><span class="gh-phspon">{{ t.phSponsored }}</span></div>
+<div class="gh-phid"><div class="gh-phpfp gh-phpfpl" style="{{ spot.pfp }}" aria-hidden="true">{{ spot.ini }}</div><div><div class="gh-phname">{{ spot.name }}</div><div class="gh-phtk">{{ spot.ticker }} · {{ spot.type }}</div></div></div>
+<p class="gh-phpitch">{{ spot.pitch }}</p>
+<div class="gh-phcd" role="timer" aria-label="Goes live in {{ spot.countdown }}">
+<div><b>{{ spot.dd }}</b><span>Days</span></div><i aria-hidden="true">:</i><div><b>{{ spot.hh }}</b><span>Hrs</span></div><i aria-hidden="true">:</i><div><b>{{ spot.mm }}</b><span>Min</span></div><i aria-hidden="true">:</i><div><b>{{ spot.ss }}</b><span>Sec</span></div>
 </div>
+<div class="gh-phwhen">Goes live {{ spot.when }}</div>
+<div class="gh-phchks"><span style="{{ spot.c1S }}"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke-linecap="square"></path></svg>{{ spot.c1 }}</span><span style="{{ spot.c2S }}"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke-linecap="square"></path></svg>{{ spot.c2 }}</span><span style="{{ spot.c3S }}"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke-linecap="square"></path></svg>{{ spot.c3 }}</span></div>
+<div class="gh-phscr-foot"><span>Hard cap {{ spot.cap }} ETH · sample</span><span class="gh-phgo">{{ t.phView }} →</span></div>
 </div>
-<div id="gh-phrow" class="gh-phrow">
-<sc-for list="{{ featured }}" as="f" hint-placeholder-count="3">
-<a href="sale.html" class="gh-card gh-phc" style="flex:0 0 300px;scroll-snap-align:start;background:#141414;border:1px solid rgba(157,77,255,.7);box-shadow:0 0 14px rgba(157,77,255,.18);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;color:#F2F2F2">
-<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-<div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:8px;background:#262626" aria-hidden="true"></div><div><div style="font-weight:600">{{ f.name }}</div><div style="color:#A6A6A6;font-size:13px">{{ f.ticker }} · {{ f.type }}</div></div></div>
-<span style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:.08em;color:#0E0820;background:linear-gradient(90deg,#B57BFF,#7FA2FF);border-radius:999px;padding:4px 9px"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke-linecap="square"></path></svg>{{ t.phVetted }}</span>
+<div class="gh-phtvbase" aria-hidden="true"><span>GHUB · CH 01</span><span class="gh-phknobs"><i></i><i></i></span></div>
+</a>
 </div>
-<div style="border-top:1px solid #262626;padding-top:12px;display:flex;flex-direction:column;gap:4px">
-<span style="font-size:11px;letter-spacing:.12em;color:#CDA77B">{{ t.phLiveIn }}</span>
-<span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-size:26px;color:#D2A8FF;text-shadow:0 0 14px rgba(170,100,255,.65);font-variant-numeric:tabular-nums">{{ f.countdown }}</span>
-<span style="font-size:13px;color:#CDA77B;letter-spacing:.06em">{{ f.when }}</span>
-</div>
-<span style="color:#F2F2F2;font-size:14px;font-weight:600">{{ t.phView }} →</span>
+</section>
+
+<section class="gh-phin gh-phsec" aria-labelledby="ph-line">
+<div class="gh-phhead"><div><div class="gh-pheb"><span>02</span><i aria-hidden="true"></i>The lineup</div><h2 id="ph-line">Coming up next</h2></div><span class="gh-phspon">{{ t.phSponsored }}</span></div>
+<div class="gh-phlist">
+<sc-for list="{{ lineup }}" as="f" hint-placeholder-count="5">
+<a href="sale.html" class="gh-card gh-phc">
+<div class="gh-phc-top"><span class="gh-phch">CH {{ f.ch }}</span><span class="gh-phvet"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke-linecap="square"></path></svg>{{ t.phVetted }}</span></div>
+<div class="gh-phid"><div class="gh-phpfp" style="{{ f.pfp }}" aria-hidden="true">{{ f.ini }}</div><div><div class="gh-phname">{{ f.name }}</div><div class="gh-phtk">{{ f.ticker }} · {{ f.type }}</div></div></div>
+<p class="gh-phpitch">{{ f.pitch }}</p>
+<div class="gh-phchks"><span style="{{ f.c1S }}">{{ f.c1 }}</span><span style="{{ f.c2S }}">{{ f.c2 }}</span><span style="{{ f.c3S }}">{{ f.c3 }}</span></div>
+<div class="gh-phc-cd"><span>{{ t.phLiveIn }}</span><b>{{ f.countdown }}</b><span class="gh-phc-w">{{ f.when }}</span></div>
+<div class="gh-phc-foot"><span>Hard cap {{ f.cap }} ETH</span><span class="gh-phgo">{{ t.phView }} →</span></div>
 </a>
 </sc-for>
+<a href="#ph-apply" class="gh-phc gh-phslot"><span class="gh-phslot-plus" aria-hidden="true">+</span><b>Your launch here</b><span>Featured spots are open to any project that passes review.</span><span class="gh-phgo">Apply for a spot →</span></a>
 </div>
-<div style="position:relative;max-width:1100px;margin:0 auto;padding:0 24px 64px">
-<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;border-top:1px solid #262626;padding-top:24px">
-<div style="display:flex;flex-direction:column;gap:6px;max-width:640px"><span style="font-weight:600;color:#CDA77B">{{ t.phApplyTitle }}</span><span style="color:#A6A6A6;font-size:14px;line-height:1.6">{{ t.phApplyText }}</span></div>
-<a href="#" title="Application form coming soon" class="gh-phbtn" style="background:linear-gradient(90deg,#7B3DFF,#B04BFF);color:#FFFFFF;border-radius:6px;padding:12px 20px;font-weight:600;font-size:15px;white-space:nowrap;box-shadow:0 0 24px rgba(140,70,255,.45)">{{ t.phApply }}</a>
+</section>
+
+<section class="gh-phin gh-phsec" aria-labelledby="ph-sched">
+<div class="gh-phhead"><div><div class="gh-pheb"><span>03</span><i aria-hidden="true"></i>Schedule</div><h2 id="ph-sched">Next two weeks</h2></div><span class="gh-phnote">Times in your local time zone</span></div>
+<div class="gh-phtl-wrap"><div class="gh-phtl">
+<div class="gh-phtl-line" aria-hidden="true"></div>
+<div class="gh-phtl-now" aria-hidden="true"><i></i><span>Now</span></div>
+<sc-for list="{{ sched }}" as="m">
+<a href="sale.html" class="{{ m.cls }}" style="{{ m.pos }}"><i aria-hidden="true"></i><b>{{ m.ticker }}</b><span>{{ m.date }}</span></a>
+</sc-for>
+</div></div>
+</section>
+
+<section id="ph-how" class="gh-phin gh-phsec" aria-labelledby="ph-howt">
+<div class="gh-phhead"><div><div class="gh-pheb"><span>04</span><i aria-hidden="true"></i>How featuring works</div><h2 id="ph-howt">Reviewed, then featured</h2></div></div>
+<div class="gh-phsteps">
+<div><span class="gh-phstep">01</span><b>Apply</b><p>The team sends its contract, team details and token split.</p></div>
+<div><span class="gh-phstep">02</span><b>Review</b><p>GHUB checks the contract, the team's identity and the tokenomics. Not every project is accepted.</p></div>
+<div><span class="gh-phstep">03</span><b>Go live featured</b><p>Accepted launches pay for a spot here, with a live countdown until the sale opens.</p></div>
 </div>
+<p class="gh-phfine"><b>Paid placement.</b> Featured does not mean endorsed. A review lowers risk but cannot remove it. Always do your own research.</p>
+</section>
+
+<section id="ph-apply" class="gh-phin gh-phsec" style="padding-bottom:96px" aria-labelledby="ph-applyt">
+<div class="gh-phapply">
+<div><div class="gh-pheb"><span>05</span><i aria-hidden="true"></i>For project teams</div><h2 id="ph-applyt">{{ t.phApplyTitle }}</h2><p>{{ t.phApplyText }}</p></div>
+<div class="gh-phapply-r"><a href="#" title="Application form coming soon" class="gh-phbtn gh-phbtnp gh-phbig">{{ t.phApply }}</a><span>Application form coming soon</span></div>
 </div>
 </section>
 </div>
@@ -667,14 +814,42 @@ class Component extends DCLogic {
       mkPrev: () => this.setState({ mkPg: Math.max(1, mkPage - 1) }), mkNext: () => this.setState({ mkPg: Math.min(mkPages, mkPage + 1) }),
       phPrev: () => { const r = document.getElementById('gh-phrow'); if (r) r.scrollBy({ left: -316, behavior: 'smooth' }); },
       phNext: () => { const r = document.getElementById('gh-phrow'); if (r) r.scrollBy({ left: 316, behavior: 'smooth' }); },
-      featured: data.filter((d) => d.st === 'upcoming').slice(0, 3).concat([
-        { name: 'Glasshouse Garden', ticker: '$GLSS', type: 'meme', start: T0 + 215 * H },
-        { name: 'Kettlebell Protocol', ticker: '$KBELL', type: 'custom', start: T0 + 260 * H },
-        { name: 'Lantern Moth', ticker: '$LMOTH', type: 'utility', start: T0 + 330 * H }
-      ]).map((d) => {
-        const ms = Math.max(0, d.start - Date.now()), sec = Math.floor(ms / 1000), p = (n) => String(n).padStart(2, '0');
-        return { name: d.name, ticker: d.ticker, type: d.type[0].toUpperCase() + d.type.slice(1), when: when(d.start), countdown: Math.floor(sec / 86400) + 'D ' + p(Math.floor(sec / 3600) % 24) + ':' + p(Math.floor(sec / 60) % 60) + ':' + p(sec % 60) };
-      }),
+      ...(() => {
+        const META = {
+          'Seoul Signal Network': ['A relay network for fast messaging between apps on GIWA.', 120],
+          'Mochi Rocket': ['A community meme token with a rocket mascot and weekly burn events.', 60],
+          'Granite Ledger Labs': ['Simple on-chain bookkeeping for small teams and DAOs.', 200],
+          'Glasshouse Garden': ['A meme token that grows a shared digital garden as holders join.', 45],
+          'Kettlebell Protocol': ['Rewards for verified workout streaks, paid out weekly.', 90],
+          'Lantern Moth': ['Tickets and payments for night markets, settled on GIWA.', 150]
+        };
+        const ok = 'font-size:11px;font-weight:600;letter-spacing:.06em;color:#E2C6FF;border:1px solid rgba(181,123,255,.45);background:rgba(157,77,255,.1);border-radius:999px;padding:4px 9px;white-space:nowrap';
+        const no = 'font-size:11px;font-weight:600;letter-spacing:.06em;color:#6B6B6B;border:1px dashed #363636;border-radius:999px;padding:4px 9px;white-space:nowrap';
+        const p = (n) => String(n).padStart(2, '0'), now = Date.now();
+        const list = data.filter((d) => d.st === 'upcoming').slice(0, 3).concat([
+          { name: 'Glasshouse Garden', ticker: '$GLSS', type: 'meme', audit: 1, kyc: 0, lock: 180, start: T0 + 215 * H },
+          { name: 'Kettlebell Protocol', ticker: '$KBELL', type: 'custom', audit: 1, kyc: 1, lock: 365, start: T0 + 260 * H },
+          { name: 'Lantern Moth', ticker: '$LMOTH', type: 'utility', audit: 1, kyc: 1, lock: 540, start: T0 + 330 * H }
+        ]).sort((x, y) => x.start - y.start).map((d, i) => {
+          const sec = Math.floor(Math.max(0, d.start - now) / 1000), dd = Math.floor(sec / 86400), hh = Math.floor(sec / 3600) % 24, mm = Math.floor(sec / 60) % 60, ss = sec % 60;
+          let h = 0; for (const c of d.name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+          const hue = 250 + h % 45, m = META[d.name] || ['', 50];
+          return { name: d.name, ticker: d.ticker, type: d.type[0].toUpperCase() + d.type.slice(1), when: when(d.start), start: d.start, ch: p(i + 1),
+            countdown: dd + 'D ' + p(hh) + ':' + p(mm) + ':' + p(ss), dd: p(dd), hh: p(hh), mm: p(mm), ss: p(ss), short: dd + 'D ' + hh + 'H',
+            ini: d.name.split(' ').map((w) => w[0]).join('').slice(0, 2),
+            pfp: 'background:linear-gradient(135deg,hsl(' + hue + ',85%,62%),hsl(' + (hue + 40) + ',70%,32%))',
+            pitch: m[0], cap: m[1],
+            c1: d.audit ? 'Audited' : 'No audit', c1S: d.audit ? ok : no, c2: d.kyc ? 'Team KYC' : 'No KYC', c2S: d.kyc ? ok : no,
+            c3: d.lock ? 'LP locked ' + d.lock + 'd' : 'LP not locked', c3S: d.lock ? ok : no };
+        });
+        const span = Math.max(14 * 24 * H, list[list.length - 1].start - now + 24 * H);
+        const sched = list.map((f, i) => {
+          const dt = new Date(f.start);
+          return { ticker: f.ticker, date: dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' · ' + p(dt.getHours()) + ':' + p(dt.getMinutes()),
+            cls: 'gh-phm ' + (i % 2 ? 'gh-phm-dn' : 'gh-phm-up'), pos: 'left:' + Math.min(97, Math.max(4, (f.start - now) / span * 100)).toFixed(2) + '%' };
+        });
+        return { featured: list, spot: list[0], lineup: list.slice(1), sched, phCount: list.length };
+      })(),
       sort: s.sort, tabs, shown, empty: shown.length === 0, query: s.query, openOnly: s.openOnly,
       onQuery: (e) => { const v = e.target.value; this.setState(v && !s.query && s.tab === 'live' ? { query: v, tab: 'all' } : { query: v }); },
       onSearch: (e) => { e.preventDefault(); this.setState({ filtersOpen: false }); const el = document.getElementById('sales'); if (el) el.scrollIntoView({ behavior: 'smooth' }); },
