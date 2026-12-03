@@ -123,7 +123,7 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 54%{opacity:1;transform:translateX(-1px);text-shadow:2px 0 #C9302C}
 72%{opacity:.75;text-shadow:none;transform:none}
 90%,100%{opacity:1;transform:none;text-shadow:none;clip-path:none}}
-.gh-zch{position:fixed;z-index:9998;pointer-events:none;white-space:pre;background:#0C0C0C;animation:gh-zap .92s steps(1) 1 forwards}
+.gh-zch{position:absolute;z-index:9998;pointer-events:none;white-space:pre;background:#0C0C0C;animation:gh-zap .92s steps(1) 1 forwards}
 .gh-zch.gh-zph{animation-name:gh-zapp}
 @keyframes gh-zapp{0%{transform:translateX(-3px) skewX(-6deg);text-shadow:3px 0 #9D4DFF,-3px 0 #7FA2FF;clip-path:inset(0 0 52% 0)}
 18%{transform:translateX(3px);text-shadow:-3px 0 #B57BFF,2px 0 #7FA2FF;clip-path:inset(38% 0 0 0)}
@@ -458,7 +458,7 @@ class Component extends DCLogic {
         const now = performance.now(); if (now - (hot.get(k) || 0) < 1100) return; hot.set(k, now);
         const cs = getComputedStyle(node.parentElement), el = document.createElement('span');
         el.className = node.parentElement.closest('#prehype') ? 'gh-zch gh-zph' : 'gh-zch'; el.textContent = txt[o];
-        el.style.cssText += ';left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;line-height:' + r.height + 'px;font:' + cs.font + ';letter-spacing:' + cs.letterSpacing + ';color:' + cs.color + ';text-transform:' + cs.textTransform;
+        el.style.cssText += ';left:' + (r.left + window.scrollX) + 'px;top:' + (r.top + window.scrollY) + 'px;width:' + r.width + 'px;height:' + r.height + 'px;line-height:' + r.height + 'px;font:' + cs.font + ';letter-spacing:' + cs.letterSpacing + ';color:' + cs.color + ';text-transform:' + cs.textTransform;
         document.body.appendChild(el); setTimeout(() => el.remove(), 950);
       });
     };
