@@ -261,7 +261,7 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 <div class="gh-lh">
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
 <div style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;color:#F26B5E">01</span><span style="width:18px;height:1px;background:#5A4A12" aria-hidden="true"></span>Sales board</div>
-<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">Token sales</h2>
+<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">Token sales</h2><p style="margin:0;color:#6B6B6B;font-size:13px;letter-spacing:.06em">Sample data · ranked by market cap, moving live (demo)</p>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:8px" role="group" aria-label="Filter by status">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
@@ -288,7 +288,7 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 <sc-if value="{{ vGrid }}" hint-placeholder-val="{{ false }}">
 <div class="gh-gridwrap" onScroll="{{ gridScroll }}" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px">
 <sc-for list="{{shown}}" as="p" hint-placeholder-count="4">
-<a href="sale.html" class="{{ p.gridCls }}" onMouseEnter="{{ p.gridIn }}" onMouseLeave="{{ p.gridOut }}" style="background:#141414;border:1px solid #262626;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;color:#F2F2F2">
+<a href="sale.html" class="{{ p.gridCls }}" data-k="{{ p.name }}" onMouseEnter="{{ p.gridIn }}" onMouseLeave="{{ p.gridOut }}" style="background:#141414;border:1px solid #262626;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;color:#F2F2F2">
 <svg class="gh-mq" aria-hidden="true"><rect class="gh-mq-a"></rect><rect class="gh-mq-b"></rect></svg>
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div style="{{ p.pfp32 }}" aria-hidden="true">{{ p.ini }}</div><span class="gh-stchip" style="{{ p.chip }}">{{p.status}}</span><span class="gh-hbadge">{{ p.hypeLabel }}</span></div>
 <div><div style="font-weight:600">{{p.name}}</div><div style="color:#A6A6A6;font-size:13px;display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="gh-tk">{{p.ticker}}</span><span class="gh-tk gh-mc" style="color:#F2F2F2;font-weight:600">{{ p.mcTxt }}</span></div></div>
@@ -423,7 +423,26 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":2600}}'>
 class Component extends DCLogic {
-  componentDidMount() { try { const u = new URLSearchParams(location.search), q0 = u.get('q') || '', st0 = u.get('status'); const patch = {}; if (q0) patch.query = q0; if (st0 && /^(all|live|upcoming|ended)$/.test(st0)) patch.tab = st0; else if (q0) patch.tab = 'all'; if (/^(ending|raised|new)$/.test(u.get('sort') || '')) patch.sort = u.get('sort'); if (u.get('open')) patch.openOnly = true; if (/^(utility|meme|custom)$/.test(u.get('type') || '')) { patch.dType = u.get('type'); if (!st0) patch.tab = 'all'; } const dt = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/; if (dt.test(u.get('from') || '')) patch.dFrom = u.get('from'); if (dt.test(u.get('to') || '')) patch.dTo = u.get('to'); if ((patch.dFrom || patch.dTo) && !st0) patch.tab = 'all'; if (Object.keys(patch).length) { this.setState(patch); setTimeout(() => { const el = document.getElementById('sales'); if (el) el.scrollIntoView(); }, 200); } } catch (e) {} this._onKey = (e) => { if (e.key === 'Escape' && this.state.filtersOpen) this.setState({ filtersOpen: false }); const a = document.activeElement; if (e.key === '/' && !(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) { const q = document.getElementById('gh-q'); if (q) { e.preventDefault(); q.focus(); } } }; window.addEventListener('keydown', this._onKey); this._onDown = (e) => { if (this.state.filtersOpen && !(e.target.closest && e.target.closest('.gh-search'))) this.setState({ filtersOpen: false }); }; document.addEventListener('mousedown', this._onDown); this._t0 = Date.now(); this._iv = setInterval(() => this.setState({ tick: Date.now() }), 1000); this.loadEth(); this._ev = setInterval(() => this.loadEth(), 60000); setTimeout(() => this.startZap(), 300); setTimeout(() => this.startBolts(), 400); setTimeout(() => this.startChart(), 350); this._onMore = (e) => { document.querySelectorAll('details.gh-more[open]').forEach((d) => { if (!d.contains(e.target)) d.removeAttribute('open'); }); }; document.addEventListener('click', this._onMore); }
+  _startMc() {
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const first = () => { const m = {}; document.querySelectorAll('.gh-gridwrap .gh-grid-c[data-k]').forEach((el) => { m[el.getAttribute('data-k')] = el.getBoundingClientRect(); }); return m; };
+    const play = (m) => { document.querySelectorAll('.gh-gridwrap .gh-grid-c[data-k]').forEach((el) => { const o = m[el.getAttribute('data-k')]; if (!o) return; const n = el.getBoundingClientRect(), dx = o.left - n.left, dy = o.top - n.top; if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return; el.style.transition = 'none'; el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; el.getBoundingClientRect(); requestAnimationFrame(() => { el.style.transition = 'transform .8s cubic-bezier(.2,.75,.2,1)'; el.style.transform = ''; clearTimeout(el._flipT); el._flipT = setTimeout(() => { el.style.transition = ''; }, 850); }); }); };
+    this._mcIv = setInterval(() => {
+      const D = this._data, s = this.state; if (!D || !this.mc || document.hidden) return;
+      for (const d of D) {
+        if (d.st !== 'live' || !(d.name in this.mc)) continue;
+        const z = (Math.random() + Math.random() + Math.random() - 1.5) / .5;
+        const vol = d.hype ? .045 : .022, drift = d.hype === 'pump' ? .014 : d.hype === 'ath' ? .007 : .0005;
+        let f = Math.exp(drift + z * vol);
+        if (Math.random() < .05) f *= Math.random() < .55 ? 1 + Math.random() * .25 : 1 - Math.random() * .18;
+        this.mc[d.name] = Math.max(9000, Math.min(9e7, this.mc[d.name] * f));
+      }
+      const freeze = !!(s.hov || s.peek) || s.view === 'list' || !!s.query;
+      const before = freeze || reduce ? null : first();
+      this.setState(freeze ? { mcTick: (s.mcTick || 0) + 1 } : { mcTick: (s.mcTick || 0) + 1, mcOrder: (s.mcOrder || 0) + 1 }, () => { if (before) play(before); });
+    }, 2400);
+  }
+  componentDidMount() { this._startMc(); try { const u = new URLSearchParams(location.search), q0 = u.get('q') || '', st0 = u.get('status'); const patch = {}; if (q0) patch.query = q0; if (st0 && /^(all|live|upcoming|ended)$/.test(st0)) patch.tab = st0; else if (q0) patch.tab = 'all'; if (/^(ending|raised|new)$/.test(u.get('sort') || '')) patch.sort = u.get('sort'); if (u.get('open')) patch.openOnly = true; if (/^(utility|meme|custom)$/.test(u.get('type') || '')) { patch.dType = u.get('type'); if (!st0) patch.tab = 'all'; } const dt = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/; if (dt.test(u.get('from') || '')) patch.dFrom = u.get('from'); if (dt.test(u.get('to') || '')) patch.dTo = u.get('to'); if ((patch.dFrom || patch.dTo) && !st0) patch.tab = 'all'; if (Object.keys(patch).length) { this.setState(patch); setTimeout(() => { const el = document.getElementById('sales'); if (el) el.scrollIntoView(); }, 200); } } catch (e) {} this._onKey = (e) => { if (e.key === 'Escape' && this.state.filtersOpen) this.setState({ filtersOpen: false }); const a = document.activeElement; if (e.key === '/' && !(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) { const q = document.getElementById('gh-q'); if (q) { e.preventDefault(); q.focus(); } } }; window.addEventListener('keydown', this._onKey); this._onDown = (e) => { if (this.state.filtersOpen && !(e.target.closest && e.target.closest('.gh-search'))) this.setState({ filtersOpen: false }); }; document.addEventListener('mousedown', this._onDown); this._t0 = Date.now(); this._iv = setInterval(() => this.setState({ tick: Date.now() }), 1000); this.loadEth(); this._ev = setInterval(() => this.loadEth(), 60000); setTimeout(() => this.startZap(), 300); setTimeout(() => this.startBolts(), 400); setTimeout(() => this.startChart(), 350); this._onMore = (e) => { document.querySelectorAll('details.gh-more[open]').forEach((d) => { if (!d.contains(e.target)) d.removeAttribute('open'); }); }; document.addEventListener('click', this._onMore); }
   componentWillUnmount() { window.removeEventListener('keydown', this._onKey); document.removeEventListener('mousedown', this._onDown); clearInterval(this._iv); clearInterval(this._ev); cancelAnimationFrame(this._raf); window.removeEventListener('resize', this._onResize); }
   mkCols() { return ['#F26B5E', '#CDA77B', '#FFD98A', '#B57BFF', '#7FA2FF', '#5CD68A', '#FF6AD5', '#F2F2F2', '#C9302C', '#8FB0FF', '#E8A35C', '#9AE6E0']; }
   mkData() { // sample markets until GHUB contracts are live
@@ -758,6 +777,18 @@ class Component extends DCLogic {
     if (s.sort === 'raised') rows = rows.slice().sort((a, b) => b.pct - a.pct);
     else if (s.sort === 'new') rows = rows.slice().sort((a, b) => b.start - a.start);
     else rows = rows.slice().sort((a, b) => (a.end < Date.now()) - (b.end < Date.now()) || (a.end < Date.now() ? b.end - a.end : a.end - b.end));
+    const pmc = (v) => { const m = /^([\d.]+)([KM])$/.exec(v || ''); return m ? parseFloat(m[1]) * (m[2] === 'M' ? 1e6 : 1e3) : 0; };
+    if (!this.mc) this.mc = {};
+    data.forEach((d) => { if (d.mc && !(d.name in this.mc)) this.mc[d.name] = pmc(d.mc); });
+    this._data = data;
+    const fmc = (v) => v >= 1e6 ? (v / 1e6).toFixed(v >= 1e7 ? 1 : 2).replace(/\.?0+$/, '') + 'M' : Math.round(v / 1e3) + 'K';
+    const liveSort = !q && s.view !== 'list';
+    if (liveSort) {
+      const key = s.tab + '|' + (s.mcOrder || 0) + '|' + rows.length;
+      if (this._ordKey !== key && !(this._ordKey && this._ordKey.split('|')[0] === s.tab && (s.hov || s.peek) && this._order && this._order.length === rows.length)) { this._order = rows.slice().sort((a, b) => (this.mc[b.name] || 0) - (this.mc[a.name] || 0)).map((d) => d.name); this._ordKey = key; }
+      const ix = {}; this._order.forEach((n, i) => { ix[n] = i; });
+      rows = rows.slice().sort((a, b) => (a.name in ix ? ix[a.name] : 999) - (b.name in ix ? ix[b.name] : 999));
+    }
     const MK = this.mkData(), fmtU = (v) => v >= 1e6 ? '$' + (v / 1e6).toFixed(v >= 1e7 ? 1 : 2).replace(/\.?0+$/, '') + 'M' : v >= 1e3 ? '$' + Math.round(v / 1e3) + 'K' : '$' + Math.round(v);
     const chS = (c) => 'font-size:13px;font-weight:600;color:' + (c >= 0 ? '#5CD68A' : '#F26B5E'), chT = (c) => (c >= 0 ? '+' : '') + c.toFixed(1) + '%';
     const trending = MK.slice().sort((a, b) => b.trend - a.trend).slice(0, 10).map((m, i) => ({ rank: i + 1, name: m.name, ticker: m.ticker, ch: chT(m.ch), chS: chS(m.ch), mc: fmtU(m.mc) }));
@@ -790,11 +821,11 @@ class Component extends DCLogic {
         hypeLabel: d.hype === 'ath' ? '★ NEW ATH' : d.hype === 'pump' ? '▲ PUMPING +' + (d.pump || 142) + '%' : '',
         tAudit: d.audit ? 'Audited' : 'No audit', tAuditS: d.audit ? tOk : tNo, tKyc: d.kyc ? 'KYC' : 'No KYC', tKycS: d.kyc ? tOk : tNo,
         tLock: d.lock ? 'LP locked ' + d.lock + 'd' : 'LP not locked', tLockS: d.lock ? tOk : tNo,
-        status, chip: k === 'live' ? 'display:none' : chips[k], mcTxt: d.mc ? d.mc + ' MC' : '', phChip: phSet.has(d.name) ? '' : 'display:none',
+        status, chip: k === 'live' ? 'display:none' : chips[k], mcTxt: d.mc ? fmc(this.mc[d.name] || pmc(d.mc)) + ' MC' : '', phChip: phSet.has(d.name) ? '' : 'display:none',
         bar: d.st === 'upcoming' ? 'width:0;height:8px' : bar(d.pct, d.failed ? '#FFB4A8' : d.st === 'ended' ? '#5A5A5A' : '#F26B5E'),
         when: d.st === 'upcoming' ? 'Starts ' + when(d.start) : d.st === 'live' ? 'Ends ' + when(d.end) : 'Ended ' + when(d.end),
         left: d.st === 'upcoming' ? 'Not started yet' : '[RAISED] ETH',
-        right: d.st === 'upcoming' ? 'Hard cap [HARD CAP] ETH' : d.failed ? 'Soft cap missed' : (d.mc || '—') + ' MC',
+        right: d.st === 'upcoming' ? 'Hard cap [HARD CAP] ETH' : d.failed ? 'Soft cap missed' : (d.mc ? fmc(this.mc[d.name] || pmc(d.mc)) : '—') + ' MC',
         pfp40: pfp(d.name, 40), pfp32: pfp(d.name, 32), pfp28: pfp(d.name, 28), ini: ini(d.name),
         hover: () => { if (this.state.hov !== d.name) this.setState({ hov: d.name }); },
         gridIn: (e) => { if (this.state.hov !== d.name) this.setState({ hov: d.name }); clearTimeout(this._pk); const el = e.currentTarget; this._pk = setTimeout(() => { const box = el.closest('.gh-lb'); if (!box || !el.isConnected) return; const r = el.getBoundingClientRect(), br = box.getBoundingClientRect(), W = Math.min(340, br.width); let L = r.left - br.left + r.width / 2 - W / 2; L = Math.max(0, Math.min(L, br.width - W)); const T = Math.max(-30, r.top - br.top + r.height / 2 - 185); this.setState({ peek: d.name, pkL: Math.round(L), pkT: Math.round(T), pkW: Math.round(W) }); }, 700); },
