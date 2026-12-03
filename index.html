@@ -525,7 +525,7 @@ class Component extends DCLogic {
     const seg = (cur, def, key, opts) => opts.map(([k, label]) => ({ label, style: (cur || def) === k ? on : off, pressed: (cur || def) === k ? 'true' : 'false', pick: () => this.setState({ [key]: k }) }));
     const add = (id) => { if (!id) return false; const L = this.state.cmp || []; if (L.some((x) => x.id === id)) { this.setState({ cmpErr: cat[id].ticker + ' is already on the chart.', cmpHide: Object.assign({}, this.state.cmpHide, { [id]: false }) }); return true; }
       if (L.length >= 8) { this.setState({ cmpErr: 'Up to 8 tokens at once. Remove one to add another.' }); return true; }
-      const c = PAL.find((p) => !L.some((x) => x.c === p)) || PAL[L.length % PAL.length]; this.setState({ cmp: L.concat([{ id, c }]), cmpQ: '', cmpErr: '' }); return true; };
+      const c = PAL.find((p) => !L.some((x) => x.c === p)) || PAL[L.length % PAL.length]; this.setState(Object.assign({ cmp: L.concat([{ id, c }]), cmpQ: '', cmpErr: '' }, L.length ? {} : { cmpWin: 'All' })); return true; };
     const tryAdd = (q) => { const id = this.cmpFind(q); if (!add(id)) this.setState({ cmpErr: q.trim() ? 'No token found for "' + q.trim().slice(0, 42) + '". Paste a contract address (0x and 40 characters) or a ticker.' : 'Paste a contract address or type a ticker first.' }); };
     const v = this.cmpView(), fmtM = (x) => x >= 1e9 ? '$' + +(x / 1e9).toFixed(2) + 'B' : x >= 1e6 ? '$' + +(x / 1e6).toFixed(2) + 'M' : '$' + +(x / 1e3).toFixed(1) + 'K';
     const qOn = 'background:#1C1C1C;color:#6B6B6B;border:1px solid #2A2A2A;border-radius:999px;padding:5px 11px;font-weight:600;font-size:12px', qOff = 'background:transparent;color:#D9D9D9;border:1px solid #363636;border-radius:999px;padding:5px 11px;font-weight:600;font-size:12px';
@@ -538,7 +538,7 @@ class Component extends DCLogic {
       cmpPaste: () => { const use = (t) => { const m = (t || '').match(/0x[a-fA-F0-9]{40}/); const q = m ? m[0] : (t || '').trim().slice(0, 60); this.setState({ cmpQ: q }); if (q) tryAdd(q); }; try { navigator.clipboard.readText().then(use, () => { const el = document.getElementById('gh-cmpq'); if (el) el.focus(); }); } catch (x) { const el = document.getElementById('gh-cmpq'); if (el) el.focus(); } },
       cmpQuick: quick.map((id) => { const inC = list.some((x) => x.id === id); return { label: (inC ? '✓ ' : '+ ') + cat[id].ticker, title: cat[id].name + (cat[id].src === 'ext' ? ' (sample series)' : ' on GHUB (sample)'), style: inC ? qOn : qOff, add: () => add(id) }; }),
       cmpXs: seg(s.cmpX, 'launch', 'cmpX', [['launch', 'Since launch'], ['date', 'By date']]),
-      cmpWins: seg(s.cmpWin, '30d', 'cmpWin', (s.cmpX || 'launch') === 'launch' ? [['24h', 'First 24h'], ['7d', 'First 7d'], ['30d', 'First 30d'], ['1y', 'First year'], ['All', 'All']] : [['24h', '24h'], ['7d', '7d'], ['30d', '30d'], ['1y', '1y'], ['All', 'All']]),
+      cmpWins: seg(s.cmpWin, 'All', 'cmpWin', (s.cmpX || 'launch') === 'launch' ? [['24h', 'First 24h'], ['7d', 'First 7d'], ['30d', 'First 30d'], ['1y', 'First year'], ['All', 'All']] : [['24h', '24h'], ['7d', '7d'], ['30d', '30d'], ['1y', '1y'], ['All', 'All']]),
       cmpYs: seg(s.cmpY, 'mc', 'cmpY', [['mc', 'Market cap'], ['mult', 'Change (x)']]),
       cmpScs: seg(s.cmpSc, 'log', 'cmpSc', [['log', 'Log'], ['lin', 'Linear']]),
       cmpEmptyS: v.ser.some((q) => q.pts.length) ? 'display:none' : '',
@@ -596,7 +596,7 @@ class Component extends DCLogic {
   }
   cmpView() { // what the chart and legend show for the current settings
     const s = this.state || {}, H = 3600000, D = 24 * H, now = (this.cmpCatalog(), this._cmpNow);
-    const WIN = { '24h': D, '7d': 7 * D, '30d': 30 * D, '1y': 365 * D, 'All': Infinity }, win = WIN[s.cmpWin || '30d'], byLaunch = (s.cmpX || 'launch') === 'launch', mult = (s.cmpY || 'mc') === 'mult';
+    const WIN = { '24h': D, '7d': 7 * D, '30d': 30 * D, '1y': 365 * D, 'All': Infinity }, win = WIN[s.cmpWin || 'All'], byLaunch = (s.cmpX || 'launch') === 'launch', mult = (s.cmpY || 'mc') === 'mult';
     const items = (s.cmp || []).filter((it) => !(s.cmpHide || {})[it.id]);
     const ser = items.map((it) => { const c = this.cmpCatalog()[it.id], all = this.cmpSeries(it.id); if (!c || !all) return null;
       const pts = byLaunch ? all.filter(([t]) => t - c.launch <= win).map(([t, v]) => [t - c.launch, v]) : all.filter(([t]) => t >= now - win);
