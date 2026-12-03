@@ -236,6 +236,13 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 .gh-cmp-chip button{flex:none;width:28px;height:28px;border-radius:6px;border:1px solid #2A2A2A;background:transparent;color:#A6A6A6;font-size:14px;line-height:1;display:grid;place-items:center;padding:0}
 .gh-cmp-chip button:hover{color:#F2F2F2;border-color:#6B6B6B}
 @media (max-width:640px){.gh-cmp canvas{height:300px}.gh-cmp-go{flex:1}}
+.gh-cmp-zoom{position:absolute;top:0;right:14px;z-index:2;display:flex;gap:4px}
+.gh-cmp-zoom button{min-width:30px;height:30px;padding:0 8px;border-radius:6px;border:1px solid #363636;background:rgba(16,16,16,.9);color:#F2F2F2;font-size:16px;font-weight:600;line-height:1}
+.gh-cmp-zoom button:hover:not([disabled]){border-color:#C9302C}
+.gh-cmp-zoom .gh-cmp-zr{font-size:12px;letter-spacing:.06em}
+.gh-cmp-zoom button[disabled]{opacity:.35;cursor:default}
+.gh-cmp-hint{font-size:11px;letter-spacing:.06em;color:#6B6B6B;text-align:center;margin-top:-6px}
+@media (hover:none){.gh-cmp-hint{display:none !important}}
 </style>
 </helmet>
 <div class="gh-root" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:relative;isolation:isolate;background-color:#0C0C0C;color:#F2F2F2;font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif;min-height:100vh">
@@ -403,7 +410,8 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 <div class="gh-cmp-grp"><span>Show</span><div role="group" aria-label="Show"><sc-for list="{{ cmpYs }}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{ o.pick }}" style="{{ o.style }}" aria-pressed="{{ o.pressed }}">{{ o.label }}</button></sc-for></div></div>
 <div class="gh-cmp-grp"><span>Scale</span><div role="group" aria-label="Scale"><sc-for list="{{ cmpScs }}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{ o.pick }}" style="{{ o.style }}" aria-pressed="{{ o.pressed }}">{{ o.label }}</button></sc-for></div></div>
 </div>
-<div class="gh-cmp-cv"><canvas id="gh-chart" aria-label="Comparison chart of the selected tokens (sample data)"></canvas><div class="gh-cmp-empty" style="{{ cmpEmptyS }}">Add a token above to start comparing.</div></div>
+<div class="gh-cmp-cv"><div class="gh-cmp-zoom" style="{{ cmpZoomS }}" role="group" aria-label="Zoom"><button type="button" onClick="{{ cmpZoomOut }}" aria-label="Zoom out" title="Zoom out">−</button><button type="button" onClick="{{ cmpZoomIn }}" aria-label="Zoom in" title="Zoom in">+</button><button type="button" onClick="{{ cmpZoomReset }}" disabled="{{ cmpUnzoomed }}" class="gh-cmp-zr">Reset zoom</button></div><canvas id="gh-chart" aria-label="Comparison chart of the selected tokens (sample data)"></canvas><div class="gh-cmp-empty" style="{{ cmpEmptyS }}">Add a token above to start comparing.</div></div>
+<div class="gh-cmp-hint" style="{{ cmpZoomS }}">Drag across the chart to zoom in · Shift + drag to pan · Ctrl/⌘ + scroll or pinch to zoom · Double-click to reset</div>
 <div class="gh-cmp-lg"><sc-for list="{{ cmpLg }}" as="l" hint-placeholder-count="4"><div class="gh-cmp-chip" style="{{ l.cs }}"><i style="{{ l.sw }}" aria-hidden="true"></i><div class="gh-cmp-cn"><b>{{ l.ticker }}</b><span>{{ l.sub }}</span></div><span class="gh-cmp-v" style="{{ l.vs }}">{{ l.val }}</span><button type="button" onClick="{{ l.toggle }}" aria-label="{{ l.eyeL }}" title="{{ l.eyeL }}">{{ l.eye }}</button><button type="button" onClick="{{ l.remove }}" aria-label="{{ l.rmL }}" title="Remove">×</button></div></sc-for></div>
 <div class="gh-sub">{{ cmpNote }}</div>
 </div>
@@ -522,10 +530,10 @@ class Component extends DCLogic {
   cmpVals(on, off) {
     const s = this.state, cat = this.cmpCatalog(), list = s.cmp || [], hide = s.cmpHide || {};
     const PAL = ['#B57BFF', '#5CD68A', '#FFD98A', '#7FA2FF', '#FF6AD5', '#9AE6E0', '#E8A35C', '#F2F2F2'];
-    const seg = (cur, def, key, opts) => opts.map(([k, label]) => ({ label, style: (cur || def) === k ? on : off, pressed: (cur || def) === k ? 'true' : 'false', pick: () => this.setState({ [key]: k }) }));
+    const seg = (cur, def, key, opts) => opts.map(([k, label]) => ({ label, style: (cur || def) === k ? on : off, pressed: (cur || def) === k ? 'true' : 'false', pick: () => this.setState(key === 'cmpWin' || key === 'cmpX' ? { [key]: k, cmpZ: null } : { [key]: k }) }));
     const add = (id) => { if (!id) return false; const L = this.state.cmp || []; if (L.some((x) => x.id === id)) { this.setState({ cmpErr: cat[id].ticker + ' is already on the chart.', cmpHide: Object.assign({}, this.state.cmpHide, { [id]: false }) }); return true; }
       if (L.length >= 8) { this.setState({ cmpErr: 'Up to 8 tokens at once. Remove one to add another.' }); return true; }
-      const c = PAL.find((p) => !L.some((x) => x.c === p)) || PAL[L.length % PAL.length]; this.setState(Object.assign({ cmp: L.concat([{ id, c }]), cmpQ: '', cmpErr: '' }, L.length ? {} : { cmpWin: 'All' })); return true; };
+      const c = PAL.find((p) => !L.some((x) => x.c === p)) || PAL[L.length % PAL.length]; this.setState(Object.assign({ cmp: L.concat([{ id, c }]), cmpQ: '', cmpErr: '', cmpZ: null }, L.length ? {} : { cmpWin: 'All' })); return true; };
     const tryAdd = (q) => { const id = this.cmpFind(q); if (!add(id)) this.setState({ cmpErr: q.trim() ? 'No token found for "' + q.trim().slice(0, 42) + '". Paste a contract address (0x and 40 characters) or a ticker.' : 'Paste a contract address or type a ticker first.' }); };
     const v = this.cmpView(), fmtM = (x) => x >= 1e9 ? '$' + +(x / 1e9).toFixed(2) + 'B' : x >= 1e6 ? '$' + +(x / 1e6).toFixed(2) + 'M' : '$' + +(x / 1e3).toFixed(1) + 'K';
     const qOn = 'background:#1C1C1C;color:#6B6B6B;border:1px solid #2A2A2A;border-radius:999px;padding:5px 11px;font-weight:600;font-size:12px', qOff = 'background:transparent;color:#D9D9D9;border:1px solid #363636;border-radius:999px;padding:5px 11px;font-weight:600;font-size:12px';
@@ -543,11 +551,13 @@ class Component extends DCLogic {
       cmpScs: seg(s.cmpSc, 'log', 'cmpSc', [['log', 'Log'], ['lin', 'Linear']]),
       cmpEmptyS: v.ser.some((q) => q.pts.length) ? 'display:none' : '',
       cmpLg: list.filter((it) => cat[it.id]).map((it) => { const c = cat[it.id], hid = !!hide[it.id], q = v.ser.find((x) => x.it.id === it.id), lp = q && q.pts.length ? q.pts[q.pts.length - 1][1] : null;
-        const val = hid ? 'Hidden' : lp == null ? 'Not live yet' : v.mult ? (lp >= 1 ? '+' : '') + Math.round((lp - 1) * 100).toLocaleString('en-US') + '%' : fmtM(lp);
+        const val = hid ? 'Hidden' : lp == null ? 'Not in view' : v.mult ? (lp >= 1 ? '+' : '') + Math.round((lp - 1) * 100).toLocaleString('en-US') + '%' : fmtM(lp);
         return { ticker: c.ticker, sub: (c.src === 'ghub' ? 'GHUB · ' : c.src === 'ext' ? 'Sample · ' : 'CA · ') + c.name, val, vs: 'color:' + (hid || lp == null ? '#6B6B6B' : !v.mult ? '#F2F2F2' : lp >= 1 ? '#5CD68A' : '#FF8A80'),
           cs: hid ? 'opacity:.5' : '', sw: 'background:' + it.c, eye: hid ? '◌' : '●', eyeL: (hid ? 'Show ' : 'Hide ') + c.ticker, rmL: 'Remove ' + c.ticker,
           toggle: () => this.setState({ cmpHide: Object.assign({}, this.state.cmpHide, { [it.id]: !hid }) }),
-          remove: () => this.setState({ cmp: (this.state.cmp || []).filter((x) => x.id !== it.id) }) }; }),
+          remove: () => this.setState({ cmp: (this.state.cmp || []).filter((x) => x.id !== it.id), cmpZ: null }) }; }),
+      cmpZoomS: list.length ? '' : 'display:none', cmpUnzoomed: !s.cmpZ,
+      cmpZoomIn: () => this.cmpZoomBy(.5, .6), cmpZoomOut: () => this.cmpZoomBy(.5, 1 / .6), cmpZoomReset: () => this.setState({ cmpZ: null }),
       cmpCountTxt: list.length ? '· ' + list.length : '',
       cmpTblEmpty: list.length === 0,
       cmpRows: list.filter((it) => cat[it.id]).map((it, i) => { const c = cat[it.id], m = c.src === 'ghub' ? MK.find((x) => x.ticker === c.ticker) : null, ser = this.cmpSeries(it.id), nowV = ser[ser.length - 1][1];
@@ -560,6 +570,11 @@ class Component extends DCLogic {
           gradBar: m ? 'display:block;height:6px;border-radius:999px;width:' + Math.min(100, m.grad) + '%;background:' + (m.grad >= 100 ? '#5CD68A' : '#CDA77B') : 'display:none', gradL: m ? (m.grad >= 100 ? 'Graduated' : m.grad + '%') : '—' }; }),
       cmpNote: (v.mult ? (v.byLaunch ? 'Change is measured from each token\'s launch price.' : 'Change is measured from the start of the range, or from launch if a token launched inside it.') : 'Market cap in USD.') + ' All price lines are sample data until GHUB trading is live; DOGE, SHIB, PEPE, BONK and WIF are illustrative, not real prices.'
     };
+  }
+  cmpZoomBy(c, f) { // zoom the time axis around fraction c (0..1) of the current view
+    const z = this.state.cmpZ || [0, 1], w = Math.min(1, Math.max(.002, (z[1] - z[0]) * f));
+    if (w >= .999) { this.setState({ cmpZ: null }); return; }
+    let a = z[0] + (z[1] - z[0]) * c - w * c; a = Math.max(0, Math.min(1 - w, a)); this.setState({ cmpZ: [a, a + w] });
   }
   cmpCatalog() { // sources the comparison chart can draw (all sample data until trading is live)
     if (this._cmpCat) return this._cmpCat;
@@ -607,6 +622,11 @@ class Component extends DCLogic {
     let x0, x1;
     if (byLaunch) { x0 = 0; x1 = isFinite(win) ? win : Math.max(D, ...ser.map((q) => q.pts.length ? q.pts[q.pts.length - 1][0] : 0)); }
     else { x1 = now; x0 = isFinite(win) ? now - win : Math.min(now - D, ...ser.map((q) => q.pts.length ? q.pts[0][0] : now)); }
+    const z = this._czLive || s.cmpZ;
+    if (z) { const sp = x1 - x0, zx0 = x0 + sp * z[0], zx1 = x0 + sp * z[1];
+      ser.forEach((q) => { const p = q.pts; if (!p.length) return; const i0 = p.findIndex(([x]) => x >= zx0); if (i0 < 0 || p[0][0] > zx1) { q.pts = []; return; }
+        let i1 = p.length - 1; while (i1 > 0 && p[i1][0] > zx1) i1--; q.pts = p.slice(Math.max(0, i0 - 1), Math.min(p.length, i1 + 2)); if (q.launchIn && i0 > 0) q.launchIn = false; });
+      x0 = zx0; x1 = zx1; }
     return { ser, x0, x1, byLaunch, mult, log: (s.cmpSc || 'log') === 'log' };
   }
   startChart() { // multi-token comparison chart, drawn on a canvas
@@ -618,10 +638,10 @@ class Component extends DCLogic {
     const dLab = (t, span) => { const d = new Date(t); return span > 2 * 365 * 864e5 ? String(d.getFullYear()) : span > 60 * 864e5 ? d.toLocaleDateString('en-US', { month: 'short', year: '2-digit' }) : span > 2 * 864e5 ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : String(d.getHours()).padStart(2, '0') + ':00'; };
     const draw = () => {
       const s = this.state || {}, W = cv.clientWidth, Hh = cv.clientHeight; if (!W) return;
-      const key = JSON.stringify([s.cmp, s.cmpHide, s.cmpWin, s.cmpX, s.cmpY, s.cmpSc, W, Hh, hx]); if (key === last) return; last = key;
+      const key = JSON.stringify([s.cmp, s.cmpHide, s.cmpWin, s.cmpX, s.cmpY, s.cmpSc, s.cmpZ, this._czLive, this._sel, W, Hh, hx]); if (key === last) return; last = key;
       const dpr = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(Hh * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, Hh);
-      const v = this.cmpView(), L = 84, Rm = 14, T = 12, B = 50, pw = W - L - Rm, ph = Hh - T - B;
+      const v = this.cmpView(), L = 84, Rm = 14, T = 12, B = 50, pw = W - L - Rm, ph = Hh - T - B; this._plot = { L, pw };
       const ser = v.ser.filter((q) => q.pts.length); if (!ser.length) return;
       // thin each series to about one point per pixel
       ser.forEach((q) => { const st = Math.max(1, Math.floor(q.pts.length / pw)); q.dp = q.pts.filter((_, k) => k % st === 0 || k === q.pts.length - 1); });
@@ -638,13 +658,16 @@ class Component extends DCLogic {
       if (v.mult) { const py = Math.round(Y(1)) + .5; ctx.strokeStyle = '#6B6B6B'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(L, py); ctx.lineTo(W - Rm, py); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = '#A6A6A6'; ctx.fillText(v.byLaunch ? 'launch price' : 'start of range', L + 6, py - 6); }
       // x labels
       ctx.fillStyle = '#6B6B6B'; const nx = Math.max(2, Math.min(6, Math.floor(pw / 120)));
-      for (let k = 0; k <= nx; k++) { const xv = v.x0 + (v.x1 - v.x0) * k / nx, t = v.byLaunch ? (k === 0 ? 'Launch' : '+' + dur(xv)) : (k === nx ? 'Now' : dLab(xv, v.x1 - v.x0)), tw = ctx.measureText(t).width; ctx.fillText(t, Math.min(W - Rm - tw, Math.max(L, X(xv) - (k ? tw / 2 : 0))), T + ph + 18); }
+      for (let k = 0; k <= nx; k++) { const xv = v.x0 + (v.x1 - v.x0) * k / nx, t = v.byLaunch ? (k === 0 && xv < 36e5 ? 'Launch' : '+' + dur(xv)) : (k === nx ? 'Now' : dLab(xv, v.x1 - v.x0)), tw = ctx.measureText(t).width; ctx.fillText(t, Math.min(W - Rm - tw, Math.max(L, X(xv) - (k ? tw / 2 : 0))), T + ph + 18); }
       ctx.font = '600 11px Chakra Petch, sans-serif'; ctx.fillStyle = '#A6A6A6'; const xt = v.byLaunch ? 'TIME SINCE LAUNCH →' : 'DATE →'; ctx.fillText(xt, L + pw / 2 - ctx.measureText(xt).width / 2, Hh - 6);
       const yt = v.mult ? 'CHANGE FROM START (x)' : 'MARKET CAP (USD)'; ctx.save(); ctx.translate(14, T + ph / 2 + ctx.measureText(yt).width / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(yt, 0, 0); ctx.restore(); ctx.font = '11px Chakra Petch, sans-serif';
       // lines
+      ctx.save(); ctx.beginPath(); ctx.rect(L, T - 4, pw + 4, ph + 8); ctx.clip();
       ser.forEach((q) => { ctx.strokeStyle = q.it.c; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.beginPath(); q.dp.forEach(([x, y], k) => (k ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)))); ctx.stroke();
         const [ex, ey] = q.dp[q.dp.length - 1]; ctx.fillStyle = q.it.c; ctx.beginPath(); ctx.arc(X(ex), Y(ey), 3.2, 0, 6.2832); ctx.fill();
         if (q.launchIn) { const [lx, ly] = q.dp[0]; ctx.fillRect(X(lx) - 3.5, Y(ly) - 3.5, 7, 7); } });
+      ctx.restore();
+      if (this._sel) { const a = Math.max(L, Math.min(this._sel[0], this._sel[1])), b = Math.min(W - Rm, Math.max(this._sel[0], this._sel[1])); ctx.fillStyle = 'rgba(201,48,44,.12)'; ctx.fillRect(a, T, b - a, ph); ctx.strokeStyle = 'rgba(242,107,94,.7)'; ctx.strokeRect(a + .5, T + .5, b - a - 1, ph - 1); }
       // hover readout
       if (hx >= L && hx <= W - Rm) {
         const xv = v.x0 + (hx - L) / pw * (v.x1 - v.x0); ctx.strokeStyle = 'rgba(242,242,242,.35)'; ctx.beginPath(); ctx.moveTo(Math.round(hx) + .5, T); ctx.lineTo(Math.round(hx) + .5, T + ph); ctx.stroke();
@@ -661,7 +684,19 @@ class Component extends DCLogic {
     };
     this._cmpDraw = draw;
     cv.addEventListener('mousemove', (e) => { hx = e.clientX - cv.getBoundingClientRect().left; draw(); });
-    cv.addEventListener('mouseleave', () => { hx = -1; draw(); });
+    cv.addEventListener('mouseleave', () => { if (!drag) { hx = -1; draw(); } });
+    let drag = null; const px = (e) => e.clientX - cv.getBoundingClientRect().left;
+    cv.addEventListener('mousedown', (e) => { const P = this._plot, x = px(e); if (e.button || !P || x < P.L || x > P.L + P.pw) return; e.preventDefault(); drag = { x, pan: e.shiftKey, z: (this.state.cmpZ || [0, 1]).slice() }; });
+    window.addEventListener('mousemove', (e) => { if (!drag) return; const P = this._plot, x = px(e); hx = x;
+      if (drag.pan) { const w = drag.z[1] - drag.z[0]; let a = drag.z[0] - (x - drag.x) / P.pw * w; a = Math.max(0, Math.min(1 - w, a)); this._czLive = w < 1 ? [a, a + w] : null; }
+      else this._sel = [drag.x, x]; draw(); });
+    window.addEventListener('mouseup', (e) => { if (!drag) return; const P = this._plot, x = px(e), d = drag; drag = null;
+      if (d.pan) { const z = this._czLive; this._czLive = null; if (z) this.setState({ cmpZ: z }); }
+      else { this._sel = null; if (Math.abs(x - d.x) > 6) { const f = (v) => Math.max(0, Math.min(1, (v - P.L) / P.pw)), w = d.z[1] - d.z[0]; let a = d.z[0] + f(Math.min(x, d.x)) * w, b = d.z[0] + f(Math.max(x, d.x)) * w; if (b - a < .002) { const m = (a + b) / 2; a = Math.max(0, m - .001); b = a + .002; } this.setState({ cmpZ: [a, b] }); } }
+      draw(); });
+    cv.addEventListener('dblclick', () => this.setState({ cmpZ: null }));
+    cv.addEventListener('wheel', (e) => { const P = this._plot; if (!(e.ctrlKey || e.metaKey) || !P || !(this.state.cmp || []).length) return; e.preventDefault();
+      const c = Math.max(0, Math.min(1, (px(e) - P.L) / P.pw)); this.cmpZoomBy(c, Math.exp(Math.max(-1, Math.min(1, e.deltaY * .01)))); }, { passive: false });
     this._chIv = setInterval(draw, 200); draw();
   }
   startBolts() { // occasional lightning crackles along the Pre-hype border
