@@ -270,14 +270,6 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
 <label for="q" style="position:absolute;left:-9999px">Search sales</label>
 <input id="q" type="search" placeholder="Search name, symbol, or CA" value="{{ query }}" onInput="{{ onQuery }}" style="flex:1 1 280px;background:#141414;border:1px solid #363636;border-radius:6px;padding:12px 14px;color:#F2F2F2;font-size:15px;min-height:20px">
-<label style="display:flex;align-items:center;gap:8px;color:#A6A6A6;font-size:14px">Sort
-<select value="{{ sort }}" onChange="{{ onSort }}" style="background:#141414;border:1px solid #363636;border-radius:6px;padding:12px;color:#F2F2F2;font-size:14px;min-height:44px">
-<option value="ending">Ending soonest</option>
-<option value="raised">Most raised</option>
-<option value="new">Newest</option>
-</select>
-</label>
-<label style="display:flex;align-items:center;gap:8px;color:#A6A6A6;font-size:14px;min-height:44px"><input type="checkbox" checked="{{ openOnly }}" onChange="{{ toggleOpen }}" style="width:18px;height:18px;accent-color:#F26B5E">Open to everyone (no allowlist)</label>
 <div role="group" aria-label="View" style="display:flex;border:1px solid #363636;border-radius:6px;overflow:hidden;margin-left:auto">
 <button onClick="{{ views.grid.pick }}" aria-pressed="{{ views.grid.pressed }}" aria-label="Grid" title="Grid" style="{{ views.grid.style }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"></path></svg><span style="font-size:12px;letter-spacing:.08em">Grid</span></button>
 <button onClick="{{ views.list.pick }}" aria-pressed="{{ views.list.pressed }}" aria-label="List" title="List" style="{{ views.list.style }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2h14v3H1zM1 6.5h14v3H1zM1 11h14v3H1z"></path></svg><span style="font-size:12px;letter-spacing:.08em">List</span></button></div>
@@ -707,7 +699,7 @@ class Component extends DCLogic {
     const s = this.state;
     const on = 'background:#C9302C;color:#FFFFFF;border:1px solid #C9302C;border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px';
     const off = 'background:transparent;color:#A6A6A6;border:1px solid #363636;border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px';
-    const tabs = [['all','All'],['live','Live'],['upcoming','Upcoming'],['ended','Ended']].map(([id,label]) => ({
+    const tabs = [['live','Live'],['upcoming','Upcoming']].map(([id,label]) => ({
       label, style: s.tab === id ? on : off, pressed: s.tab === id ? 'true' : 'false', pick: () => this.setState({ tab: id })
     }));
     const chips = {
