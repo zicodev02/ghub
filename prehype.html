@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GHUB Pre-hype</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;700&amp;family=Russo+One&amp;display=swap">
+<style>
+.gh-root{background-image:none}
+.gh-spot{background-image:radial-gradient(180px circle at var(--gh-x,-999px) var(--gh-y,-999px),var(--gh-gl,rgba(201,48,44,.14)),transparent 70%),var(--gh-mz,url(assets/maze-glow.svg));background-size:100% 100%,384px 384px;background-position:0 0,var(--gh-bx,0) var(--gh-by,0);background-repeat:no-repeat,repeat}
+body{margin:0;background:#0C0C0C}
+a{color:#A6A6A6;text-decoration:none}a:hover{color:#CDA77B}
+button,input,select{font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #F26B5E;outline-offset:2px}
+.gh-root{cursor:none}
+.gh-root a,.gh-root button,.gh-root label,.gh-root select{cursor:none}
+.gh-root input,.gh-root textarea{cursor:text}
+.gh-cur{transition:width .15s,height .15s,margin .15s,background-color .15s}
+@media (hover:none),(pointer:coarse){.gh-cur,.gh-spot{display:none}.gh-root,.gh-root a,.gh-root button,.gh-root label,.gh-root select{cursor:auto}}
+@media (prefers-reduced-motion:reduce){.gh-cur{transition:none}}
+.gh-root{text-transform:uppercase}
+@media (max-width:1439px){.gh-paste-l{display:none}}
+.gh-soc{color:#A6A6A6;transition:color .15s,border-color .15s}.gh-soc:hover,.gh-soc:focus-visible{color:#CDA77B;border-color:#CDA77B !important}
+@media (max-width:1439px){header > div{padding-left:24px !important;padding-right:24px !important;gap:12px !important}header nav{gap:16px !important}}
+@media (max-width:1439px){.gh-socs{gap:5px}.gh-socs > *{width:20px !important;height:20px !important;border-radius:4px !important}.gh-socs svg{width:11px;height:11px}.gh-logo{height:51px !important}}
+.gh-ph{background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(157,77,255,.10),transparent 70%),radial-gradient(ellipse 50% 40% at 85% 100%,rgba(127,162,255,.06),transparent 70%);box-shadow:0 0 18px rgba(157,77,255,.28),0 0 90px rgba(157,77,255,.10),0 0 220px rgba(157,77,255,.06),inset 0 0 22px rgba(157,77,255,.10)}
+.gh-phwrap{position:relative}
+.gh-phwrap::before{content:'';position:absolute;left:0;right:0;top:-220px;bottom:-200px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(120,60,220,.11),rgba(120,60,220,.04) 55%,transparent 80%)}
+.gh-phchip{white-space:nowrap;flex:none;font-size:11px;font-weight:600;letter-spacing:.08em;color:#E8DDFF;border:1px solid rgba(157,77,255,.8);background:rgba(157,77,255,.12);border-radius:999px;padding:3px 8px;box-shadow:0 0 10px rgba(157,77,255,.25)}
+.gh-navph{display:inline-flex;align-items:center;gap:7px}@media (max-width:1599px){.gh-navph{display:none !important}}.gh-navph::before{content:'';width:6px;height:6px;border-radius:50%;background:#B57BFF;box-shadow:0 0 8px #9D4DFF}
+.gh-card.gh-phc:hover,.gh-card.gh-phc:focus-within,.gh-card.gh-phc:focus-visible{border-color:#B57BFF !important;box-shadow:0 0 26px rgba(157,77,255,.45)}
+.gh-phbtn:hover{filter:brightness(1.12)}
+.gh-herobtns{display:inline-grid;gap:12px;margin-top:8px;align-self:flex-start;max-width:100%}
+.gh-phtoggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border-radius:6px;border:1px solid #B57BFF;background:linear-gradient(90deg,#5B21D6,#8B3DFF 55%,#B04BFF);color:#FFFFFF;font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 0 22px rgba(140,70,255,.4),inset 0 1px 0 rgba(255,255,255,.25);transition:filter .2s,box-shadow .2s}
+.gh-phtoggle:hover{filter:brightness(1.1);box-shadow:0 0 32px rgba(157,77,255,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+.gh-phtg-l{display:flex;align-items:center;gap:10px;min-width:0}
+.gh-phtg-dot{width:8px;height:8px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 10px #FFFFFF;animation:gh-blink 1.4s steps(1) infinite;flex:none}
+.gh-phtg-t{font-weight:600;font-size:15px;white-space:nowrap}
+.gh-phtg-r{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;letter-spacing:.1em;flex:none}
+.gh-phtg-c{transition:transform .25s}
+.gh-phtoggle.gh-on .gh-phtg-c{transform:rotate(180deg)}
+.gh-phwrap:not(.gh-phopen){display:none}
+.gh-actbar{display:flex;align-items:center;gap:16px;border:1px solid #262626;border-radius:8px;background:#101010;padding:0 0 0 14px;height:40px;overflow:hidden;font-size:13px;color:#A6A6A6}
+.gh-actlbl{display:flex;align-items:center;gap:8px;flex:none;font-weight:600;letter-spacing:.06em;color:#F2F2F2;padding-right:14px;border-right:1px solid #262626;height:100%}
+.gh-actvp{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.gh-acttrack{display:flex;width:max-content;animation:gh-act 60s linear infinite}
+.gh-actbar:hover .gh-acttrack{animation-play-state:paused}
+.gh-act{white-space:nowrap;padding:0 28px;border-right:1px solid #1E1E1E}
+@keyframes gh-act{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.gh-faq{border:1px solid #262626;border-radius:12px;background:#141414}
+.gh-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;font-weight:600;font-size:16px}
+.gh-faq summary::-webkit-details-marker{display:none}
+.gh-faq summary::after{content:'+';font-family:'Russo One',sans-serif;color:#F26B5E;font-size:20px;flex:none}
+.gh-faq[open] summary::after{content:'–'}
+.gh-faq[open]{border-color:#5A4A12}
+.gh-faq p{margin:0;padding:0 20px 18px;color:#A6A6A6;line-height:1.6}
+@media (prefers-reduced-motion:reduce){.gh-acttrack{animation:none}}
+.gh-mq{display:none}
+.gh-hype{position:relative;border-color:#5A4A12 !important;box-shadow:0 0 0 1px rgba(205,167,123,.15),0 0 28px rgba(242,180,90,.14);animation:gh-hglow 2.4s ease-in-out infinite}
+.gh-hype .gh-mq{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.gh-mq rect{x:5px;y:5px;width:calc(100% - 10px);height:calc(100% - 10px);rx:13px;fill:none;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:0 14}
+.gh-grid-c .gh-mq rect{rx:9px}
+.gh-mq-a{stroke:#FFD98A;filter:drop-shadow(0 0 3px #F5B54A);animation:gh-chase .5s steps(2) infinite}
+.gh-mq-b{stroke:#F26B5E;stroke-dashoffset:7;filter:drop-shadow(0 0 3px #C9302C);animation:gh-chase2 .5s steps(2) infinite}
+@keyframes gh-chase{from{stroke-dashoffset:0}to{stroke-dashoffset:-14}}
+@keyframes gh-chase2{from{stroke-dashoffset:7}to{stroke-dashoffset:-7}}
+@keyframes gh-hglow{0%,100%{box-shadow:0 0 0 1px rgba(205,167,123,.15),0 0 22px rgba(242,180,90,.10)}50%{box-shadow:0 0 0 1px rgba(205,167,123,.45),0 0 46px rgba(242,180,90,.38)}}
+.gh-hbadge{display:none}
+.gh-hype .gh-hbadge{display:inline-flex;align-items:center;gap:6px;position:absolute;top:-13px;left:22px;z-index:1;font-family:'Russo One','Noto Sans KR',sans-serif;font-size:12px;letter-spacing:.08em;color:#1A0E00;background:linear-gradient(180deg,#FFE4A3,#F2B24A);border:1px solid #FFE9B8;border-radius:6px;padding:4px 10px;box-shadow:0 0 14px rgba(245,181,74,.6);animation:gh-hblink 1s steps(1) infinite;white-space:nowrap}
+.gh-hype.gh-pump .gh-hbadge{color:#FFFFFF;background:linear-gradient(180deg,#F26B5E,#C9302C);border-color:#FFB4A8;box-shadow:0 0 14px rgba(242,107,94,.65)}
+@keyframes gh-hblink{0%,100%{filter:none}50%{filter:brightness(1.35) saturate(1.2)}}
+.gh-hype .gh-tk{font-weight:700;display:inline-block;transform-origin:30% 70%;animation:gh-tkc 1.2s steps(1) infinite,gh-tkj 2.4s ease-out infinite}
+@keyframes gh-tkj{0%,24%,100%{transform:none}3%{transform:translateY(-3px) scale(1.24) rotate(-4deg)}7%{transform:translateY(-1px) scale(1.16) rotate(4deg)}11%{transform:scale(1.1) rotate(-3deg)}15%{transform:scale(1.05) rotate(2deg)}19%{transform:scale(1.02) rotate(-1deg)}}
+@keyframes gh-tkc{0%{color:#FFD98A;text-shadow:0 0 8px #F5B54A}20%{color:#FF5A4E;text-shadow:0 0 8px #FF3B2F}40%{color:#FFFFFF;text-shadow:0 0 10px #FFFFFF}60%{color:#5CFFB0;text-shadow:0 0 8px #22E08A}80%{color:#FF6AD5;text-shadow:0 0 8px #FF2EC4}}
+.gh-hype .gh-hbadge{animation:gh-hbc 1.2s steps(1) infinite !important}
+@keyframes gh-hbc{0%{background:linear-gradient(180deg,#FFE4A3,#F2B24A);color:#1A0E00;box-shadow:0 0 16px rgba(245,181,74,.8)}20%{background:linear-gradient(180deg,#FF7A6E,#D8271B);color:#FFFFFF;box-shadow:0 0 16px rgba(255,59,47,.8)}40%{background:#FFFFFF;color:#1A0E00;box-shadow:0 0 18px rgba(255,255,255,.8)}60%{background:linear-gradient(180deg,#8CFFC8,#1FCB7C);color:#04150C;box-shadow:0 0 16px rgba(34,224,138,.8)}80%{background:linear-gradient(180deg,#FF9BE4,#E02DB0);color:#FFFFFF;box-shadow:0 0 16px rgba(255,46,196,.8)}}
+.gh-hype .gh-mq-a{animation:gh-chase .32s steps(2) infinite,gh-bulb 1.2s steps(1) infinite}
+.gh-hype .gh-mq-b{animation:gh-chase2 .32s steps(2) infinite,gh-bulb2 1.2s steps(1) infinite}
+@keyframes gh-bulb{0%{stroke:#FFD98A}25%{stroke:#FFFFFF}50%{stroke:#5CFFB0}75%{stroke:#FFD98A}}
+@keyframes gh-bulb2{0%{stroke:#F26B5E}25%{stroke:#FF6AD5}50%{stroke:#F26B5E}75%{stroke:#FFFFFF}}
+.gh-hype{animation:gh-hglow 3s ease-in-out infinite !important}
+@property --gh-ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.gh-hype::before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:1;background:conic-gradient(from var(--gh-ang),rgba(205,167,123,.25) 0deg,rgba(205,167,123,.25) 200deg,#C9302C 260deg,#FFD98A 320deg,#FFF4D6 340deg,rgba(205,167,123,.25) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:gh-spin 3.2s linear infinite}
+.gh-hype.gh-ath::before{animation-delay:-1.6s}
+@keyframes gh-spin{to{--gh-ang:360deg}}
+.gh-hype.gh-ath .gh-tk,.gh-hype.gh-ath .gh-hbadge,.gh-hype.gh-ath .gh-mq-a,.gh-hype.gh-ath .gh-mq-b{animation-delay:-.6s}
+@media (prefers-reduced-motion:reduce){.gh-hype::before,.gh-hype,.gh-hype .gh-mq-a,.gh-hype .gh-mq-b,.gh-hype .gh-hbadge,.gh-hype .gh-tk{animation:none !important}}
+.gh-phrow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;margin:28px 0;padding:14px max(24px,calc((100% - 1052px) / 2)) 18px;scroll-padding-inline:max(24px,calc((100% - 1052px) / 2));scrollbar-width:thin;scrollbar-color:#5B2FA8 transparent;overscroll-behavior-x:contain}
+.gh-phrow::after{content:"";flex:0 0 1px}
+.gh-phrow::-webkit-scrollbar{height:6px}.gh-phrow::-webkit-scrollbar-thumb{background:#5B2FA8;border-radius:3px}
+.gh-pharr{width:34px;height:34px;display:grid;place-items:center;border-radius:999px;border:1px solid #9D4DFF;background:rgba(157,77,255,.08);color:#E8DDFF;cursor:pointer}
+.gh-pharr:hover{background:rgba(157,77,255,.22);box-shadow:0 0 14px rgba(157,77,255,.45)}
+.gh-search:focus-within{border-color:#CDA77B !important}
+.gh-search input::placeholder{color:#6B6B6B;text-transform:uppercase}
+.gh-search.gh-sf input::placeholder{text-transform:none;font-size:13px}
+header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
+@media (max-width:1499px){header:has(.gh-search.gh-sf) nav{display:none !important}header:has(.gh-search.gh-sf) .gh-search{max-width:460px !important}}
+.gh-search input::-webkit-search-cancel-button{filter:grayscale(1)}
+.gh-lang select:focus,.gh-lang select:focus-visible{outline:none}
+.gh-lang:has(select:focus-visible){border-color:#CDA77B !important}
+.gh-root button,.gh-root select{text-transform:inherit}
+.gh-root input,.gh-root textarea,.gh-root [style*="monospace"]{text-transform:none}
+.gh-blink{animation:gh-blink 1.2s steps(1) infinite}
+@keyframes gh-blink{50%{opacity:.15}}
+.gh-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.gh-card:hover,.gh-card:focus-within{transform:scale(1.025);border-color:#C9302C !important;box-shadow:0 10px 32px rgba(201,48,44,.18)}
+.gh-row{transition:background-color .2s ease}
+.gh-row:hover,.gh-row:focus-visible{background-color:#1A1212}
+@media (max-width:640px){.gh-rd-x{display:none}}
+.gh-zap{animation:gh-zap .5s steps(1) 1}
+@keyframes gh-zap{0%{transform:translateX(-3px) skewX(-6deg);text-shadow:3px 0 #C9302C,-3px 0 #CDA77B;clip-path:inset(0 0 52% 0)}
+18%{transform:translateX(3px);text-shadow:-3px 0 #C9302C,2px 0 #CDA77B;clip-path:inset(38% 0 0 0)}
+36%{transform:none;opacity:.35;clip-path:none;text-shadow:none}
+54%{opacity:1;transform:translateX(-1px);text-shadow:2px 0 #C9302C}
+72%{opacity:.75;text-shadow:none;transform:none}
+90%,100%{opacity:1;transform:none;text-shadow:none;clip-path:none}}
+.gh-zch{position:fixed;z-index:9998;pointer-events:none;white-space:pre;background:#0C0C0C;animation:gh-zap .92s steps(1) 1 forwards}
+.gh-zch.gh-zph{animation-name:gh-zapp}
+@keyframes gh-zapp{0%{transform:translateX(-3px) skewX(-6deg);text-shadow:3px 0 #9D4DFF,-3px 0 #7FA2FF;clip-path:inset(0 0 52% 0)}
+18%{transform:translateX(3px);text-shadow:-3px 0 #B57BFF,2px 0 #7FA2FF;clip-path:inset(38% 0 0 0)}
+36%{transform:none;opacity:.35;clip-path:none;text-shadow:none}
+54%{opacity:1;transform:translateX(-1px);text-shadow:2px 0 #D2A8FF}
+72%{opacity:.75;text-shadow:none;transform:none}
+90%,100%{opacity:1;transform:none;text-shadow:none;clip-path:none}}
+@media (prefers-reduced-motion:reduce){.gh-zap{animation:none}.gh-pulse{display:none}}
+@media (prefers-reduced-motion:reduce){.gh-blink{animation:none}.gh-card,.gh-card:hover,.gh-card:focus-within{transition:none;transform:none}}
+</style>
+</helmet>
+<div class="gh-root" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:relative;isolation:isolate;background-color:#0C0C0C;color:#F2F2F2;font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif;min-height:100vh">
+<div class="gh-spot" aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--gh-o,0);transition:opacity .3s;-webkit-mask-image:radial-gradient(150px circle at var(--gh-x,-999px) var(--gh-y,-999px),#000,transparent 75%);mask-image:radial-gradient(150px circle at var(--gh-x,-999px) var(--gh-y,-999px),#000,transparent 75%)"></div>
+<div class="gh-cur" aria-hidden="true" style="position:fixed;left:0;top:0;z-index:9999;pointer-events:none;width:var(--gh-s,12px);height:var(--gh-s,12px);margin:calc(var(--gh-s,12px) / -2) 0 0 calc(var(--gh-s,12px) / -2);background-color:var(--gh-c,#C9302C);border:2px solid var(--gh-b,#F26B5E);box-sizing:border-box;opacity:var(--gh-o,0);transform:translate(var(--gh-x,-999px),var(--gh-y,-999px));box-shadow:0 0 12px rgba(201,48,44,.6)"></div>
+
+<div class="gh-pulse" aria-hidden="true" style="position:fixed;inset:0;z-index:9997;pointer-events:none"><canvas style="display:block"></canvas></div>
+<div style="background:#2A2410;border-bottom:1px solid #5A4A12;color:#F5D26B;font-size:14px">
+<div style="max-width:none;margin:0;padding:10px 32px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between">
+<span><strong>Testnet.</strong> Running on GIWA Sepolia (chain ID 91342). GIWA mainnet has not launched; ignore any site offering a "GIWA mainnet" bridge or token.</span>
+<a href="https://docs.giwa.io/giwa-chain/en/get-started/connect-to-giwa" style="color:#F5D26B;text-decoration:underline">Official network info</a>
+</div>
+</div>
+
+<header style="border-bottom:1px solid #262626">
+<div style="max-width:none;margin:0;padding:16px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<div class="gh-brand" style="position:relative;display:flex;align-items:center;gap:16px"><a href="./" aria-label="GHUB home" style="display:flex;align-items:center;gap:16px;color:#F2F2F2">
+<svg class="gh-logo" viewBox="-6 -4 231 100" role="img" aria-label="GHUB" style="display:block;height:65px;width:auto;flex:none;overflow:visible"><defs><filter id="ghglow" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#C9302C" flood-opacity=".55"/></filter><pattern id="hz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#1A1010"/><rect width="4" height="8" fill="#CDA77B"/></pattern><linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B5E" stop-opacity=".35"/><stop offset="1" stop-color="#F26B5E" stop-opacity="0"/></linearGradient></defs><path d="M69.5 74 L63.5 6 H155.5 L149.5 74Z" fill="url(#beam)"/><path d="M53.5 74L81.5 84V92L53.5 82Z" fill="#3A1C1A"/><path d="M165.5 74L137.5 84V92L165.5 82Z" fill="#2A1412"/><path d="M81.5 84H137.5V92H81.5Z" fill="url(#hz)"/><path d="M53.5 74L81.5 64H137.5L165.5 74L137.5 84H81.5Z" fill="#3A1E1C" stroke="#CDA77B" stroke-width="1.6" stroke-linejoin="round"/><path d="M69.18 74L89.34 66.8H129.66L149.82 74L129.66 81.2H89.34Z" fill="#C9302C" stroke="#F26B5E" stroke-width="1"/><path d="M109.5 66.5L126.5 75H116.5V80.5H102.5V75H92.5Z" fill="#FBEDEC"/><g fill="none" stroke-width="2"><ellipse cx="109.5" cy="61" rx="40" ry="6" stroke="#F26B5E" stroke-opacity=".9"/><ellipse cx="109.5" cy="51" rx="33" ry="4.8" stroke="#F26B5E" stroke-opacity=".6"/><ellipse cx="109.5" cy="43" rx="27" ry="3.8" stroke="#CDA77B" stroke-opacity=".5"/></g><g fill="#CDA77B"><rect x="59.5" y="48" width="1.6" height="12" opacity=".7"/><rect x="157.5" y="44" width="1.6" height="14" opacity=".7"/><rect x="51.5" y="56" width="1.6" height="8" opacity=".45"/><rect x="166.5" y="54" width="1.6" height="8" opacity=".45"/></g><g fill="#FBEDEC" filter="url(#ghglow)"><path d="M0 0H44L38 7H14V33H31V18H44V40H0Z"/><path transform="translate(58 0)" d="M0 0H12V16.5H32V0H44V40H32V23.5H12V40H0Z"/><path transform="translate(116 0) scale(0.66667)" d="M0 0H18V50H48V0H66V60H0Z"/><path fill-rule="evenodd" transform="translate(174 0) scale(0.72727)" d="M0 0H56V21H61V55H0ZM16 7V21H45V7ZM16 29V48H45V29Z"/></g></svg>
+</a>
+<div class="gh-socs" aria-label="GHUB links" style="display:flex;align-items:center;gap:6px"><a class="gh-soc" href="https://x.com/HubGIWA" target="_blank" rel="noopener noreferrer" aria-label="GHUB on X" title="GHUB on X" style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border:1px solid #363636;border-radius:6px;box-sizing:border-box"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-7l-5.5-7.2L4.5 22H1.4l8.1-9.3L1 2h7.2l5 6.6L18.9 2zm-1.2 18h1.7L7.4 3.9H5.6L17.7 20z"></path></svg></a><a class="gh-soc" href="#" target="_blank" rel="noopener noreferrer" aria-label="GHUB on Telegram" title="GHUB on Telegram" style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border:1px solid #363636;border-radius:6px;box-sizing:border-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 3.6 18.6 19.3c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 12.9l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.4c.9-.3 1.7.2 1.4 1.2z"></path></svg></a><a class="gh-soc" href="#" target="_blank" rel="noopener noreferrer" aria-label="GHUB on DexScreener" title="GHUB on DexScreener" style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border:1px solid #363636;border-radius:6px;box-sizing:border-box"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2" y="6" width="3" height="6"></rect><rect x="3" y="4" width="1" height="10"></rect><rect x="7" y="3" width="3" height="7"></rect><rect x="8" y="1" width="1" height="11"></rect><rect x="12" y="7" width="3" height="5"></rect><rect x="13" y="5" width="1" height="9"></rect></svg></a><span aria-hidden="true" title="Coming soon" style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border:1px dashed #363636;border-radius:6px;box-sizing:border-box"></span></div></div>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:22px;font-size:15px;font-weight:500">
+<a href="prehype.html" class="gh-navph" aria-current="page">{{ t.phEyebrow }}</a><a href="./#sales">{{ t.sales }}</a><a href="./#how">{{ t.how }}</a><a href="https://docs.giwa.io">{{ t.docs }}</a>
+</nav>
+<form class="{{ searchCls }}" onFocus="{{ sFocus }}" onBlur="{{ sBlur }}" role="search" title="Press / to search" action="./#sales" method="get" onSubmit="{{ onSearch }}" style="position:relative;flex:1 1 120px;min-width:0;max-width:300px;display:flex;align-items:center;gap:10px;border:1px solid #363636;border-radius:6px;padding:0 6px 0 12px;min-height:44px;background:#141414;color:#A6A6A6"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none"><rect x="2" y="2" width="8" height="8"></rect><path d="M10 10l4 4" stroke-linecap="square"></path></svg><label for="gh-q" style="position:absolute;left:-9999px">{{ t.search }}</label><input id="gh-q" type="search" name="q" autocomplete="off" placeholder="{{ searchPh }}" value="{{ query }}" onInput="{{ onQuery }}" style="flex:1;width:0;min-width:0;background:transparent;border:0;color:#F2F2F2;font-size:14px;padding:0;min-height:42px;outline:none"><button type="button" onClick="{{ pasteCA }}" title="Paste contract address" aria-label="Paste contract address" style="display:flex;align-items:center;gap:6px;flex:none;background:transparent;border:0;color:#F2F2F2;font-size:13px;font-weight:600;letter-spacing:.04em;padding:0 6px;min-height:30px;white-space:nowrap"><span class="gh-paste-l">Paste CA</span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="5" width="9" height="9"></rect><path d="M5 5V2h9v9h-3"></path></svg></button><button type="button" onClick="{{ toggleFilters }}" aria-expanded="{{ filtersOpenStr }}" aria-controls="gh-filters" aria-label="Filters" title="Filters" style="{{ filterBtn }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2h14l-5.5 6.5V14l-3-1.6V8.5z"></path></svg></button><input type="hidden" name="status" value="{{ fStatusVal }}"><input type="hidden" name="sort" value="{{ fSortVal }}"><input type="hidden" name="open" value="{{ fOpenStr }}"><input type="hidden" name="from" value="{{ fFromVal }}"><input type="hidden" name="to" value="{{ fToVal }}"><input type="hidden" name="type" value="{{ fTypeVal }}"><sc-if value="{{ filtersOpen }}" hint-placeholder-val="{{ false }}"><div id="gh-filters" role="group" aria-label="Filters" style="position:absolute;top:calc(100% + 8px);right:-1px;width:290px;z-index:9998;background:#141414;border:1px solid #363636;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 16px 40px rgba(0,0,0,.6);color:#F2F2F2;text-transform:uppercase"><div style="font-size:12px;font-weight:600;letter-spacing:.12em;color:#CDA77B">Status</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:-6px"><sc-for list="{{ statusOpts }}" as="o" hint-placeholder-count="4"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" style="{{ o.style }}">{{ o.label }}</button></sc-for></div><div style="font-size:12px;font-weight:600;letter-spacing:.12em;color:#CDA77B">Token type</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:-6px"><sc-for list="{{ typeOpts }}" as="o" hint-placeholder-count="4"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" style="{{ o.style }}">{{ o.label }}</button></sc-for></div><label style="display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:.12em;color:#CDA77B">Sort</span><select value="{{ fSortVal }}" onChange="{{ fSetSort }}" style="background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:0 10px;color:#F2F2F2;font-size:14px;min-height:40px"><option value="ending">Ending soonest</option><option value="raised">Most raised</option><option value="new">Newest</option></select></label><div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:.12em;color:#CDA77B">Sale dates <span style="color:#6B6B6B;letter-spacing:.06em;font-weight:500">(your time)</span></span><div style="display:flex;flex-direction:column;gap:8px"><label style="display:flex;flex-direction:column;gap:4px;font-size:11px;color:#A6A6A6;letter-spacing:.08em">From<input type="datetime-local" value="{{ fFromVal }}" onChange="{{ fSetFrom }}" style="background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:0 8px;color:#F2F2F2;font-size:13px;min-height:38px;color-scheme:dark;width:100%;box-sizing:border-box"></label><label style="display:flex;flex-direction:column;gap:4px;font-size:11px;color:#A6A6A6;letter-spacing:.08em">To<input type="datetime-local" value="{{ fToVal }}" onChange="{{ fSetTo }}" style="background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:0 8px;color:#F2F2F2;font-size:13px;min-height:38px;color-scheme:dark;width:100%;box-sizing:border-box"></label></div><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ datePresets }}" as="dp" hint-placeholder-count="3"><button type="button" onClick="{{ dp.pick }}" style="background:transparent;color:#A6A6A6;border:1px solid #363636;border-radius:999px;padding:0 10px;font-size:12px;font-weight:600;min-height:28px">{{ dp.label }}</button></sc-for></div><sc-if value="{{ fDateBad }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#FFB4A8">The From date is after the To date.</div></sc-if></div><label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#A6A6A6;min-height:32px"><input type="checkbox" checked="{{ fOpenVal }}" onChange="{{ fToggleOpen }}" style="width:16px;height:16px;accent-color:#F26B5E">Open to everyone (no allowlist)</label><div style="display:flex;gap:8px;justify-content:flex-end;border-top:1px solid #262626;padding-top:12px"><button type="button" onClick="{{ fReset }}" style="background:transparent;color:#A6A6A6;border:1px solid #363636;border-radius:6px;padding:0 14px;min-height:36px;font-weight:600">Reset</button><button type="submit" style="background:#C9302C;color:#FFFFFF;border:0;border-radius:6px;padding:0 16px;min-height:36px;font-weight:600">Apply</button></div></div></sc-if></form>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+<label class="gh-lang" style="display:flex;align-items:center;gap:8px;border:1px solid #363636;border-radius:6px;padding:0 6px 0 12px;min-height:44px;color:#A6A6A6"><span style="width:8px;height:8px;border-radius:99px;background:#F5D26B;flex:none" aria-hidden="true"></span><span style="position:absolute;left:-9999px">Network</span><select onChange="{{ noop }}" value="giwa-sepolia" style="width:136px;background:transparent;color:#F2F2F2;border:0;font-size:14px;font-weight:600;min-height:42px;padding:0 4px;text-transform:inherit"><option value="giwa-sepolia" style="background:#141414;color:#F2F2F2">GIWA Sepolia</option><option value="soon" disabled="disabled" style="background:#141414;color:#6B6B6B">{{ t.soon }}</option></select></label>
+<label class="gh-lang" style="display:flex;align-items:center;gap:8px;border:1px solid #363636;border-radius:6px;padding:0 6px 0 12px;min-height:44px;color:#A6A6A6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"></path></svg><span style="position:absolute;left:-9999px">Language</span><select onChange="{{ setLang }}" value="{{ lang }}" style="background:transparent;color:#F2F2F2;border:0;font-size:14px;font-weight:600;min-height:42px;padding:0 4px;text-transform:none"><sc-for list="{{ langs }}" as="lg" hint-placeholder-count="6"><option value="{{ lg.code }}" style="background:#141414;color:#F2F2F2">{{ lg.label }}</option></sc-for></select></label>
+<button style="background:transparent;color:#F2F2F2;border:1px solid #363636;border-radius:6px;padding:12px 18px;font-weight:500;font-size:15px;min-height:44px">{{ t.connect }}</button>
+</div>
+</div>
+</header>
+<div aria-label="Network readout" style="border-bottom:1px solid #262626;background:rgba(20,8,8,.72)">
+<div style="padding:8px 32px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:12px;font-weight:500;letter-spacing:.12em;color:#6B6B6B;font-variant-numeric:tabular-nums">
+<span style="display:flex;align-items:center;gap:8px;color:#F26B5E;font-weight:600"><span class="gh-blink" style="width:7px;height:7px;background:#C9302C" aria-hidden="true"></span>On air</span>
+<span>Block <span style="color:#F2F2F2">#{{ rd.block }}</span></span>
+<span>Gas <span style="color:#F2F2F2">{{ rd.gas }} gwei</span></span>
+<span title="Live ETH/USD price, updates every minute">ETH/USD <span style="color:#F2F2F2">{{ rd.eth }}</span> <span style="{{ rd.chgStyle }}">{{ rd.chg }}</span></span>
+<span>GIWA time <span style="color:#CDA77B">{{ rd.time }} UTC</span></span>
+<span class="gh-rd-x">Ch 91342 · Sepolia</span>
+<span style="margin-left:auto;display:flex;gap:22px"><span class="gh-rd-x">Rec <span style="color:#F2F2F2">{{ rd.rec }}</span></span><span style="color:#5A5A5A">Block/gas: demo</span></span>
+</div>
+</div>
+
+<div class="gh-phwrap gh-phopen" style="padding-top:56px">
+<div style="max-width:1100px;margin:0 auto 20px;padding:0 24px"><a href="./" style="display:inline-flex;align-items:center;gap:8px;color:#A6A6A6;font-size:14px;font-weight:600;letter-spacing:.06em">← Back to all launches</a></div>
+<section id="prehype" class="gh-ph" aria-labelledby="ph-title" style="margin:0 clamp(12px,2.5vw,32px) 96px;position:relative;overflow:hidden;border:1px solid rgba(157,77,255,.8);border-radius:20px">
+<canvas class="gh-bolt" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2"></canvas>
+<div style="position:relative;max-width:1100px;margin:0 auto;padding:64px 24px 0">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+<div style="display:flex;flex-direction:column;gap:12px;max-width:620px"><div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;color:#B57BFF">01</span><span style="width:18px;height:1px;background:#6A4AA8" aria-hidden="true"></span>{{ t.phEyebrow }}</div>
+<h2 id="ph-title" style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">{{ t.phTitle }}</h2>
+<p style="margin:0;color:#A6A6A6;font-size:16px;line-height:1.6">{{ t.phSub }}</p>
+</div>
+<div style="display:flex;align-items:center;gap:12px"><span style="font-size:12px;font-weight:600;letter-spacing:.1em;color:#E8DDFF;border:1px solid #9D4DFF;background:rgba(157,77,255,.12);border-radius:999px;padding:6px 12px">{{ t.phSponsored }}</span>
+<div style="display:flex;gap:8px"><button type="button" class="gh-pharr" aria-label="Scroll left" onClick="{{ phPrev }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3L5 8l5 5"></path></svg></button><button type="button" class="gh-pharr" aria-label="Scroll right" onClick="{{ phNext }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3l5 5-5 5"></path></svg></button></div>
+</div>
+</div>
+</div>
+<div id="gh-phrow" class="gh-phrow">
+<sc-for list="{{ featured }}" as="f" hint-placeholder-count="3">
+<a href="sale.html" class="gh-card gh-phc" style="flex:0 0 300px;scroll-snap-align:start;background:#141414;border:1px solid rgba(157,77,255,.7);box-shadow:0 0 14px rgba(157,77,255,.18);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;color:#F2F2F2">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+<div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:8px;background:#262626" aria-hidden="true"></div><div><div style="font-weight:600">{{ f.name }}</div><div style="color:#A6A6A6;font-size:13px">{{ f.ticker }} · {{ f.type }}</div></div></div>
+<span style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:.08em;color:#0E0820;background:linear-gradient(90deg,#B57BFF,#7FA2FF);border-radius:999px;padding:4px 9px"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke-linecap="square"></path></svg>{{ t.phVetted }}</span>
+</div>
+<div style="border-top:1px solid #262626;padding-top:12px;display:flex;flex-direction:column;gap:4px">
+<span style="font-size:11px;letter-spacing:.12em;color:#CDA77B">{{ t.phLiveIn }}</span>
+<span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-size:26px;color:#D2A8FF;text-shadow:0 0 14px rgba(170,100,255,.65);font-variant-numeric:tabular-nums">{{ f.countdown }}</span>
+<span style="font-size:13px;color:#CDA77B;letter-spacing:.06em">{{ f.when }}</span>
+</div>
+<span style="color:#F2F2F2;font-size:14px;font-weight:600">{{ t.phView }} →</span>
+</a>
+</sc-for>
+</div>
+<div style="position:relative;max-width:1100px;margin:0 auto;padding:0 24px 64px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;border-top:1px solid #262626;padding-top:24px">
+<div style="display:flex;flex-direction:column;gap:6px;max-width:640px"><span style="font-weight:600;color:#CDA77B">{{ t.phApplyTitle }}</span><span style="color:#A6A6A6;font-size:14px;line-height:1.6">{{ t.phApplyText }}</span></div>
+<a href="#" title="Application form coming soon" class="gh-phbtn" style="background:linear-gradient(90deg,#7B3DFF,#B04BFF);color:#FFFFFF;border-radius:6px;padding:12px 20px;font-weight:600;font-size:15px;white-space:nowrap;box-shadow:0 0 24px rgba(140,70,255,.45)">{{ t.phApply }}</a>
+</div>
+</div>
+</section>
+</div>
+
+<footer id="risk" style="border-top:1px solid #262626">
+<div style="max-width:1100px;margin:0 auto;padding:40px 24px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between">
+<p style="margin:0;max-width:760px;color:#A6A6A6;font-size:14px;line-height:1.6"><strong style="color:#F2F2F2">Risk warning.</strong> Crypto assets are volatile and early-stage tokens can lose all value. Only participate with funds you can afford to lose. Nothing here is financial advice. Availability may be restricted in your jurisdiction. Always check that a sale's contract address matches the one shown here.</p>
+<div style="display:flex;gap:24px;font-size:14px"><a href="./#faq">FAQ</a><a href="#">Terms</a><a href="#">Privacy</a><a href="https://docs.giwa.io">GIWA docs</a></div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":2600}}'>
+class Component extends DCLogic {
+  componentDidMount() { try { const u = new URLSearchParams(location.search), q0 = u.get('q') || '', st0 = u.get('status'); const patch = {}; if (q0) patch.query = q0; if (st0 && /^(all|live|upcoming|ended)$/.test(st0)) patch.tab = st0; else if (q0) patch.tab = 'all'; if (/^(ending|raised|new)$/.test(u.get('sort') || '')) patch.sort = u.get('sort'); if (u.get('open')) patch.openOnly = true; if (/^(utility|meme|custom)$/.test(u.get('type') || '')) { patch.dType = u.get('type'); if (!st0) patch.tab = 'all'; } const dt = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/; if (dt.test(u.get('from') || '')) patch.dFrom = u.get('from'); if (dt.test(u.get('to') || '')) patch.dTo = u.get('to'); if ((patch.dFrom || patch.dTo) && !st0) patch.tab = 'all'; if (Object.keys(patch).length) { this.setState(patch); setTimeout(() => { const el = document.getElementById('sales'); if (el) el.scrollIntoView(); }, 200); } } catch (e) {} this._onKey = (e) => { if (e.key === 'Escape' && this.state.filtersOpen) this.setState({ filtersOpen: false }); const a = document.activeElement; if (e.key === '/' && !(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) { const q = document.getElementById('gh-q'); if (q) { e.preventDefault(); q.focus(); } } }; window.addEventListener('keydown', this._onKey); this._onDown = (e) => { if (this.state.filtersOpen && !(e.target.closest && e.target.closest('.gh-search'))) this.setState({ filtersOpen: false }); }; document.addEventListener('mousedown', this._onDown); this._t0 = Date.now(); this._iv = setInterval(() => this.setState({ tick: Date.now() }), 1000); this.loadEth(); this._ev = setInterval(() => this.loadEth(), 60000); setTimeout(() => this.startZap(), 300); setTimeout(() => this.startBolts(), 400); }
+  componentWillUnmount() { window.removeEventListener('keydown', this._onKey); document.removeEventListener('mousedown', this._onDown); clearInterval(this._iv); clearInterval(this._ev); cancelAnimationFrame(this._raf); window.removeEventListener('resize', this._onResize); }
+  startBolts() { // occasional lightning crackles along the Pre-hype border
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const sec = document.getElementById('prehype'), cv = sec && sec.querySelector('.gh-bolt'); if (!cv) return;
+    const ctx = cv.getContext('2d'); let W = 0, H = 0, vis = false, raf = 0, next = 0; const bolts = [], R = 20;
+    const size = () => { const dpr = Math.min(2, window.devicePixelRatio || 1); W = sec.clientWidth; H = sec.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    // point and inward normal at distance d along the rounded-rect border
+    const per = () => 2 * (W + H - 4 * R) + 2 * Math.PI * R;
+    const at = (d) => {
+      const L = per(); d = ((d % L) + L) % L; const sx = W - 2 * R, sy = H - 2 * R, q = Math.PI * R / 2;
+      const segs = [[sx, (t) => [R + t, 0.5, 0, 1]], [q, (t) => { const a = -Math.PI / 2 + t / R; return [W - R + Math.cos(a) * (R - .5), R + Math.sin(a) * (R - .5), -Math.cos(a), -Math.sin(a)]; }],
+        [sy, (t) => [W - .5, R + t, -1, 0]], [q, (t) => { const a = t / R; return [W - R + Math.cos(a) * (R - .5), H - R + Math.sin(a) * (R - .5), -Math.cos(a), -Math.sin(a)]; }],
+        [sx, (t) => [W - R - t, H - .5, 0, -1]], [q, (t) => { const a = Math.PI / 2 + t / R; return [R + Math.cos(a) * (R - .5), H - R + Math.sin(a) * (R - .5), -Math.cos(a), -Math.sin(a)]; }],
+        [sy, (t) => [.5, H - R - t, 1, 0]], [q, (t) => { const a = Math.PI + t / R; return [R + Math.cos(a) * (R - .5), R + Math.sin(a) * (R - .5), -Math.cos(a), -Math.sin(a)]; }]];
+      for (const [len, f] of segs) { if (d <= len) return f(d); d -= len; } return segs[0][1](0);
+    };
+    const jag = (b) => { // rebuild the jagged path so the bolt crackles
+      const main = []; for (let d = 0; d <= b.len; d += 9) { const [x, y, nx, ny] = at(b.s + d), j = (Math.random() - .5) * 5 * Math.sin(Math.PI * d / b.len); main.push([x + nx * j, y + ny * j]); }
+      const arcs = []; for (let k = 0; k < b.nArc; k++) { const i = 2 + Math.floor(Math.random() * Math.max(1, main.length - 4)), o = main[Math.min(i, main.length - 1)], [, , nx, ny] = at(b.s + i * 9);
+        let x = o[0], y = o[1]; const pts = [[x, y]], n = 3 + Math.floor(Math.random() * 4); for (let m = 0; m < n; m++) { x += nx * (6 + Math.random() * 10) + (Math.random() - .5) * 14; y += ny * (6 + Math.random() * 10) + (Math.random() - .5) * 14; pts.push([x, y]); } arcs.push(pts); }
+      b.paths = [main].concat(arcs);
+    };
+    const spawn = (t) => { const b = { s: Math.random() * per(), len: 70 + Math.random() * 170, nArc: 0, born: t, life: 360 + Math.random() * 260, last: 0 }; jag(b); bolts.push(b); };
+    const draw = (t) => {
+      raf = vis ? requestAnimationFrame(draw) : 0;
+      if (t > next) { spawn(t); if (Math.random() < .35) spawn(t); next = t + 1100 + Math.random() * 2600; }
+      ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'miter'; ctx.lineCap = 'round';
+      for (let i = bolts.length - 1; i >= 0; i--) {
+        const b = bolts[i], age = (t - b.born) / b.life; if (age >= 1) { bolts.splice(i, 1); continue; }
+        if (t - b.last > 70) { b.last = t; jag(b); }
+        const a = (age < .15 ? age / .15 : 1 - (age - .15) / .85) * (.75 + Math.random() * .25);
+        b.paths.forEach((pts, pi) => {
+          for (let pass = 0; pass < 2; pass++) {
+            ctx.beginPath(); pts.forEach(([x, y], k) => (k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+            if (pass === 0) { ctx.shadowColor = '#9D4DFF'; ctx.shadowBlur = 14; ctx.strokeStyle = 'rgba(157,77,255,' + a.toFixed(3) + ')'; ctx.lineWidth = pi ? 2.6 : 4; }
+            else { ctx.shadowColor = '#B9C8FF'; ctx.shadowBlur = 6; ctx.strokeStyle = 'rgba(238,232,255,' + a.toFixed(3) + ')'; ctx.lineWidth = pi ? 1 : 1.6; }
+            ctx.stroke();
+          }
+        });
+        ctx.shadowBlur = 0;
+      }
+    };
+    size(); window.addEventListener('resize', size);
+    if (window.ResizeObserver) new ResizeObserver(size).observe(sec);
+    new IntersectionObserver((es) => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(draw); if (!vis) { bolts.length = 0; ctx.clearRect(0, 0, W, H); } }).observe(sec);
+  }
+  startZap() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const wrap = document.querySelector('.gh-pulse'), root = document.querySelector('.gh-root'); if (!wrap || !root) return;
+    const cv = wrap.querySelector('canvas'), ctx = cv.getContext('2d');
+    const TILE = 384, SEGS = 'M48 0L48 48M0 96L48 96M48 96L48 144M48 144L48 192M0 240L48 240M0 288L48 288M0 336L48 336M0 384L48 384M0 0L48 0M96 48L96 96M96 96L96 144M48 192L96 192M48 240L96 240M48 288L96 288M48 336L96 336M96 336L96 384M96 -48L96 0M144 0L144 48M144 96L144 144M96 144L144 144M96 192L144 192M96 240L144 240M144 240L144 288M144 288L144 336M96 336L144 336M144 48L192 48M144 96L192 96M192 144L192 192M144 192L192 192M192 192L192 240M144 288L192 288M192 336L192 384M192 -48L192 0M144 384L192 384M144 0L192 0M240 0L240 48M192 96L240 96M240 96L240 144M192 192L240 192M240 240L240 288M192 288L240 288M192 336L240 336M240 48L288 48M240 96L288 96M288 144L288 192M240 192L288 192M240 240L288 240M288 288L288 336M288 336L288 384M288 -48L288 0M288 48L336 48M288 96L336 96M336 192L336 240M288 240L336 240M336 288L336 336M336 336L336 384M336 -48L336 0M288 384L336 384M288 0L336 0M384 0L384 48M0 0L0 48M336 48L384 48M-48 48L0 48M384 48L384 96M0 48L0 96M336 144L384 144M-48 144L0 144M384 144L384 192M0 144L0 192M384 192L384 240M0 192L0 240M336 288L384 288M-48 288L0 288M384 336L384 384M384 -48L384 0M0 336L0 384M0 -48L0 0';
+    const tileSegs = SEGS.match(/M-?\d+ -?\d+L-?\d+ -?\d+/g).map((m) => m.match(/-?\d+/g).map(Number));
+    let VW = 0, VH = 0, RW = 0, RH = 0, adj = new Map(), nodes = [];
+    const key = (x, y) => x + ',' + y;
+    const link = (a, b) => { const k = key(a[0], a[1]); if (!adj.has(k)) adj.set(k, []); adj.get(k).push(b); };
+    const sizeCanvas = () => {
+      VW = window.innerWidth; VH = window.innerHeight; const dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = VW * dpr; cv.height = VH * dpr; cv.style.width = VW + 'px'; cv.style.height = VH + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const build = () => { // maze graph in page (root) coordinates, whole page height
+      RW = root.scrollWidth; RH = root.scrollHeight; adj = new Map();
+      for (let tx = 0; tx * TILE < RW + TILE; tx++) for (let ty = 0; ty * TILE < RH + TILE; ty++) {
+        tileSegs.forEach(([x1, y1, x2, y2]) => {
+          const a = [x1 + tx * TILE, y1 + ty * TILE], b = [x2 + tx * TILE, y2 + ty * TILE];
+          if (Math.min(a[0], b[0], a[1], b[1]) < 0 || Math.max(a[0], b[0]) > RW || Math.max(a[1], b[1]) > RH) return;
+          link(a, b); link(b, a);
+        });
+      }
+      nodes = Array.from(adj.keys()).map((k) => k.split(',').map(Number));
+    };
+    sizeCanvas(); build();
+    this._onResize = () => { sizeCanvas(); build(); }; window.addEventListener('resize', this._onResize);
+    // text boxes in page coordinates, refreshed every 2 s, used to aim some stars at text
+    let boxes = [], boxStamp = 0;
+    const scanText = () => {
+      const rr = root.getBoundingClientRect(), out = [];
+      const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+        if (!n.textContent.trim() || !n.parentElement || n.parentElement.closest('select,option,script,style,.gh-pulse')) continue;
+        const rg = document.createRange(); rg.selectNodeContents(n);
+        Array.prototype.forEach.call(rg.getClientRects(), (r) => { if (r.width > 4 && r.left > -100) out.push([r.left - rr.left, r.top - rr.top, r.right - rr.left, r.bottom - rr.top]); });
+      }
+      boxes = out;
+    };
+    const route = () => {
+      const rr = root.getBoundingClientRect(), top = -rr.top - 100, bot = -rr.top + VH + 100;
+      const pool = nodes.filter(([x, y]) => y >= top && y <= bot); if (!pool.length) return null;
+      let cur = pool[Math.floor(Math.random() * pool.length)], prev = null; const pts = [cur], seen = new Set([key(cur[0], cur[1])]);
+      for (let i = 0; i < 40; i++) {
+        let opts = (adj.get(key(cur[0], cur[1])) || []).filter((n) => !seen.has(key(n[0], n[1])));
+        if (!opts.length) break;
+        if (prev) { const dx = cur[0] - prev[0], dy = cur[1] - prev[1]; const st = opts.filter((n) => n[0] - cur[0] === dx && n[1] - cur[1] === dy); if (st.length && Math.random() < 0.85) opts = st; }
+        const n = opts[Math.floor(Math.random() * opts.length)]; seen.add(key(n[0], n[1])); prev = cur; cur = n; pts.push(n);
+      }
+      return pts.length > 6 ? pts : null;
+    };
+    const at = (pts, d) => {
+      const i = Math.max(0, Math.min(pts.length - 2, Math.floor(d / 48))), t = Math.max(0, Math.min(1, d / 48 - i));
+      const a = pts[i], b = pts[i + 1]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    };
+    const score = (pts) => { // how much text a route passes over
+      let hits = 0; const len = (pts.length - 1) * 48;
+      for (let d = 0; d <= len; d += 12) { const [x, y] = at(pts, d); if (boxes.some((b) => x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3])) hits++; }
+      return hits;
+    };
+    const pick = () => {
+      if (Math.random() > 0.55) return route(); // about half the stars roam freely
+      let best = null, bestScore = -1;
+      for (let i = 0; i < 8; i++) { const p = route(); if (!p) continue; const sc = score(p); if (sc > bestScore) { best = p; bestScore = sc; } }
+      return best;
+    };
+    const stars = []; let nextSpawn = 0, lastT = performance.now();
+    const TAIL = 240, SPEED = 560;
+    const hot = new Map();
+    const zap = (x, y) => {
+      let node, off;
+      if (document.caretPositionFromPoint) { const c = document.caretPositionFromPoint(x, y); if (c) { node = c.offsetNode; off = c.offset; } }
+      else if (document.caretRangeFromPoint) { const r = document.caretRangeFromPoint(x, y); if (r) { node = r.startContainer; off = r.startOffset; } }
+      if (!node || node.nodeType !== 3 || !node.parentElement || node.parentElement.closest('select,option,input,textarea,.gh-pulse')) return;
+      const txt = node.textContent;
+      [off - 1, off].forEach((o) => {
+        if (o < 0 || o >= txt.length || !txt[o].trim()) return;
+        const rg = document.createRange(); rg.setStart(node, o); rg.setEnd(node, o + 1);
+        const r = rg.getBoundingClientRect();
+        if (!r.width || x < r.left - 3 || x > r.right + 3 || y < r.top - 3 || y > r.bottom + 3) return;
+        const k = o + '@' + (node.__ghid || (node.__ghid = Math.random()));
+        const now = performance.now(); if (now - (hot.get(k) || 0) < 1100) return; hot.set(k, now);
+        const cs = getComputedStyle(node.parentElement), el = document.createElement('span');
+        el.className = node.parentElement.closest('#prehype') ? 'gh-zch gh-zph' : 'gh-zch'; el.textContent = txt[o];
+        el.style.cssText += ';left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;line-height:' + r.height + 'px;font:' + cs.font + ';letter-spacing:' + cs.letterSpacing + ';color:' + cs.color + ';text-transform:' + cs.textTransform;
+        document.body.appendChild(el); setTimeout(() => el.remove(), 950);
+      });
+    };
+    const frame = (t) => {
+      this._raf = requestAnimationFrame(frame);
+      const dt = Math.min(0.05, (t - lastT) / 1000); lastT = t;
+      if (t - boxStamp > 2000) { boxStamp = t; scanText(); if (Math.abs(root.scrollHeight - RH) > 48 || Math.abs(root.scrollWidth - RW) > 48) build(); }
+      if (t > nextSpawn && stars.length < 3) { const p = pick(); if (p) stars.push({ p, d: 0, len: (p.length - 1) * 48 }); nextSpawn = t + 740 + Math.random() * 2160; }
+      ctx.clearRect(0, 0, VW, VH);
+      const rr = root.getBoundingClientRect(), ox = rr.left, oy = rr.top;
+      const phEl = document.getElementById('prehype'), pb = phEl ? phEl.getBoundingClientRect() : null;
+      const inPh = (x, y) => !!pb && x >= pb.left && x <= pb.right && y >= pb.top && y <= pb.bottom; // white stars inside the Pre-hype box
+      for (let i = stars.length - 1; i >= 0; i--) {
+        const s = stars[i]; s.d += SPEED * dt;
+        const head = Math.min(s.d, s.len), tail = Math.max(0, s.d - TAIL);
+        if (tail >= s.len) { stars.splice(i, 1); continue; }
+        ctx.lineCap = 'butt';
+        for (let pass = 0; pass < 2; pass++) for (let d = tail; d < head; d += 4) {
+          const a = at(s.p, d), b = at(s.p, Math.min(head, d + 4)), k = (d - (s.d - TAIL)) / TAIL;
+          const w = inPh(a[0] + ox, a[1] + oy);
+          if (pass === 0) { ctx.strokeStyle = (w ? 'rgba(181,123,255,' : 'rgba(201,48,44,') + (k * k * (w ? 0.3 : 0.22)).toFixed(3) + ')'; ctx.lineWidth = 4 + 8 * k; }
+          else { ctx.strokeStyle = (w ? 'rgba(255,255,255,' : 'rgba(242,107,94,') + (k * k * 0.95).toFixed(3) + ')'; ctx.lineWidth = 1 + 2.6 * k; }
+          ctx.beginPath(); ctx.moveTo(a[0] + ox, a[1] + oy); ctx.lineTo(b[0] + ox, b[1] + oy); ctx.stroke();
+        }
+        if (s.d <= s.len) {
+          const h = at(s.p, head), vx = h[0] + ox, vy = h[1] + oy;
+          const hw = inPh(vx, vy); ctx.shadowColor = hw ? '#B57BFF' : '#C9302C'; ctx.shadowBlur = 24; ctx.fillStyle = hw ? '#FFFFFF' : '#FFE3DE';
+          ctx.beginPath(); ctx.arc(vx, vy, 3.4, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+          if (vy > 0 && vy < VH) zap(vx, vy);
+        }
+      }
+    };
+    this._raf = requestAnimationFrame(frame);
+  }
+  loadEth() {
+    const ok = (r) => { if (!r.ok) throw new Error(r.status); return r.json(); };
+    fetch('https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd&include_24hr_change=true').then(ok)
+      .then((j) => { const e = j && j.ethereum; if (!e || !e.usd) throw new Error('no price'); this.setState({ eth: { usd: e.usd, chg: e.usd_24h_change } }); })
+      .catch(() => fetch('https://api.coinbase.com/v2/prices/ETH-USD/spot').then(ok)
+        .then((j) => { const usd = parseFloat(j && j.data && j.data.amount); if (!usd) throw new Error('no price'); this.setState({ eth: { usd, chg: (this.state.eth && this.state.eth.chg) } }); })
+        .catch(() => {}));
+  }
+  filterVals() {
+    const home = true, s = this.state;
+    const K = home ? { st: 'tab', so: 'sort', op: 'openOnly' } : { st: 'fStatus', so: 'fSort', op: 'fOpen' };
+    const def = home ? 'live' : 'all';
+    const st = s[K.st] || def, so = s[K.so] || 'ending', op = !!s[K.op];
+    const pill = 'border-radius:999px;padding:0 12px;font-size:13px;font-weight:600;min-height:32px;';
+    const on = pill + 'background:#C9302C;color:#FFFFFF;border:1px solid #C9302C';
+    const off = pill + 'background:transparent;color:#A6A6A6;border:1px solid #363636';
+    const set = (k, v) => this.setState({ [K[k]]: v });
+    const fr = s.dFrom || '', to = s.dTo || '';
+    const ty = s.dType || 'all';
+    const dirty = st !== def || so !== 'ending' || op || fr || to || ty !== 'all';
+    const loc = (t) => { const d = new Date(t), p = (n) => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()); };
+    const day0 = new Date(); day0.setHours(0, 0, 0, 0);
+    return {
+      filtersOpen: !!s.filtersOpen, filtersOpenStr: s.filtersOpen ? 'true' : 'false',
+      toggleFilters: () => this.setState({ filtersOpen: !s.filtersOpen }),
+      fStatusVal: st, fSortVal: so, fOpenVal: op, fOpenStr: op ? '1' : '',
+      statusOpts: [['all', 'All'], ['live', 'Live'], ['upcoming', 'Upcoming'], ['ended', 'Ended']].map(([id, label]) => ({ label, style: st === id ? on : off, pressed: st === id ? 'true' : 'false', pick: () => set('st', id) })),
+      fSetSort: (e) => set('so', e.target.value),
+      fToggleOpen: () => set('op', !op),
+      fReset: () => this.setState({ [K.st]: def, [K.so]: 'ending', [K.op]: false, dFrom: '', dTo: '', dType: 'all' }),
+      pasteCA: () => {
+        const inp = document.getElementById('gh-q');
+        if (this.state.pasteHint) { this.setState({ pasteHint: false }); if (inp) inp.focus(); return; }
+        const fail = () => { this.setState({ pasteHint: true, searchFocus: true }); if (inp) inp.focus(); };
+        const use = (txt) => {
+          const m = (txt || '').match(/0x[a-fA-F0-9]{40}/), v = (m ? m[0] : (txt || '').trim()).slice(0, 80);
+          if (!v) return fail();
+          if (true) { this.setState({ query: v, tab: 'all', filtersOpen: false }); const el = document.getElementById('sales'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
+          else location.href = './?q=' + encodeURIComponent(v) + '#sales';
+        };
+        if (navigator.clipboard && navigator.clipboard.readText) navigator.clipboard.readText().then(use, fail); else fail();
+      },
+      fTypeVal: ty,
+      typeOpts: [['all', 'All'], ['utility', 'Utility'], ['meme', 'Meme'], ['custom', 'Custom']].map(([id, label]) => ({ label, style: ty === id ? on : off, pressed: ty === id ? 'true' : 'false', pick: () => this.setState({ dType: id }) })),
+      fFromVal: fr, fToVal: to, fDateBad: !!(fr && to && fr > to),
+      fSetFrom: (e) => this.setState({ dFrom: e.target.value }),
+      fSetTo: (e) => this.setState({ dTo: e.target.value }),
+      datePresets: [
+        ['Today', loc(+day0), loc(+day0 + 86399000)],
+        ['Next 7 days', loc(Date.now()), loc(+day0 + 8 * 86400000 - 60000)],
+        ['Clear dates', '', '']
+      ].map(([label, a, b]) => ({ label, pick: () => this.setState({ dFrom: a, dTo: b }) })),
+      filterBtn: 'display:flex;align-items:center;justify-content:center;width:30px;height:30px;flex:none;border-radius:4px;padding:0;border:1px solid ' + (s.filtersOpen || dirty ? '#CDA77B' : '#363636') + ';background:' + (s.filtersOpen ? '#262626' : 'transparent') + ';color:' + (s.filtersOpen || dirty ? '#CDA77B' : '#A6A6A6')
+    };
+  }
+  readout() {
+    const now = Date.now(), p = (n) => String(n).padStart(2, '0'), d = new Date(now);
+    const up = Math.floor((now - (this._t0 || now)) / 1000);
+    return {
+      block: Math.floor((now - Date.UTC(2026, 0, 1)) / 1000).toLocaleString('en-US'),
+      gas: (0.0011 + 0.0003 * Math.sin(now / 7000)).toFixed(4),
+      time: p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()) + ':' + p(d.getUTCSeconds()),
+      eth: this.state.eth ? '$' + this.state.eth.usd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '…',
+      chg: this.state.eth && typeof this.state.eth.chg === 'number' ? (this.state.eth.chg >= 0 ? '▲' : '▼') + Math.abs(this.state.eth.chg).toFixed(2) + '%' : '',
+      chgStyle: 'color:' + (this.state.eth && this.state.eth.chg < 0 ? '#F26B5E' : '#CDA77B'),
+      rec: p(Math.floor(up / 3600)) + ':' + p(Math.floor(up / 60) % 60) + ':' + p(up % 60)
+    };
+  }
+  constructor(props) { super(props); this.state = { tab: 'live', query: '', sort: 'ending', openOnly: false, view: 'cards', phOpen: false }; }
+  renderVals() {
+    const s = this.state;
+    const on = 'background:#C9302C;color:#FFFFFF;border:1px solid #C9302C;border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px';
+    const off = 'background:transparent;color:#A6A6A6;border:1px solid #363636;border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px';
+    const tabs = [['all','All'],['live','Live'],['upcoming','Upcoming'],['ended','Ended']].map(([id,label]) => ({
+      label, style: s.tab === id ? on : off, pressed: s.tab === id ? 'true' : 'false', pick: () => this.setState({ tab: id })
+    }));
+    const chips = {
+      live: 'font-size:12px;font-weight:600;color:#FFFFFF;background:#C9302C;border-radius:999px;padding:5px 10px',
+      upcoming: 'font-size:12px;font-weight:600;color:#CDA77B;border:1px solid #CDA77B;border-radius:999px;padding:4px 10px',
+      ended: 'font-size:12px;font-weight:600;color:#A6A6A6;border:1px solid #363636;border-radius:999px;padding:4px 10px',
+      failed: 'font-size:12px;font-weight:600;color:#FFB4A8;border:1px solid #FFB4A8;border-radius:999px;padding:4px 10px'
+    };
+    const bar = (pct, c) => 'width:' + pct + '%;height:8px;background:' + c + ';border-radius:999px';
+    const H = 3600000, T0 = Math.floor(Date.now() / H) * H;
+    const data = [
+      { st:'live', name:'[PROJECT A]', audit:1, kyc:1, lock:365, type:'utility', ticker:'$[TKA]', ca:'0x779523f3860cf444c6ca698e0ad71c5f84ea38e6', allow:false, pct:58, hype:'ath', start:T0 - 50 * H, end:T0 + 70 * H },
+      { st:'live', name:'[PROJECT B]', audit:0, kyc:1, lock:180, type:'meme', ticker:'$[TKB]', ca:'0xf16eaa3e9ea8e6d68435619affb22341fe2c5ce8', allow:true, pct:22, hype:'pump', start:T0 - 20 * H, end:T0 + 28 * H },
+      { st:'upcoming', name:'[PROJECT C]', audit:1, kyc:1, lock:365, type:'custom', ticker:'$[TKC]', ca:'0xc6319d0eb47f0363b51f19d0c2d77ab03398ce50', allow:true, pct:0, start:T0 + 30 * H, end:T0 + 102 * H },
+      { st:'upcoming', name:'[PROJECT D]', audit:1, kyc:0, lock:90, type:'meme', ticker:'$[TKD]', ca:'0xec21e5e39926a032056fb94f440521d4d2f014ef', allow:false, pct:0, start:T0 + 75 * H, end:T0 + 147 * H },
+      { st:'upcoming', name:'[PROJECT E]', audit:1, kyc:1, lock:730, type:'utility', ticker:'$[TKE]', ca:'0x180a96650f67a3756fad996bad3760564850aa1b', allow:false, pct:0, start:T0 + 170 * H, end:T0 + 242 * H },
+      { st:'ended', name:'[PROJECT F]', audit:1, kyc:1, lock:365, type:'meme', ticker:'$[TKF]', ca:'0x09ad94454532cc5aba21a2419480d8e77976294d', allow:false, pct:100, start:T0 - 260 * H, end:T0 - 188 * H },
+      { st:'ended', name:'[PROJECT G]', audit:0, kyc:0, lock:0, type:'custom', ticker:'$[TKG]', ca:'0x5d53261b221516d64da9bb2965c12892ce958e42', allow:false, pct:18, failed:true, start:T0 - 150 * H, end:T0 - 78 * H }
+    ];
+    const when = (t) => new Date(t).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+    const fromT = s.dFrom ? new Date(s.dFrom).getTime() : -Infinity, toT = s.dTo ? new Date(s.dTo).getTime() : Infinity;
+    const q = s.query.trim().toLowerCase();
+    let rows = data.filter(d => s.tab === 'all' || d.st === s.tab)
+      .filter(d => !s.openOnly || !d.allow)
+      .filter(d => !q || (d.name + ' ' + d.ticker + ' ' + d.ca).toLowerCase().includes(q))
+      .filter(d => d.start <= toT && d.end >= fromT)
+      .filter(d => !s.dType || s.dType === 'all' || d.type === s.dType);
+    if (s.sort === 'raised') rows = rows.slice().sort((a, b) => b.pct - a.pct);
+    else if (s.sort === 'new') rows = rows.slice().sort((a, b) => b.start - a.start);
+    else rows = rows.slice().sort((a, b) => (a.end < Date.now()) - (b.end < Date.now()) || (a.end < Date.now() ? b.end - a.end : a.end - b.end));
+    const phSet = new Set(data.filter((d) => d.st === 'upcoming').slice(0, 3).map((d) => d.name));
+    const tOk = 'font-size:11px;font-weight:600;letter-spacing:.06em;color:#CDA77B;border:1px solid #5A4A12;background:rgba(205,167,123,.08);border-radius:4px;padding:3px 7px;white-space:nowrap', tNo = 'font-size:11px;font-weight:600;letter-spacing:.06em;color:#6B6B6B;border:1px dashed #363636;border-radius:4px;padding:3px 7px;white-space:nowrap';
+    const shown = rows.map((d, i) => {
+      const k = d.failed ? 'failed' : d.st;
+      const status = { live:'LIVE', upcoming:'UPCOMING', ended:'FILLED', failed:'REFUNDING' }[k];
+      return {
+        num: String(i + 1).padStart(2, '0'), barBlock: 'display:block;' + (d.st === 'upcoming' ? 'width:0;height:6px' : bar(d.pct, d.failed ? '#FFB4A8' : d.st === 'ended' ? '#5A5A5A' : '#F26B5E').replace('height:8px', 'height:6px')),
+        caShort: d.ca.slice(0, 6) + '…' + d.ca.slice(-4), name: d.name, ticker: d.ticker, round: (d.allow ? 'Allowlist round' : 'Public round') + ' · ' + d.type[0].toUpperCase() + d.type.slice(1),
+        cardCls: 'gh-card' + (d.hype ? ' gh-hype gh-' + d.hype : ''), gridCls: 'gh-card gh-grid-c' + (d.hype ? ' gh-hype gh-' + d.hype : ''),
+        hypeLabel: d.hype === 'ath' ? '★ NEW ATH' : d.hype === 'pump' ? '▲ PUMPING +142%' : '',
+        tAudit: d.audit ? 'Audited' : 'No audit', tAuditS: d.audit ? tOk : tNo, tKyc: d.kyc ? 'KYC' : 'No KYC', tKycS: d.kyc ? tOk : tNo,
+        tLock: d.lock ? 'LP locked ' + d.lock + 'd' : 'LP not locked', tLockS: d.lock ? tOk : tNo,
+        status, chip: chips[k], phChip: phSet.has(d.name) ? '' : 'display:none',
+        bar: d.st === 'upcoming' ? 'width:0;height:8px' : bar(d.pct, d.failed ? '#FFB4A8' : d.st === 'ended' ? '#5A5A5A' : '#F26B5E'),
+        when: d.st === 'upcoming' ? 'Starts ' + when(d.start) : d.st === 'live' ? 'Ends ' + when(d.end) : 'Ended ' + when(d.end),
+        left: d.st === 'upcoming' ? 'Not started yet' : '[RAISED] ETH',
+        right: d.st === 'upcoming' ? 'Hard cap [HARD CAP] ETH' : d.failed ? 'Soft cap missed' : 'of [HARD CAP] ETH',
+        cta: { live:'Open sale', upcoming:'View details', ended:'View results', failed:'Claim refund' }[k]
+      };
+    });
+    const L = (this.state && this.state.lang) || 'en';
+    const T = {
+      en: { phOpenL: 'Open', phHide: 'Hide', phEyebrow: 'Pre-hype', phTitle: 'Pre-hype: featured launches', phSub: 'Upcoming launches that passed a GHUB review and paid for a featured spot before going live. Featured does not mean endorsed. Always do your own research.', phSponsored: 'Sponsored · Vetted', phVetted: 'Vetted', phLiveIn: 'Goes live in', phView: 'View details', phApplyTitle: 'Want your launch featured?', phApplyText: 'Any project can apply. We review the contract, team and tokenomics before accepting, and not every application is accepted.', phApply: 'Apply for Pre-hype', search: 'Search', searchLong: 'Search name, symbol, or CA', soon: 'More networks soon', sales: 'Sales', how: 'How it works', docs: 'Docs', explore: 'Explore sales', launch: 'Launch a token', connect: 'Connect wallet', eyebrow: 'Launchpad · GIWA', h1a: 'The hub for all', h1b: 'launches on GIWA', sub: 'Fair launches on GIWA. One-click deploy, bonding curves, and automatic graduation into locked liquidity.', browse: 'Browse sales' },
+      ko: { phOpenL: '열기', phHide: '닫기', phEyebrow: '프리하이프', phTitle: '프리하이프: 추천 런치', phSub: 'GHUB 심사를 통과하고 출시 전 추천 노출 비용을 지불한 예정 런치입니다. 추천은 보증이 아닙니다. 항상 직접 조사하세요.', phSponsored: '스폰서 · 심사 완료', phVetted: '심사 완료', phLiveIn: '출시까지', phView: '자세히 보기', phApplyTitle: '런치를 추천 받고 싶으신가요?', phApplyText: '모든 프로젝트가 신청할 수 있습니다. 승인 전에 컨트랙트, 팀, 토크노믹스를 검토하며 모든 신청이 승인되지는 않습니다.', phApply: '프리하이프 신청', search: '검색', searchLong: '이름, 심볼 또는 CA 검색', soon: '더 많은 네트워크 곧 지원', sales: '세일', how: '이용 방법', docs: '문서', explore: '세일 둘러보기', launch: '토큰 런치', connect: '지갑 연결', eyebrow: '런치패드 · GIWA', h1a: 'GIWA의 모든 런치를', h1b: '위한 허브', sub: 'GIWA의 공정한 런치. 원클릭 배포, 본딩 커브, 잠긴 유동성으로의 자동 졸업.', browse: '세일 둘러보기' },
+      ja: { phOpenL: '開く', phHide: '閉じる', phEyebrow: 'プレハイプ', phTitle: 'プレハイプ：注目のローンチ', phSub: 'GHUBの審査を通過し、公開前の掲載枠を購入した今後のローンチです。掲載は推奨を意味しません。必ずご自身で調査してください。', phSponsored: 'スポンサー · 審査済み', phVetted: '審査済み', phLiveIn: '公開まで', phView: '詳細を見る', phApplyTitle: 'ローンチを掲載しませんか？', phApplyText: 'どのプロジェクトも申請できます。承認前にコントラクト、チーム、トークノミクスを審査し、すべての申請が承認されるわけではありません。', phApply: 'プレハイプに申請', search: '検索', searchLong: '名前・シンボル・CAで検索', soon: '他のネットワークは近日対応', sales: 'セール', how: '使い方', docs: 'ドキュメント', explore: 'セールを見る', launch: 'トークンをローンチ', connect: 'ウォレット接続', eyebrow: 'ローンチパッド · GIWA', h1a: 'GIWAのすべての', h1b: 'ローンチが集まるハブ', sub: 'GIWAでのフェアローンチ。ワンクリックでデプロイ、ボンディングカーブ、ロックされた流動性への自動移行。', browse: 'セールを見る' },
+      zh: { phOpenL: '展开', phHide: '收起', phEyebrow: '预热', phTitle: '预热：精选发行', phSub: '通过 GHUB 审核并付费获得上线前推荐位的即将发行项目。推荐不代表背书，请务必自行研究。', phSponsored: '赞助 · 已审核', phVetted: '已审核', phLiveIn: '距上线', phView: '查看详情', phApplyTitle: '想让你的发行获得推荐？', phApplyText: '任何项目都可以申请。我们会在通过前审核合约、团队和代币经济，并非所有申请都会被接受。', phApply: '申请预热', search: '搜索', searchLong: '搜索名称、代币符号或 CA', soon: '更多网络即将推出', sales: '发售', how: '使用方法', docs: '文档', explore: '浏览发售', launch: '发行代币', connect: '连接钱包', eyebrow: '发射台 · GIWA', h1a: 'GIWA 上所有', h1b: '发行的中心', sub: 'GIWA 上的公平发行。一键部署、联合曲线，并自动迁移至锁定流动性。', browse: '浏览发售' },
+      es: { phOpenL: 'Abrir', phHide: 'Ocultar', phEyebrow: 'Pre-hype', phTitle: 'Pre-hype: lanzamientos destacados', phSub: 'Próximos lanzamientos que pasaron una revisión de GHUB y pagaron un espacio destacado antes de salir. Destacado no significa respaldado. Investiga siempre por tu cuenta.', phSponsored: 'Patrocinado · Verificado', phVetted: 'Verificado', phLiveIn: 'Sale en', phView: 'Ver detalles', phApplyTitle: '¿Quieres destacar tu lanzamiento?', phApplyText: 'Cualquier proyecto puede aplicar. Revisamos el contrato, el equipo y la tokenómica antes de aceptar, y no todas las solicitudes se aceptan.', phApply: 'Aplicar a Pre-hype', search: 'Buscar', searchLong: 'Buscar nombre, símbolo o CA', soon: 'Más redes pronto', sales: 'Ventas', how: 'Cómo funciona', docs: 'Docs', explore: 'Ver ventas', launch: 'Lanzar un token', connect: 'Conectar billetera', eyebrow: 'Launchpad · GIWA', h1a: 'El centro de todos', h1b: 'los lanzamientos en GIWA', sub: 'Lanzamientos justos en GIWA. Despliegue en un clic, curvas de vinculación y graduación automática a liquidez bloqueada.', browse: 'Ver ventas' },
+      vi: { phOpenL: 'Mở', phHide: 'Ẩn', phEyebrow: 'Pre-hype', phTitle: 'Pre-hype: dự án nổi bật', phSub: 'Các dự án sắp ra mắt đã qua thẩm định của GHUB và trả phí cho vị trí nổi bật trước khi mở bán. Nổi bật không có nghĩa là bảo chứng. Hãy luôn tự nghiên cứu.', phSponsored: 'Tài trợ · Đã thẩm định', phVetted: 'Đã thẩm định', phLiveIn: 'Mở bán sau', phView: 'Xem chi tiết', phApplyTitle: 'Muốn dự án của bạn được nổi bật?', phApplyText: 'Mọi dự án đều có thể đăng ký. Chúng tôi xem xét hợp đồng, đội ngũ và tokenomics trước khi chấp nhận, và không phải đơn nào cũng được duyệt.', phApply: 'Đăng ký Pre-hype', search: 'Tìm kiếm', searchLong: 'Tìm tên, ký hiệu hoặc CA', soon: 'Sắp có thêm mạng', sales: 'Đợt bán', how: 'Cách hoạt động', docs: 'Tài liệu', explore: 'Xem đợt bán', launch: 'Ra mắt token', connect: 'Kết nối ví', eyebrow: 'Launchpad · GIWA', h1a: 'Trung tâm cho mọi', h1b: 'dự án ra mắt trên GIWA', sub: 'Ra mắt công bằng trên GIWA. Triển khai một chạm, đường cong liên kết và tự động chuyển sang thanh khoản bị khóa.', browse: 'Xem đợt bán' }
+    }[L] || {};
+    const vOn = 'display:flex;align-items:center;gap:8px;background:#C9302C;color:#FFFFFF;border:0;padding:0 14px;min-height:44px;font-weight:600';
+    const vOff = 'display:flex;align-items:center;gap:8px;background:transparent;color:#A6A6A6;border:0;padding:0 14px;min-height:44px;font-weight:600';
+    const views = {};
+    ['cards', 'grid', 'list'].forEach((id) => { views[id] = { style: s.view === id ? vOn : vOff, pressed: s.view === id ? 'true' : 'false', pick: () => this.setState({ view: id }) }; });
+    return {
+      views, vCards: s.view === 'cards', vGrid: s.view === 'grid', vList: s.view === 'list',
+      t: T, lang: L,
+      searchPh: this.state.pasteHint ? 'Press Ctrl+V or ⌘V to paste' : this.state.searchFocus ? T.searchLong : T.search,
+      searchCls: 'gh-search' + (this.state.searchFocus ? ' gh-sf' : ''),
+      sFocus: (e) => { if (e.target.id === 'gh-q' && !this.state.searchFocus) this.setState({ searchFocus: true }); },
+      sBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) this.setState({ searchFocus: false, pasteHint: false }); },
+      langs: [['en','English'],['ko','한국어'],['ja','日本語'],['zh','简体中文'],['es','Español'],['vi','Tiếng Việt']].map(([code, label]) => ({ code, label })),
+      noop: () => {},
+      setLang: (e) => this.setState({ lang: e.target.value }),
+      onMove: (e) => {
+        const el = e.currentTarget, r = el.getBoundingClientRect(), st = el.style;
+        st.setProperty('--gh-x', e.clientX + 'px'); st.setProperty('--gh-y', e.clientY + 'px');
+        st.setProperty('--gh-bx', r.left + 'px'); st.setProperty('--gh-by', r.top + 'px');
+        st.setProperty('--gh-o', '1');
+        const ph = document.getElementById('prehype'), pr = ph && ph.getBoundingClientRect(), inPh = !!pr && e.clientX >= pr.left && e.clientX <= pr.right && e.clientY >= pr.top && e.clientY <= pr.bottom;
+        st.setProperty('--gh-mz', inPh ? 'url(assets/maze-glow-white.svg)' : 'url(assets/maze-glow.svg)'); st.setProperty('--gh-gl', inPh ? 'rgba(255,255,255,.08)' : 'rgba(201,48,44,.14)'); // white maze inside the Pre-hype box
+        const t = e.target && e.target.closest ? e.target : null;
+        const hot = t && t.closest('a,button,select,label,[role=tab]');
+        const txt = t && t.closest('input:not([type=checkbox]):not([type=range]),textarea');
+        st.setProperty('--gh-s', txt ? '0px' : hot ? '22px' : '12px');
+        st.setProperty('--gh-c', hot ? 'transparent' : inPh ? '#FFFFFF' : '#C9302C'); st.setProperty('--gh-b', hot ? '#F2F2F2' : inPh ? '#B57BFF' : '#F26B5E');
+      },
+      ...this.filterVals(),
+      rd: this.readout(),
+      onLeave: (e) => { e.currentTarget.style.setProperty('--gh-o', '0'); },
+      phOpen: s.phOpen ? 'true' : 'false', phWrapCls: 'gh-phwrap' + (s.phOpen ? ' gh-phopen' : ''), phBtnCls: 'gh-phtoggle' + (s.phOpen ? ' gh-on' : ''), phBtn: s.phOpen ? T.phHide : T.phOpenL,
+      phToggle: () => { const o = !s.phOpen; this.setState({ phOpen: o }); if (o) setTimeout(() => { const el = document.getElementById('prehype'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60); },
+      phShow: () => this.setState({ phOpen: true }),
+      phPrev: () => { const r = document.getElementById('gh-phrow'); if (r) r.scrollBy({ left: -316, behavior: 'smooth' }); },
+      phNext: () => { const r = document.getElementById('gh-phrow'); if (r) r.scrollBy({ left: 316, behavior: 'smooth' }); },
+      featured: data.filter((d) => d.st === 'upcoming').slice(0, 3).concat([
+        { name: '[PROJECT H]', ticker: '$[TKH]', type: 'meme', start: T0 + 215 * H },
+        { name: '[PROJECT I]', ticker: '$[TKI]', type: 'custom', start: T0 + 260 * H },
+        { name: '[PROJECT J]', ticker: '$[TKJ]', type: 'utility', start: T0 + 330 * H }
+      ]).map((d) => {
+        const ms = Math.max(0, d.start - Date.now()), sec = Math.floor(ms / 1000), p = (n) => String(n).padStart(2, '0');
+        return { name: d.name, ticker: d.ticker, type: d.type[0].toUpperCase() + d.type.slice(1), when: when(d.start), countdown: Math.floor(sec / 86400) + 'D ' + p(Math.floor(sec / 3600) % 24) + ':' + p(Math.floor(sec / 60) % 60) + ':' + p(sec % 60) };
+      }),
+      sort: s.sort, tabs, shown, empty: shown.length === 0, query: s.query, openOnly: s.openOnly,
+      onQuery: (e) => { const v = e.target.value; this.setState(v && !s.query && s.tab === 'live' ? { query: v, tab: 'all' } : { query: v }); },
+      onSearch: (e) => { e.preventDefault(); this.setState({ filtersOpen: false }); const el = document.getElementById('sales'); if (el) el.scrollIntoView({ behavior: 'smooth' }); },
+      onSort: (e) => this.setState({ sort: e.target.value }),
+      toggleOpen: () => this.setState({ openOnly: !s.openOnly })
+    };
+  }
+}
+</script>
+</body>
+</html>
