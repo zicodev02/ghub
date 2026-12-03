@@ -578,13 +578,19 @@ class Component extends DCLogic {
     const bar = (pct, c) => 'width:' + pct + '%;height:8px;background:' + c + ';border-radius:999px';
     const H = 3600000, T0 = Math.floor(Date.now() / H) * H;
     const data = [
-      { st:'live', name:'[PROJECT A]', audit:1, kyc:1, lock:365, type:'utility', ticker:'$[TKA]', ca:'0x779523f3860cf444c6ca698e0ad71c5f84ea38e6', allow:false, pct:58, hype:'ath', start:T0 - 50 * H, end:T0 + 70 * H },
-      { st:'live', name:'[PROJECT B]', audit:0, kyc:1, lock:180, type:'meme', ticker:'$[TKB]', ca:'0xf16eaa3e9ea8e6d68435619affb22341fe2c5ce8', allow:true, pct:22, hype:'pump', start:T0 - 20 * H, end:T0 + 28 * H },
+      { st:'live', name:'[PROJECT A]', mc:'1.5M', audit:1, kyc:1, lock:365, type:'utility', ticker:'$[TKA]', ca:'0x779523f3860cf444c6ca698e0ad71c5f84ea38e6', allow:false, pct:58, hype:'ath', start:T0 - 50 * H, end:T0 + 70 * H },
+      { st:'live', name:'[PROJECT B]', mc:'200K', audit:0, kyc:1, lock:180, type:'meme', ticker:'$[TKB]', ca:'0xf16eaa3e9ea8e6d68435619affb22341fe2c5ce8', allow:true, pct:22, hype:'pump', start:T0 - 20 * H, end:T0 + 28 * H },
       { st:'upcoming', name:'[PROJECT C]', audit:1, kyc:1, lock:365, type:'custom', ticker:'$[TKC]', ca:'0xc6319d0eb47f0363b51f19d0c2d77ab03398ce50', allow:true, pct:0, start:T0 + 30 * H, end:T0 + 102 * H },
       { st:'upcoming', name:'[PROJECT D]', audit:1, kyc:0, lock:90, type:'meme', ticker:'$[TKD]', ca:'0xec21e5e39926a032056fb94f440521d4d2f014ef', allow:false, pct:0, start:T0 + 75 * H, end:T0 + 147 * H },
       { st:'upcoming', name:'[PROJECT E]', audit:1, kyc:1, lock:730, type:'utility', ticker:'$[TKE]', ca:'0x180a96650f67a3756fad996bad3760564850aa1b', allow:false, pct:0, start:T0 + 170 * H, end:T0 + 242 * H },
-      { st:'ended', name:'[PROJECT F]', audit:1, kyc:1, lock:365, type:'meme', ticker:'$[TKF]', ca:'0x09ad94454532cc5aba21a2419480d8e77976294d', allow:false, pct:100, start:T0 - 260 * H, end:T0 - 188 * H },
-      { st:'ended', name:'[PROJECT G]', audit:0, kyc:0, lock:0, type:'custom', ticker:'$[TKG]', ca:'0x5d53261b221516d64da9bb2965c12892ce958e42', allow:false, pct:18, failed:true, start:T0 - 150 * H, end:T0 - 78 * H }
+      { st:'ended', name:'[PROJECT F]', mc:'640K', audit:1, kyc:1, lock:365, type:'meme', ticker:'$[TKF]', ca:'0x09ad94454532cc5aba21a2419480d8e77976294d', allow:false, pct:100, start:T0 - 260 * H, end:T0 - 188 * H },
+      { st:'ended', name:'[PROJECT G]', mc:'38K', audit:0, kyc:0, lock:0, type:'custom', ticker:'$[TKG]', ca:'0x5d53261b221516d64da9bb2965c12892ce958e42', allow:false, pct:18, failed:true, start:T0 - 150 * H, end:T0 - 78 * H },
+      { st:'live', name:'[PROJECT K]', audit:1, kyc:0, lock:180, mc:'420K', type:'meme', ticker:'$[TKK]', ca:'0x9b5597b2c741b1cb7270f21150898889b3b326c1', allow:true, pct:71, start:T0 - 30 * H, end:T0 + 42 * H },
+      { st:'live', name:'[PROJECT L]', audit:1, kyc:1, lock:365, mc:'2.3M', type:'utility', ticker:'$[TKL]', ca:'0xb3bd04711d913a2444de0103a8822ebadf471152', allow:false, pct:35, start:T0 - 12 * H, end:T0 + 60 * H },
+      { st:'live', name:'[PROJECT M]', audit:0, kyc:1, lock:90, mc:'95K', type:'custom', ticker:'$[TKM]', ca:'0xb925e971b567eeea56c4d5e26605e0542168f47d', allow:false, pct:88, start:T0 - 60 * H, end:T0 + 8 * H },
+      { st:'live', name:'[PROJECT N]', audit:1, kyc:1, lock:365, mc:'780K', type:'meme', ticker:'$[TKN]', ca:'0xde947f1c9ae81d6e15b3fa4d74afa5e5667b3b47', allow:true, pct:14, start:T0 - 4 * H, end:T0 + 90 * H },
+      { st:'upcoming', name:'[PROJECT O]', audit:1, kyc:1, lock:730, type:'utility', ticker:'$[TKO]', ca:'0x66224d3e614db8e85cb91f89153f8a23acd330b7', allow:false, pct:0, start:T0 + 120 * H, end:T0 + 192 * H },
+      { st:'ended', name:'[PROJECT P]', audit:1, kyc:1, lock:365, mc:'3.1M', type:'custom', ticker:'$[TKP]', ca:'0x8d2e1c1654cd21e396c86c6c328414025d173a7a', allow:false, pct:100, start:T0 - 320 * H, end:T0 - 250 * H }
     ];
     const when = (t) => new Date(t).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
     const fromT = s.dFrom ? new Date(s.dFrom).getTime() : -Infinity, toT = s.dTo ? new Date(s.dTo).getTime() : Infinity;
@@ -613,7 +619,7 @@ class Component extends DCLogic {
         bar: d.st === 'upcoming' ? 'width:0;height:8px' : bar(d.pct, d.failed ? '#FFB4A8' : d.st === 'ended' ? '#5A5A5A' : '#F26B5E'),
         when: d.st === 'upcoming' ? 'Starts ' + when(d.start) : d.st === 'live' ? 'Ends ' + when(d.end) : 'Ended ' + when(d.end),
         left: d.st === 'upcoming' ? 'Not started yet' : '[RAISED] ETH',
-        right: d.st === 'upcoming' ? 'Hard cap [HARD CAP] ETH' : d.failed ? 'Soft cap missed' : 'of [HARD CAP] ETH',
+        right: d.st === 'upcoming' ? 'Hard cap [HARD CAP] ETH' : d.failed ? 'Soft cap missed' : (d.mc || '—') + ' MC',
         cta: { live:'Open sale', upcoming:'View details', ended:'View results', failed:'Claim refund' }[k]
       };
     });
