@@ -57,6 +57,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 a.gh-mkr:hover{background:#1A1212}
 .gh-mkh{font-size:12px;letter-spacing:.1em;color:#6B6B6B;font-weight:600}
 .gh-fee{font-size:11px;letter-spacing:.06em;border-radius:4px;padding:2px 6px;white-space:nowrap}
+.gh-cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+@media (max-width:1000px){.gh-cards3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.gh-cards3{grid-template-columns:1fr}}
 .gh-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media (max-width:860px){.gh-tiers{grid-template-columns:1fr}}
 .gh-tier{background:#141414;border:1px solid #262626;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
@@ -284,9 +287,9 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 <div style="background:#141414;border:1px dashed #363636;border-radius:18px;padding:40px;text-align:center;color:#A6A6A6">No sales match. Clear the search or switch tabs.</div>
 </sc-if>
 <sc-if value="{{ vCards }}" hint-placeholder-val="{{ true }}">
-<div style="display:flex;flex-wrap:wrap;gap:20px">
+<div class="gh-cards3">
 <sc-for list="{{shown}}" as="p" hint-placeholder-count="3">
-<div class="{{ p.cardCls }}" style="flex:1 1 320px;max-width:386px;background:#141414;border:1px solid #262626;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div class="{{ p.cardCls }}" style="min-width:0;background:#141414;border:1px solid #262626;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px">
 <svg class="gh-mq" aria-hidden="true"><rect class="gh-mq-a"></rect><rect class="gh-mq-b"></rect></svg>
 <div style="display:flex;justify-content:space-between;align-items:center">
 <div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:6px;background:#262626" aria-hidden="true"></div><div><div style="font-weight:600">{{p.name}}</div><div style="color:#A6A6A6;font-size:13px"><span class="gh-tk">{{p.ticker}}</span> · {{p.round}}</div></div></div>
