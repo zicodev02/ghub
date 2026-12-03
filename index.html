@@ -845,8 +845,9 @@ class Component extends DCLogic {
     const sk = s.sk || 'mc', sd = s.sd || -1;
     const metric = { mc: mcOf, vol: volOf, holders: holdOf, new: (d) => d.start }[sk];
     const metaOf = (d) => { const h = hsh(d.name + '#'), v = volOf(d); return { t10: 12 + h % 54, dev: (h >>> 3) % 16, snp: (h >>> 7) % 26, bnd: (h >>> 11) % 31, liq: mcOf(d) * (.08 + (h >>> 13) % 18 / 100), txns: d.mc ? Math.round(v / (180 + (h >>> 15) % 600)) : 0, x: (h >>> 19) % 10 < 7, tg: (h >>> 21) % 10 < 5, web: (h >>> 23) % 10 < 6 }; };
-    const TAGS = ['AI', 'Meme', 'RWA', 'DePIN', 'Gaming', 'DeFi', 'Infra', 'Social', 'NFT', 'L2'];
-    const tagsOf = (d) => { const h = hsh(d.name + '*'), o = TAGS.filter((t) => t !== 'Meme'), t = []; if (d.type === 'meme') t.push('Meme'); t.push(o[h % o.length]); if (d.type !== 'meme' && h % 3 === 0) { const t2 = o[(h >>> 4) % o.length]; if (!t.includes(t2)) t.push(t2); } return t; };
+    const TAGS = ['AI', 'Meme', 'Animals', 'RWA', 'DePIN', 'Gaming', 'DeFi', 'Flywheel', 'Infrastructure', 'SocialFi', 'NFT', 'L2'];
+    const ANIM = /tiger|ferret|moth|gremlin|otter|fox|penguin|goose|vulture|gecko|sparrow|quokka|beetle|raccoon|iguana|panda|falcon|frog|duck|owl|leopard|goblin|marmot|mackerel|tortoise|magpie|jelly|bluefin/i;
+    const tagsOf = (d) => { const h = hsh(d.name + '*'), o = TAGS.filter((t) => t !== 'Meme' && t !== 'Animals'), t = []; if (d.type === 'meme') t.push('Meme'); if (ANIM.test(d.name)) t.push('Animals'); t.push(o[h % o.length]); if (d.type !== 'meme' && h % 3 === 0) { const t2 = o[(h >>> 4) % o.length]; if (!t.includes(t2)) t.push(t2); } return t; };
     const F = s.f || {}, num = (v) => (v === '' || v == null || isNaN(+v)) ? null : +v;
     const rng = (val, a, b, mul) => (num(a) == null || val >= num(a) * mul) && (num(b) == null || val <= num(b) * mul);
     const kw = (t) => (t || '').toLowerCase().split(',').map((x) => x.trim()).filter(Boolean);
