@@ -37,6 +37,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .gh-navph{display:inline-flex;align-items:center;gap:7px}@media (max-width:1599px){.gh-navph{display:none !important}}.gh-navph::before{content:'';width:6px;height:6px;border-radius:50%;background:#B57BFF;box-shadow:0 0 8px #9D4DFF}
 .gh-card.gh-phc:hover,.gh-card.gh-phc:focus-within,.gh-card.gh-phc:focus-visible{border-color:#B57BFF !important;box-shadow:0 0 26px rgba(157,77,255,.45)}
 .gh-phbtn:hover{filter:brightness(1.12)}
+.gh-actbar{display:flex;align-items:center;gap:16px;border:1px solid #262626;border-radius:8px;background:#101010;padding:0 0 0 14px;height:40px;overflow:hidden;font-size:13px;color:#A6A6A6}
+.gh-actlbl{display:flex;align-items:center;gap:8px;flex:none;font-weight:600;letter-spacing:.06em;color:#F2F2F2;padding-right:14px;border-right:1px solid #262626;height:100%}
+.gh-actvp{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.gh-acttrack{display:flex;width:max-content;animation:gh-act 60s linear infinite}
+.gh-actbar:hover .gh-acttrack{animation-play-state:paused}
+.gh-act{white-space:nowrap;padding:0 28px;border-right:1px solid #1E1E1E}
+@keyframes gh-act{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.gh-faq{border:1px solid #262626;border-radius:12px;background:#141414}
+.gh-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;font-weight:600;font-size:16px}
+.gh-faq summary::-webkit-details-marker{display:none}
+.gh-faq summary::after{content:'+';font-family:'Russo One',sans-serif;color:#F26B5E;font-size:20px;flex:none}
+.gh-faq[open] summary::after{content:'–'}
+.gh-faq[open]{border-color:#5A4A12}
+.gh-faq p{margin:0;padding:0 20px 18px;color:#A6A6A6;line-height:1.6}
+@media (prefers-reduced-motion:reduce){.gh-acttrack{animation:none}}
 .gh-mq{display:none}
 .gh-hype{position:relative;border-color:#5A4A12 !important;box-shadow:0 0 0 1px rgba(205,167,123,.15),0 0 28px rgba(242,180,90,.14);animation:gh-hglow 2.4s ease-in-out infinite}
 .gh-hype .gh-mq{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -204,6 +219,7 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 </div>
 
 <section id="sales" style="max-width:1100px;margin:0 auto;padding:0 24px 80px;display:flex;flex-direction:column;gap:24px">
+<div class="gh-actbar" aria-label="Recent activity (sample)"><span class="gh-actlbl"><span class="gh-blink" style="width:6px;height:6px;background:#5CD68A" aria-hidden="true"></span>Recent activity <span style="color:#6B6B6B;font-weight:400">· sample</span></span><div class="gh-actvp"><div class="gh-acttrack"><span class="gh-act"><span style="color:#6B6B6B">0x3f2a…9a2c</span> <span style="color:#5CD68A">bought</span> 0.42 ETH of <span style="color:#F2F2F2">$[TKB]</span> <span style="color:#6B6B6B">· 12s ago</span></span><span class="gh-act"><span style="color:#6B6B6B">0x81c0…11de</span> <span style="color:#5CD68A">bought</span> 1.10 ETH of <span style="color:#F2F2F2">$[TKA]</span> <span style="color:#6B6B6B">· 40s ago</span></span><span class="gh-act"><span style="color:#6B6B6B">0x5e77…c3f0</span> <span style="color:#F26B5E">sold</span> 0.08 ETH of <span style="color:#F2F2F2">$[TKB]</span> <span style="color:#6B6B6B">· 1m ago</span></span><span class="gh-act"><span style="color:#6B6B6B">0xa9d4…6b21</span> <span style="color:#5CD68A">bought</span> 0.25 ETH of <span style="color:#F2F2F2">$[TKA]</span> <span style="color:#6B6B6B">· 2m ago</span></span><span class="gh-act"><span style="color:#6B6B6B">0x0c1b…ee47</span> <span style="color:#CDA77B">claimed</span> 12,400 of <span style="color:#F2F2F2">$[TKF]</span> <span style="color:#6B6B6B">· 3m ago</span></span><span class="gh-act"><span style="color:#6B6B6B">0x7d90…0a5c</span> <span style="color:#5CD68A">bought</span> 2.00 ETH of <span style="color:#F2F2F2">$[TKB]</span> <span style="color:#6B6B6B">· 4m ago</span></span><span class="gh-act"><span style="color:#6B6B6B">0xb2e8…54f9</span> <span style="color:#A6A6A6">refunded</span> 0.30 ETH of <span style="color:#F2F2F2">$[TKG]</span> <span style="color:#6B6B6B">· 6m ago</span></span><span aria-hidden="true" style="display:contents"><span class="gh-act"><span style="color:#6B6B6B">0x3f2a…9a2c</span> <span style="color:#5CD68A">bought</span> 0.42 ETH of <span style="color:#F2F2F2">$[TKB]</span> <span style="color:#6B6B6B">· 12s ago</span></span><span class="gh-act"><span style="color:#6B6B6B">0x81c0…11de</span> <span style="color:#5CD68A">bought</span> 1.10 ETH of <span style="color:#F2F2F2">$[TKA]</span> <span style="color:#6B6B6B">· 40s ago</span></span><span class="gh-act"><span style="color:#6B6B6B">0x5e77…c3f0</span> <span style="color:#F26B5E">sold</span> 0.08 ETH of <span style="color:#F2F2F2">$[TKB]</span> <span style="color:#6B6B6B">· 1m ago</span></span><span class="gh-act"><span style="color:#6B6B6B">0xa9d4…6b21</span> <span style="color:#5CD68A">bought</span> 0.25 ETH of <span style="color:#F2F2F2">$[TKA]</span> <span style="color:#6B6B6B">· 2m ago</span></span><span class="gh-act"><span style="color:#6B6B6B">0x0c1b…ee47</span> <span style="color:#CDA77B">claimed</span> 12,400 of <span style="color:#F2F2F2">$[TKF]</span> <span style="color:#6B6B6B">· 3m ago</span></span><span class="gh-act"><span style="color:#6B6B6B">0x7d90…0a5c</span> <span style="color:#5CD68A">bought</span> 2.00 ETH of <span style="color:#F2F2F2">$[TKB]</span> <span style="color:#6B6B6B">· 4m ago</span></span><span class="gh-act"><span style="color:#6B6B6B">0xb2e8…54f9</span> <span style="color:#A6A6A6">refunded</span> 0.30 ETH of <span style="color:#F2F2F2">$[TKG]</span> <span style="color:#6B6B6B">· 6m ago</span></span></span></div></div></div>
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
 <div style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;color:#F26B5E">02</span><span style="width:18px;height:1px;background:#5A4A12" aria-hidden="true"></span>Sales board</div>
 <h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">Token sales</h2>
@@ -243,6 +259,7 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 <div style="display:flex;align-items:center;gap:6px"><span class="gh-phchip" style="{{ p.phChip }}">Pre-hype</span><span style="{{ p.chip }}">{{p.status}}</span></div>
 </div>
 <p style="margin:0;color:#A6A6A6;font-size:15px;line-height:1.5">One-line pitch for the project goes here.</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px" aria-label="Safety checks"><span style="{{ p.tAuditS }}">{{ p.tAudit }}</span><span style="{{ p.tKycS }}">{{ p.tKyc }}</span><span style="{{ p.tLockS }}">{{ p.tLock }}</span></div>
 <div style="font-size:13px;color:#CDA77B;letter-spacing:.06em">{{p.when}}</div>
 <div style="height:8px;background:#262626;border-radius:999px"><div style="{{ p.bar }}"></div></div>
 <div style="display:flex;justify-content:space-between;font-size:14px;color:#A6A6A6"><span>{{p.left}}</span><span>{{p.right}}</span></div>
@@ -307,11 +324,23 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 <div style="flex:1 1 230px;display:flex;flex-direction:column;gap:8px"><div style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:40px;color:#CDA77B">4</div><div style="font-weight:600;font-size:18px">Claim or refund</div><div style="color:#A6A6A6;line-height:1.5">Claim tokens as they unlock, or take a full refund if the soft cap is missed.</div></div>
 </div>
 </section>
+<section id="faq" style="max-width:1100px;margin:0 auto;padding:0 24px 80px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;color:#F26B5E">05</span><span style="width:18px;height:1px;background:#5A4A12" aria-hidden="true"></span>FAQ</div>
+<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">Common questions</h2></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<details class="gh-faq"><summary>Is GIWA mainnet live?</summary><p>Not yet. GHUB currently runs on GIWA Sepolia, the test network (chain ID 91342). Ignore any site or token claiming a "GIWA mainnet" bridge or launch.</p></details>
+<details class="gh-faq"><summary>What happens if a sale misses its soft cap?</summary><p>The sale fails and every buyer can claim a full refund of the ETH they committed from the sale page.</p></details>
+<details class="gh-faq"><summary>What do the Audited, KYC and LP locked tags mean?</summary><p>They show whether the contract was audited, whether the team completed identity checks with GHUB, and how long the liquidity is locked after launch. A missing tag is shown greyed out so you can see it at a glance.</p></details>
+<details class="gh-faq"><summary>What does Pre-hype or Vetted mean?</summary><p>Pre-hype projects paid for a featured spot and passed a GHUB review of the contract, team and tokenomics. It is not an endorsement. Always do your own research.</p></details>
+<details class="gh-faq"><summary>How do I avoid fake tokens?</summary><p>Always check the contract address (CA) on the sale page and compare it with the one the project posts on its official channels. Paste it into the search bar to find the real sale.</p></details>
+<details class="gh-faq"><summary>What fees does GHUB charge?</summary><p>A [FEE]% platform fee on funds raised, shown on every sale page before you commit. Buyers pay only network gas.</p></details>
+</div>
+</section>
 
 <footer id="risk" style="border-top:1px solid #262626">
 <div style="max-width:1100px;margin:0 auto;padding:40px 24px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between">
 <p style="margin:0;max-width:760px;color:#A6A6A6;font-size:14px;line-height:1.6"><strong style="color:#F2F2F2">Risk warning.</strong> Crypto assets are volatile and early-stage tokens can lose all value. Only participate with funds you can afford to lose. Nothing here is financial advice. Availability may be restricted in your jurisdiction. Always check that a sale's contract address matches the one shown here.</p>
-<div style="display:flex;gap:24px;font-size:14px"><a href="#">Terms</a><a href="#">Privacy</a><a href="https://docs.giwa.io">GIWA docs</a></div>
+<div style="display:flex;gap:24px;font-size:14px"><a href="#faq">FAQ</a><a href="#">Terms</a><a href="#">Privacy</a><a href="https://docs.giwa.io">GIWA docs</a></div>
 </div>
 </footer>
 </div>
@@ -569,13 +598,13 @@ class Component extends DCLogic {
     const bar = (pct, c) => 'width:' + pct + '%;height:8px;background:' + c + ';border-radius:999px';
     const H = 3600000, T0 = Math.floor(Date.now() / H) * H;
     const data = [
-      { st:'live', name:'[PROJECT A]', type:'utility', ticker:'$[TKA]', ca:'0x779523f3860cf444c6ca698e0ad71c5f84ea38e6', allow:false, pct:58, hype:'ath', start:T0 - 50 * H, end:T0 + 70 * H },
-      { st:'live', name:'[PROJECT B]', type:'meme', ticker:'$[TKB]', ca:'0xf16eaa3e9ea8e6d68435619affb22341fe2c5ce8', allow:true, pct:22, hype:'pump', start:T0 - 20 * H, end:T0 + 28 * H },
-      { st:'upcoming', name:'[PROJECT C]', type:'custom', ticker:'$[TKC]', ca:'0xc6319d0eb47f0363b51f19d0c2d77ab03398ce50', allow:true, pct:0, start:T0 + 30 * H, end:T0 + 102 * H },
-      { st:'upcoming', name:'[PROJECT D]', type:'meme', ticker:'$[TKD]', ca:'0xec21e5e39926a032056fb94f440521d4d2f014ef', allow:false, pct:0, start:T0 + 75 * H, end:T0 + 147 * H },
-      { st:'upcoming', name:'[PROJECT E]', type:'utility', ticker:'$[TKE]', ca:'0x180a96650f67a3756fad996bad3760564850aa1b', allow:false, pct:0, start:T0 + 170 * H, end:T0 + 242 * H },
-      { st:'ended', name:'[PROJECT F]', type:'meme', ticker:'$[TKF]', ca:'0x09ad94454532cc5aba21a2419480d8e77976294d', allow:false, pct:100, start:T0 - 260 * H, end:T0 - 188 * H },
-      { st:'ended', name:'[PROJECT G]', type:'custom', ticker:'$[TKG]', ca:'0x5d53261b221516d64da9bb2965c12892ce958e42', allow:false, pct:18, failed:true, start:T0 - 150 * H, end:T0 - 78 * H }
+      { st:'live', name:'[PROJECT A]', audit:1, kyc:1, lock:365, type:'utility', ticker:'$[TKA]', ca:'0x779523f3860cf444c6ca698e0ad71c5f84ea38e6', allow:false, pct:58, hype:'ath', start:T0 - 50 * H, end:T0 + 70 * H },
+      { st:'live', name:'[PROJECT B]', audit:0, kyc:1, lock:180, type:'meme', ticker:'$[TKB]', ca:'0xf16eaa3e9ea8e6d68435619affb22341fe2c5ce8', allow:true, pct:22, hype:'pump', start:T0 - 20 * H, end:T0 + 28 * H },
+      { st:'upcoming', name:'[PROJECT C]', audit:1, kyc:1, lock:365, type:'custom', ticker:'$[TKC]', ca:'0xc6319d0eb47f0363b51f19d0c2d77ab03398ce50', allow:true, pct:0, start:T0 + 30 * H, end:T0 + 102 * H },
+      { st:'upcoming', name:'[PROJECT D]', audit:1, kyc:0, lock:90, type:'meme', ticker:'$[TKD]', ca:'0xec21e5e39926a032056fb94f440521d4d2f014ef', allow:false, pct:0, start:T0 + 75 * H, end:T0 + 147 * H },
+      { st:'upcoming', name:'[PROJECT E]', audit:1, kyc:1, lock:730, type:'utility', ticker:'$[TKE]', ca:'0x180a96650f67a3756fad996bad3760564850aa1b', allow:false, pct:0, start:T0 + 170 * H, end:T0 + 242 * H },
+      { st:'ended', name:'[PROJECT F]', audit:1, kyc:1, lock:365, type:'meme', ticker:'$[TKF]', ca:'0x09ad94454532cc5aba21a2419480d8e77976294d', allow:false, pct:100, start:T0 - 260 * H, end:T0 - 188 * H },
+      { st:'ended', name:'[PROJECT G]', audit:0, kyc:0, lock:0, type:'custom', ticker:'$[TKG]', ca:'0x5d53261b221516d64da9bb2965c12892ce958e42', allow:false, pct:18, failed:true, start:T0 - 150 * H, end:T0 - 78 * H }
     ];
     const when = (t) => new Date(t).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
     const fromT = s.dFrom ? new Date(s.dFrom).getTime() : -Infinity, toT = s.dTo ? new Date(s.dTo).getTime() : Infinity;
@@ -589,6 +618,7 @@ class Component extends DCLogic {
     else if (s.sort === 'new') rows = rows.slice().sort((a, b) => b.start - a.start);
     else rows = rows.slice().sort((a, b) => (a.end < Date.now()) - (b.end < Date.now()) || (a.end < Date.now() ? b.end - a.end : a.end - b.end));
     const phSet = new Set(data.filter((d) => d.st === 'upcoming').slice(0, 3).map((d) => d.name));
+    const tOk = 'font-size:11px;font-weight:600;letter-spacing:.06em;color:#CDA77B;border:1px solid #5A4A12;background:rgba(205,167,123,.08);border-radius:4px;padding:3px 7px;white-space:nowrap', tNo = 'font-size:11px;font-weight:600;letter-spacing:.06em;color:#6B6B6B;border:1px dashed #363636;border-radius:4px;padding:3px 7px;white-space:nowrap';
     const shown = rows.map((d, i) => {
       const k = d.failed ? 'failed' : d.st;
       const status = { live:'LIVE', upcoming:'UPCOMING', ended:'FILLED', failed:'REFUNDING' }[k];
@@ -597,6 +627,8 @@ class Component extends DCLogic {
         caShort: d.ca.slice(0, 6) + '…' + d.ca.slice(-4), name: d.name, ticker: d.ticker, round: (d.allow ? 'Allowlist round' : 'Public round') + ' · ' + d.type[0].toUpperCase() + d.type.slice(1),
         cardCls: 'gh-card' + (d.hype ? ' gh-hype gh-' + d.hype : ''), gridCls: 'gh-card gh-grid-c' + (d.hype ? ' gh-hype gh-' + d.hype : ''),
         hypeLabel: d.hype === 'ath' ? '★ NEW ATH' : d.hype === 'pump' ? '▲ PUMPING +142%' : '',
+        tAudit: d.audit ? 'Audited' : 'No audit', tAuditS: d.audit ? tOk : tNo, tKyc: d.kyc ? 'KYC' : 'No KYC', tKycS: d.kyc ? tOk : tNo,
+        tLock: d.lock ? 'LP locked ' + d.lock + 'd' : 'LP not locked', tLockS: d.lock ? tOk : tNo,
         status, chip: chips[k], phChip: phSet.has(d.name) ? '' : 'display:none',
         bar: d.st === 'upcoming' ? 'width:0;height:8px' : bar(d.pct, d.failed ? '#FFB4A8' : d.st === 'ended' ? '#5A5A5A' : '#F26B5E'),
         when: d.st === 'upcoming' ? 'Starts ' + when(d.start) : d.st === 'live' ? 'Ends ' + when(d.end) : 'Ended ' + when(d.end),
