@@ -330,7 +330,7 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 </div>
 <div class="gh-rb">
 <div class="gh-p3">
-<div class="gh-pc"><div class="gh-pch"><span>Trending</span><span class="gh-mut" style="letter-spacing:.06em">24h</span></div>
+<div class="gh-pc"><div class="gh-pch"><span>GHUB's top ten</span><span class="gh-mut" style="letter-spacing:.06em">24h</span></div>
 <sc-for list="{{ trending }}" as="r" hint-placeholder-count="10"><a href="sale.html" class="gh-pr"><span class="gh-mut" style="font-family:'Russo One','Noto Sans KR',sans-serif">{{ r.rank }}</span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.name }} <span class="gh-sub">{{ r.ticker }}</span></span><span style="{{ r.chS }}">{{ r.ch }}</span><span class="gh-sub" style="min-width:52px;text-align:right">{{ r.mc }}</span></a></sc-for>
 </div>
 <div class="gh-pc"><div class="gh-pch"><span style="display:flex;align-items:center;gap:8px"><span class="gh-blink" style="width:6px;height:6px;background:#5CD68A" aria-hidden="true"></span>Live trades</span><span class="{{ trHeadCls }}" style="display:flex;align-items:center;gap:8px;letter-spacing:.06em"><span style="{{ trPfp }}" aria-hidden="true">{{ trIni }}</span><span class="gh-tk">{{ trTitle }}</span></span></div>
