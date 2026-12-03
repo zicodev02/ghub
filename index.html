@@ -224,7 +224,7 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 .gh-cmp-grp{display:flex;align-items:center;gap:10px}
 .gh-cmp-grp>span{font-size:11px;letter-spacing:.12em;color:#6B6B6B}
 .gh-cmp-cv{position:relative}
-.gh-cmp canvas{width:100%;height:380px;display:block;cursor:crosshair}
+.gh-cmp canvas{width:100%;height:400px;display:block;cursor:crosshair}
 .gh-cmp-empty{position:absolute;inset:0;display:grid;place-items:center;color:#6B6B6B;font-size:14px;letter-spacing:.06em;pointer-events:none}
 .gh-cmp-lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}.gh-cmp-cn b{text-transform:none}
 .gh-cmp-chip{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border:1px solid #2A2A2A;border-radius:10px;background:#101010;min-width:0}
@@ -541,7 +541,7 @@ class Component extends DCLogic {
       cmpQuick: quick.map((id) => { const inC = list.some((x) => x.id === id); return { label: (inC ? '✓ ' : '+ ') + cat[id].ticker, title: cat[id].name + (cat[id].src === 'ext' ? ' (sample series)' : ' on GHUB (sample)'), style: inC ? qOn : qOff, add: () => add(id) }; }),
       cmpXs: seg(s.cmpX, 'launch', 'cmpX', [['launch', 'Since launch'], ['date', 'By date']]),
       cmpWins: seg(s.cmpWin, '30d', 'cmpWin', (s.cmpX || 'launch') === 'launch' ? [['24h', 'First 24h'], ['7d', 'First 7d'], ['30d', 'First 30d'], ['1y', 'First year'], ['All', 'All']] : [['24h', '24h'], ['7d', '7d'], ['30d', '30d'], ['1y', '1y'], ['All', 'All']]),
-      cmpYs: seg(s.cmpY, 'mult', 'cmpY', [['mult', 'Change (x)'], ['mc', 'Market cap']]),
+      cmpYs: seg(s.cmpY, 'mc', 'cmpY', [['mc', 'Market cap'], ['mult', 'Change (x)']]),
       cmpScs: seg(s.cmpSc, 'log', 'cmpSc', [['log', 'Log'], ['lin', 'Linear']]),
       cmpEmptyS: v.ser.some((q) => q.pts.length) ? 'display:none' : '',
       cmpLg: list.filter((it) => cat[it.id]).map((it) => { const c = cat[it.id], hid = !!hide[it.id], q = v.ser.find((x) => x.it.id === it.id), lp = q && q.pts.length ? q.pts[q.pts.length - 1][1] : null;
@@ -588,7 +588,7 @@ class Component extends DCLogic {
   }
   cmpView() { // what the chart and legend show for the current settings
     const s = this.state || {}, H = 3600000, D = 24 * H, now = (this.cmpCatalog(), this._cmpNow);
-    const WIN = { '24h': D, '7d': 7 * D, '30d': 30 * D, '1y': 365 * D, 'All': Infinity }, win = WIN[s.cmpWin || '30d'], byLaunch = (s.cmpX || 'launch') === 'launch', mult = (s.cmpY || 'mult') === 'mult';
+    const WIN = { '24h': D, '7d': 7 * D, '30d': 30 * D, '1y': 365 * D, 'All': Infinity }, win = WIN[s.cmpWin || '30d'], byLaunch = (s.cmpX || 'launch') === 'launch', mult = (s.cmpY || 'mc') === 'mult';
     const items = (s.cmp || []).filter((it) => !(s.cmpHide || {})[it.id]);
     const ser = items.map((it) => { const c = this.cmpCatalog()[it.id], all = this.cmpSeries(it.id); if (!c || !all) return null;
       const pts = byLaunch ? all.filter(([t]) => t - c.launch <= win).map(([t, v]) => [t - c.launch, v]) : all.filter(([t]) => t >= now - win);
@@ -613,7 +613,7 @@ class Component extends DCLogic {
       const key = JSON.stringify([s.cmp, s.cmpHide, s.cmpWin, s.cmpX, s.cmpY, s.cmpSc, W, Hh, hx]); if (key === last) return; last = key;
       const dpr = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(Hh * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, Hh);
-      const v = this.cmpView(), L = 62, Rm = 14, T = 12, B = 28, pw = W - L - Rm, ph = Hh - T - B;
+      const v = this.cmpView(), L = 84, Rm = 14, T = 12, B = 50, pw = W - L - Rm, ph = Hh - T - B;
       const ser = v.ser.filter((q) => q.pts.length); if (!ser.length) return;
       // thin each series to about one point per pixel
       ser.forEach((q) => { const st = Math.max(1, Math.floor(q.pts.length / pw)); q.dp = q.pts.filter((_, k) => k % st === 0 || k === q.pts.length - 1); });
@@ -630,7 +630,9 @@ class Component extends DCLogic {
       if (v.mult) { const py = Math.round(Y(1)) + .5; ctx.strokeStyle = '#6B6B6B'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(L, py); ctx.lineTo(W - Rm, py); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = '#A6A6A6'; ctx.fillText(v.byLaunch ? 'launch price' : 'start of range', L + 6, py - 6); }
       // x labels
       ctx.fillStyle = '#6B6B6B'; const nx = Math.max(2, Math.min(6, Math.floor(pw / 120)));
-      for (let k = 0; k <= nx; k++) { const xv = v.x0 + (v.x1 - v.x0) * k / nx, t = v.byLaunch ? (k === 0 ? 'Launch' : '+' + dur(xv)) : (k === nx ? 'Now' : dLab(xv, v.x1 - v.x0)), tw = ctx.measureText(t).width; ctx.fillText(t, Math.min(W - Rm - tw, Math.max(L, X(xv) - (k ? tw / 2 : 0))), Hh - 8); }
+      for (let k = 0; k <= nx; k++) { const xv = v.x0 + (v.x1 - v.x0) * k / nx, t = v.byLaunch ? (k === 0 ? 'Launch' : '+' + dur(xv)) : (k === nx ? 'Now' : dLab(xv, v.x1 - v.x0)), tw = ctx.measureText(t).width; ctx.fillText(t, Math.min(W - Rm - tw, Math.max(L, X(xv) - (k ? tw / 2 : 0))), T + ph + 18); }
+      ctx.font = '600 11px Chakra Petch, sans-serif'; ctx.fillStyle = '#A6A6A6'; const xt = v.byLaunch ? 'TIME SINCE LAUNCH →' : 'DATE →'; ctx.fillText(xt, L + pw / 2 - ctx.measureText(xt).width / 2, Hh - 6);
+      const yt = v.mult ? 'CHANGE FROM START (x)' : 'MARKET CAP (USD)'; ctx.save(); ctx.translate(14, T + ph / 2 + ctx.measureText(yt).width / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(yt, 0, 0); ctx.restore(); ctx.font = '11px Chakra Petch, sans-serif';
       // lines
       ser.forEach((q) => { ctx.strokeStyle = q.it.c; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.beginPath(); q.dp.forEach(([x, y], k) => (k ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)))); ctx.stroke();
         const [ex, ey] = q.dp[q.dp.length - 1]; ctx.fillStyle = q.it.c; ctx.beginPath(); ctx.arc(X(ex), Y(ey), 3.2, 0, 6.2832); ctx.fill();
