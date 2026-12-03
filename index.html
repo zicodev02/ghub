@@ -156,7 +156,8 @@ a.gh-mkr:hover{background:#1A1212}
 .gh-phrow::-webkit-scrollbar{height:6px}.gh-phrow::-webkit-scrollbar-thumb{background:#5B2FA8;border-radius:3px}
 .gh-pharr{width:34px;height:34px;display:grid;place-items:center;border-radius:999px;border:1px solid #9D4DFF;background:rgba(157,77,255,.08);color:#E8DDFF;cursor:pointer}
 .gh-pharr:hover{background:rgba(157,77,255,.22);box-shadow:0 0 14px rgba(157,77,255,.45)}
-.gh-search:focus-within{border-color:#CDA77B !important}
+.gh-search:focus-within,.gh-ssearch:focus-within{border-color:#CDA77B !important}
+.gh-ssearch input::placeholder{color:#6B6B6B;text-transform:uppercase}
 .gh-search input::placeholder{color:#6B6B6B;text-transform:uppercase}
 .gh-search.gh-sf input::placeholder{text-transform:none;font-size:13px}
 header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
@@ -269,7 +270,7 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
 <label for="q" style="position:absolute;left:-9999px">Search sales</label>
-<input id="q" type="search" placeholder="Search name, symbol, or CA" value="{{ query }}" onInput="{{ onQuery }}" style="flex:1 1 280px;background:#141414;border:1px solid #363636;border-radius:6px;padding:12px 14px;color:#F2F2F2;font-size:15px;min-height:20px">
+<div class="gh-ssearch" style="flex:1 1 280px;min-width:0;display:flex;align-items:center;gap:10px;border:1px solid #363636;border-radius:6px;padding:0 6px 0 12px;min-height:44px;background:#141414;color:#A6A6A6"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none"><rect x="2" y="2" width="8" height="8"></rect><path d="M10 10l4 4" stroke-linecap="square"></path></svg><input id="q" type="search" autocomplete="off" placeholder="Search name, symbol, or CA" value="{{ query }}" onInput="{{ onQuery }}" style="flex:1;width:0;min-width:0;background:transparent;border:0;color:#F2F2F2;font-size:14px;padding:0;min-height:42px;outline:none"><button type="button" onClick="{{ pasteSales }}" title="Paste contract address" aria-label="Paste contract address" style="display:flex;align-items:center;gap:6px;flex:none;background:transparent;border:0;color:#F2F2F2;font-size:13px;font-weight:600;letter-spacing:.04em;padding:0 6px;min-height:30px;white-space:nowrap"><span class="gh-paste-l">Paste CA</span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="5" width="9" height="9"></rect><path d="M5 5V2h9v9h-3"></path></svg></button></div>
 <div role="group" aria-label="View" style="display:flex;border:1px solid #363636;border-radius:6px;overflow:hidden;margin-left:auto">
 <button onClick="{{ views.grid.pick }}" aria-pressed="{{ views.grid.pressed }}" aria-label="Grid" title="Grid" style="{{ views.grid.style }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"></path></svg><span style="font-size:12px;letter-spacing:.08em">Grid</span></button>
 <button onClick="{{ views.list.pick }}" aria-pressed="{{ views.list.pressed }}" aria-label="List" title="List" style="{{ views.list.style }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2h14v3H1zM1 6.5h14v3H1zM1 11h14v3H1z"></path></svg><span style="font-size:12px;letter-spacing:.08em">List</span></button></div>
@@ -849,6 +850,7 @@ class Component extends DCLogic {
         return { name: d.name, ticker: d.ticker, type: d.type[0].toUpperCase() + d.type.slice(1), when: when(d.start), countdown: Math.floor(sec / 86400) + 'D ' + p(Math.floor(sec / 3600) % 24) + ':' + p(Math.floor(sec / 60) % 60) + ':' + p(sec % 60) };
       }),
       sort: s.sort, tabs, shown, empty: shown.length === 0, query: s.query, openOnly: s.openOnly,
+      pasteSales: () => { const inp = document.getElementById('q'); const use = (txt) => { const m = (txt || '').match(/0x[a-fA-F0-9]{40}/), v = (m ? m[0] : (txt || '').trim()).slice(0, 80); if (v) this.setState({ query: v, tab: 'all' }); if (inp) inp.focus(); }; try { navigator.clipboard.readText().then(use, () => { if (inp) inp.focus(); }); } catch (e) { if (inp) inp.focus(); } },
       onQuery: (e) => { const v = e.target.value; this.setState(v && !s.query && s.tab === 'live' ? { query: v, tab: 'all' } : { query: v }); },
       onSearch: (e) => { e.preventDefault(); this.setState({ filtersOpen: false }); const el = document.getElementById('sales'); if (el) el.scrollIntoView({ behavior: 'smooth' }); },
       onSort: (e) => this.setState({ sort: e.target.value }),
