@@ -11,7 +11,8 @@
       var narrow = w < 700;
       for (var q = 0; q < n; q++) { var cc = cs[q], me = q === idx;
         cc.style.transform = me ? (narrow ? 'translate(0,-12px) scale(.9)' : 'translate(' + (-w / 2 + 12 + cc.offsetWidth / 2) + 'px,' + ((focusH(h) - cc.offsetHeight) / 2 - cc.offsetTop) + 'px)') : 'translate(0,60px) scale(.8)';
-        cc.style.opacity = me && !narrow ? '1' : '0'; cc.style.pointerEvents = me && !narrow ? '' : 'none'; cc.style.zIndex = me ? '100' : '1'; }
+        cc.style.opacity = me && !narrow ? '1' : '0'; cc.style.pointerEvents = me && !narrow ? '' : 'none'; cc.style.zIndex = me ? '100' : '1'; cc.classList.toggle('gh-front', me); cc.setAttribute('aria-hidden', me ? 'false' : 'true'); }
+      navUpd(h, n, filled);
       return;
     }
     for (var k = 0; k < n; k++) {
@@ -26,9 +27,7 @@
       c.querySelectorAll('a').forEach(function (a) { a.tabIndex = d === 0 ? 0 : -1; });
       c.tabIndex = d === 0 && c.tagName === 'A' ? 0 : -1;
     }
-    var nav = h.parentNode, pos = nav.querySelector('.gh-hand-pos');
-    if (pos) pos.textContent = (idx < filled ? 'Card ' + (idx + 1) + ' of ' + filled : 'Empty slot') + ' · ' + filled + ' held';
-    var b = nav.querySelectorAll('.gh-hand-b'); if (b.length) { b[0].disabled = idx === 0; b[1].disabled = idx === n - 1; }
+    navUpd(h, n, filled);
   }
   /* the page only stops scrolling when the pointer is on a card (or the open chart), plus a small margin */
   function overCards(h, x, y) {
@@ -39,7 +38,20 @@
   }
   /* the stage grows when the chart opens; centre the card on its final height so it lines up with the chart */
   function focusH(h) { var v = parseFloat(getComputedStyle(h).height); return v || h.clientHeight; }
-  function go(dir) { var now = Date.now(); if (now - lock < 220) return; lock = now; idx += dir; lay(); }
+  function navUpd(h, n, filled) {
+    var nav = h.parentNode, pos = nav.querySelector('.gh-hand-pos'), b = nav.querySelectorAll('.gh-hand-b');
+    if (focus) { if (pos) pos.textContent = 'Token ' + (idx + 1) + ' of ' + filled; if (b.length) { b[0].disabled = idx === 0; b[1].disabled = idx >= filled - 1; } return; }
+    if (pos) pos.textContent = (idx < filled ? 'Card ' + (idx + 1) + ' of ' + filled : 'Empty slot') + ' · ' + filled + ' held';
+    if (b.length) { b[0].disabled = idx === 0; b[1].disabled = idx === n - 1; }
+  }
+  function go(dir) {
+    var now = Date.now(); if (now - lock < 220) return; lock = now;
+    if (focus) { /* chart open: step between holdings only, card and chart move together */
+      var h = hand(), cs = h.querySelectorAll('.gh-hc'), filled = h.querySelectorAll('.gh-hc:not(.gh-hc-e)').length, ni = Math.max(0, Math.min(filled - 1, idx + dir));
+      if (ni !== idx) { idx = ni; openChart(cs[idx]); } return;
+    }
+    idx += dir; lay();
+  }
   function setView(v) {
     var w = document.querySelector('.gh-hold'); if (!w) return; w.setAttribute('data-view', v);
     document.querySelectorAll('.gh-hview button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-hv') === v ? 'true' : 'false'); });
@@ -88,7 +100,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && focus) { var pv = document.querySelector('.gh-pnlv'); if (pv) { pv.remove(); var pb = document.querySelector('.gh-hch-pnl'); if (pb) pb.focus(); } else closeChart(); return; }
     var h = hand(); if (!h || !h.contains(document.activeElement)) return;
-    var dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!dir || focus) return; e.preventDefault();
+    var dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!dir) return; e.preventDefault();
     var now = Date.now();
     if (!e.repeat) { kGap = 380; kLast = now; lock = 0; go(dir); return; }
     if (now - kLast < kGap) return; kGap = Math.max(55, kGap * .78); kLast = now; fast(kGap); lock = 0; go(dir);
@@ -153,18 +165,17 @@
   function zoomAt(k, f) { var sp = cur.b - cur.a, ns = Math.max(12, Math.min(cur.hist.length - 1, sp * k)), c = cur.a + sp * f; setWin(c - ns * f, c - ns * f + ns); }
   function panBy(fr) { var sp = cur.b - cur.a; setWin(cur.a + fr * sp, cur.b + fr * sp); }
   function openChart(c) {
-    cur = { d: readCard(c), hx: null }; cur.hist = history(cur.d); chartRange = '7d'; focus = true; lay();
+    var was = focus && cur, keep = was ? (chartRange || cur.last || '7d') : '7d', pv0 = hand().querySelector('.gh-pnlv'); if (pv0) pv0.remove(); cur = { d: readCard(c), hx: null }; cur.hist = history(cur.d); chartRange = keep; focus = true; lay();
     var p = panel(), d = cur.d;
     p.querySelector('.gh-hch-pfp').setAttribute('style', d.pfp); p.querySelector('.gh-hch-pfp').textContent = d.ini;
     p.querySelector('.gh-hch-nm').textContent = d.nm; p.querySelector('.gh-hch-sub').textContent = d.tk + ' · holding ' + d.bal + ' · worth ' + d.val.toFixed(2) + ' ETH';
     p.querySelector('.gh-hch-now').textContent = fp(d.price) + ' ETH';
-    requestAnimationFrame(function () { p.classList.add('on'); drawChart(); setTimeout(drawChart, 380); var x = p.querySelector('.gh-hch-x'); if (x) x.focus(); });
-    var nav = document.querySelector('.gh-hand-nav'); if (nav) nav.style.visibility = 'hidden';
+    requestAnimationFrame(function () { p.classList.add('on'); drawChart(); setTimeout(drawChart, 380); var x = p.querySelector('.gh-hch-x'); if (x && !was) x.focus(); });
   }
   function closeChart() {
     var h = hand(); if (!h) return; var p = h.querySelector('.gh-hch'); if (p) p.classList.remove('on');
     var pv = h.querySelector('.gh-pnlv'); if (pv) pv.remove();
-    focus = false; cur = null; lay(); var nav = document.querySelector('.gh-hand-nav'); if (nav) nav.style.visibility = '';
+    focus = false; cur = null; lay(); 
     h.focus();
   }
   function drawChart() {
