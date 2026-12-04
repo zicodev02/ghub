@@ -20,6 +20,34 @@ a{color:#A6A6A6;text-decoration:none}a:hover{color:#CDA77B}
 button,input,textarea{font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif}
 button{cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.5}
+.gh-tax{display:flex;flex-direction:column;gap:18px;border:1px solid #2E2E2E;border-radius:14px;padding:20px;background:#0F0F0F}
+.gh-tax-h{font-family:'Russo One',sans-serif;font-size:18px;letter-spacing:.02em}
+.gh-tax-warn{display:flex;align-items:center;gap:10px;background:#2A1715;border:1px solid #6B2E26;color:#FF8A7A;border-radius:8px;padding:12px 14px;font-size:14px;font-weight:600}
+.gh-tax-body{display:grid;grid-template-columns:minmax(200px,240px) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:760px){.gh-tax-body{grid-template-columns:1fr}}
+.gh-tax-l{display:flex;flex-direction:column;align-items:center;gap:20px}
+.gh-donut{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
+.gh-donut>div{width:118px;height:118px;border-radius:50%;background:#0F0F0F;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gh-donut b{font-family:'Russo One',sans-serif;font-size:28px;font-weight:400}
+.gh-donut small{font-size:11px;color:#8F8F8F;letter-spacing:.1em}
+.gh-tax-lg{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:8px;font-size:13px;color:#D6D6D6}
+.gh-tax-lg li{display:flex;align-items:center}
+.gh-tax-lg li span:nth-child(2){flex:1}
+.gh-tax-lg b{font-weight:600;font-variant-numeric:tabular-nums}
+.gh-tax-r{display:flex;flex-direction:column;gap:16px;min-width:0}
+.gh-tax-tot{display:flex;gap:10px}
+.gh-tax-box{flex:1;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;border:1px solid #363636;border-radius:8px;padding:10px 14px;font-size:14px;color:#A6A6A6}
+.gh-tax-box b{color:#F2F2F2}
+.gh-tax-reset{background:transparent;border:1px solid #363636;color:#F2F2F2;border-radius:8px;padding:0 16px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:42px}
+.gh-tax-reset:hover{border-color:#C9302C}
+.gh-tax-row{display:flex;flex-direction:column;gap:6px}
+.gh-tax-rh{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.gh-tax-rh small{color:#8F8F8F;font-size:12px}
+.gh-tax-in{display:flex;align-items:center;border:1px solid #363636;border-radius:6px;background:#0C0C0C;padding:0 10px;flex:none}
+.gh-tax-in input{width:42px;background:transparent;border:0;color:#F2F2F2;font:inherit;font-size:15px;font-weight:600;text-align:right;padding:7px 2px;outline:none}
+.gh-tax-in:focus-within{border-color:#CDA77B}
+.gh-tax-in span{color:#8F8F8F;font-size:14px}
+.gh-tax-min{border-top:1px solid #262626;padding-top:16px}
 .gh-pksoc{display:flex;align-items:center;gap:6px}
 .gh-pksoc a{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border:1px solid #363636;border-radius:6px;box-sizing:border-box;color:#A6A6A6;transition:color .15s,border-color .15s}
 .gh-pksoc a:hover,.gh-pksoc a:focus-visible{color:#CDA77B;border-color:#CDA77B}
@@ -136,7 +164,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <main style="max-width:1200px;margin:0 auto;padding:40px 24px 80px;display:flex;flex-direction:column;gap:28px">
 <div style="display:flex;flex-direction:column;gap:8px">
 <h1 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:40px">Launch a token</h1>
-<p style="margin:0;color:#A6A6A6;font-size:17px">Fixed-price sale with soft and hard caps, optional allowlist, buyer vesting and locked liquidity.</p>
+<p style="margin:0;color:#A6A6A6;font-size:17px">Pick what to pair with and your supply, set trading fees and where they go, then launch now or schedule ahead.</p>
 <p style="margin:4px 0 0;align-self:flex-start;font-size:12px;letter-spacing:.08em;color:#CDA77B;border:1px dashed #5A4A12;border-radius:6px;padding:6px 10px">Preview mode: every step is open. Click any step to jump to it. Nothing is deployed.</p>
 </div>
 
@@ -193,36 +221,36 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <div style="font-size:13px;color:{{ supplyNoteC }}">{{ supplyNote }}</div>
 </div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">{{ lPrice }}<input inputmode="decimal" value="{{ f.price }}" onInput="{{ set.price }}" placeholder="0.0005" style="{{ inp }}"></label>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">Tokens for sale<input inputmode="numeric" value="{{ f.forSale }}" onInput="{{ set.forSale }}" placeholder="200000" style="{{ inp }}"></label>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">{{ lSoft }}<input inputmode="decimal" value="{{ f.soft }}" onInput="{{ set.soft }}" placeholder="30" style="{{ inp }}"></label>
-<div style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">{{ lHard }}<div style="background:#0C0C0C;border:1px solid #262626;border-radius:6px;padding:12px 14px;color:#F2F2F2;font-weight:600">{{ hardCapText }}</div></div>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">{{ lMin }}<input inputmode="decimal" value="{{ f.min }}" onInput="{{ set.min }}" placeholder="0.05" style="{{ inp }}"></label>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">{{ lMax }}<input inputmode="decimal" value="{{ f.max }}" onInput="{{ set.max }}" placeholder="2" style="{{ inp }}"></label>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">Start (UTC)<input type="datetime-local" value="{{ f.start }}" onInput="{{ set.start }}" style="{{ inp }}"></label>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">End (UTC)<input type="datetime-local" value="{{ f.end }}" onInput="{{ set.end }}" style="{{ inp }}"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">{{ lMin }}<input inputmode="decimal" value="{{ f.min }}" onInput="{{ set.min }}" placeholder="No minimum" style="{{ inp }}"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">{{ lMax }}<input inputmode="decimal" value="{{ f.max }}" onInput="{{ set.max }}" placeholder="No maximum" style="{{ inp }}"></label>
 </div>
-<label style="display:flex;align-items:center;gap:10px;min-height:44px"><input type="checkbox" checked="{{ f.allow }}" onChange="{{ toggleAllow }}" style="width:20px;height:20px;accent-color:#F26B5E"><span>Start with an allowlist round</span></label>
-<sc-if value="{{ f.allow }}" hint-placeholder-val="{{ false }}">
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">Allowlisted wallets, one per line ({{ allowCount }} added). Public round opens after the allowlist window.<textarea rows="4" value="{{ f.allowList }}" onInput="{{ set.allowList }}" placeholder="0x…" style="{{ inpMono }}"></textarea></label>
+<div style="display:flex;flex-direction:column;gap:10px">
+<label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer"><input type="checkbox" checked="{{ f.sched }}" onChange="{{ toggleSched }}" style="width:20px;height:20px;margin-top:2px;accent-color:#F26B5E;flex:none"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;color:#F2F2F2">Schedule ahead</span><span style="font-size:13px;color:#A6A6A6">{{ schedNote }}</span></span></label>
+<sc-if value="{{ f.sched }}" hint-placeholder-val="{{ false }}">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6;max-width:340px">Launch time (your local time)<input type="datetime-local" value="{{ f.start }}" onInput="{{ set.start }}" style="{{ inp }}"></label>
 </sc-if>
+</div>
 <div class="gh-fees">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><h3 style="margin:0;font-size:16px;font-weight:700;letter-spacing:.04em">Trading fees</h3><span style="font-size:13px;color:#8F8F8F">Charged on every buy and sell after launch</span></div>
 <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#A6A6A6">Fee per trade: <strong style="color:#F2F2F2">{{ feeTxt }}</strong><input type="range" min="0" max="10" step="0.5" value="{{ f.fee }}" onInput="{{ set.fee }}" style="accent-color:#F26B5E;min-height:32px"></label>
-<div style="font-size:14px;color:#A6A6A6">Where fees go <span style="color:#5A5A5A">(pick one or more)</span></div>
-<div style="display:flex;flex-wrap:wrap;gap:8px">
-<sc-for list="{{ dests }}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.toggle }}" class="gh-chipb"><span class="gh-dot" style="{{ o.dot }}"></span>{{ o.l }}</button></sc-for>
+<div class="gh-tax">
+<div class="gh-tax-h">Fee allocation</div>
+<div class="gh-tax-warn" style="{{ taxWarnS }}" role="alert"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8 15 14H1z"/><path d="M8 6.2v3.6M8 11.6v.4"/></svg>Total allocation must be 100%</div>
+<div class="gh-tax-body">
+<div class="gh-tax-l">
+<div class="gh-donut" style="{{ donutS }}"><div><b>{{ taxTotal }}%</b><small>allocated</small></div></div>
+<ul class="gh-tax-lg"><sc-for list="{{ taxRows }}" as="o" hint-placeholder-count="5"><li><span class="gh-dot" style="{{ o.dot }}"></span><span>{{ o.l }}</span><b>{{ o.v }}%</b></li></sc-for><li><span class="gh-dot" style="background:#262626"></span><span>Unallocated</span><b style="{{ unS }}">{{ taxUn }}%</b></li></ul>
 </div>
-<sc-if value="{{ multiDest }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;flex-direction:column;gap:12px;background:#0C0C0C;border:1px solid #262626;border-radius:12px;padding:14px 16px">
-<div class="gh-splitbar"><sc-for list="{{ destOn }}" as="o" hint-placeholder-count="2"><i style="{{ o.barS }}"></i></sc-for></div>
-<sc-for list="{{ destOn }}" as="o" hint-placeholder-count="2"><label style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:#A6A6A6"><span style="display:flex;justify-content:space-between"><span><span class="gh-dot" style="{{ o.dot }}"></span>{{ o.l }}</span><strong style="color:#F2F2F2">{{ o.pct }}% <small style="color:#8F8F8F;font-weight:500">({{ o.ofTrade }} of each trade)</small></strong></span><input type="range" min="0" max="100" step="5" value="{{ o.v }}" onInput="{{ o.slide }}" style="{{ o.rng }}"></label></sc-for>
-<div style="font-size:12px;color:#8F8F8F">Sliders stay at 100% in total: moving one adjusts the others.</div>
+<div class="gh-tax-r">
+<div class="gh-tax-tot"><div class="gh-tax-box">Total: <b>{{ taxTotal }}%</b><span>Unallocated: <b style="{{ unS }}">{{ taxUn }}%</b></span></div><button type="button" class="gh-tax-reset" onClick="{{ taxReset }}">Reset</button></div>
+<sc-for list="{{ taxRows }}" as="o" hint-placeholder-count="5"><div class="gh-tax-row"><div class="gh-tax-rh"><span><b>{{ o.l }}</b> <small>{{ o.sub }}</small></span><label class="gh-tax-in"><input inputmode="numeric" aria-label="{{ o.aria }}" value="{{ o.v }}" onInput="{{ o.set }}"><span>%</span></label></div><input type="range" min="0" max="100" step="1" value="{{ o.v }}" onInput="{{ o.set }}" aria-label="{{ o.aria }}" style="{{ o.rng }}"></div></sc-for>
 </div>
-</sc-if>
-<sc-if value="{{ f.dest.charity }}" hint-placeholder-val="{{ false }}">
+</div>
+<sc-if value="{{ charityOn }}" hint-placeholder-val="{{ false }}">
 <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">Charity wallet<input value="{{ f.charityW }}" onInput="{{ set.charityW }}" placeholder="0x…" style="{{ inpMono }}"></label>
 </sc-if>
+<div class="gh-tax-min"><label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">Minimum balance for holder rewards (tokens)<input inputmode="numeric" value="{{ f.minBal }}" onInput="{{ set.minBal }}" placeholder="0" style="{{ inp }}"></label><div style="font-size:12px;color:#6B6B6B;margin-top:6px">{{ minBalNote }}</div></div>
+</div>
 <div style="font-size:13px;color:#8F8F8F;line-height:1.5">{{ feeSummary }}</div>
 </div>
 </div>
@@ -235,7 +263,6 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#A6A6A6">Remaining unlocks monthly over: <strong style="color:#F2F2F2">{{ f.months }} months</strong><input type="range" min="0" max="24" step="1" value="{{ f.months }}" onInput="{{ set.months }}" style="accent-color:#F26B5E;min-height:32px"></label>
 <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#A6A6A6">Share of raise added to DEX liquidity: <strong style="color:#F2F2F2">{{ f.lp }}%</strong><input type="range" min="50" max="100" step="5" value="{{ f.lp }}" onInput="{{ set.lp }}" style="accent-color:#F26B5E;min-height:32px"></label>
 <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#A6A6A6">Liquidity locked for: <strong style="color:#F2F2F2">{{ f.lock }} months</strong><input type="range" min="6" max="36" step="6" value="{{ f.lock }}" onInput="{{ set.lock }}" style="accent-color:#F26B5E;min-height:32px"></label>
-<div style="background:#0C0C0C;border-radius:12px;padding:16px;font-size:14px;color:#A6A6A6;line-height:1.6">Tokens needed in your wallet at deploy: <strong style="color:#F2F2F2">{{ tokensNeeded }}</strong> ({{ forSaleText }} for the sale plus {{ lpTokensText }} for liquidity at the sale price).</div>
 <div class="gh-fees">
 <h3 style="margin:0;font-size:16px;font-weight:700;letter-spacing:.04em">Launch protection</h3>
 <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer"><input type="checkbox" checked="{{ f.anti }}" onChange="{{ toggleAnti }}" style="width:20px;height:20px;margin-top:2px;accent-color:#F26B5E;flex:none"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;color:#F2F2F2">Anti-sniper</span><span style="font-size:13px;color:#A6A6A6;line-height:1.5">Bots that buy in the first seconds pay extra tax. Very early buys are taxed up to {{ antiMax }}%, stepping down to your normal fee over the first {{ antiSecs }} seconds after trading opens. The extra tax goes to the same places as your fees.</span></span></label>
@@ -381,7 +408,7 @@ class Component extends DCLogic {
     super(props);
     this.state = {
       step: 1, agreed: false, deployed: false,
-      f: { name: '', ticker: '', supply: '1000000000', site: '', tg: '', x: '', pair: 'GHUB', fee: 2, dest: { holders: true, team: false, charity: false }, split: { holders: 100, team: 0, charity: 0 }, charityW: '', anti: true, antiSecs: 60, devBuy: '', pitch: '', price: '', forSale: '', soft: '', min: '', max: '', start: '', end: '', allow: false, allowList: '', tge: 25, months: 6, lp: 60, lock: 12 }
+      f: { name: '', ticker: '', supply: '1000000000', site: '', tg: '', x: '', pair: 'GHUB', fee: 2, alloc: { team: 30, holders: 40, charity: 0, burn: 10, liq: 20 }, minBal: '', sched: false, charityW: '', anti: true, antiSecs: 60, devBuy: '', pitch: '', price: '', forSale: '', soft: '', min: '', max: '', start: '', end: '', allow: false, allowList: '', tge: 25, months: 6, lp: 60, lock: 12 }
     };
   }
   renderVals() {
@@ -396,7 +423,7 @@ class Component extends DCLogic {
       this.setState({ f: Object.assign({}, this.state.f, { [k]: v }), deployed: false });
     };
     const set = {};
-    ['name','ticker','supply','site','tg','x','charityW','devBuy','fee','antiSecs','pitch','price','forSale','soft','min','max','start','end','allowList','tge','months','lp','lock'].forEach(k => set[k] = setF(k));
+    ['name','ticker','supply','site','tg','x','charityW','devBuy','fee','antiSecs','minBal','pitch','price','forSale','soft','min','max','start','end','allowList','tge','months','lp','lock'].forEach(k => set[k] = setF(k));
 
     const price = num(f.price), forSale = num(f.forSale), supply = num(f.supply), soft = num(f.soft), min = num(f.min), max = num(f.max);
     const hard = price * forSale;
@@ -410,16 +437,9 @@ class Component extends DCLogic {
       ],
       2: [
         !(supply >= 1e9) && 'Total supply must be at least 1 billion.',
-        !(price > 0) && 'Price must be above 0.',
-        !(forSale > 0) && 'Tokens for sale must be above 0.',
-        forSale > supply && 'Tokens for sale can’t exceed total supply.',
-        !(soft > 0) && 'Soft cap must be above 0.',
-        soft > hard && 'Soft cap can’t be above the hard cap.',
-        !(min > 0 && max >= min) && 'Set a minimum above 0 and a maximum at or above it.',
-        !(f.start && f.end && f.end > f.start) && 'Pick a start and an end after it.',
-        f.allow && allowCount === 0 && 'Add at least one valid 0x address, or turn off the allowlist.'
+        f.sched && !f.start && 'Pick a launch time, or turn off Schedule ahead.'
       ],
-      3: [ (forSale + lpTokens) > supply && 'Sale plus liquidity tokens exceed total supply. Lower the liquidity share or raise supply.' ],
+      3: [],
       4: [ !s.agreed && s.tried4 && 'Confirm you understand the terms are final.' ]
     };
     const stepErrors = (n) => errs[n].filter(Boolean);
@@ -456,38 +476,35 @@ class Component extends DCLogic {
     const pairItem = (p) => ({ l: p.l, sub: p.sub, tag: p.tag || '', tagS: p.tag ? '' : 'display:none', ini: p.k === 'GHUB' ? 'G' : p.k.slice(0, 2), ic: 'background:' + p.c, on: p.k === f.pair ? 'true' : 'false', pick: () => setFv({ pair: p.k }) });
     const short = (n) => isNaN(n) ? '–' : n >= 1e12 ? +(n / 1e12).toFixed(2) + 'T' : n >= 1e9 ? +(n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? +(n / 1e6).toFixed(2) + 'M' : fmt(n, 0);
     const supplyOpts = [1e9, 1e10, 1e11, 1e12].map((v) => ({ l: short(v), on: supply === v ? 'true' : 'false', pick: () => setFv({ supply: String(v) }) }));
-    const DEST = [['holders', 'Holders', '#5CD68A', 'shared out to everyone holding the token'], ['team', 'Team', '#4DA3FF', 'sent to your team wallet'], ['charity', 'Charity', '#CDA77B', 'sent to the charity wallet you set']];
-    const onKeys = DEST.map((d) => d[0]).filter((k) => f.dest[k]);
-    const even = (keys) => { const o = { holders: 0, team: 0, charity: 0 }, n = keys.length; keys.forEach((k, i) => { o[k] = i === n - 1 ? 100 - Math.round(100 / n / 5) * 5 * (n - 1) : Math.round(100 / n / 5) * 5; }); return o; };
-    const toggleDest = (k) => { const d = Object.assign({}, f.dest, { [k]: !f.dest[k] }); if (!d.holders && !d.team && !d.charity) return; const keys = DEST.map((x) => x[0]).filter((x) => d[x]); setFv({ dest: d, split: even(keys) }); };
-    const slide = (k) => (e) => { const v = Math.max(0, Math.min(100, Number(e.target.value))), sp = Object.assign({}, this.state.f.split), others = onKeys.filter((x) => x !== k), rem = 100 - v, prev = others.reduce((a, x) => a + sp[x], 0);
-      sp[k] = v; let acc = 0; others.forEach((x, i) => { if (i === others.length - 1) sp[x] = rem - acc; else { const nv = prev ? Math.round(rem * sp[x] / prev) : Math.round(rem / others.length); sp[x] = nv; acc += nv; } }); setFv({ split: sp }); };
+    const TAX = [['team', 'Creator / team wallet', '(dev, marketing, etc.)', '#4DA3FF', 'goes to your team wallet'], ['holders', 'Holders', '(rewards to holders)', '#5CD68A', 'is shared out to holders'], ['charity', 'Charity', '(sent to a charity wallet)', '#CDA77B', 'goes to charity'], ['burn', 'Burn', '(reduces supply)', '#F26B5E', 'is burned'], ['liq', 'Liquidity', '(added to liquidity)', '#B07CFF', 'is added to liquidity']];
+    const al = f.alloc, taxTotal = TAX.reduce((t, d) => t + (al[d[0]] || 0), 0), taxUn = 100 - taxTotal;
+    const setAl = (k) => (e) => { const v = Math.max(0, Math.min(100, parseInt(String(e.target.value).replace(/[^0-9]/g, '') || '0', 10))); setFv({ alloc: Object.assign({}, this.state.f.alloc, { [k]: v }) }); };
+    const taxRows = TAX.map((d) => ({ l: d[1], sub: d[2], v: al[d[0]] || 0, aria: d[1] + ' share of fees, percent', dot: 'background:' + d[3], rng: 'accent-color:' + d[3] + ';width:100%;min-height:26px', set: setAl(d[0]) }));
+    let accA = 0; const stops = TAX.filter((d) => al[d[0]] > 0).map((d) => { const a0 = accA; accA += al[d[0]]; return d[3] + ' ' + Math.min(100, a0) + '% ' + Math.min(100, accA) + '%'; });
+    const donutS = 'background:conic-gradient(' + (stops.length ? stops.join(',') + ',' : '') + '#232323 ' + Math.min(100, accA) + '% 100%)';
+    const usedTax = TAX.filter((d) => al[d[0]] > 0);
+    const splitTxt = usedTax.map((d) => d[1].split(' /')[0] + ' ' + al[d[0]] + '%').join(' · ') || 'Not set';
     const fee = f.fee, feeTxt = (fee % 1 ? fee.toFixed(1) : fee) + '%';
-    const dests = DEST.map((d) => ({ l: d[1], on: f.dest[d[0]] ? 'true' : 'false', dot: 'background:' + d[2], toggle: () => toggleDest(d[0]) }));
-    const destOn = DEST.filter((d) => f.dest[d[0]]).map((d) => ({ l: d[1], v: f.split[d[0]], pct: f.split[d[0]], dot: 'background:' + d[2], barS: 'width:' + f.split[d[0]] + '%;background:' + d[2], rng: 'accent-color:' + d[2] + ';min-height:28px', ofTrade: +(fee * f.split[d[0]] / 100).toFixed(2) + '%', slide: slide(d[0]) }));
-    const splitTxt = DEST.filter((d) => f.dest[d[0]]).map((d) => d[1] + ' ' + f.split[d[0]] + '%').join(' · ');
-    const feeSummary = fee === 0 ? 'No trading fee. Buyers and sellers pay only gas.' : 'Each trade pays ' + feeTxt + ': ' + DEST.filter((d) => f.dest[d[0]]).map((d) => (onKeys.length > 1 ? f.split[d[0]] + '% ' : 'all ') + d[3]).join(', ') + '.';
-    const devAmt = num(f.devBuy), devTok = devAmt / price, devPct = devTok / supply * 100;
+    const feeSummary = fee === 0 ? 'No trading fee. Buyers and sellers pay only gas.' : taxTotal !== 100 ? 'Set the allocation to exactly 100% so every bit of the ' + feeTxt + ' fee has a home.' : 'Each trade pays ' + feeTxt + ': ' + usedTax.map((d) => +(fee * al[d[0]] / 100).toFixed(2) + '% ' + d[4]).join(', ') + '.';
+    const devAmt = num(f.devBuy), devPct = NaN;
     const devOpts = ['0', '0.1', '0.5', '1'].map((v) => ({ l: v === '0' ? 'None' : v + ' ' + pu, on: (f.devBuy || '0') === v ? 'true' : 'false', pick: () => setFv({ devBuy: v === '0' ? '' : v }) }));
-    const devNote = !(devAmt > 0) ? 'No dev buy. You start with zero tokens bought at launch.' : (isFinite(devPct) ? 'About ' + fmt(devTok, 0) + ' tokens at the sale price, ' + fmt(devPct, 2) + '% of supply. Shown publicly on your sale page.' : 'Set a price in Sale terms to see how many tokens this buys.');
+    const devNote = !(devAmt > 0) ? 'No dev buy. You start with zero tokens bought at launch.' : 'Spends ' + fmt(devAmt, 4) + ' ' + pu + ' on your own token the moment it launches. Shown publicly on your token page.';
     const socials = [f.site && 'Website', f.tg && 'Telegram', f.x && 'X'].filter(Boolean);
 
+    const launchTxt = f.sched && f.start ? new Date(f.start).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : f.sched ? 'Scheduled, time not set' : 'As soon as you deploy';
     const review = [
       { k: 'Token', v: (f.name || '–') + ' ($' + (f.ticker || '–') + ')' },
       { k: 'Pair', v: pairO.l + (pairO.st ? ' (tokenized stock)' : '') },
       { k: 'Total supply', v: fmt(supply, 0) },
-      { k: 'Price', v: fmt(price, 8) + ' ' + pu },
-      { k: 'Tokens for sale', v: fmt(forSale, 0) },
-      { k: 'Soft / hard cap', v: fmt(soft, 4) + ' / ' + fmt(hard, 4) + ' ' + pu },
-      { k: 'Per wallet', v: fmt(min, 4) + ' to ' + fmt(max, 4) + ' ' + pu },
-      { k: 'Window (UTC)', v: (f.start || '–').replace('T', ' ') + ' → ' + (f.end || '–').replace('T', ' ') },
-      { k: 'Allowlist', v: f.allow ? allowCount + ' wallets' : 'None, public from start' },
+      { k: 'Per wallet', v: !(min > 0) && !(max > 0) ? 'No limits' : (min > 0 ? fmt(min, 4) : 'No min') + ' to ' + (max > 0 ? fmt(max, 4) + ' ' + pu : 'no max') },
+      { k: 'Launch', v: launchTxt },
       { k: 'Buyer vesting', v: f.tge + '% at TGE, rest over ' + f.months + ' months' },
       { k: 'Liquidity', v: f.lp + '% of raise, locked ' + f.lock + ' months' },
       { k: 'Trading fee', v: feeTxt + ' per trade' },
-      { k: 'Fees go to', v: fee === 0 ? '–' : splitTxt + (f.dest.charity && f.charityW ? ' (charity ' + f.charityW.slice(0, 6) + '…)' : '') },
+      { k: 'Fees go to', v: fee === 0 ? '–' : splitTxt + (taxTotal !== 100 ? ' (adds up to ' + taxTotal + '%)' : '') },
+      { k: 'Min for holder rewards', v: (num(f.minBal) > 0 ? fmt(num(f.minBal), 0) : '0') + ' tokens' },
       { k: 'Anti-sniper', v: f.anti ? 'On, first ' + f.antiSecs + ' seconds' : 'Off' },
-      { k: 'Dev buy at launch', v: devAmt > 0 ? fmt(devAmt, 4) + ' ' + pu + (isFinite(devPct) ? ' (' + fmt(devPct, 2) + '% of supply)' : '') : 'None' },
+      { k: 'Dev buy at launch', v: devAmt > 0 ? fmt(devAmt, 4) + ' ' + pu : 'None' },
       { k: 'Links', v: socials.length ? socials.join(', ') : 'None added' }
     ];
 
@@ -533,18 +550,21 @@ class Component extends DCLogic {
       pu, pairLabel: pairO.l, lPrice: 'Price per token (' + pu + ')', lSoft: 'Soft cap (' + pu + ')', lHard: 'Hard cap (' + pu + ', from price × tokens)', lMin: 'Min per wallet (' + pu + ')', lMax: 'Max per wallet (' + pu + ')', pairsMain: PAIRS.filter((p) => !p.st).map(pairItem), pairsStock: PAIRS.filter((p) => p.st).map(pairItem),
       supplyOpts, supplyShort: short(supply), supplyNote: supply >= 1e9 ? fmt(supply, 0) + ' tokens' : 'Needs to be at least 1,000,000,000 tokens.', supplyNoteC: supply >= 1e9 ? '#8F8F8F' : '#FFB4A8',
       inpFlex: 'background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:10px 14px;color:#F2F2F2;font-size:15px;flex:1 1 160px;min-width:140px',
-      feeTxt, dests, destOn, multiDest: onKeys.length > 1, feeSummary,
+      feeTxt, feeSummary, taxRows, taxTotal, taxUn, donutS, taxWarnS: taxTotal === 100 || fee === 0 ? 'display:none' : '', unS: taxUn === 0 ? '' : 'color:#F26B5E',
+      taxReset: () => setFv({ alloc: { team: 0, holders: 0, charity: 0, burn: 0, liq: 0 } }), charityOn: al.charity > 0,
+      minBalNote: 'Wallets holding fewer tokens than this are skipped when holder rewards are paid out. 0 means every holder qualifies.',
+      toggleSched: () => setFv({ sched: !f.sched }), schedNote: f.sched ? 'Pick when trading opens. Your token page goes up now and counts down to it.' : 'Off: your token launches as soon as you deploy.',
       toggleAnti: () => setFv({ anti: !f.anti }), antiSecs: f.antiSecs, antiMax: Math.max(25, Math.min(50, 20 + fee * 3)),
       devOpts, devNote, devPh: 'Custom (' + pu + ')',
       pvAntiS: f.anti ? '' : 'display:none', pvSoc: socials.join(' · '), pvSocS: socials.length ? '' : 'display:none',
       pvPfp: (() => { const nm = f.name || 'Token', px = 40; let h = 7; for (const ch of nm) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const a = h % 360, b = (a + 50 + (h >> 9) % 80) % 360; return 'flex:none;width:' + px + 'px;height:' + px + 'px;border-radius:8px;display:inline-grid;place-items:center;font-family:Russo One,sans-serif;font-size:18px;color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.4);background:' + (f.name ? 'linear-gradient(135deg,hsl(' + a + ',72%,58%),hsl(' + b + ',70%,32%))' : '#262626'); })(),
       pvIni: (f.name || '').replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase(),
       pvLock: 'LP locked ' + Math.round(f.lock * 30.4) + 'd',
-      pvTagLine: ['Paired with ' + pairO.l, fee ? feeTxt + ' fee to ' + DEST.filter((d) => f.dest[d[0]]).map((d) => d[1].toLowerCase()).join(' + ') : 'No trading fee'].join(' · '),
-      pvStat1: 'Top 10 holders – · Dev ' + (devAmt > 0 && isFinite(devPct) ? fmt(devPct, 2) + '%' : '0%'),
+      pvTagLine: ['Paired with ' + pairO.l, fee ? feeTxt + ' fee: ' + (usedTax.map((d) => d[1].split(' /')[0].toLowerCase()).join(' + ') || 'not allocated') : 'No trading fee'].join(' · '),
+      pvStat1: 'Top 10 holders – · Dev buy ' + (devAmt > 0 ? fmt(devAmt, 4) + ' ' + pu : 'none'),
       pvStat2: 'Not trading yet · Supply ' + short(supply) + ' · TGE ' + f.tge + '%, ' + f.months + ' mo',
       pvXu: f.x || '#', pvTgu: f.tg || '#', pvWebu: f.site || '#', pvXS: f.x ? '' : 'display:none', pvTgS: f.tg ? '' : 'display:none', pvWebS: f.site ? '' : 'display:none', pvNoSocS: socials.length ? 'display:none' : '',
-      pvRight: isNaN(hard) ? 'Hard cap –' : 'Hard cap ' + fmt(hard, 4) + ' ' + pu,
+      pvRight: f.sched && f.start ? 'Starts ' + launchTxt : 'Launches on deploy',
       pvFeeTo: fee === 0 ? 'No trading fee' : 'Fees: ' + splitTxt,
       tokensNeeded: fmt(forSale + lpTokens, 0), forSaleText: fmt(forSale, 0), lpTokensText: fmt(lpTokens, 0),
       review, agreed: s.agreed, deployed: s.deployed,
