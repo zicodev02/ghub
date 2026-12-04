@@ -70,7 +70,7 @@ a.gh-mkr:hover{background:#1A1212}
 .gh-gridwrap{max-height:512px;align-content:start;overflow-y:auto;padding:6px 10px 6px 6px;margin:-6px -10px -6px -6px;scrollbar-width:thin;scrollbar-color:#3A3A3A transparent}
 @media (min-width:1101px){.gh-lb{align-self:stretch}.gh-gridwrap{flex:1 1 auto;contain:size;max-height:none;min-height:320px;margin-bottom:0}}
 .gh-gridwrap::-webkit-scrollbar{width:8px}.gh-gridwrap::-webkit-scrollbar-thumb{background:#3A3A3A;border-radius:8px}
-.gh-peek{position:absolute;z-index:50;pointer-events:none;animation:gh-peekin .18s ease-out;filter:drop-shadow(0 18px 40px rgba(0,0,0,.7))}
+.gh-peek{position:absolute;z-index:50;pointer-events:auto;animation:gh-peekin .18s ease-out;filter:drop-shadow(0 18px 40px rgba(0,0,0,.7))}
 .gh-peek>div{border-color:#4A4A4A!important}
 @keyframes gh-peekin{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 .gh-trhot.gh-sub,.gh-trhot .gh-tk{font-weight:700;display:inline-block;animation:gh-tkc 1.2s steps(1) infinite}
@@ -305,6 +305,13 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 .gh-pfm hr{border:0;border-top:1px solid #262626;margin:4px 2px}
 .gh-pfm small{color:#6B6B6B;font-size:11px;letter-spacing:.08em}
 @media (min-width:1101px){.gh-split{max-width:min(1507px,calc(90vw - 48px))}.gh-gridwrap{grid-template-columns:repeat(4,minmax(0,1fr)) !important}}
+.gh-pksoc{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.gh-pksoc-l{font-size:11px;letter-spacing:.12em;color:#6B6B6B;margin-right:2px}
+.gh-pksoc a{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid #363636;border-radius:999px;color:#D8D8D8;font-size:12px;font-weight:600;letter-spacing:.04em}
+.gh-pksoc a:hover{border-color:#CDA77B;color:#CDA77B}
+.gh-pksoc-n{font-size:12px;color:#6B6B6B}
+.gh-pkcta{display:block;border:1px solid #363636;color:#F2F2F2 !important;border-radius:6px;padding:12px;font-weight:600;text-align:center}
+.gh-pkcta:hover{border-color:#C9302C;background:rgba(201,48,44,.12)}
 </style>
 </helmet>
 <div class="gh-root" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:relative;isolation:isolate;background-color:#0C0C0C;color:#F2F2F2;font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif;min-height:100vh">
@@ -413,7 +420,7 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 </a>
 </sc-for>
 <sc-for list="{{ peekList }}" as="p" hint-placeholder-count="0">
-<div class="gh-peek" style="{{ p.peekPos }}" aria-hidden="true">
+<div class="gh-peek" style="{{ p.peekPos }}" onMouseEnter="{{ peekIn }}" onMouseLeave="{{ peekOut }}">
 <div class="{{ p.cardCls }}" style="min-width:0;background:#141414;border:1px solid #262626;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px">
 <svg class="gh-mq" aria-hidden="true"><rect class="gh-mq-a"></rect><rect class="gh-mq-b"></rect></svg>
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
@@ -423,7 +430,8 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 <p style="margin:0;color:#A6A6A6;font-size:15px;line-height:1.5">One-line pitch for the project goes here.</p>
 <div style="display:flex;flex-wrap:wrap;gap:6px" aria-label="Safety checks"><span style="{{ p.tLockS }}">{{ p.tLock }}</span></div><div style="font-size:11px;font-weight:600;letter-spacing:.12em;color:#CDA77B">{{ p.tagTxt }}</div><div style="font-size:12px;color:#A6A6A6;letter-spacing:.04em;line-height:1.6">{{ p.peekStat }}<br>{{ p.statLine2 }}</div>
 <div style="display:flex;justify-content:flex-end;font-size:14px;color:#A6A6A6"><span class="gh-tk gh-mc">{{p.right}}</span></div>
-<span style="border:1px solid #363636;color:#F2F2F2;border-radius:6px;padding:12px;font-weight:600;text-align:center">{{p.cta}}</span>
+<div class="gh-pksoc"><span class="gh-pksoc-l">Socials</span><a href="{{ p.xUrl }}" target="_blank" rel="noopener noreferrer" style="{{ p.xS }}" title="X (sample link)"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4L23 21.7h-6.8l-5.3-6.9-6.1 6.9H1.4l7.9-9L.9 2.3h7l4.8 6.3zm-1.2 17.4h1.9L7 4.2H5z"/></svg>X</a><a href="{{ p.tgUrl }}" target="_blank" rel="noopener noreferrer" style="{{ p.tgS }}" title="Telegram (sample link)"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.1 18.6 19.6c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.2 1.1 11.7c-1.1-.3-1.1-1.1.2-1.6L20.5 2.7c.9-.3 1.7.2 1.4 1.4z"/></svg>Telegram</a><a href="{{ p.webUrl }}" target="_blank" rel="noopener noreferrer" style="{{ p.webS }}" title="Website (sample link)"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c2 2 2 10.4 0 12.4M8 1.8c-2 2-2 10.4 0 12.4"/></svg>Website</a><span class="gh-pksoc-n" style="{{ p.noSocS }}">None listed</span></div>
+<a href="sale.html" class="gh-pkcta">{{p.cta}}</a>
 </div>
 </div>
 </sc-for>
@@ -1255,15 +1263,15 @@ class Component extends DCLogic {
         hypeLabel: d.hype === 'ath' ? '★ NEW ATH' : d.hype === 'pump' ? '▲ PUMPING +' + (d.pump || 142) + '%' : '',
         tAudit: d.audit ? 'Audited' : 'No audit', tAuditS: d.audit ? tOk : tNo, tKyc: d.kyc ? 'KYC' : 'No KYC', tKycS: d.kyc ? tOk : tNo,
         tLock: d.lock ? 'LP locked ' + d.lock + 'd' : 'LP not locked', tLockS: d.lock ? tOk : tNo,
-        status, chip: k === 'live' ? 'display:none' : chips[k], mcTxt: d.mc ? fmc(mcOf(d)) + ' MC' : '', tagTxt: tagsOf(d).join(' · '), statLine: (() => { const m = metaOf(d); return 'Top 10 ' + m.t10 + '% · Dev ' + m.dev + '% · Snipers ' + m.snp + '% · Bundled ' + m.bnd + '%'; })(), peekStat: (() => { const m = metaOf(d); return 'Top 10 holders ' + m.t10 + '% · Dev ' + m.dev + '%'; })(), statLine2: (() => { const m = metaOf(d); return (d.mc ? 'Liq ' + fmc(m.liq) + ' · Vol ' + fmc(volOf(d)) + ' · ' + fN(holdOf(d)) + ' holders · ' + fN(m.txns) + ' txns' : 'Not trading yet') + ' · ' + ([m.x && 'X', m.tg && 'TG', m.web && 'Web'].filter(Boolean).join(' / ') || 'No socials'); })(), ctx: !d.mc && sk !== 'new' ? '' : sk === 'vol' ? 'Vol ' + fmc(volOf(d)) : sk === 'holders' ? fN(holdOf(d)) + ' holders' : sk === 'new' ? (d.st === 'upcoming' ? '' : ago(d.start)) : '', phChip: phSet.has(d.name) ? '' : 'display:none',
+        status, chip: k === 'live' ? 'display:none' : chips[k], mcTxt: d.mc ? fmc(mcOf(d)) + ' MC' : '', tagTxt: tagsOf(d).join(' · '), statLine: (() => { const m = metaOf(d); return 'Top 10 ' + m.t10 + '% · Dev ' + m.dev + '% · Snipers ' + m.snp + '% · Bundled ' + m.bnd + '%'; })(), peekStat: (() => { const m = metaOf(d); return 'Top 10 holders ' + m.t10 + '% · Dev ' + m.dev + '%'; })(), statLine2: (() => { const m = metaOf(d); return (d.mc ? 'Liq ' + fmc(m.liq) + ' · Vol ' + fmc(volOf(d)) + ' · ' + fN(holdOf(d)) + ' holders · ' + fN(m.txns) + ' txns' : 'Not trading yet'); })(), ...(() => { const m = metaOf(d), slug = d.ticker.replace('$', '').toLowerCase(); return { xUrl: 'https://x.com/search?q=%24' + slug.toUpperCase(), tgUrl: 'https://t.me/s/' + slug + '_sample', webUrl: 'https://example.com/' + slug, xS: m.x ? '' : 'display:none', tgS: m.tg ? '' : 'display:none', webS: m.web ? '' : 'display:none', noSocS: m.x || m.tg || m.web ? 'display:none' : '' }; })(), ctx: !d.mc && sk !== 'new' ? '' : sk === 'vol' ? 'Vol ' + fmc(volOf(d)) : sk === 'holders' ? fN(holdOf(d)) + ' holders' : sk === 'new' ? (d.st === 'upcoming' ? '' : ago(d.start)) : '', phChip: phSet.has(d.name) ? '' : 'display:none',
         bar: d.st === 'upcoming' ? 'width:0;height:8px' : bar(d.pct, d.failed ? '#FFB4A8' : d.st === 'ended' ? '#5A5A5A' : '#F26B5E'),
         when: d.st === 'upcoming' ? 'Starts ' + when(d.start) : d.st === 'live' ? 'Ends ' + when(d.end) : 'Ended ' + when(d.end),
         left: d.st === 'upcoming' ? 'Not started yet' : '[RAISED] ETH',
         right: d.st === 'upcoming' ? 'Hard cap [HARD CAP] ETH' : d.failed ? 'Soft cap missed' : (d.mc ? fmc(this.mc[d.name] || pmc(d.mc)) : '—') + ' MC',
         pfp40: pfp(d.name, 40), pfp32: pfp(d.name, 32), pfp28: pfp(d.name, 28), ini: ini(d.name),
         hover: () => { if (this.state.hov !== d.name) this.setState({ hov: d.name }); },
-        gridIn: (e) => { if (this.state.hov !== d.name) this.setState({ hov: d.name }); clearTimeout(this._pk); const el = e.currentTarget; this._pk = setTimeout(() => { const box = el.closest('.gh-lb'); if (!box || !el.isConnected) return; const r = el.getBoundingClientRect(), br = box.getBoundingClientRect(), W = Math.min(340, br.width); let L = r.left - br.left + r.width / 2 - W / 2; L = Math.max(0, Math.min(L, br.width - W)); const T = Math.max(-30, r.top - br.top + r.height / 2 - 185); this.setState({ peek: d.name, pkL: Math.round(L), pkT: Math.round(T), pkW: Math.round(W) }); }, 500); },
-        gridOut: () => { clearTimeout(this._pk); if (this.state.peek || this.state.hov) this.setState({ peek: null, hov: null }); },
+        gridIn: (e) => { clearTimeout(this._pkOut); if (this.state.hov !== d.name) this.setState({ hov: d.name }); clearTimeout(this._pk); const el = e.currentTarget; this._pk = setTimeout(() => { const box = el.closest('.gh-lb'); if (!box || !el.isConnected) return; const r = el.getBoundingClientRect(), br = box.getBoundingClientRect(), W = Math.min(340, br.width); let L = r.left - br.left + r.width / 2 - W / 2; L = Math.max(0, Math.min(L, br.width - W)); const T = Math.max(-30, r.top - br.top + r.height / 2 - 185); this.setState({ peek: d.name, pkL: Math.round(L), pkT: Math.round(T), pkW: Math.round(W) }); }, 500); },
+        gridOut: () => { clearTimeout(this._pk); clearTimeout(this._pkOut); this._pkOut = setTimeout(() => { if (!this._onPeek && (this.state.peek || this.state.hov)) this.setState({ peek: null, hov: null }); }, 120); },
         unhover: () => { if (this.state.hov) this.setState({ hov: null }); },
         cta: { live:'Open sale', upcoming:'View details', ended:'View results', failed:'Claim refund' }[k]
       };
@@ -1310,6 +1318,8 @@ class Component extends DCLogic {
       phOpen: s.phOpen ? 'true' : 'false', phWrapCls: 'gh-phwrap' + (s.phOpen ? ' gh-phopen' : ''), phBtnCls: 'gh-phtoggle' + (s.phOpen ? ' gh-on' : ''), phBtn: s.phOpen ? T.phHide : T.phOpenL,
       phToggle: () => { const o = !s.phOpen; this.setState({ phOpen: o }); if (o) setTimeout(() => { const el = document.getElementById('prehype'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60); },
       phShow: () => this.setState({ phOpen: true }),
+      peekIn: () => { this._onPeek = true; clearTimeout(this._pkOut); clearTimeout(this._pk); },
+      peekOut: () => { this._onPeek = false; clearTimeout(this._pk); if (this.state.peek || this.state.hov) this.setState({ peek: null, hov: null }); },
       gridScroll: () => { clearTimeout(this._pk); if (this.state.peek) this.setState({ peek: null }); },
       rankTxt: sk === 'new' ? (sd === -1 ? 'newest launches first' : 'oldest launches first') : 'ranked by ' + { mc: 'market cap', vol: 'volume', holders: 'holders' }[sk] + (sd === -1 ? ', highest first' : ', lowest first') + ', moving live',
       sortBtns, ldOpen: !!s.ldOpen, ldOpenStr: s.ldOpen ? 'true' : 'false', lFrom: s.lFrom || '', lTo: s.lTo || '', ldPresets,
