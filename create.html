@@ -169,7 +169,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <p style="margin:4px 0 0;align-self:flex-start;font-size:12px;letter-spacing:.08em;color:#CDA77B;border:1px dashed #5A4A12;border-radius:6px;padding:6px 10px">Preview mode: every step is open. Click any step to jump to it. Nothing is deployed.</p>
 </div>
 
-<ol aria-label="Steps" style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<ol aria-label="Steps" style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
 <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
 <li><button onClick="{{ st.go }}" disabled="{{ st.locked }}" aria-current="{{ st.current }}" style="{{ st.style }}"><span style="{{ st.numStyle }}">{{ st.num }}</span><span>{{ st.label }}</span></button></li>
 </sc-for>
@@ -288,9 +288,9 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 </div>
 </sc-if>
 
-<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:18px">
-<h2 style="margin:8px 0 0;padding-top:22px;border-top:1px solid #262626;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:20px">Review and deploy</h2>
+<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Review and deploy</h2>
 <dl style="margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
 <sc-for list="{{ review }}" as="r" hint-placeholder-count="8">
 <div style="background:#0C0C0C;border-radius:12px;padding:14px"><dt style="color:#CDA77B;font-size:13px">{{ r.k }}</dt><dd style="margin:4px 0 0;font-weight:600">{{ r.v }}</dd></div>
@@ -453,7 +453,7 @@ class Component extends DCLogic {
     const okThrough = (n) => { for (let i = 1; i < n; i++) if (stepErrors(i).length) return false; return true; };
     const shown = s.showErr ? stepErrors(s.step) : [];
 
-    const labels = ['Token and pair', 'Launch settings and deploy'];
+    const labels = ['Token and pair', 'Launch settings', 'Review and deploy'];
     const steps = labels.map((label, i) => {
       const n = i + 1, cur = n === s.step, done = n < s.step;
       return {
@@ -465,7 +465,7 @@ class Component extends DCLogic {
     });
 
     const next = () => {
-      if (s.step < 2) {
+      if (s.step < 3) {
         return this.setState({ step: s.step + 1, showErr: false });
       }
       this.setState({ deployed: true, showErr: false });
@@ -548,7 +548,7 @@ class Component extends DCLogic {
       rd: this.readout(),
       onLeave: (e) => { e.currentTarget.style.setProperty('--gh-o', '0'); },
       steps, f, set,
-      s1: s.step === 1, s2: s.step === 2,
+      s1: s.step === 1, s2: s.step === 2, s3: s.step === 3,
       inp: 'background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:12px 14px;color:#F2F2F2;font-size:15px;resize:vertical',
       inpMono: 'background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:12px 14px;color:#F2F2F2;font-size:14px;font-family:ui-monospace,monospace;resize:vertical',
       toggleAllow: () => this.setState({ f: Object.assign({}, f, { allow: !f.allow }) }),
@@ -582,8 +582,8 @@ class Component extends DCLogic {
       toggleAgree: () => this.setState({ agreed: !s.agreed, showErr: false }),
       errors: shown, hasErrors: shown.length > 0,
       atFirst: s.step === 1, back: () => this.setState({ step: Math.max(1, s.step - 1), showErr: false }),
-      next, nextDisabled: s.step === 2 && s.deployed,
-      nextLabel: s.step < 2 ? 'Continue' : (s.deployed ? 'Deployed' : 'Deploy token'),
+      next, nextDisabled: s.step === 3 && s.deployed,
+      nextLabel: s.step < 3 ? 'Continue' : (s.deployed ? 'Deployed' : 'Deploy token'),
       pvName: f.name || '[Token name]', pvTicker: (f.ticker || 'TICKER') + '/' + pairO.l.replace('$', ''),
       pvRound: f.allow ? 'Allowlist round' : 'Public round',
       pvPitch: f.pitch || 'Your short pitch appears here.',
