@@ -344,4 +344,23 @@
     v.innerHTML = '<img alt="PnL card for ' + d.nm + '" src="' + url + '"><div class="gh-pnlv-b"><a class="gh-pnlv-dl" download="' + name + '" href="' + url + '">Download image</a><button type="button" class="gh-pnlv-x">Close</button></div>';
     h.appendChild(v); var dl = v.querySelector('.gh-pnlv-dl'); if (dl) dl.focus();
   }
+
+  /* ---- Holder rewards: demo claims (sample data, nothing is sent) ---- */
+  function rwNum(t) { return parseFloat(String(t).replace(/[^0-9.]/g, '')) || 0; }
+  function rwFmt(n, u) { return u === 'ETH' ? n.toFixed(4) : Math.round(n).toLocaleString('en-US'); }
+  function rwTotals() {
+    var p = { GHUB: 0, ETH: 0 }, c = { GHUB: 0, ETH: 0 };
+    document.querySelectorAll('.gh-rwr').forEach(function (r) { var u = r.getAttribute('data-unit'); p[u] += rwNum(r.querySelector('.gh-rwp').textContent); c[u] += rwNum(r.querySelector('.gh-rwc').textContent); });
+    var j = function (o) { var a = []; if (o.GHUB) a.push(rwFmt(o.GHUB, 'GHUB') + ' GHUB'); if (o.ETH) a.push(rwFmt(o.ETH, 'ETH') + ' ETH'); return a.join(' + ') || 'Nothing yet'; };
+    var t = document.querySelector('.gh-rwtot'), ct = document.querySelector('.gh-rwct'), all = document.querySelector('.gh-rwall');
+    if (t) { t.textContent = j(p); t.style.color = p.GHUB || p.ETH ? '#5CD68A' : '#6B6B6B'; } if (ct) ct.textContent = j(c); if (all) { all.disabled = !(p.GHUB || p.ETH); all.textContent = all.disabled ? 'All claimed' : 'Claim all'; }
+  }
+  function rwClaim(r) { var u = r.getAttribute('data-unit'), pe = r.querySelector('.gh-rwp'), ce = r.querySelector('.gh-rwc'), b = r.querySelector('.gh-rwb'), v = rwNum(pe.textContent); if (!b || !v) return 0;
+    ce.textContent = rwFmt(rwNum(ce.textContent) + v, u) + ' ' + u; pe.textContent = '0 ' + u; pe.style.color = '#6B6B6B'; b.disabled = true; b.textContent = 'Claimed'; return v; }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target : null; if (!t) return;
+    var b = t.closest('.gh-rwb'), a = t.closest('.gh-rwall'), m = document.querySelector('.gh-rwmsg');
+    if (b) { var r = b.closest('.gh-rwr'), nm = r.querySelector('b').textContent; rwClaim(r); rwTotals(); if (m) m.textContent = 'Claimed your ' + nm + ' rewards (demo, nothing was sent).'; }
+    else if (a) { document.querySelectorAll('.gh-rwr').forEach(rwClaim); rwTotals(); if (m) m.textContent = 'Claimed all rewards (demo, nothing was sent).'; }
+  });
 })();
