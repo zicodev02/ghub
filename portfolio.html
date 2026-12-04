@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <script src="./support.js"></script>
-<script src="./tv.js?v=20261204b"></script><script src="./hand.js?v=20261204e"></script>
+<script src="./tv.js?v=20261204b"></script><script src="./hand.js?v=20261204g"></script>
 </head>
 <body>
 <x-dc>
@@ -246,10 +246,48 @@ html[data-ghx] .gh-xrow-off{display:none}html[data-ghx] .gh-xrow-on{display:inli
 .gh-hch-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}.gh-hch-ty{border:1px solid #262626;border-radius:8px;padding:2px}.gh-hch-rg{display:flex;gap:4px}.gh-hch-rg button{background:transparent;border:1px solid transparent;color:#8F8F8F;font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer}
 .gh-hch-rg button[aria-pressed="true"]{border-color:#363636;color:#F2F2F2;background:#1C1C1C}
 .gh-hch-cv{position:relative;flex:1;min-height:0}.gh-hch-cv canvas{display:block;cursor:grab;touch-action:pan-y}.gh-hch-zm{display:flex;gap:4px;margin-left:auto}.gh-hch-zm button{background:transparent;border:1px solid #2A2A2A;color:#A6A6A6;font:inherit;font-size:13px;font-weight:600;min-width:30px;height:28px;padding:0 9px;border-radius:6px;cursor:pointer}.gh-hch-zm button:hover{border-color:#CDA77B;color:#F2F2F2}
+.gh-hch-tl{display:flex;gap:2px;border:1px solid #262626;border-radius:8px;padding:2px}
+.gh-hch-tl button,.gh-hch-rwb,.gh-hch-rp button{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid transparent;color:#8F8F8F;font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer}
+.gh-hch-tl button[aria-pressed="true"]{border-color:#363636;color:#F2F2F2;background:#1C1C1C}
+.gh-hch-rwb{border-color:#2A2A2A}
+.gh-hch-rwb:hover,.gh-hch-rwb[aria-pressed="true"]{border-color:#4DA3FF;color:#F2F2F2}
+.gh-hch-rwb[aria-pressed="true"]{background:rgba(77,163,255,.12)}
+.gh-hch-cv canvas{cursor:crosshair}
+.gh-hch.gh-tpan .gh-hch-cv canvas{cursor:grab}
+.gh-hch.gh-rpick .gh-hch-cv canvas{cursor:ew-resize}
+.gh-hch-rphint{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:none;pointer-events:none;background:#0C0C0C;border:1px solid #4DA3FF;color:#CFE4FF;border-radius:999px;padding:5px 12px;font-size:12px;white-space:nowrap}
+.gh-hch.gh-rpick .gh-hch-rphint{display:block}
+.gh-hch-rp{display:none;flex-wrap:wrap;align-items:center;gap:6px;border:1px solid rgba(77,163,255,.35);background:rgba(77,163,255,.06);border-radius:10px;padding:5px 8px}
+.gh-hch.gh-rpon .gh-hch-rp{display:flex}
+.gh-hch-rpl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4DA3FF;font-weight:700;margin-right:4px}
+.gh-hch-rp button{border-color:#2A2A2A;color:#D6D6D6}
+.gh-hch-rp button:hover:not(:disabled){border-color:#4DA3FF;color:#fff}
+.gh-hch-rp button:disabled{opacity:.4;cursor:default}
+.gh-hch-rp button[data-rp="play"]{background:#4DA3FF;border-color:#4DA3FF;color:#0C0C0C;min-width:74px;justify-content:center}
+.gh-hch-sp{display:inline-flex;gap:2px;border:1px solid #262626;border-radius:8px;padding:2px}
+.gh-hch-sp button{border-color:transparent;padding:3px 8px}
+.gh-hch-sp button[aria-pressed="true"]{border-color:#4DA3FF;color:#fff}
+.gh-hch-rpt{flex:1;min-width:120px;text-align:right;font-size:12px;color:#A6A6A6;font-variant-numeric:tabular-nums}
+.gh-hch-rp button[data-rp="exit"]{color:#F26B5E}
 .gh-hch-tip{position:absolute;display:none;pointer-events:none;background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:3px 8px;font-size:12px;color:#F2F2F2;white-space:nowrap}
 .gh-hch-ft{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .gh-hch-note{font-size:11px;letter-spacing:.08em;color:#5A5A5A}
-.gh-hpnl{position:absolute;z-index:110;display:flex;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}.gh-hand.gh-focus .gh-hpnl{opacity:1;pointer-events:auto}@media (max-width:699px){.gh-hand.gh-focus .gh-hpnl{left:auto !important;right:24px;width:auto !important;top:auto !important;bottom:20px;z-index:130}}.gh-hch-pnl{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;color:#8F8F8F;font:inherit;font-size:12px;font-weight:600;letter-spacing:.06em;padding:4px 2px;cursor:pointer;opacity:.85}
+.gh-hpnl{position:absolute;z-index:110;display:flex;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}.gh-hand.gh-focus .gh-hpnl{opacity:1;pointer-events:auto}
+.gh-hinfo{position:absolute;z-index:110;box-sizing:border-box;display:flex;flex-direction:column;gap:9px;padding:11px 14px;border:1px solid #262626;border-radius:14px;background:linear-gradient(180deg,#151515,#101010);opacity:0;pointer-events:none;transition:opacity .3s;overflow:hidden}
+.gh-hand.gh-focus .gh-hinfo{opacity:1;pointer-events:auto}
+.gh-hi-hd{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8F8F8F;font-weight:700;display:flex;justify-content:space-between}
+.gh-hi-hd span,.gh-hi-ft span{color:#5A5A5A;font-weight:600;letter-spacing:.06em}
+.gh-hi-dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.gh-hi-dl dt{font-size:11px;color:#6B6B6B;letter-spacing:.06em;text-transform:uppercase}
+.gh-hi-dl dd{margin:2px 0 0;font-size:14px;font-weight:600;color:#F2F2F2;font-variant-numeric:tabular-nums}
+.gh-hi-dl dd.gh-up{color:#5CD68A}.gh-hi-dl dd.gh-dn{color:#F26B5E}
+.gh-hi-fee{border-top:1px solid #222;padding-top:9px;display:flex;flex-direction:column;gap:7px}
+.gh-hi-ft{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#A6A6A6;font-weight:600;display:flex;justify-content:space-between}
+.gh-hi-bar{display:flex;height:6px;border-radius:3px;overflow:hidden;gap:2px}
+.gh-hi-bar i{display:block;height:100%}
+.gh-hi-lg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:3px 8px;font-size:11px;color:#BDBDBD;white-space:nowrap}
+.gh-hi-lg li{display:flex;align-items:center;gap:6px}
+.gh-hi-lg b{width:8px;height:8px;border-radius:2px;flex:none}@media (max-width:699px){.gh-hand.gh-focus .gh-hinfo{display:none}.gh-hand.gh-focus .gh-hpnl{left:auto !important;right:24px;width:auto !important;top:auto !important;bottom:20px;z-index:130}}.gh-hch-pnl{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;color:#8F8F8F;font:inherit;font-size:12px;font-weight:600;letter-spacing:.06em;padding:4px 2px;cursor:pointer;opacity:.85}
 .gh-hch-pnl:hover{color:#CDA77B;opacity:1}
 .gh-pnlv{position:absolute;inset:0;z-index:200;background:rgba(8,8,8,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;border-radius:16px}
 .gh-pnlv img{max-width:min(640px,100%);max-height:calc(100% - 70px);border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.7)}
