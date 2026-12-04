@@ -12,6 +12,7 @@
       for (var q = 0; q < n; q++) { var cc = cs[q], me = q === idx;
         cc.style.transform = me ? (narrow ? 'translate(0,-12px) scale(.9)' : 'translate(' + (-w / 2 + 12 + cc.offsetWidth / 2) + 'px,' + ((focusH(h) - cc.offsetHeight) / 2 - cc.offsetTop) + 'px)') : 'translate(0,60px) scale(.8)';
         cc.style.opacity = me && !narrow ? '1' : '0'; cc.style.pointerEvents = me && !narrow ? '' : 'none'; cc.style.zIndex = me ? '100' : '1'; cc.classList.toggle('gh-front', me); cc.setAttribute('aria-hidden', me ? 'false' : 'true'); }
+      var hp = h.querySelector('.gh-hpnl'), fc = cs[idx]; if (hp && fc) { var top = (focusH(h) - fc.offsetHeight) / 2 + fc.offsetHeight + 14; hp.style.top = top + 'px'; hp.style.left = '12px'; hp.style.width = fc.offsetWidth + 'px'; }
       navUpd(h, n, filled);
       return;
     }
@@ -144,8 +145,9 @@
         '<div class="gh-hch-zm" role="group" aria-label="Zoom"><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="reset">Reset</button></div>' +
         '<div class="gh-hch-rg gh-hch-ty" role="group" aria-label="Chart type"><button type="button" data-ty="line">Line</button><button type="button" data-ty="candles">Candles</button></div></div>' +
         '<div class="gh-hch-cv"><canvas></canvas><div class="gh-hch-tip" aria-hidden="true"></div></div>' +
-        '<div class="gh-hch-ft"><span class="gh-hch-note">Scroll to zoom · drag to move · double-click to reset · sample data</span><button type="button" class="gh-hch-pnl"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M4.5 10l2.5-3 2 2 2.5-3.5"/></svg>Generate PnL card</button></div>';
+        '<div class="gh-hch-ft"><span class="gh-hch-note">Scroll to zoom · drag to move · double-click to reset · sample data</span></div>';
       h.appendChild(p);
+      var pb = document.createElement('div'); pb.className = 'gh-hpnl'; pb.innerHTML = '<button type="button" class="gh-hch-pnl"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M4.5 10l2.5-3 2 2 2.5-3.5"/></svg>Generate PnL card</button>'; h.appendChild(pb);
       var cv = p.querySelector('canvas');
       cv.addEventListener('mousemove', function (e) { if (!drag) hover(e); });
       cv.addEventListener('mouseleave', function () { if (cur) cur.hx = null; drawChart(); });
@@ -166,7 +168,7 @@
   function panBy(fr) { var sp = cur.b - cur.a; setWin(cur.a + fr * sp, cur.b + fr * sp); }
   function openChart(c) {
     var was = focus && cur, keep = was ? (chartRange || cur.last || '7d') : '7d', pv0 = hand().querySelector('.gh-pnlv'); if (pv0) pv0.remove(); cur = { d: readCard(c), hx: null }; cur.hist = history(cur.d); chartRange = keep; focus = true; lay();
-    var p = panel(), d = cur.d;
+    var p = panel(), d = cur.d; lay();
     p.querySelector('.gh-hch-pfp').setAttribute('style', d.pfp); p.querySelector('.gh-hch-pfp').textContent = d.ini;
     p.querySelector('.gh-hch-nm').textContent = d.nm; p.querySelector('.gh-hch-sub').textContent = d.tk + ' · holding ' + d.bal + ' · worth ' + d.val.toFixed(2) + ' ETH';
     p.querySelector('.gh-hch-now').textContent = fp(d.price) + ' ETH';
