@@ -88,6 +88,7 @@ document.addEventListener('click', function (e) {
       '@media (prefers-reduced-motion:reduce){.gh-wd,.gh-wd-bg{transition:none}}';
     document.head.appendChild(st);
   }
+  window.ghWdCss = css;
   function row(w, other) {
     return '<button type="button" class="gh-wd-w' + (other ? ' gh-wd-o' : '') + '" data-w="' + w.n + '"><span class="gh-wd-i" aria-hidden="true"' + (other ? '' : ' style="background:' + w.c + '"') + '>' + w.i + '</span><span><div class="gh-wd-n">' + w.n + '</div><div class="gh-wd-s">' + w.s + '</div></span><span class="gh-wd-go" aria-hidden="true">›</span></button>';
   }
@@ -142,4 +143,81 @@ document.addEventListener('click', function (e) {
     e.preventDefault(); e.stopPropagation(); open(b);
   }, true);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel && panel.p.classList.contains('on')) close(); });
+})();
+
+/* GHUB: link socials (mainly X) to your profile. Demo only: the handle is kept in this browser, nothing is sent to X. */
+(function () {
+  var KEY = 'gh-x', panel = null, lastFocus = null;
+  function get() { try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && /^[A-Za-z0-9_]{1,15}$/.test(v.h) ? v : null; } catch (e) { return null; } }
+  function put(v) { try { if (v) localStorage.setItem(KEY, JSON.stringify(v)); else localStorage.removeItem(KEY); } catch (e) {} paint(); }
+  function av(h) { return '<span class="gh-xav" aria-hidden="true">' + h.charAt(0).toUpperCase() + '</span>'; }
+  function paint() {
+    var v = get(), root = document.documentElement;
+    if (v) root.setAttribute('data-ghx', v.h); else root.removeAttribute('data-ghx');
+    if (!v) return;
+    document.querySelectorAll('.gh-pf-h').forEach(function (el) { if (el.getAttribute('data-h') !== v.h) { el.innerHTML = av(v.h) + '@' + v.h; el.setAttribute('data-h', v.h); } });
+    document.querySelectorAll('.gh-pfx-on').forEach(function (el) { if (el.textContent !== '@' + v.h) el.textContent = '@' + v.h; });
+    document.querySelectorAll('.gh-xrow-on').forEach(function (el) { if (el.getAttribute('data-h') !== v.h) { el.innerHTML = av(v.h) + '<span>@' + v.h + '</span><a href="https://x.com/' + v.h + '" target="_blank" rel="noopener noreferrer" style="color:#A6A6A6;font-weight:500;font-size:13px">View on X ↗</a>'; el.setAttribute('data-h', v.h); } });
+  }
+  function css() {
+    if (window.ghWdCss) window.ghWdCss();
+    if (document.getElementById('gh-xp-css')) return;
+    var st = document.createElement('style'); st.id = 'gh-xp-css';
+    st.textContent = '.gh-xp-card{border:1px solid #2A2A2A;background:#171717;border-radius:12px;padding:14px;display:grid;gap:12px}' +
+      '.gh-xp-top{display:flex;align-items:center;gap:12px}.gh-xp-ic{width:40px;height:40px;border-radius:10px;background:#000;border:1px solid #333;display:grid;place-items:center;color:#fff;flex:none}' +
+      '.gh-xp-f{display:flex;gap:8px}.gh-xp-in{flex:1;min-width:0;display:flex;align-items:center;border:1px solid #363636;border-radius:8px;background:#0E0E0E;padding:0 10px;color:#8F8F8F}' +
+      '.gh-xp-in input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#F2F2F2;font:inherit;font-size:15px;padding:10px 4px;text-transform:none}' +
+      '.gh-xp-in:focus-within{border-color:#CDA77B}' +
+      '.gh-xp-go{background:#C9302C;color:#fff;border:0;border-radius:8px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer;min-height:42px}.gh-xp-go:hover{background:#D9403B}' +
+      '.gh-xp-err{font-size:12px;color:#F26B5E;min-height:14px;text-transform:none}' +
+      '.gh-xp-on{display:flex;align-items:center;gap:12px;text-transform:none}.gh-xp-on .gh-xav{width:40px;height:40px;font-size:17px}' +
+      '.gh-xp-un{margin-left:auto;background:transparent;border:1px solid #363636;color:#A6A6A6;border-radius:8px;padding:8px 12px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}.gh-xp-un:hover{border-color:#C9302C;color:#F2F2F2}' +
+      '.gh-xp-soon{opacity:.5;cursor:default}.gh-xp-soon .gh-wd-go{font-size:11px;letter-spacing:.1em}';
+    document.head.appendChild(st);
+  }
+  var XI = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4L23 21.7h-6.8l-5.3-6.9-6.1 6.9H1.4l7.9-9L.9 2.3h7l4.8 6.3zm-1.2 17.4h1.9L7 4.2H5z"/></svg>';
+  function body() {
+    var v = get();
+    var x = v ? '<div class="gh-xp-on">' + av(v.h) + '<div><div class="gh-wd-n">@' + v.h + '</div><div class="gh-wd-s">Shown on your profile</div></div><button type="button" class="gh-xp-un">Unlink</button></div>'
+      : '<form class="gh-xp-form" novalidate><div class="gh-xp-f"><label class="gh-xp-in">@<input name="h" maxlength="64" autocomplete="off" spellcheck="false" placeholder="yourhandle" aria-label="Your X handle"></label><button class="gh-xp-go" type="submit">Link X</button></div><div class="gh-xp-err" aria-live="polite"></div></form>';
+    return '<div class="gh-wd-h"><h2 id="gh-xp-t">Socials</h2><button type="button" class="gh-wd-x" aria-label="Close">×</button></div>' +
+      '<p class="gh-wd-p">Link your X so other traders can see who is behind the wallet. Your handle and picture show on your profile and next to your trades.</p>' +
+      '<div class="gh-xp-card"><div class="gh-xp-top"><span class="gh-xp-ic">' + XI + '</span><div><div class="gh-wd-n">X</div><div class="gh-wd-s">' + (v ? 'Linked' : 'Recommended') + '</div></div></div>' + x + '</div>' +
+      '<div class="gh-wd-sep">MORE SOON</div><div class="gh-wd-l">' +
+      ['Telegram', 'Farcaster', 'Discord'].map(function (n) { return '<div class="gh-wd-w gh-xp-soon" aria-disabled="true"><span class="gh-wd-i" style="background:#1F1F1F;border:1px solid #333;color:#8F8F8F">' + n.charAt(0) + '</span><span><div class="gh-wd-n">' + n + '</div></span><span class="gh-wd-go">SOON</span></div>'; }).join('') + '</div>' +
+      '<div class="gh-wd-f">DEMO. REAL SIGN-IN WITH X COMES LATER. YOUR HANDLE IS ONLY SAVED IN THIS BROWSER AND NOTHING IS SENT TO X.</div>';
+  }
+  function render() { panel.p.innerHTML = body(); var i = panel.p.querySelector('input'); if (i) setTimeout(function () { i.focus(); }, 50); }
+  function open() {
+    css();
+    if (!panel) {
+      var bg = document.createElement('div'); bg.className = 'gh-wd-bg';
+      var p = document.createElement('aside'); p.className = 'gh-wd'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true'); p.setAttribute('aria-labelledby', 'gh-xp-t');
+      document.body.appendChild(bg); document.body.appendChild(p); panel = { bg: bg, p: p };
+      bg.addEventListener('click', close);
+      p.addEventListener('click', function (e) {
+        if (e.target.closest('.gh-wd-x')) return close();
+        if (e.target.closest('.gh-xp-un')) { put(null); render(); }
+      });
+      p.addEventListener('submit', function (e) {
+        e.preventDefault(); var inp = p.querySelector('input'), h = (inp.value || '').trim().replace(/^@/, '').replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//i, '').split(/[/?#]/)[0];
+        if (!/^[A-Za-z0-9_]{1,15}$/.test(h)) { p.querySelector('.gh-xp-err').textContent = 'Use 1 to 15 letters, numbers or underscores.'; inp.focus(); return; }
+        put({ h: h, t: Date.now() }); render();
+      });
+    }
+    lastFocus = document.activeElement;
+    document.querySelectorAll('details[open]').forEach(function (d) { d.removeAttribute('open'); });
+    render(); panel.bg.style.display = '';
+    requestAnimationFrame(function () { panel.bg.classList.add('on'); panel.p.classList.add('on'); });
+  }
+  function close() {
+    if (!panel) return; panel.bg.classList.remove('on'); panel.p.classList.remove('on');
+    setTimeout(function () { if (!panel.p.classList.contains('on')) panel.bg.style.display = 'none'; }, 320);
+    if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus();
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-gh-x]'); if (b) { e.preventDefault(); open(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel && panel.p.classList.contains('on')) close(); });
+  window.addEventListener('storage', function (e) { if (e.key === KEY) paint(); });
+  paint(); var n = 0, iv = setInterval(function () { paint(); if (++n > 40) clearInterval(iv); }, 250);
+  if (window.MutationObserver) new MutationObserver(function () { if (get()) paint(); }).observe(document.documentElement, { childList: true, subtree: true });
 })();

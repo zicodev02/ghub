@@ -1,6 +1,6 @@
 /* GHUB portfolio: Cards/List switch and the "hand of cards" holdings view. */
 (function () {
-  var idx = 0, lock = 0, wAcc = 0, wLast = 0;
+  var idx = 0, lock = 0, wAcc = 0, wLast = 0, wStep = 0, wT = null;
   function hand() { return document.querySelector('.gh-hand'); }
   function lay() {
     var h = hand(); if (!h) return;
@@ -40,8 +40,13 @@
     var h = hand(); if (!h || !h.contains(e.target)) return;
     e.preventDefault(); /* the page never scrolls while the cursor is on the cards */
     var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; if (e.deltaMode === 1) d *= 30;
-    var now = Date.now(); if (now - wLast > 250) wAcc = 0; wLast = now; wAcc += d;
-    if (Math.abs(wAcc) >= 40) { var dir = wAcc > 0 ? 1 : -1; wAcc = 0; go(dir); }
+    /* velocity-sensitive: a gentle scroll moves one card, a hard fast scroll skips several */
+    var now = Date.now(), dt = now - wLast; if (dt > 250) wAcc = 0; wLast = now; wAcc += d;
+    var n = Math.trunc(wAcc / 120);
+    if (n) wAcc -= n * 120; else if (Math.abs(wAcc) >= 40 && now - wStep > 260) { n = wAcc > 0 ? 1 : -1; wAcc -= n * 120; }
+    if (n) { n = Math.max(-5, Math.min(5, n));
+      var gap = now - wStep; wStep = now; fast(Math.max(60, Math.min(420, gap))); clearTimeout(wT); wT = setTimeout(stopHold, 450);
+      idx += n; lay(); }
   }, { passive: false });
   /* Press and hold an arrow (button or key): one step at once, then repeats, getting faster the longer it's held. */
   var holdT = null, kGap = 0, kLast = 0;
