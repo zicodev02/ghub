@@ -25,6 +25,15 @@ button:disabled{cursor:not-allowed;opacity:.5}
 .gh-lp-dl dt{font-size:11px;color:#8F8F8F;letter-spacing:.08em}
 .gh-lp-dl dd{margin:3px 0 0;font-size:14px;font-weight:600;color:#F2F2F2;font-variant-numeric:tabular-nums}
 .gh-ms{display:flex;flex-direction:column;gap:12px}
+.gh-cr{display:flex;flex-direction:column;gap:12px;border-top:1px solid #262626;padding-top:16px;margin-top:4px}
+.gh-cr-h{font-size:13px;font-weight:700;letter-spacing:.08em;color:#4DA3FF}
+.gh-note{font-size:12px;color:#7A7A7A;line-height:1.5}
+.gh-sc{display:flex;flex-direction:column;gap:8px;background:#0F0F0F;border:1px solid #232323;border-radius:12px;padding:12px 14px}
+.gh-sc-hd,.gh-sc-row{display:grid;grid-template-columns:44px 110px minmax(0,1fr) 36px;gap:10px;align-items:center}
+.gh-sc-hd{font-size:11px;letter-spacing:.1em;color:#6B6B6B}
+.gh-sc-n{font-weight:700;color:#CDA77B;font-size:14px}
+.gh-sc-x{background:none;border:1px solid #2A2A2A;border-radius:8px;color:#A6A6A6;width:36px;height:36px;font-size:18px;cursor:pointer}
+.gh-sc-x:hover{color:#F26B5E;border-color:#F26B5E}
 .gh-safe{border:1px solid #2F6B45;background:rgba(92,214,138,.05);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .gh-safe-h{display:flex;align-items:center;gap:8px;color:#5CD68A;font-weight:700;letter-spacing:.06em;font-size:14px}
 .gh-safe ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px;color:#A6A6A6}
@@ -274,6 +283,18 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <sc-if value="{{ charityOn }}" hint-placeholder-val="{{ false }}">
 <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">Charity wallet<input value="{{ f.charityW }}" onInput="{{ set.charityW }}" placeholder="0x…" style="{{ inpMono }}"></label>
 </sc-if>
+<sc-if value="{{ teamOn }}" hint-placeholder-val="{{ true }}">
+<div class="gh-cr">
+<div class="gh-cr-h">Creator share</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="font-size:14px;color:#A6A6A6;margin-right:4px">Send creator fees to</span><sc-for list="{{ feeToOpts }}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" class="gh-chipb">{{ o.l }}</button></sc-for></div>
+<sc-if value="{{ feeToSoc }}" hint-placeholder-val="{{ false }}">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">{{ feeHLabel }}<input value="{{ f.feeH }}" onInput="{{ set.feeH }}" placeholder="{{ feeHPh }}" style="{{ inp }}"></label>
+<div class="gh-note">{{ feeToNote }}</div>
+</sc-if>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">Creator fee cap ($)<input inputmode="numeric" value="{{ f.cap }}" onInput="{{ set.cap }}" placeholder="50000" style="{{ inp }}"></label>
+<div class="gh-note">{{ capNote }}</div>
+</div>
+</sc-if>
 <div class="gh-tax-min"><label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">Minimum balance for holder rewards (tokens)<input inputmode="numeric" value="{{ f.minBal }}" onInput="{{ set.minBal }}" placeholder="0" style="{{ inp }}"></label><div style="font-size:12px;color:#6B6B6B;margin-top:6px">{{ minBalNote }}</div></div>
 </div>
 <div style="font-size:13px;color:#8F8F8F;line-height:1.5">{{ feeSummary }}</div>
@@ -284,6 +305,32 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:18px">
 <div class="gh-fees">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h3 style="margin:0;font-size:16px;font-weight:700;letter-spacing:.04em">Supply commitments <span style="color:#8F8F8F;font-weight:500;letter-spacing:0">(optional)</span></h3><span style="font-size:13px;color:#8F8F8F">Lock part of the supply in the contract so buyers know it can't be dumped early.</span></div>
+<label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer"><input type="checkbox" checked="{{ f.sc }}" onChange="{{ toggleSc }}" style="width:20px;height:20px;margin-top:2px;accent-color:#F26B5E;flex:none"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;color:#F2F2F2">Commit supply</span><span style="font-size:13px;color:#A6A6A6">Locked tokens unlock step by step as the token hits market cap milestones, or stay locked forever. Can't be changed after deploy.</span></span></label>
+<sc-if value="{{ f.sc }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ scModeOpts }}" as="o" hint-placeholder-count="2"><button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" class="gh-chipb">{{ o.l }}</button></sc-for></div>
+<sc-if value="{{ scMs }}" hint-placeholder-val="{{ true }}">
+<div class="gh-sc">
+<div class="gh-sc-hd"><span>Step</span><span>% of supply</span><span>Unlocks at market cap ($)</span><span></span></div>
+<sc-for list="{{ scRows }}" as="r" hint-placeholder-count="2"><div class="gh-sc-row"><span class="gh-sc-n">{{ r.n }}</span><label class="gh-tax-in"><input inputmode="decimal" aria-label="{{ r.aP }}" value="{{ r.p }}" onInput="{{ r.setP }}"><span>%</span></label><input inputmode="numeric" aria-label="{{ r.aM }}" value="{{ r.m }}" onInput="{{ r.setM }}" placeholder="e.g. 10000000" style="{{ inp }}"><button type="button" class="gh-sc-x" onClick="{{ r.rm }}" aria-label="{{ r.aX }}" style="{{ r.xS }}">×</button></div></sc-for>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><button type="button" class="gh-chipb" onClick="{{ scAdd }}" disabled="{{ scFull }}">+ Add step</button><span style="font-size:13px;color:#A6A6A6">{{ scSum }}</span></div>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">Unlocked tokens go to (fixed wallet)<input value="{{ f.scW }}" onInput="{{ set.scW }}" placeholder="0x…" style="{{ inpMono }}"></label>
+</sc-if>
+<sc-if value="{{ scForever }}" hint-placeholder-val="{{ false }}">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6;max-width:260px">Locked forever (% of supply)<input inputmode="decimal" value="{{ f.scPerm }}" onInput="{{ set.scPerm }}" placeholder="10" style="{{ inp }}"></label>
+<div class="gh-note">These tokens never unlock. Nobody, including you, can ever move them.</div>
+</sc-if>
+<div class="gh-note" style="{{ scWarnS }}">{{ scWarn }}</div>
+</sc-if>
+</div>
+<div class="gh-fees">
+<label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer"><input type="checkbox" checked="{{ f.anti }}" onChange="{{ toggleAnti }}" style="width:20px;height:20px;margin-top:2px;accent-color:#F26B5E;flex:none"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;color:#F2F2F2">Anti-sniper</span><span style="font-size:13px;color:#A6A6A6;line-height:1.5">Bots that buy in the first seconds pay extra tax. Very early buys are taxed up to {{ antiMax }}%, stepping down to your normal fee over the first {{ antiSecs }} seconds after trading opens. The extra tax goes to the same places as your fees.</span></span></label>
+<sc-if value="{{ f.anti }}" hint-placeholder-val="{{ true }}">
+<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#A6A6A6">Protection window: <strong style="color:#F2F2F2">{{ antiSecs }} seconds</strong><input type="range" min="15" max="300" step="15" value="{{ f.antiSecs }}" onInput="{{ set.antiSecs }}" style="accent-color:#F26B5E;min-height:32px"></label>
+</sc-if>
+</div>
+<div class="gh-fees">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><h3 style="margin:0;font-size:16px;font-weight:700;letter-spacing:.04em">Dev buy at launch</h3><span style="font-size:13px;color:#8F8F8F">Optional. Bought at launch in the same transaction, before anyone else.</span></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
 <sc-for list="{{ devOpts }}" as="o" hint-placeholder-count="4"><button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" class="gh-chipb">{{ o.l }}</button></sc-for>
@@ -291,6 +338,17 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 </div>
 <div style="font-size:13px;color:#A6A6A6">{{ devNote }}</div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="font-size:14px;color:#A6A6A6;margin-right:4px">Slippage</span><sc-for list="{{ slipOpts }}" as="o" hint-placeholder-count="4"><button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" class="gh-chipb">{{ o.l }}</button></sc-for><span style="font-size:12px;color:#6B6B6B">How far the price can move before your dev buy cancels</span></div>
+<div class="gh-ms" style="border-top:1px dashed #262626;padding-top:14px">
+<label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer"><input type="checkbox" checked="{{ f.rs }}" onChange="{{ toggleRs }}" style="width:20px;height:20px;margin-top:2px;accent-color:#F26B5E;flex:none"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;color:#F2F2F2">Reserve part of your dev buy for a creator <span style="color:#8F8F8F;font-weight:500">(optional)</span></span><span style="font-size:13px;color:#A6A6A6">Hold tokens for an X or YouTube account. The owner verifies the account on GHUB and claims them for about $0.10. Can't be cancelled after deploy.</span></span></label>
+<sc-if value="{{ f.rs }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ rsPfOpts }}" as="o" hint-placeholder-count="2"><button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" class="gh-chipb">{{ o.l }}</button></sc-for></div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:end">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">{{ rsHLabel }}<input value="{{ f.rsH }}" onInput="{{ set.rsH }}" placeholder="{{ rsHPh }}" style="{{ inp }}"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#A6A6A6">Share of your dev buy: <strong style="color:#F2F2F2">{{ rsPctTxt }}</strong><input type="range" min="5" max="100" step="5" value="{{ f.rsPct }}" onInput="{{ set.rsPct }}" style="accent-color:#F26B5E;min-height:32px"></label>
+</div>
+<div class="gh-note">{{ rsNote }}</div>
+</sc-if>
+</div>
 </div>
 <div class="gh-lp" aria-live="polite">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h3 style="margin:0;font-size:16px;font-weight:700;letter-spacing:.04em">Launch preview</h3><span style="font-size:12px;color:#6B6B6B">Updates as you type · sample curve</span></div>
@@ -340,7 +398,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <span style="font-size:12px;font-weight:600;color:#CDA77B;border:1px solid #CDA77B;border-radius:999px;padding:4px 10px">UPCOMING</span>
 </div>
 <p style="margin:0;color:#A6A6A6;font-size:15px;line-height:1.5">{{ pvPitch }}</p>
-<div style="display:flex;flex-wrap:wrap;gap:6px" aria-label="Safety checks"><span class="gh-pvchip">{{ pvLock }}</span></div><div style="font-size:11px;font-weight:600;letter-spacing:.12em;color:#CDA77B">{{ pvTagLine }}</div><div class="gh-safeln">✓ No mint · ✓ No pause · ✓ Fee can't rise · ✓ LP locked</div><div style="font-size:12px;color:#A6A6A6;letter-spacing:.04em;line-height:1.6">{{ pvStat1 }}<br>{{ pvStat2 }}</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px" aria-label="Safety checks"><span class="gh-pvchip">{{ pvLock }}</span><span class="gh-pvchip" style="{{ pvAntiS }}">Anti-sniper on</span></div><div style="font-size:11px;font-weight:600;letter-spacing:.12em;color:#CDA77B">{{ pvTagLine }}</div><div class="gh-safeln">✓ No mint · ✓ No pause · ✓ Fee can't rise · ✓ LP locked</div><div style="font-size:12px;color:#A6A6A6;letter-spacing:.04em;line-height:1.6">{{ pvStat1 }}<br>{{ pvStat2 }}</div>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:#A6A6A6"><div class="gh-pksoc"><a href="{{ pvXu }}" target="_blank" rel="noopener noreferrer" style="{{ pvXS }}" title="X" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4L23 21.7h-6.8l-5.3-6.9-6.1 6.9H1.4l7.9-9L.9 2.3h7l4.8 6.3zm-1.2 17.4h1.9L7 4.2H5z"/></svg></a><a href="{{ pvTgu }}" target="_blank" rel="noopener noreferrer" style="{{ pvTgS }}" title="Telegram" aria-label="Telegram"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.1 18.6 19.6c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.2 1.1 11.7c-1.1-.3-1.1-1.1.2-1.6L20.5 2.7c.9-.3 1.7.2 1.4 1.4z"/></svg></a><a href="{{ pvWebu }}" target="_blank" rel="noopener noreferrer" style="{{ pvWebS }}" title="Website" aria-label="Website"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c2 2 2 10.4 0 12.4M8 1.8c-2 2-2 10.4 0 12.4"/></svg></a><span class="gh-pksoc-n" style="{{ pvNoSocS }}">No socials listed</span></div><span style="color:#F2F2F2;font-weight:600">{{ pvRight }}</span></div>
 <a href="sale.html" class="gh-pkcta">Open sale</a>
 </div>
@@ -426,7 +484,7 @@ class Component extends DCLogic {
     super(props);
     this.state = {
       step: 1, agreed: false, deployed: false,
-      f: { name: '', ticker: '', supply: '1000000000', site: '', tg: '', x: '', pair: 'GHUB', fee: 2, alloc: { team: 30, holders: 40, charity: 0, burn: 10, liq: 20 }, minBal: '', limBy: 'time', limDur: '60', limMc: '', slip: '1', ms: false, msMc: '', msFee: '', charityW: '', anti: true, antiSecs: 60, devBuy: '', pitch: '', price: '', forSale: '', soft: '', min: '', max: '', start: '', end: '', allow: false, allowList: '', tge: 25, months: 6, lp: 60, lock: 12 }
+      f: { name: '', ticker: '', supply: '1000000000', site: '', tg: '', x: '', pair: 'GHUB', fee: 2, alloc: { team: 30, holders: 40, charity: 0, burn: 10, liq: 20 }, minBal: '', limBy: 'time', limDur: '60', limMc: '', slip: '1', ms: false, msMc: '', msFee: '', feeTo: 'wallet', feeH: '', cap: '50000', sc: false, scMode: 'ms', scSteps: [{ p: '10', m: '10000000' }, { p: '20', m: '25000000' }], scPerm: '10', scW: '', rs: false, rsPf: 'x', rsH: '', rsPct: 25, charityW: '', anti: true, antiSecs: 60, devBuy: '', pitch: '', price: '', forSale: '', soft: '', min: '', max: '', start: '', end: '', allow: false, allowList: '', tge: 25, months: 6, lp: 60, lock: 12 }
     };
   }
   renderVals() {
@@ -436,13 +494,13 @@ class Component extends DCLogic {
     const setF = (k) => (e) => {
       let v = e.target.value;
       if (k === 'ticker') v = v.toUpperCase().replace(/[^A-Z0-9]/g, '');
-      if (['tge', 'months', 'lp', 'lock', 'fee', 'antiSecs', 'msFee'].includes(k)) v = Number(v);
+      if (['tge', 'months', 'lp', 'lock', 'fee', 'antiSecs', 'msFee', 'rsPct'].includes(k)) v = Number(v);
       if (k === 'supply') v = v.replace(/[^0-9]/g, '');
       if (k === 'pitch') v = v.slice(0, 60);
       this.setState({ f: Object.assign({}, this.state.f, { [k]: v }), deployed: false });
     };
     const set = {};
-    ['name','ticker','supply','site','tg','x','charityW','devBuy','fee','antiSecs','minBal','limDur','limMc','msMc','msFee','pitch','price','forSale','soft','min','max','start','end','allowList','tge','months','lp','lock'].forEach(k => set[k] = setF(k));
+    ['name','ticker','supply','site','tg','x','charityW','devBuy','fee','antiSecs','minBal','limDur','limMc','msMc','msFee','feeH','cap','scPerm','scW','rsH','rsPct','pitch','price','forSale','soft','min','max','start','end','allowList','tge','months','lp','lock'].forEach(k => set[k] = setF(k));
 
     const price = num(f.price), forSale = num(f.forSale), supply = num(f.supply), soft = num(f.soft), min = num(f.min), max = num(f.max);
     const hard = price * forSale;
@@ -524,6 +582,22 @@ class Component extends DCLogic {
     ].map((r, i) => ({ k: r[0], v: r[1], s: i === 7 ? 'grid-column:1/-1;border-top:1px solid #262626;padding-top:10px' : '' }));
     const slipOpts = ['0.5', '1', '3', '5'].map((v) => ({ l: v + '%', on: f.slip === v ? 'true' : 'false', pick: () => setFv({ slip: v }) }));
     const safety = [['✓', 'No mint.', 'Supply is fixed at ' + short(supply) + ' forever.', 1], ['✓', 'No pause.', 'Nobody can stop trading or freeze wallets.', 1], ['✓', 'Fee can\'t be raised.', 'It starts at ' + feeTxt + (f.ms ? ' and drops to ' + msFeeTxt + ' at the milestone' : '') + ', and can only go down.', 1], ['✓', 'Liquidity locked.', 'GHUB locks the pool\'s liquidity on every launch, so nobody can pull it.', 1]].map((r) => ({ ic: r[0], k: r[1], v: r[2], s: r[3] ? '' : 'opacity:.6' }));
+    const capN = num(f.cap) > 0 ? num(f.cap) : 50000, capTxt = '$' + fmt(capN, 0);
+    const feeSoc = f.feeTo !== 'wallet', pfName = (k) => k === 'yt' ? 'YouTube' : 'X';
+    const hClean = (h) => String(h || '').trim().replace(/^https?:\/\/(www\.)?(x|twitter|youtube)\.com\//i, '').replace(/^@?/, '@');
+    const feeH = f.feeH.trim() ? hClean(f.feeH) : '';
+    const feeToTxt = !feeSoc ? 'Your wallet' : (feeH || '[handle]') + ' on ' + pfName(f.feeTo) + ' (vault until claimed)';
+    const scSteps = f.scSteps, scTot = f.sc ? (f.scMode === 'ms' ? scSteps.reduce((t, r) => t + (num(r.p) || 0), 0) : (num(f.scPerm) || 0)) : 0;
+    const setStep = (i, k) => (e) => { const a = this.state.f.scSteps.map((r) => Object.assign({}, r)); a[i][k] = String(e.target.value).replace(k === 'p' ? /[^0-9.]/g : /[^0-9]/g, ''); setFv({ scSteps: a }); };
+    const scRows = scSteps.map((r, i) => ({ n: String(i + 1), p: r.p, m: r.m, setP: setStep(i, 'p'), setM: setStep(i, 'm'), aP: 'Step ' + (i + 1) + ' percent of supply', aM: 'Step ' + (i + 1) + ' market cap', aX: 'Remove step ' + (i + 1), xS: scSteps.length > 1 ? '' : 'visibility:hidden', rm: () => setFv({ scSteps: this.state.f.scSteps.filter((_, j) => j !== i) }) }));
+    const scBad = f.sc && f.scMode === 'ms' && scSteps.some((r, i) => i > 0 && num(r.m) <= num(scSteps[i - 1].m));
+    const scWarn = scTot > 50 ? 'That commits ' + fmt(scTot, 2) + '% of the supply. Most teams commit 50% or less.' : scBad ? 'Each step should unlock at a higher market cap than the one before.' : '';
+    const scTxt = !f.sc ? 'None' : f.scMode === 'ms' ? fmt(scTot, 2) + '% in ' + scSteps.length + ' step' + (scSteps.length > 1 ? 's' : '') + ': ' + scSteps.map((r) => (r.p || '–') + '% at $' + short(num(r.m))).join(', ') : fmt(scTot, 2) + '% locked forever';
+    safety.push({ ic: f.anti ? '✓' : '–', k: 'Anti-sniper ' + (f.anti ? 'on.' : 'off.'), v: f.anti ? 'Extra tax on very early buys for ' + f.antiSecs + ' seconds.' : 'No extra tax on early buys.', s: f.anti ? '' : 'opacity:.6' });
+    if (f.sc && scTot > 0) safety.push({ ic: '✓', k: 'Supply committed.', v: f.scMode === 'ms' ? fmt(scTot, 2) + '% is locked and only unlocks at market cap milestones.' : fmt(scTot, 2) + '% is locked forever.', s: '' });
+    if (al.team > 0 && fee > 0) safety.push({ ic: '✓', k: 'Creator share capped.', v: 'After ' + capTxt + ' it goes to GHUB buybacks.', s: '' });
+    const rsH = f.rsH.trim() ? hClean(f.rsH) : '', rsTok = devAmt > 0 ? (() => { const OPN = { GHUB: 250000, ETH: 1.5 }[pairO.k] || 25, net = devAmt * (1 - fee / 100); return supply * net / (OPN + net) * f.rsPct / 100; })() : 0;
+    const rsTxt = !f.rs ? 'None' : f.rsPct + '% of dev buy' + (rsTok ? ' (~' + fmt(rsTok, 0) + ' tokens)' : '') + ' for ' + (rsH || '[handle]') + ' on ' + pfName(f.rsPf);
     const launchTxt = f.start ? new Date(f.start).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'As soon as you deploy';
     const review = [
       { k: 'Token', v: (f.name || '–') + ' ($' + (f.ticker || '–') + ')' },
@@ -534,7 +608,12 @@ class Component extends DCLogic {
       { k: 'Trading fee', v: feeLong },
       { k: 'Fees go to', v: fee === 0 ? '–' : splitTxt + (taxTotal !== 100 ? ' (adds up to ' + taxTotal + '%)' : '') },
       { k: 'Min for holder rewards', v: (num(f.minBal) > 0 ? fmt(num(f.minBal), 0) : '0') + ' tokens' },
+      { k: 'Creator fees to', v: al.team > 0 && fee > 0 ? feeToTxt : '–' },
+      { k: 'Creator fee cap', v: al.team > 0 && fee > 0 ? capTxt + ', then to GHUB buybacks' : '–' },
+      { k: 'Supply commitments', v: scTxt },
+      { k: 'Anti-sniper', v: f.anti ? 'On, first ' + f.antiSecs + ' seconds' : 'Off' },
       { k: 'Dev buy at launch', v: devAmt > 0 ? fmt(devAmt, 4) + ' ' + pu : 'None' },
+      { k: 'Reserved for a creator', v: rsTxt },
       { k: 'Links', v: socials.length ? socials.join(', ') : 'None added' }
     ];
 
@@ -588,6 +667,19 @@ class Component extends DCLogic {
       durOpts: [['5', '5 minutes'], ['15', '15 minutes'], ['60', '1 hour'], ['360', '6 hours'], ['1440', '24 hours']].map((o) => ({ v: o[0], l: 'for ' + o[1], sel: o[0] === f.limDur })),
       inpSel: 'background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:9px 12px;color:#F2F2F2;font:inherit;font-size:14px',
       toggleAnti: () => setFv({ anti: !f.anti }), antiSecs: f.antiSecs, antiMax: Math.max(25, Math.min(50, 20 + fee * 3)),
+      teamOn: al.team > 0 && fee > 0, feeToSoc: feeSoc,
+      feeToOpts: [['wallet', 'Wallet'], ['x', 'X account'], ['yt', 'YouTube channel']].map(([k, l]) => ({ l, on: f.feeTo === k ? 'true' : 'false', pick: () => setFv({ feeTo: k }) })),
+      feeHLabel: f.feeTo === 'yt' ? 'YouTube channel' : 'X handle', feeHPh: f.feeTo === 'yt' ? '@channel or channel link' : '@handle',
+      feeToNote: 'Creator fees build up in a vault for ' + (feeH || 'that account') + '. The owner verifies it on GHUB and claims whenever they like. Nobody else can touch them.',
+      capNote: 'Once the creator share has earned ' + capTxt + ', the rest of it goes to GHUB buybacks for good. Shown on your token page with a progress bar.',
+      toggleSc: () => setFv({ sc: !f.sc }), scMs: f.scMode === 'ms', scForever: f.scMode === 'perm', scRows, scFull: scSteps.length >= 20,
+      scModeOpts: [['ms', 'Unlock at milestones'], ['perm', 'Lock forever']].map(([k, l]) => ({ l, on: f.scMode === k ? 'true' : 'false', pick: () => setFv({ scMode: k }) })),
+      scAdd: () => { const a = this.state.f.scSteps; if (a.length >= 20) return; const last = num(a[a.length - 1].m) || 1e6; setFv({ scSteps: a.concat([{ p: '10', m: String(Math.round(last * 2)) }]) }); },
+      scSum: 'Total committed: ' + fmt(scTot, 2) + '% of supply · ' + scSteps.length + ' of 20 steps', scWarn, scWarnS: scWarn ? 'color:#F2B35E' : 'display:none',
+      toggleRs: () => setFv({ rs: !f.rs }), rsPctTxt: f.rsPct + '%',
+      rsPfOpts: [['x', 'X account'], ['yt', 'YouTube channel']].map(([k, l]) => ({ l, on: f.rsPf === k ? 'true' : 'false', pick: () => setFv({ rsPf: k }) })),
+      rsHLabel: f.rsPf === 'yt' ? 'YouTube channel' : 'X handle', rsHPh: f.rsPf === 'yt' ? '@channel or channel link' : '@handle',
+      rsNote: devAmt > 0 ? 'About ' + fmt(rsTok, 0) + ' tokens held for ' + (rsH || 'that account') + '. If nobody claims them, they stay locked. You can\'t take them back.' : 'Set a dev buy above first. The reserved tokens come out of it.',
       devOpts, devNote, devPh: 'Custom (' + pu + ')',
       pvAntiS: f.anti ? '' : 'display:none', pvSoc: socials.join(' · '), pvSocS: socials.length ? '' : 'display:none',
       pvPfp: (() => { const nm = f.name || 'Token', px = 40; let h = 7; for (const ch of nm) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const a = h % 360, b = (a + 50 + (h >> 9) % 80) % 360; return 'flex:none;width:' + px + 'px;height:' + px + 'px;border-radius:8px;display:inline-grid;place-items:center;font-family:Russo One,sans-serif;font-size:18px;color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.4);background:' + (f.name ? 'linear-gradient(135deg,hsl(' + a + ',72%,58%),hsl(' + b + ',70%,32%))' : '#262626'); })(),
