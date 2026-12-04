@@ -47,6 +47,7 @@ button:disabled{cursor:not-allowed;opacity:.5}
 .gh-tax-in input{width:42px;background:transparent;border:0;color:#F2F2F2;font:inherit;font-size:15px;font-weight:600;text-align:right;padding:7px 2px;outline:none}
 .gh-tax-in:focus-within{border-color:#CDA77B}
 .gh-tax-in span{color:#8F8F8F;font-size:14px}
+.gh-lim{display:flex;flex-direction:column;gap:12px;border:1px solid #262626;border-radius:12px;padding:16px;background:#0F0F0F}
 .gh-tax-min{border-top:1px solid #262626;padding-top:16px}
 .gh-pksoc{display:flex;align-items:center;gap:6px}
 .gh-pksoc a{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border:1px solid #363636;border-radius:6px;box-sizing:border-box;color:#A6A6A6;transition:color .15s,border-color .15s}
@@ -220,16 +221,22 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 </div>
 <div style="font-size:13px;color:{{ supplyNoteC }}">{{ supplyNote }}</div>
 </div>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">{{ lMin }}<input inputmode="decimal" value="{{ f.min }}" onInput="{{ set.min }}" placeholder="No minimum" style="{{ inp }}"></label>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">{{ lMax }}<input inputmode="decimal" value="{{ f.max }}" onInput="{{ set.max }}" placeholder="No maximum" style="{{ inp }}"></label>
+<div class="gh-lim">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><span style="font-weight:600;color:#F2F2F2">Min/max buy per wallet <span style="color:#8F8F8F;font-weight:500">(optional)</span></span></div>
+<div style="font-size:13px;color:#A6A6A6;line-height:1.5">Limits how much one wallet can buy, only for the early part of the launch. Choose whether the limit ends after a set time or once your token reaches a set market cap. After that, anyone can buy any amount.</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#A6A6A6">{{ lMin }}<input inputmode="decimal" value="{{ f.min }}" onInput="{{ set.min }}" placeholder="No minimum" style="{{ inp }}"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#A6A6A6">{{ lMax }}<input inputmode="decimal" value="{{ f.max }}" onInput="{{ set.max }}" placeholder="No maximum" style="{{ inp }}"></label>
 </div>
-<div style="display:flex;flex-direction:column;gap:10px">
-<label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer"><input type="checkbox" checked="{{ f.sched }}" onChange="{{ toggleSched }}" style="width:20px;height:20px;margin-top:2px;accent-color:#F26B5E;flex:none"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;color:#F2F2F2">Schedule ahead</span><span style="font-size:13px;color:#A6A6A6">{{ schedNote }}</span></span></label>
-<sc-if value="{{ f.sched }}" hint-placeholder-val="{{ false }}">
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6;max-width:340px">Launch time (your local time)<input type="datetime-local" value="{{ f.start }}" onInput="{{ set.start }}" style="{{ inp }}"></label>
-</sc-if>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+<span style="font-size:13px;color:#A6A6A6;margin-right:4px">Limit applies</span>
+<button type="button" class="gh-chipb" aria-pressed="{{ limTimeOn }}" onClick="{{ limTime }}">For a set time</button>
+<button type="button" class="gh-chipb" aria-pressed="{{ limMcOn }}" onClick="{{ limMc }}">Until a market cap</button>
+<sc-if value="{{ limIsTime }}" hint-placeholder-val="{{ true }}"><select aria-label="Limit duration" onChange="{{ set.limDur }}" style="{{ inpSel }}"><sc-for list="{{ durOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}" selected="{{ o.sel }}">{{ o.l }}</option></sc-for></select></sc-if>
+<sc-if value="{{ limIsMc }}" hint-placeholder-val="{{ false }}"><input inputmode="numeric" aria-label="Market cap in dollars" value="{{ f.limMc }}" onInput="{{ set.limMc }}" placeholder="e.g. 50000 ($)" style="{{ inpFlex }}"></sc-if>
 </div>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6;max-width:360px">Launch date and time <span style="color:#5A5A5A;font-size:12px">Leave empty to launch as soon as you deploy</span><input type="datetime-local" value="{{ f.start }}" onInput="{{ set.start }}" style="{{ inp }}"></label>
 <div class="gh-fees">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><h3 style="margin:0;font-size:16px;font-weight:700;letter-spacing:.04em">Trading fees</h3><span style="font-size:13px;color:#8F8F8F">Charged on every buy and sell after launch</span></div>
 <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#A6A6A6">Fee per trade: <strong style="color:#F2F2F2">{{ feeTxt }}</strong><input type="range" min="0" max="10" step="0.5" value="{{ f.fee }}" onInput="{{ set.fee }}" style="accent-color:#F26B5E;min-height:32px"></label>
@@ -408,7 +415,7 @@ class Component extends DCLogic {
     super(props);
     this.state = {
       step: 1, agreed: false, deployed: false,
-      f: { name: '', ticker: '', supply: '1000000000', site: '', tg: '', x: '', pair: 'GHUB', fee: 2, alloc: { team: 30, holders: 40, charity: 0, burn: 10, liq: 20 }, minBal: '', sched: false, charityW: '', anti: true, antiSecs: 60, devBuy: '', pitch: '', price: '', forSale: '', soft: '', min: '', max: '', start: '', end: '', allow: false, allowList: '', tge: 25, months: 6, lp: 60, lock: 12 }
+      f: { name: '', ticker: '', supply: '1000000000', site: '', tg: '', x: '', pair: 'GHUB', fee: 2, alloc: { team: 30, holders: 40, charity: 0, burn: 10, liq: 20 }, minBal: '', limBy: 'time', limDur: '60', limMc: '', charityW: '', anti: true, antiSecs: 60, devBuy: '', pitch: '', price: '', forSale: '', soft: '', min: '', max: '', start: '', end: '', allow: false, allowList: '', tge: 25, months: 6, lp: 60, lock: 12 }
     };
   }
   renderVals() {
@@ -423,7 +430,7 @@ class Component extends DCLogic {
       this.setState({ f: Object.assign({}, this.state.f, { [k]: v }), deployed: false });
     };
     const set = {};
-    ['name','ticker','supply','site','tg','x','charityW','devBuy','fee','antiSecs','minBal','pitch','price','forSale','soft','min','max','start','end','allowList','tge','months','lp','lock'].forEach(k => set[k] = setF(k));
+    ['name','ticker','supply','site','tg','x','charityW','devBuy','fee','antiSecs','minBal','limDur','limMc','pitch','price','forSale','soft','min','max','start','end','allowList','tge','months','lp','lock'].forEach(k => set[k] = setF(k));
 
     const price = num(f.price), forSale = num(f.forSale), supply = num(f.supply), soft = num(f.soft), min = num(f.min), max = num(f.max);
     const hard = price * forSale;
@@ -437,7 +444,7 @@ class Component extends DCLogic {
       ],
       2: [
         !(supply >= 1e9) && 'Total supply must be at least 1 billion.',
-        f.sched && !f.start && 'Pick a launch time, or turn off Schedule ahead.'
+        false
       ],
       3: [],
       4: [ !s.agreed && s.tried4 && 'Confirm you understand the terms are final.' ]
@@ -491,12 +498,12 @@ class Component extends DCLogic {
     const devNote = !(devAmt > 0) ? 'No dev buy. You start with zero tokens bought at launch.' : 'Spends ' + fmt(devAmt, 4) + ' ' + pu + ' on your own token the moment it launches. Shown publicly on your token page.';
     const socials = [f.site && 'Website', f.tg && 'Telegram', f.x && 'X'].filter(Boolean);
 
-    const launchTxt = f.sched && f.start ? new Date(f.start).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : f.sched ? 'Scheduled, time not set' : 'As soon as you deploy';
+    const launchTxt = f.start ? new Date(f.start).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'As soon as you deploy';
     const review = [
       { k: 'Token', v: (f.name || '–') + ' ($' + (f.ticker || '–') + ')' },
       { k: 'Pair', v: pairO.l + (pairO.st ? ' (tokenized stock)' : '') },
       { k: 'Total supply', v: fmt(supply, 0) },
-      { k: 'Per wallet', v: !(min > 0) && !(max > 0) ? 'No limits' : (min > 0 ? fmt(min, 4) : 'No min') + ' to ' + (max > 0 ? fmt(max, 4) + ' ' + pu : 'no max') },
+      { k: 'Buy limit per wallet', v: !(min > 0) && !(max > 0) ? 'None' : (min > 0 ? fmt(min, 4) : 'No min') + ' to ' + (max > 0 ? fmt(max, 4) + ' ' + pu : 'no max') + (f.limBy === 'mc' ? ', until $' + (num(f.limMc) > 0 ? fmt(num(f.limMc), 0) : '–') + ' MC' : ', for the first ' + ({ 5: '5 min', 15: '15 min', 60: 'hour', 360: '6 hours', 1440: '24 hours' }[f.limDur])) },
       { k: 'Launch', v: launchTxt },
       { k: 'Buyer vesting', v: f.tge + '% at TGE, rest over ' + f.months + ' months' },
       { k: 'Liquidity', v: f.lp + '% of raise, locked ' + f.lock + ' months' },
@@ -547,13 +554,16 @@ class Component extends DCLogic {
       toggleAllow: () => this.setState({ f: Object.assign({}, f, { allow: !f.allow }) }),
       allowCount,
       hardCapText: isNaN(hard) ? '–' : fmt(hard, 4) + ' ' + pu,
-      pu, pairLabel: pairO.l, lPrice: 'Price per token (' + pu + ')', lSoft: 'Soft cap (' + pu + ')', lHard: 'Hard cap (' + pu + ', from price × tokens)', lMin: 'Min per wallet (' + pu + ')', lMax: 'Max per wallet (' + pu + ')', pairsMain: PAIRS.filter((p) => !p.st).map(pairItem), pairsStock: PAIRS.filter((p) => p.st).map(pairItem),
+      pu, pairLabel: pairO.l, lPrice: 'Price per token (' + pu + ')', lSoft: 'Soft cap (' + pu + ')', lHard: 'Hard cap (' + pu + ', from price × tokens)', lMin: 'Min buy (' + pu + ')', lMax: 'Max buy (' + pu + ')', pairsMain: PAIRS.filter((p) => !p.st).map(pairItem), pairsStock: PAIRS.filter((p) => p.st).map(pairItem),
       supplyOpts, supplyShort: short(supply), supplyNote: supply >= 1e9 ? fmt(supply, 0) + ' tokens' : 'Needs to be at least 1,000,000,000 tokens.', supplyNoteC: supply >= 1e9 ? '#8F8F8F' : '#FFB4A8',
       inpFlex: 'background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:10px 14px;color:#F2F2F2;font-size:15px;flex:1 1 160px;min-width:140px',
       feeTxt, feeSummary, taxRows, taxTotal, taxUn, donutS, taxWarnS: taxTotal === 100 || fee === 0 ? 'display:none' : '', unS: taxUn === 0 ? '' : 'color:#F26B5E',
       taxReset: () => setFv({ alloc: { team: 0, holders: 0, charity: 0, burn: 0, liq: 0 } }), charityOn: al.charity > 0,
       minBalNote: 'Wallets holding fewer tokens than this are skipped when holder rewards are paid out. 0 means every holder qualifies.',
-      toggleSched: () => setFv({ sched: !f.sched }), schedNote: f.sched ? 'Pick when trading opens. Your token page goes up now and counts down to it.' : 'Off: your token launches as soon as you deploy.',
+      limTimeOn: f.limBy === 'time' ? 'true' : 'false', limMcOn: f.limBy === 'mc' ? 'true' : 'false', limIsTime: f.limBy === 'time', limIsMc: f.limBy === 'mc',
+      limTime: () => setFv({ limBy: 'time' }), limMc: () => setFv({ limBy: 'mc' }),
+      durOpts: [['5', '5 minutes'], ['15', '15 minutes'], ['60', '1 hour'], ['360', '6 hours'], ['1440', '24 hours']].map((o) => ({ v: o[0], l: 'for ' + o[1], sel: o[0] === f.limDur })),
+      inpSel: 'background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:9px 12px;color:#F2F2F2;font:inherit;font-size:14px',
       toggleAnti: () => setFv({ anti: !f.anti }), antiSecs: f.antiSecs, antiMax: Math.max(25, Math.min(50, 20 + fee * 3)),
       devOpts, devNote, devPh: 'Custom (' + pu + ')',
       pvAntiS: f.anti ? '' : 'display:none', pvSoc: socials.join(' · '), pvSocS: socials.length ? '' : 'display:none',
@@ -564,7 +574,7 @@ class Component extends DCLogic {
       pvStat1: 'Top 10 holders – · Dev buy ' + (devAmt > 0 ? fmt(devAmt, 4) + ' ' + pu : 'none'),
       pvStat2: 'Not trading yet · Supply ' + short(supply) + ' · TGE ' + f.tge + '%, ' + f.months + ' mo',
       pvXu: f.x || '#', pvTgu: f.tg || '#', pvWebu: f.site || '#', pvXS: f.x ? '' : 'display:none', pvTgS: f.tg ? '' : 'display:none', pvWebS: f.site ? '' : 'display:none', pvNoSocS: socials.length ? 'display:none' : '',
-      pvRight: f.sched && f.start ? 'Starts ' + launchTxt : 'Launches on deploy',
+      pvRight: f.start ? 'Starts ' + launchTxt : 'Launches on deploy',
       pvFeeTo: fee === 0 ? 'No trading fee' : 'Fees: ' + splitTxt,
       tokensNeeded: fmt(forSale + lpTokens, 0), forSaleText: fmt(forSale, 0), lpTokensText: fmt(lpTokens, 0),
       review, agreed: s.agreed, deployed: s.deployed,
