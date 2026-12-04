@@ -10,7 +10,7 @@
     if (focus) {
       var narrow = w < 700;
       for (var q = 0; q < n; q++) { var cc = cs[q], me = q === idx;
-        cc.style.transform = me ? (narrow ? 'translate(0,-12px) scale(.9)' : 'translate(' + (-w / 2 + 16 + cc.offsetWidth / 2) + 'px,' + Math.max(0, (h.clientHeight - cc.offsetHeight) / 2 - cc.offsetTop) + 'px)') : 'translate(0,60px) scale(.8)';
+        cc.style.transform = me ? (narrow ? 'translate(0,-12px) scale(.9)' : 'translate(' + (-w / 2 + 12 + cc.offsetWidth / 2) + 'px,' + ((focusH(h) - cc.offsetHeight) / 2 - cc.offsetTop) + 'px)') : 'translate(0,60px) scale(.8)';
         cc.style.opacity = me && !narrow ? '1' : '0'; cc.style.pointerEvents = me && !narrow ? '' : 'none'; cc.style.zIndex = me ? '100' : '1'; }
       return;
     }
@@ -37,6 +37,8 @@
       if (x >= r.left - M && x <= r.right + M && y >= r.top - M && y <= r.bottom + M) return true; }
     return false;
   }
+  /* the stage grows when the chart opens; centre the card on its final height so it lines up with the chart */
+  function focusH(h) { var v = parseFloat(getComputedStyle(h).height); return v || h.clientHeight; }
   function go(dir) { var now = Date.now(); if (now - lock < 220) return; lock = now; idx += dir; lay(); }
   function setView(v) {
     var w = document.querySelector('.gh-hold'); if (!w) return; w.setAttribute('data-view', v);
@@ -142,7 +144,7 @@
     p.querySelector('.gh-hch-pfp').setAttribute('style', d.pfp); p.querySelector('.gh-hch-pfp').textContent = d.ini;
     p.querySelector('.gh-hch-nm').textContent = d.nm; p.querySelector('.gh-hch-sub').textContent = d.tk + ' · holding ' + d.bal + ' · worth ' + d.val.toFixed(2) + ' ETH';
     p.querySelector('.gh-hch-now').textContent = fp(d.price) + ' ETH';
-    requestAnimationFrame(function () { p.classList.add('on'); drawChart(); var x = p.querySelector('.gh-hch-x'); if (x) x.focus(); });
+    requestAnimationFrame(function () { p.classList.add('on'); drawChart(); setTimeout(drawChart, 380); var x = p.querySelector('.gh-hch-x'); if (x) x.focus(); });
     var nav = document.querySelector('.gh-hand-nav'); if (nav) nav.style.visibility = 'hidden';
   }
   function closeChart() {
