@@ -359,8 +359,16 @@
     ce.textContent = rwFmt(rwNum(ce.textContent) + v, u) + ' ' + u; pe.textContent = '0 ' + u; pe.style.color = '#6B6B6B'; b.disabled = true; b.textContent = 'Claimed'; return v; }
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target : null; if (!t) return;
-    var b = t.closest('.gh-rwb'), a = t.closest('.gh-rwall'), m = document.querySelector('.gh-rwmsg');
+    var b = t.closest('.gh-rwr .gh-rwb'), a = t.closest('.gh-rwall'), m = document.querySelector('.gh-rwmsg');
     if (b) { var r = b.closest('.gh-rwr'), nm = r.querySelector('b').textContent; rwClaim(r); rwTotals(); if (m) m.textContent = 'Claimed your ' + nm + ' rewards (demo, nothing was sent).'; }
     else if (a) { document.querySelectorAll('.gh-rwr').forEach(rwClaim); rwTotals(); if (m) m.textContent = 'Claimed all rewards (demo, nothing was sent).'; }
+  });
+  function scHandle() { var h = document.documentElement.getAttribute('data-ghx'), e = document.querySelector('.gh-sch'); var t = h ? '@' + h : 'your linked account'; if (e && e.textContent !== t) e.textContent = t; }
+  scHandle(); new MutationObserver(scHandle).observe(document.documentElement, { attributes: true, attributeFilter: ['data-ghx'] });
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.gh-scb'); if (!b || b.disabled) return;
+    var r = b.closest('.gh-scr'), v = r.querySelector('.gh-scv'), nm = r.querySelector('b').textContent, m = document.querySelector('.gh-scmsg');
+    b.disabled = true; b.textContent = 'Claimed'; v.style.color = '#8F8F8F'; v.textContent = '0';
+    if (m) m.textContent = 'Verified @' + document.documentElement.getAttribute('data-ghx') + ' and claimed from ' + nm + ' (demo, nothing was sent).';
   });
 })();
