@@ -223,7 +223,6 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 </div>
 <div class="gh-lim">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><span style="font-weight:600;color:#F2F2F2">Min/max buy per wallet <span style="color:#8F8F8F;font-weight:500">(optional)</span></span></div>
-<div style="font-size:13px;color:#A6A6A6;line-height:1.5">Limits how much one wallet can buy, only for the early part of the launch. Choose whether the limit ends after a set time or once your token reaches a set market cap. After that, anyone can buy any amount.</div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
 <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#A6A6A6">{{ lMin }}<input inputmode="decimal" value="{{ f.min }}" onInput="{{ set.min }}" placeholder="No minimum" style="{{ inp }}"></label>
 <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#A6A6A6">{{ lMax }}<input inputmode="decimal" value="{{ f.max }}" onInput="{{ set.max }}" placeholder="No maximum" style="{{ inp }}"></label>
