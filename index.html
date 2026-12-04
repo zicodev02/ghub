@@ -1255,7 +1255,7 @@ class Component extends DCLogic {
     const shown = rows.map((d, i) => {
       const k = d.failed ? 'failed' : d.st;
       const status = { live:'LIVE', upcoming:'UPCOMING', ended:'FILLED', failed:'REFUNDING' }[k];
-      const GRAD_MC = 1e6, onCurve = d.st === 'live' && !d.failed && !!d.mc && mcOf(d) < GRAD_MC;
+      const GRAD_MC = 5e4, onCurve = d.st === 'live' && !d.failed && !!d.mc && mcOf(d) < GRAD_MC;
       const ctxV = !d.mc && sk !== 'new' ? '' : sk === 'vol' ? 'Vol ' + fmc(volOf(d)) : sk === 'holders' ? fN(holdOf(d)) + ' holders' : sk === 'new' ? (d.st === 'upcoming' ? '' : ago(d.start)) : '';
       return {
         num: String(i + 1).padStart(2, '0'), barBlock: 'display:block;' + (d.st === 'upcoming' ? 'width:0;height:6px' : bar(d.pct, d.failed ? '#FFB4A8' : d.st === 'ended' ? '#5A5A5A' : '#F26B5E').replace('height:8px', 'height:6px')),
