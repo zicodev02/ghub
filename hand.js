@@ -1,6 +1,6 @@
 /* GHUB portfolio: Cards/List switch and the "hand of cards" holdings view. */
 (function () {
-  var idx = 0, lock = 0;
+  var idx = 0, lock = 0, wAcc = 0, wLast = 0;
   function hand() { return document.querySelector('.gh-hand'); }
   function lay() {
     var h = hand(); if (!h) return;
@@ -38,8 +38,10 @@
   });
   document.addEventListener('wheel', function (e) {
     var h = hand(); if (!h || !h.contains(e.target)) return;
-    var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; if (Math.abs(d) < 4) return;
-    e.preventDefault(); go(d > 0 ? 1 : -1);
+    e.preventDefault(); /* the page never scrolls while the cursor is on the cards */
+    var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; if (e.deltaMode === 1) d *= 30;
+    var now = Date.now(); if (now - wLast > 250) wAcc = 0; wLast = now; wAcc += d;
+    if (Math.abs(wAcc) >= 40) { var dir = wAcc > 0 ? 1 : -1; wAcc = 0; go(dir); }
   }, { passive: false });
   /* Press and hold an arrow (button or key): one step at once, then repeats, getting faster the longer it's held. */
   var holdT = null, kGap = 0, kLast = 0;
