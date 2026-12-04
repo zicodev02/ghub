@@ -42,3 +42,8 @@
   document.addEventListener('click', function (e) { document.querySelectorAll('details.gh-pf[open]').forEach(function (d) { if (!d.contains(e.target) || (e.target.closest && e.target.closest('.gh-pfm a'))) d.removeAttribute('open'); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.querySelectorAll('details.gh-pf[open]').forEach(function (d) { d.removeAttribute('open'); }); });
 })();
+/* GHUB: the corner back link returns to the previous GHUB page when there is one, else home. */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a.gh-back'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (err) {}
+});

@@ -187,6 +187,9 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 .gh-pfm .gh-pfc:hover{background:#D9403B;color:#FFFFFF}
 .gh-pfm hr{border:0;border-top:1px solid #262626;margin:4px 2px}
 .gh-pfm small{color:#6B6B6B;font-size:11px;letter-spacing:.08em}
+.gh-back{position:absolute;left:32px;margin-top:14px;z-index:5;display:inline-flex;align-items:center;gap:6px;color:#A6A6A6 !important;font-size:13px;font-weight:600;letter-spacing:.08em;padding:4px 0}
+.gh-back:hover{color:#CDA77B !important}
+@media (max-width:600px){.gh-back{left:24px;margin-top:10px}}
 </style>
 </helmet>
 <div class="gh-root" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:relative;isolation:isolate;background-color:#0C0C0C;color:#F2F2F2;font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif;min-height:100vh">
@@ -229,9 +232,9 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 <span style="margin-left:auto;display:flex;gap:22px"><span class="gh-rd-x">Rec <span style="color:#F2F2F2">{{ rd.rec }}</span></span><span style="color:#5A5A5A">Block/gas: demo</span></span>
 </div>
 </div>
+<a href="./" class="gh-back" aria-label="Go back">← Back</a>
 
 <section style="max-width:1100px;margin:0 auto;padding:0 24px;padding-top:56px;padding-bottom:32px;display:flex;flex-direction:column;gap:14px">
-<a href="./" style="color:#A6A6A6;font-size:14px;font-weight:600;letter-spacing:.06em">← Back to all launches</a>
 <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B"><span style="width:7px;height:7px;background:#C9302C" aria-hidden="true"></span>Buyback <span class="gh-soon" style="margin-left:6px">Coming soon</span></div>
 <h1 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;font-size:40px;line-height:1.1">Platform fee buybacks</h1>
 <p style="margin:0;color:#A6A6A6;font-size:17px;line-height:1.6;max-width:640px">A share of GHUB platform fees will buy back the GHUB token from the market.</p>
