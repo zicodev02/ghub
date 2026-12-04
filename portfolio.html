@@ -235,7 +235,7 @@ html[data-ghx] .gh-xrow-off{display:none}html[data-ghx] .gh-xrow-on{display:inli
 .gh-xrow-b{background:transparent;border:1px solid #363636;color:#F2F2F2;border-radius:6px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.gh-xrow-b:hover{border-color:#C9302C}
 .gh-xrow-ed{display:none}html[data-ghx] .gh-xrow-ed{display:inline}html[data-ghx] .gh-xrow-b .gh-pfx-off{display:none}
 .gh-hc:not(.gh-hc-e).gh-front{cursor:pointer}
-.gh-hch{position:absolute;left:288px;right:20px;top:24px;height:340px;z-index:120;display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,#171717,#111);border:1px solid #2E2E2E;border-radius:16px;padding:16px;box-sizing:border-box;opacity:0;transform:translateX(40px);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.gh-hch{position:absolute;left:276px;right:4px;top:8px;bottom:8px;z-index:120;display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,#171717,#111);border:1px solid #2E2E2E;border-radius:16px;padding:16px;box-sizing:border-box;opacity:0;transform:translateX(40px);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
 .gh-hch.on{opacity:1;transform:none;pointer-events:auto}
 .gh-hch-hd{display:flex;align-items:center;gap:14px}
 .gh-hch-id{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
@@ -243,7 +243,7 @@ html[data-ghx] .gh-xrow-off{display:none}html[data-ghx] .gh-xrow-on{display:inli
 .gh-hch-id>div{min-width:0}.gh-hch-nm{font-weight:700;font-size:16px}.gh-hch-sub{font-size:12px;color:#8F8F8F;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gh-hch-px{text-align:right}.gh-hch-now{font-family:'Russo One',sans-serif;font-size:18px}.gh-hch-chg{font-size:12px;font-weight:600;margin-top:2px}
 .gh-hch-x{width:34px;height:34px;flex:none;border-radius:8px;border:1px solid #363636;background:transparent;color:#F2F2F2;font-size:20px;line-height:1;cursor:pointer}.gh-hch-x:hover{border-color:#C9302C}
-.gh-hch-rg{display:flex;gap:4px}.gh-hch-rg button{background:transparent;border:1px solid transparent;color:#8F8F8F;font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer}
+.gh-hch-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}.gh-hch-ty{border:1px solid #262626;border-radius:8px;padding:2px}.gh-hch-rg{display:flex;gap:4px}.gh-hch-rg button{background:transparent;border:1px solid transparent;color:#8F8F8F;font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer}
 .gh-hch-rg button[aria-pressed="true"]{border-color:#363636;color:#F2F2F2;background:#1C1C1C}
 .gh-hch-cv{position:relative;flex:1;min-height:0}.gh-hch-cv canvas{display:block;cursor:crosshair}
 .gh-hch-tip{position:absolute;display:none;pointer-events:none;background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:3px 8px;font-size:12px;color:#F2F2F2;white-space:nowrap}
@@ -454,10 +454,12 @@ class Component extends DCLogic {
     };
     const route = () => {
       const rr = root.getBoundingClientRect(), top = -rr.top - 100, bot = -rr.top + VH + 100;
-      const pool = nodes.filter(([x, y]) => y >= top && y <= bot); if (!pool.length) return null;
+      const nogo = Array.prototype.map.call(document.querySelectorAll('.gh-hc, .gh-hch.on'), (el) => { if (el.style.opacity === '0') return null; const r = el.getBoundingClientRect(); return [r.left - rr.left - 10, r.top - rr.top - 10, r.right - rr.left + 10, r.bottom - rr.top + 10]; }).filter(Boolean); // never run across the cards or the card chart
+      const ok = ([x, y]) => !nogo.some((b) => x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]);
+      const pool = nodes.filter(([x, y]) => y >= top && y <= bot && ok([x, y])); if (!pool.length) return null;
       let cur = pool[Math.floor(Math.random() * pool.length)], prev = null; const pts = [cur], seen = new Set([key(cur[0], cur[1])]);
       for (let i = 0; i < 40; i++) {
-        let opts = (adj.get(key(cur[0], cur[1])) || []).filter((n) => !seen.has(key(n[0], n[1])));
+        let opts = (adj.get(key(cur[0], cur[1])) || []).filter((n) => !seen.has(key(n[0], n[1])) && ok(n));
         if (!opts.length) break;
         if (prev) { const dx = cur[0] - prev[0], dy = cur[1] - prev[1]; const st = opts.filter((n) => n[0] - cur[0] === dx && n[1] - cur[1] === dy); if (st.length && Math.random() < 0.85) opts = st; }
         const n = opts[Math.floor(Math.random() * opts.length)]; seen.add(key(n[0], n[1])); prev = cur; cur = n; pts.push(n);
