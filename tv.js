@@ -221,3 +221,40 @@ document.addEventListener('click', function (e) {
   paint(); var n = 0, iv = setInterval(function () { paint(); if (++n > 40) clearInterval(iv); }, 250);
   if (window.MutationObserver) new MutationObserver(function () { if (get()) paint(); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
+
+/* Compact phone header: one row (logo, search, Profile, menu button); nav, network and language fold into the menu. */
+(function () {
+  var css = '@media (max-width:640px){' +
+    'header>div{display:flex !important;flex-wrap:wrap !important;align-items:center !important;gap:8px !important;padding:10px 16px !important;row-gap:10px !important}' +
+    'header .gh-hl{display:contents !important}header .gh-brand{order:1;flex:none;gap:0 !important}header .gh-socs{display:none !important}' +
+    'header svg.gh-logo{height:30px !important}' +
+    'header>div>form.gh-search{order:2;flex:1 1 0 !important;min-width:0 !important;max-width:none !important;width:auto !important;min-height:38px !important}' +
+    'header>div>form.gh-search input{min-height:36px !important}header>div>form.gh-search button{display:none !important}' +
+    'header>div>div:not(.gh-hl){display:contents !important}header>div>*,header>div>div>*{order:5}' +
+    'header .gh-pf{order:3;flex:none}header .gh-pf>summary{min-height:38px !important;padding:0 10px !important;font-size:13px !important;gap:5px !important}' +
+    '.gh-mb{order:4;flex:none;display:inline-grid !important;place-items:center;width:38px;height:38px;border:1px solid #363636;border-radius:6px;background:transparent;color:#F2F2F2;cursor:pointer;padding:0}' +
+    'html.gh-mopen .gh-mb{border-color:#C9302C}' +
+    'header nav,header .gh-lang{display:none !important}' +
+    'html.gh-mopen header nav{display:flex !important;order:10;flex-basis:100%;gap:22px !important;padding:6px 2px 2px;border-top:1px solid #262626}' +
+    'html.gh-mopen header .gh-lang{display:flex !important;order:11;flex:1 1 calc(50% - 4px);min-width:0;box-sizing:border-box}' +
+    'html.gh-mopen header .gh-lang select{min-width:0;flex:1}' +
+    '.gh-tn{font-size:11px !important;line-height:1.4 !important;padding-top:6px !important;padding-bottom:6px !important}' + '.gh-onair{flex-wrap:nowrap !important;overflow-x:auto;white-space:nowrap;padding:6px 16px !important;scrollbar-width:none}.gh-onair::-webkit-scrollbar{display:none}' +
+    '}.gh-mb{display:none}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  var ICO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  var ICX = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  function setOpen(on) { var r = document.documentElement; r.classList.toggle('gh-mopen', on); var b = document.querySelector('.gh-mb'); if (b) { b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.innerHTML = on ? ICX : ICO; } }
+  function ensure() {
+    var row = document.querySelector('header>div'); if (!row) return;
+    if (!row.querySelector('.gh-mb')) { var b = document.createElement('button'); b.type = 'button'; b.className = 'gh-mb'; b.setAttribute('aria-label', 'Menu'); b.setAttribute('aria-expanded', 'false'); b.innerHTML = ICO; row.appendChild(b); if (document.documentElement.classList.contains('gh-mopen')) setOpen(true); }
+    if (!document.querySelector('.gh-tn')) { var t = [].slice.call(document.querySelectorAll('body div')).filter(function (x) { return /^\s*Testnet\./i.test(x.textContent) && x.textContent.length < 260; }).pop(); if (t) { while (t.parentElement && t.parentElement !== document.body && /^\s*Testnet\./i.test(t.parentElement.textContent) && t.parentElement.textContent.length < 260) t = t.parentElement; t.classList.add('gh-tn'); } }
+    if (!document.querySelector('.gh-onair')) { var d = [].slice.call(document.querySelectorAll('div')).filter(function (x) { return x.children.length > 3 && /^\s*On air/i.test(x.textContent); })[0]; if (d) d.classList.add('gh-onair'); }
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.gh-mb')) { setOpen(!document.documentElement.classList.contains('gh-mopen')); return; }
+    if (document.documentElement.classList.contains('gh-mopen') && e.target.closest && (e.target.closest('header nav a') || !e.target.closest('header'))) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  var k = 0, iv = setInterval(function () { ensure(); if (++k > 40) clearInterval(iv); }, 250);
+  if (window.MutationObserver) new MutationObserver(function () { if (!document.querySelector('header .gh-mb')) ensure(); }).observe(document.documentElement, { childList: true, subtree: true });
+})();
