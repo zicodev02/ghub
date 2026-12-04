@@ -1,0 +1,55 @@
+/* GHUB portfolio: Cards/List switch and the "hand of cards" holdings view. */
+(function () {
+  var idx = 0, lock = 0;
+  function hand() { return document.querySelector('.gh-hand'); }
+  function lay() {
+    var h = hand(); if (!h) return;
+    var cs = h.querySelectorAll('.gh-hc'), n = cs.length, filled = h.querySelectorAll('.gh-hc:not(.gh-hc-e)').length, w = h.clientWidth, step = Math.min(46, Math.max(24, w / 22));
+    idx = Math.max(0, Math.min(n - 1, idx));
+    for (var k = 0; k < n; k++) {
+      var c = cs[k], d = k - idx, ad = Math.abs(d), sg = d < 0 ? -1 : 1;
+      var x = d === 0 ? 0 : sg * (70 + ad * step), rot = d === 0 ? 0 : sg * (4 + ad * 3.5), y = ad * ad * 3, sc = d === 0 ? 1 : Math.max(.7, .92 - ad * .04);
+      c.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + rot + 'deg) scale(' + sc + ')';
+      c.style.zIndex = String(100 - ad);
+      c.style.opacity = ad > 5 ? '0' : '1';
+      c.style.pointerEvents = ad > 5 ? 'none' : '';
+      c.classList.toggle('gh-front', d === 0);
+      c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+      c.querySelectorAll('a').forEach(function (a) { a.tabIndex = d === 0 ? 0 : -1; });
+      c.tabIndex = d === 0 && c.tagName === 'A' ? 0 : -1;
+    }
+    var nav = h.parentNode, pos = nav.querySelector('.gh-hand-pos');
+    if (pos) pos.textContent = (idx < filled ? 'Card ' + (idx + 1) + ' of ' + filled : 'Empty slot') + ' · ' + filled + ' held';
+    var b = nav.querySelectorAll('.gh-hand-b'); if (b.length) { b[0].disabled = idx === 0; b[1].disabled = idx === n - 1; }
+  }
+  function go(dir) { var now = Date.now(); if (now - lock < 220) return; lock = now; idx += dir; lay(); }
+  function setView(v) {
+    var w = document.querySelector('.gh-hold'); if (!w) return; w.setAttribute('data-view', v);
+    document.querySelectorAll('.gh-hview button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-hv') === v ? 'true' : 'false'); });
+    try { localStorage.setItem('gh-hview', v); } catch (e) {}
+    if (v === 'cards') lay();
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target : null; if (!t) return;
+    var v = t.closest('.gh-hview button'); if (v) { setView(v.getAttribute('data-hv')); return; }
+    var b = t.closest('.gh-hand-b'); if (b) { go(+b.getAttribute('data-hd')); return; }
+    var c = t.closest('.gh-hc');
+    if (c && !c.classList.contains('gh-front')) { e.preventDefault(); var cs = [].slice.call(hand().querySelectorAll('.gh-hc')); idx = cs.indexOf(c); lay(); }
+  });
+  document.addEventListener('wheel', function (e) {
+    var h = hand(); if (!h || !h.contains(e.target)) return;
+    var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; if (Math.abs(d) < 4) return;
+    e.preventDefault(); go(d > 0 ? 1 : -1);
+  }, { passive: false });
+  document.addEventListener('keydown', function (e) {
+    var h = hand(); if (!h || !h.contains(document.activeElement)) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); lock = 0; go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); lock = 0; go(-1); }
+  });
+  var sx = null;
+  document.addEventListener('pointerdown', function (e) { var h = hand(); if (h && h.contains(e.target)) sx = e.clientX; });
+  document.addEventListener('pointerup', function (e) { if (sx == null) return; var dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) { lock = 0; go(dx < 0 ? 1 : -1); } });
+  window.addEventListener('resize', lay);
+  var tries = 0, iv = setInterval(function () {
+    if (hand() || ++tries > 100) { clearInterval(iv); var v = 'cards'; try { v = localStorage.getItem('gh-hview') === 'list' ? 'list' : 'cards'; } catch (e) {} setView(v); lay(); }
+  }, 50);
+})();
