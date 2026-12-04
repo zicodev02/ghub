@@ -235,7 +235,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <sc-if value="{{ limIsMc }}" hint-placeholder-val="{{ false }}"><input inputmode="numeric" aria-label="Market cap in dollars" value="{{ f.limMc }}" onInput="{{ set.limMc }}" placeholder="e.g. 50000 ($)" style="{{ inpFlex }}"></sc-if>
 </div>
 </div>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6;max-width:360px"><span>Launch date and time <span style="color:#6B6B6B">(optional)</span></span><span style="color:#5A5A5A;font-size:12px">Leave empty to launch as soon as you deploy</span><input type="datetime-local" value="{{ f.start }}" onInput="{{ set.start }}" style="{{ inp }}"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6;max-width:360px"><span>Launch date and time <span style="color:#6B6B6B">(optional)</span></span><input type="datetime-local" value="{{ f.start }}" onInput="{{ set.start }}" style="{{ inp }}"></label>
 <div class="gh-fees">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><h3 style="margin:0;font-size:16px;font-weight:700;letter-spacing:.04em">Trading fees</h3><span style="font-size:13px;color:#8F8F8F">Charged on every buy and sell after launch</span></div>
 <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#A6A6A6">Fee per trade: <strong style="color:#F2F2F2">{{ feeTxt }}</strong><input type="range" min="0" max="10" step="0.5" value="{{ f.fee }}" onInput="{{ set.fee }}" style="accent-color:#F26B5E;min-height:32px"></label>
