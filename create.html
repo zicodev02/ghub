@@ -169,7 +169,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <p style="margin:4px 0 0;align-self:flex-start;font-size:12px;letter-spacing:.08em;color:#CDA77B;border:1px dashed #5A4A12;border-radius:6px;padding:6px 10px">Preview mode: every step is open. Click any step to jump to it. Nothing is deployed.</p>
 </div>
 
-<ol aria-label="Steps" style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+<ol aria-label="Steps" style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
 <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
 <li><button onClick="{{ st.go }}" disabled="{{ st.locked }}" aria-current="{{ st.current }}" style="{{ st.style }}"><span style="{{ st.numStyle }}">{{ st.num }}</span><span>{{ st.label }}</span></button></li>
 </sc-for>
@@ -196,13 +196,6 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6"><span style="display:flex;align-items:center;gap:8px"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>Telegram <span style="color:#6B6B6B;font-weight:500">(optional)</span></span><input value="{{ f.tg }}" onInput="{{ set.tg }}" placeholder="https://t.me/yourgroup" style="{{ inp }}"></label>
 <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6"><span style="display:flex;align-items:center;gap:8px"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4L23 21.7h-6.8l-5.3-6.9-6.1 6.9H1.4l7.9-9L.9 2.3h7l4.8 6.3zm-1.2 17.4h1.9L7 4.2H5z"/></svg>X <span style="color:#6B6B6B;font-weight:500">(optional)</span></span><input value="{{ f.x }}" onInput="{{ set.x }}" placeholder="https://x.com/yourproject" style="{{ inp }}"></label>
 </div>
-<p style="margin:0;font-size:13px;color:#A6A6A6">Standard ERC-20, 18 decimals, fixed supply. No mint function. Supply, pairing and fees are set in the next step.</p>
-</div>
-</sc-if>
-
-<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;flex-direction:column;gap:18px">
-<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Sale terms</h2>
 <div role="radiogroup" aria-label="Pair with" style="display:flex;flex-direction:column;gap:10px">
 <div style="font-size:14px;color:#A6A6A6">Pair your token with</div>
 <div class="gh-pairs">
@@ -213,6 +206,13 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <sc-for list="{{ pairsStock }}" as="o" hint-placeholder-count="6"><button type="button" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" class="gh-pair"><span class="gh-pair-ic" style="{{ o.ic }}">{{ o.ini }}</span><span class="gh-pair-t"><b>{{ o.l }}</b><small>{{ o.sub }}</small></span></button></sc-for>
 </div>
 </div>
+<p style="margin:0;font-size:13px;color:#A6A6A6">Standard ERC-20, 18 decimals, fixed supply. No mint function. Supply, fees and launch options are set in the next step.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:18px">
+<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Launch settings</h2>
 <div style="display:flex;flex-direction:column;gap:10px">
 <div style="font-size:14px;color:#A6A6A6">Total supply <span style="color:#5A5A5A">(minimum 1 billion)</span></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
@@ -262,9 +262,9 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 </div>
 </sc-if>
 
-<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:18px">
-<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Vesting, liquidity and launch</h2>
+<h2 style="margin:8px 0 0;padding-top:22px;border-top:1px solid #262626;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:20px">Vesting, liquidity and protection</h2>
 <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#A6A6A6">Unlocked for buyers at TGE: <strong style="color:#F2F2F2">{{ f.tge }}%</strong><input type="range" min="0" max="100" step="5" value="{{ f.tge }}" onInput="{{ set.tge }}" style="accent-color:#F26B5E;min-height:32px"></label>
 <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#A6A6A6">Remaining unlocks monthly over: <strong style="color:#F2F2F2">{{ f.months }} months</strong><input type="range" min="0" max="24" step="1" value="{{ f.months }}" onInput="{{ set.months }}" style="accent-color:#F26B5E;min-height:32px"></label>
 <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#A6A6A6">Share of raise added to DEX liquidity: <strong style="color:#F2F2F2">{{ f.lp }}%</strong><input type="range" min="50" max="100" step="5" value="{{ f.lp }}" onInput="{{ set.lp }}" style="accent-color:#F26B5E;min-height:32px"></label>
@@ -288,9 +288,9 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 </div>
 </sc-if>
 
-<sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:18px">
-<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Review and deploy</h2>
+<h2 style="margin:8px 0 0;padding-top:22px;border-top:1px solid #262626;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:20px">Review and deploy</h2>
 <dl style="margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
 <sc-for list="{{ review }}" as="r" hint-placeholder-count="8">
 <div style="background:#0C0C0C;border-radius:12px;padding:14px"><dt style="color:#CDA77B;font-size:13px">{{ r.k }}</dt><dd style="margin:4px 0 0;font-weight:600">{{ r.v }}</dd></div>
@@ -453,7 +453,7 @@ class Component extends DCLogic {
     const okThrough = (n) => { for (let i = 1; i < n; i++) if (stepErrors(i).length) return false; return true; };
     const shown = s.showErr ? stepErrors(s.step) : [];
 
-    const labels = ['Token', 'Sale terms', 'Vesting and launch', 'Review and deploy'];
+    const labels = ['Token and pair', 'Launch settings and deploy'];
     const steps = labels.map((label, i) => {
       const n = i + 1, cur = n === s.step, done = n < s.step;
       return {
@@ -465,7 +465,7 @@ class Component extends DCLogic {
     });
 
     const next = () => {
-      if (s.step < 4) {
+      if (s.step < 2) {
         return this.setState({ step: s.step + 1, showErr: false });
       }
       this.setState({ deployed: true, showErr: false });
@@ -548,7 +548,7 @@ class Component extends DCLogic {
       rd: this.readout(),
       onLeave: (e) => { e.currentTarget.style.setProperty('--gh-o', '0'); },
       steps, f, set,
-      s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s4: s.step === 4,
+      s1: s.step === 1, s2: s.step === 2,
       inp: 'background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:12px 14px;color:#F2F2F2;font-size:15px;resize:vertical',
       inpMono: 'background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:12px 14px;color:#F2F2F2;font-size:14px;font-family:ui-monospace,monospace;resize:vertical',
       toggleAllow: () => this.setState({ f: Object.assign({}, f, { allow: !f.allow }) }),
@@ -582,8 +582,8 @@ class Component extends DCLogic {
       toggleAgree: () => this.setState({ agreed: !s.agreed, showErr: false }),
       errors: shown, hasErrors: shown.length > 0,
       atFirst: s.step === 1, back: () => this.setState({ step: Math.max(1, s.step - 1), showErr: false }),
-      next, nextDisabled: s.step === 4 && s.deployed,
-      nextLabel: s.step < 4 ? 'Continue' : (s.deployed ? 'Deployed' : 'Deploy sale'),
+      next, nextDisabled: s.step === 2 && s.deployed,
+      nextLabel: s.step < 2 ? 'Continue' : (s.deployed ? 'Deployed' : 'Deploy token'),
       pvName: f.name || '[Token name]', pvTicker: '$' + (f.ticker || 'TICKER'),
       pvRound: f.allow ? 'Allowlist round' : 'Public round',
       pvPitch: f.pitch || 'Your short pitch appears here.',
