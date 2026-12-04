@@ -186,7 +186,7 @@
   }
   var drag = null, tool = 'sel';
   function idxAt(x, raw) { var cv = hand().querySelector('.gh-hch canvas'), pw = cv.clientWidth - 84, f = Math.max(0, Math.min(1, (x - 8) / pw)), i = cur.a + f * (cur.b - cur.a); if (raw) return i; i = Math.round(i); return Math.max(24, Math.min(cur.hist.length - 2, i)); }
-  function setWin(a, b) { var n = cur.hist.length - 1, sp = Math.max(12, Math.min(n, b - a)); if (a < 0) a = 0; if (a + sp > n) a = n - sp; cur.a = a; cur.b = a + sp; chartRange = null; cur.preset = null; drawChart(); }
+  function setWin(a, b) { var n = cur.hist.length - 1, sp = Math.max(12, Math.min(n * 10, b - a)), keep = Math.min(6, sp * .05); if (a > n - keep) a = n - keep; if (a + sp < keep) a = keep - sp; cur.a = a; cur.b = a + sp; chartRange = null; cur.preset = null; drawChart(); }
   /* ---- Rewind (bar replay): hide everything after a chosen point, then play it forward ---- */
   var rpT = null, rpSpeed = 1;
   function rpStop() { clearInterval(rpT); rpT = null; if (cur && cur.rp) cur.rp.on = false; }
@@ -199,7 +199,7 @@
     if (cur.rp.e >= n) rpStop(); drawChart(); }
   function rpPlay(on) { if (!cur || !cur.rp || cur.rp.pick) return; clearInterval(rpT); rpT = null; cur.rp.on = on && cur.rp.e < cur.hist.length - 1; if (cur.rp.on) rpT = setInterval(rpStep, Math.round(360 / rpSpeed)); drawChart(); }
   function rpExit() { rpStop(); if (!cur) return; cur.rp = null; var p = hand().querySelector('.gh-hch'); p.classList.remove('gh-rpick'); p.classList.remove('gh-rpon'); drawChart(); }
-  function zoomAt(k, f) { var sp = cur.b - cur.a, ns = Math.max(12, Math.min(cur.hist.length - 1, sp * k)), c = cur.a + sp * f; setWin(c - ns * f, c - ns * f + ns); }
+  function zoomAt(k, f) { var sp = cur.b - cur.a, ns = Math.max(12, Math.min((cur.hist.length - 1) * 10, sp * k)), c = cur.a + sp * f; setWin(c - ns * f, c - ns * f + ns); }
   function panBy(fr) { var sp = cur.b - cur.a; setWin(cur.a + fr * sp, cur.b + fr * sp); }
   function openChart(c) {
     var was = focus && cur, keep = was ? (chartRange || cur.last || '7d') : '7d', pv0 = hand().querySelector('.gh-pnlv'); if (pv0) pv0.remove(); rpStop(); var pp0 = hand().querySelector('.gh-hch'); if (pp0) { pp0.classList.remove('gh-rpick'); pp0.classList.remove('gh-rpon'); } cur = { d: readCard(c), hx: null }; cur.hist = history(cur.d); chartRange = keep; focus = true; lay();
@@ -247,6 +247,7 @@
     var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     var L = 8, R = 76, T = 10, B = 22, pw = W - L - R, ph = H - T - B;
     var lo = Math.min.apply(null, vis), hi = Math.max.apply(null, vis), pad = (hi - lo) * .08 || hi * .05; lo -= pad; hi += pad;
+    var zf = spanH / (NF - 1); if (zf > 1) { var mid = (lo + hi) / 2, hr = (hi - lo) / 2 * Math.pow(zf, 1.3); lo = Math.max(0, mid - hr); hi = mid + hr; }
     var X = function (i) { return L + (i - cur.a) / (cur.b - cur.a) * pw; }, Y = function (v) { return T + (1 - (v - lo) / (hi - lo)) * ph; };
     g.save(); g.font = '11px "Chakra Petch",sans-serif'; g.fillStyle = '#6B6B6B'; g.strokeStyle = '#1E1E1E'; g.lineWidth = 1;
     for (var k = 0; k <= 4; k++) { var v = lo + (hi - lo) * k / 4, y = Math.round(Y(v)) + .5; g.beginPath(); g.moveTo(L, y); g.lineTo(L + pw, y); g.stroke(); g.fillText(fp(v), L + pw + 8, y + 4); }
@@ -254,14 +255,14 @@
     var fmtFull = function (i) { var t = tAt(i); return t.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ', ' + t.toLocaleTimeString('en-US', { hour: 'numeric' }); };
     p.querySelector('.gh-hch-now').textContent = fp(all[N - 1]) + ' ETH';
     p.querySelector('.gh-hch-rpt').textContent = rp ? (rp.pick ? 'Start: ' + fmtFull(rp.px) : fmtFull(E) + (E >= NF - 1 ? ' · caught up' : '')) : '';
-    var fmtT = spanH <= 48 ? function (t) { return t.toLocaleTimeString('en-US', { hour: 'numeric' }); } : spanH <= 24 * 120 ? function (t) { return t.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); } : function (t) { return t.toLocaleDateString('en-US', { month: 'short', year: '2-digit' }); };
+    var fmtT = spanH <= 48 ? function (t) { return t.toLocaleTimeString('en-US', { hour: 'numeric' }); } : spanH <= 24 * 120 ? function (t) { return t.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); } : spanH <= 24 * 365 * 3 ? function (t) { return t.toLocaleDateString('en-US', { month: 'short', year: '2-digit' }); } : function (t) { return String(t.getFullYear()); };
     var ticks = Math.max(2, Math.min(7, Math.floor(pw / 110)));
-    for (var q = 0; q <= ticks; q++) { var ti = cur.a + (cur.b - cur.a) * q / ticks, txt = fmtT(tAt(Math.round(ti))), tw = g.measureText(txt).width, tx = Math.max(L, Math.min(L + pw - tw, X(ti) - tw / 2)); g.fillText(txt, tx, H - 6); }
+    for (var q = 0, lastT = ''; q <= ticks; q++) { var ti = cur.a + (cur.b - cur.a) * q / ticks, txt = fmtT(tAt(Math.round(ti))); if (txt === lastT) continue; lastT = txt; var tw = g.measureText(txt).width, tx = Math.max(L, Math.min(L + pw - tw, X(ti) - tw / 2)); g.fillText(txt, tx, H - 6); }
     g.beginPath(); g.rect(L, T - 2, pw, ph + 4); g.clip();
     var up = ch >= 0, col = up ? '#5CD68A' : '#F26B5E';
     if (chartType === 'candles') {
-      var nC = Math.max(12, Math.min(90, Math.floor(pw / 10))), per = Math.max(1, (cur.b - cur.a) / nC), cw = Math.max(2, pw / nC * .62);
-      for (var s0 = Math.floor(cur.a / per) * per; s0 < cur.b; s0 += per) {
+      var nC = Math.max(12, Math.min(90, Math.floor(pw / 10))), per = Math.max(1, Math.min((cur.b - cur.a) / nC, (NF - 1) / 60)), cw = Math.max(1, Math.min(pw / nC, pw * per / (cur.b - cur.a)) * .62);
+      for (var s0 = Math.max(0, Math.floor(cur.a / per) * per); s0 < Math.min(cur.b, N - 1); s0 += per) {
         var j0 = Math.max(0, Math.round(s0)), j1 = Math.min(N - 1, Math.round(s0 + per)); if (j1 <= j0) continue;
         var seg = all.slice(j0, j1 + 1), o = seg[0], cl = seg[seg.length - 1], hiV = Math.max.apply(null, seg), loV = Math.min.apply(null, seg), cx = X(s0 + per / 2), upC = cl >= o, cc2 = upC ? '#5CD68A' : '#F26B5E';
         g.strokeStyle = cc2; g.lineWidth = 1; g.beginPath(); g.moveTo(Math.round(cx) + .5, Y(hiV)); g.lineTo(Math.round(cx) + .5, Y(loV)); g.stroke();
@@ -282,7 +283,7 @@
       g.fillStyle = '#4DA3FF'; g.beginPath(); g.moveTo(rx - 7, T + ph / 2 - 9); g.lineTo(rx + 7, T + ph / 2 - 9); g.lineTo(rx + 7, T + ph / 2 + 9); g.lineTo(rx - 7, T + ph / 2 + 9); g.closePath(); g.fill(); g.fillStyle = '#0C0C0C'; g.fillRect(rx - 3, T + ph / 2 - 4, 1.5, 8); g.fillRect(rx + 1.5, T + ph / 2 - 4, 1.5, 8); }
     if (drag && drag.k === 'sel') { var sx0 = Math.max(L, Math.min(drag.x0, drag.x1)), sx1 = Math.min(L + pw, Math.max(drag.x0, drag.x1)); g.fillStyle = 'rgba(205,167,123,.14)'; g.fillRect(sx0, T - 2, sx1 - sx0, ph + 4); g.strokeStyle = 'rgba(205,167,123,.8)'; g.lineWidth = 1; g.strokeRect(Math.round(sx0) + .5, T - 1.5, Math.round(sx1 - sx0), ph + 3); }
     var tip = p.querySelector('.gh-hch-tip');
-    if (cur.hx != null && cur.hx >= L && cur.hx <= L + pw && !(rp && rp.pick) && cur.hx <= X(N - 1) + 2) { var i2 = Math.max(0, Math.min(N - 1, Math.round(cur.a + (cur.hx - L) / pw * (cur.b - cur.a)))), hx = X(i2), hy = Y(all[i2]);
+    if (cur.hx != null && cur.hx >= L && cur.hx <= L + pw && !(rp && rp.pick) && cur.hx <= X(N - 1) + 2 && cur.hx >= X(0) - 2) { var i2 = Math.max(0, Math.min(N - 1, Math.round(cur.a + (cur.hx - L) / pw * (cur.b - cur.a)))), hx = X(i2), hy = Y(all[i2]);
       g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = 1; g.beginPath(); g.moveTo(hx, T); g.lineTo(hx, T + ph); g.stroke(); g.fillStyle = '#F2F2F2'; g.beginPath(); g.arc(hx, hy, 3.5, 0, 7); g.fill();
       var tt = tAt(i2); tip.style.display = 'block'; tip.textContent = fp(all[i2]) + ' ETH · ' + tt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' ' + tt.toLocaleTimeString('en-US', { hour: 'numeric' });
       tip.style.left = Math.min(W - 200, Math.max(0, hx - 80)) + 'px'; tip.style.top = Math.max(0, hy - 34) + 'px';
