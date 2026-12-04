@@ -20,6 +20,13 @@ a{color:#A6A6A6;text-decoration:none}a:hover{color:#CDA77B}
 button,input,textarea{font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif}
 button{cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.5}
+.gh-pksoc{display:flex;align-items:center;gap:6px}
+.gh-pksoc a{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border:1px solid #363636;border-radius:6px;box-sizing:border-box;color:#A6A6A6;transition:color .15s,border-color .15s}
+.gh-pksoc a:hover,.gh-pksoc a:focus-visible{color:#CDA77B;border-color:#CDA77B}
+.gh-pksoc-n{font-size:12px;color:#6B6B6B}
+.gh-pkcta{display:block;border:1px solid #363636;color:#F2F2F2 !important;border-radius:6px;padding:12px;font-weight:600;text-align:center}
+.gh-pkcta:hover{border-color:#C9302C;background:rgba(201,48,44,.12)}
+.gh-pvcard{position:sticky;top:20px}
 .gh-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .gh-pairs-s{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 .gh-pair{display:flex;align-items:center;gap:10px;text-align:left;background:#0C0C0C;border:1px solid #2A2A2A;border-radius:12px;padding:10px 12px;color:#F2F2F2;font:inherit;cursor:pointer;min-height:52px}
@@ -282,18 +289,17 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 
 <aside aria-label="Buyer preview" style="flex:1 1 320px;display:flex;flex-direction:column;gap:12px">
 <div style="font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B">PREVIEW: HOW BUYERS SEE IT</div>
-<div style="background:#141414;border:1px solid #262626;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px">
-<div style="display:flex;justify-content:space-between;align-items:center">
-<div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:6px;background:#262626" aria-hidden="true"></div><div><div style="font-weight:600">{{ pvName }}</div><div style="color:#CDA77B;font-size:13px">{{ pvTicker }} · {{ pvRound }}</div></div></div>
+<div class="gh-pvcard" style="background:#141414;border:1px solid #4A4A4A;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:0 18px 40px rgba(0,0,0,.6)">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+<div style="display:flex;align-items:center;gap:12px;flex:1 1 170px;min-width:0"><div style="{{ pvPfp }}" aria-hidden="true">{{ pvIni }}</div><div style="min-width:0"><div style="font-weight:600">{{ pvName }}</div><div style="color:#A6A6A6;font-size:13px">{{ pvTicker }}</div></div></div>
 <span style="font-size:12px;font-weight:600;color:#CDA77B;border:1px solid #CDA77B;border-radius:999px;padding:4px 10px">UPCOMING</span>
 </div>
 <p style="margin:0;color:#A6A6A6;font-size:15px;line-height:1.5">{{ pvPitch }}</p>
-<div style="height:8px;background:#262626;border-radius:999px"></div>
-<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="gh-pvchip">Pair {{ pairLabel }}</span><span class="gh-pvchip">Fee {{ feeTxt }}</span><span class="gh-pvchip" style="{{ pvAntiS }}">Anti-sniper on</span><span class="gh-pvchip" style="{{ pvSocS }}">{{ pvSoc }}</span></div>
-<div style="display:flex;justify-content:space-between;font-size:14px;color:#A6A6A6"><span>Price {{ pvPrice }} {{ pu }}</span><span>Hard cap {{ hardCapText }}</span></div>
-<div style="display:flex;justify-content:space-between;font-size:14px;color:#A6A6A6"><span>Soft cap {{ pvSoft }}</span><span>TGE {{ f.tge }}%, {{ f.months }} mo</span></div>
-<div style="display:flex;justify-content:space-between;gap:14px;font-size:14px;color:#A6A6A6"><span style="flex:none">Supply {{ supplyShort }}</span><span style="text-align:right">{{ pvFeeTo }}</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px" aria-label="Safety checks"><span class="gh-pvchip">{{ pvLock }}</span><span class="gh-pvchip" style="{{ pvAntiS }}">Anti-sniper on</span></div><div style="font-size:11px;font-weight:600;letter-spacing:.12em;color:#CDA77B">{{ pvTagLine }}</div><div style="font-size:12px;color:#A6A6A6;letter-spacing:.04em;line-height:1.6">{{ pvStat1 }}<br>{{ pvStat2 }}</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:#A6A6A6"><div class="gh-pksoc"><a href="{{ pvXu }}" target="_blank" rel="noopener noreferrer" style="{{ pvXS }}" title="X" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4L23 21.7h-6.8l-5.3-6.9-6.1 6.9H1.4l7.9-9L.9 2.3h7l4.8 6.3zm-1.2 17.4h1.9L7 4.2H5z"/></svg></a><a href="{{ pvTgu }}" target="_blank" rel="noopener noreferrer" style="{{ pvTgS }}" title="Telegram" aria-label="Telegram"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.1 18.6 19.6c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.2 1.1 11.7c-1.1-.3-1.1-1.1.2-1.6L20.5 2.7c.9-.3 1.7.2 1.4 1.4z"/></svg></a><a href="{{ pvWebu }}" target="_blank" rel="noopener noreferrer" style="{{ pvWebS }}" title="Website" aria-label="Website"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c2 2 2 10.4 0 12.4M8 1.8c-2 2-2 10.4 0 12.4"/></svg></a><span class="gh-pksoc-n" style="{{ pvNoSocS }}">No socials listed</span></div><span style="color:#F2F2F2;font-weight:600">{{ pvRight }}</span></div>
+<a href="sale.html" class="gh-pkcta">Open sale</a>
 </div>
+<p style="margin:0;font-size:12px;color:#6B6B6B;line-height:1.5">This is the full card buyers see when they hover your token on The Hub. It updates as you fill in each step.</p>
 </aside>
 </div>
 </main>
@@ -531,6 +537,14 @@ class Component extends DCLogic {
       toggleAnti: () => setFv({ anti: !f.anti }), antiSecs: f.antiSecs, antiMax: Math.max(25, Math.min(50, 20 + fee * 3)),
       devOpts, devNote, devPh: 'Custom (' + pu + ')',
       pvAntiS: f.anti ? '' : 'display:none', pvSoc: socials.join(' · '), pvSocS: socials.length ? '' : 'display:none',
+      pvPfp: (() => { const nm = f.name || 'Token', px = 40; let h = 7; for (const ch of nm) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const a = h % 360, b = (a + 50 + (h >> 9) % 80) % 360; return 'flex:none;width:' + px + 'px;height:' + px + 'px;border-radius:8px;display:inline-grid;place-items:center;font-family:Russo One,sans-serif;font-size:18px;color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.4);background:' + (f.name ? 'linear-gradient(135deg,hsl(' + a + ',72%,58%),hsl(' + b + ',70%,32%))' : '#262626'); })(),
+      pvIni: (f.name || '').replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase(),
+      pvLock: 'LP locked ' + Math.round(f.lock * 30.4) + 'd',
+      pvTagLine: ['Paired with ' + pairO.l, fee ? feeTxt + ' fee to ' + DEST.filter((d) => f.dest[d[0]]).map((d) => d[1].toLowerCase()).join(' + ') : 'No trading fee'].join(' · '),
+      pvStat1: 'Top 10 holders – · Dev ' + (devAmt > 0 && isFinite(devPct) ? fmt(devPct, 2) + '%' : '0%'),
+      pvStat2: 'Not trading yet · Supply ' + short(supply) + ' · TGE ' + f.tge + '%, ' + f.months + ' mo',
+      pvXu: f.x || '#', pvTgu: f.tg || '#', pvWebu: f.site || '#', pvXS: f.x ? '' : 'display:none', pvTgS: f.tg ? '' : 'display:none', pvWebS: f.site ? '' : 'display:none', pvNoSocS: socials.length ? 'display:none' : '',
+      pvRight: isNaN(hard) ? 'Hard cap –' : 'Hard cap ' + fmt(hard, 4) + ' ' + pu,
       pvFeeTo: fee === 0 ? 'No trading fee' : 'Fees: ' + splitTxt,
       tokensNeeded: fmt(forSale + lpTokens, 0), forSaleText: fmt(forSale, 0), lpTokensText: fmt(lpTokens, 0),
       review, agreed: s.agreed, deployed: s.deployed,
