@@ -309,6 +309,91 @@ html[data-ghx] .gh-xrow-off{display:none}html[data-ghx] .gh-xrow-on{display:inli
 @media (max-width:699px){.gh-hand.gh-focus{height:460px}.gh-hch{left:12px;right:12px;top:12px;height:auto;bottom:12px}.gh-hch-px{display:none}.gh-hch-note{display:none}.gh-hch-ft{justify-content:flex-end}}
 html:not([data-ghx]) .gh-sc-on{display:none}html[data-ghx] .gh-sc-off{display:none}.gh-sckind{font-size:12px;font-weight:700;letter-spacing:.08em;color:#CDA77B}
 .gh-hsel{-webkit-appearance:none;-moz-appearance:none;appearance:none;font-family:inherit !important;font-weight:500 !important;font-size:15px !important;text-transform:uppercase !important;letter-spacing:normal;width:auto !important;padding:0 24px 0 4px !important;cursor:pointer;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 16 16' fill='none' stroke='%23F2F2F2' stroke-width='2.4'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 6px center/10px 10px !important}.gh-hsel option{background:#141414;color:#F2F2F2;text-transform:none}
+.gh-cmp{gap:14px}
+.gh-cmp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
+.gh-cmp-seg,.gh-cmp-grp>div{display:flex;gap:6px;flex-wrap:wrap}
+.gh-cmp-add{display:flex;gap:8px;flex-wrap:wrap}
+.gh-cmp-in{flex:1 1 320px;min-width:0;box-sizing:border-box;display:flex;align-items:center;gap:8px;border:1px solid #363636;border-radius:8px;background:#0F0F0F;padding:0 6px 0 12px;color:#6B6B6B;min-height:44px}
+.gh-cmp-in:focus-within{border-color:#C9302C}
+.gh-cmp-in input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#F2F2F2;font-size:14px;letter-spacing:.04em;padding:10px 0}
+.gh-cmp-in input::placeholder{color:#6B6B6B}
+.gh-cmp-paste{background:#1C1C1C;border:1px solid #363636;color:#A6A6A6;border-radius:6px;padding:6px 10px;font-weight:600;font-size:12px;letter-spacing:.06em}
+.gh-cmp-paste:hover{color:#F2F2F2;border-color:#6B6B6B}
+.gh-cmp-go{background:#C9302C;border:1px solid #C9302C;color:#FFFFFF;border-radius:8px;padding:10px 18px;font-weight:600;font-size:14px;min-height:44px}
+.gh-cmp-go:hover{filter:brightness(1.12)}
+.gh-cmp-err{font-size:13px;color:#FFB4A8;margin-top:-6px}
+.gh-cmp-quick{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.gh-cmp-ql{font-size:11px;letter-spacing:.12em;color:#6B6B6B;margin-right:4px}
+.gh-cmp-ctl{display:flex;flex-wrap:wrap;gap:10px 24px;padding-top:12px;border-top:1px solid #222}
+.gh-cmp-grp{display:flex;align-items:center;gap:10px}
+.gh-cmp-grp>span{font-size:11px;letter-spacing:.12em;color:#6B6B6B}
+.gh-cmp-cv{position:relative}
+.gh-cmp canvas{width:100%;height:400px;display:block;cursor:crosshair}
+.gh-cmp-empty{position:absolute;inset:0;display:grid;place-items:center;color:#6B6B6B;font-size:14px;letter-spacing:.06em;pointer-events:none}
+.gh-cmp-lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}.gh-cmp-cn b{text-transform:none}
+.gh-cmp-chip{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border:1px solid #2A2A2A;border-radius:10px;background:#101010;min-width:0}
+.gh-cmp-chip>i{flex:none;width:12px;height:12px;border-radius:3px}
+.gh-cmp-cn{display:flex;flex-direction:column;min-width:0;flex:1}
+.gh-cmp-cn b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gh-cmp-cn span{font-size:11px;color:#6B6B6B;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gh-cmp-v{font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gh-cmp-chip button{flex:none;width:28px;height:28px;border-radius:6px;border:1px solid #2A2A2A;background:transparent;color:#A6A6A6;font-size:14px;line-height:1;display:grid;place-items:center;padding:0}
+.gh-cmp-chip button:hover{color:#F2F2F2;border-color:#6B6B6B}
+@media (max-width:640px){.gh-cmp canvas{height:300px}.gh-cmp-go{flex:1}}
+.gh-cmp-zoom{position:absolute;top:0;right:14px;z-index:2;display:flex;gap:4px}
+.gh-cmp-zoom button{min-width:30px;height:30px;padding:0 8px;border-radius:6px;border:1px solid #363636;background:rgba(16,16,16,.9);color:#F2F2F2;font-size:16px;font-weight:600;line-height:1}
+.gh-cmp-zoom button:hover:not([disabled]){border-color:#C9302C}
+.gh-cmp-zoom .gh-cmp-zr{font-size:12px;letter-spacing:.06em}
+.gh-cmp-zoom button[disabled]{opacity:.35;cursor:default}
+.gh-cmp-hint{font-size:11px;letter-spacing:.06em;color:#6B6B6B;text-align:center;margin-top:-6px}
+@media (hover:none){.gh-cmp-hint{display:none !important}}
+.gh-cmp-cv{display:flex;gap:14px;align-items:stretch}
+.gh-cmp-plot{flex:1;min-width:0;position:relative}
+.gh-cmp-zoom{right:14px}
+.gh-pad{flex:none;width:150px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 10px;border-radius:26px;background:linear-gradient(180deg,#1E1E1E,#121212);border:1px solid #2E2E2E;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 28px rgba(0,0,0,.45);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.gh-pad-top{display:flex;align-items:center;gap:7px;font-family:'Russo One',sans-serif;font-size:10px;letter-spacing:.2em;color:#6B6B6B}
+.gh-pad-led{width:6px;height:6px;border-radius:50%;background:#F26B5E;box-shadow:0 0 8px #F26B5E}
+.gh-dp{display:grid;place-items:center;padding:0;border:0;background:#2A2A2A;color:#A6A6A6;box-shadow:inset 0 -3px 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+.gh-dp:hover{color:#F2F2F2}.gh-dp:active{background:#C9302C;color:#FFFFFF;box-shadow:inset 0 2px 4px rgba(0,0,0,.5)}
+.gh-dp-u{grid-area:1/2;border-radius:8px 8px 0 0}.gh-dp-l{grid-area:2/1;border-radius:8px 0 0 8px}.gh-dp-c{grid-area:2/2;border-radius:0}.gh-dp-r{grid-area:2/3;border-radius:0 8px 8px 0}.gh-dp-d{grid-area:3/2;border-radius:0 0 8px 8px}
+.gh-dp-c i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3A3A3A,#1A1A1A);box-shadow:inset 0 0 0 1px #444}
+.gh-dp-c:active i{background:#FFFFFF}
+.gh-pad-ab{display:flex;gap:14px;transform:rotate(-14deg);margin-top:2px}
+.gh-ab{width:42px;height:42px;border-radius:50%;border:0;display:grid;place-items:center;font-size:20px;color:#FFFFFF;box-shadow:inset 0 -4px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.18),0 4px 10px rgba(0,0,0,.4)}
+.gh-ab b{transform:rotate(14deg);line-height:1}
+.gh-ab-a{background:radial-gradient(circle at 40% 30%,#F26B5E,#C9302C 70%)}
+.gh-ab-b{background:radial-gradient(circle at 40% 30%,#4A4A4A,#262626 70%);color:#E6E6E6}
+.gh-ab:active{transform:translateY(2px);box-shadow:inset 0 2px 5px rgba(0,0,0,.5)}
+.gh-pad-ab-l{display:flex;gap:30px;font-size:10px;letter-spacing:.16em;color:#6B6B6B;margin-top:-6px;transform:rotate(-14deg)}
+.gh-pad-pills{display:flex;gap:8px}
+.gh-pad-pills button{border:0;border-radius:999px;background:#2A2A2A;color:#A6A6A6;font-size:10px;font-weight:600;letter-spacing:.14em;padding:5px 11px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.4)}
+.gh-pad-pills button:hover:not([disabled]){color:#F2F2F2}.gh-pad-pills button[disabled]{opacity:.4;cursor:default}
+.gh-pad-help{font-size:10px;letter-spacing:.08em;color:#555;text-align:center;line-height:1.5;margin-top:auto}
+.gh-dp:focus-visible,.gh-ab:focus-visible,.gh-pad-pills button:focus-visible{outline:2px solid #F26B5E;outline-offset:2px}
+@media (max-width:760px){.gh-cmp-cv{flex-direction:column}.gh-pad{width:auto;flex-direction:row;flex-wrap:wrap;justify-content:center;border-radius:20px;gap:16px}.gh-pad-top,.gh-pad-help,.gh-pad-ab-l{display:none}}
+.gh-cmp-zoomp{right:178px}@media (max-width:760px){.gh-cmp-zoomp{right:14px}}
+.gh-ctl{flex:none;width:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px 8px;border-radius:22px;background:linear-gradient(180deg,#1C1C1C,#121212);border:1px solid #2A2A2A;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);user-select:none;-webkit-user-select:none}
+.gh-ctl-t{display:flex;align-items:center;gap:7px;font-family:'Russo One',sans-serif;font-size:10px;letter-spacing:.2em;color:#6B6B6B}
+.gh-ctl-h{font-size:10px;letter-spacing:.08em;color:#555;text-align:center;line-height:1.5}
+.gh-stk{position:relative;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#0C0C0C 0,#161616 60%,#222 100%);box-shadow:inset 0 4px 10px rgba(0,0,0,.7),0 0 0 1px #2E2E2E,0 0 0 5px #1A1A1A;touch-action:none;cursor:grab}
+.gh-stk:focus-visible{outline:2px solid #F26B5E;outline-offset:6px}
+.gh-stk-g{position:absolute;inset:14px;border-radius:50%;border:1px dashed #2E2E2E;pointer-events:none}
+.gh-stk-k{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#5A5A5A,#2A2A2A 55%,#1A1A1A);box-shadow:0 6px 12px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.12),inset 0 0 0 6px rgba(0,0,0,.18);transition:transform .18s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.gh-stk-k::after{content:'';position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle,#F26B5E,#C9302C);opacity:.0;transition:opacity .15s}
+.gh-stk.gh-on .gh-stk-k{transition:none}.gh-stk.gh-on .gh-stk-k::after{opacity:.9}
+.gh-dp b{font-size:17px;line-height:1}
+@media (max-width:760px){.gh-cmp-cv{flex-wrap:wrap;justify-content:center}.gh-cmp-plot{order:-1;flex:1 1 100%}.gh-ctl{width:auto;flex:1 1 140px;flex-direction:row;flex-wrap:wrap;gap:12px}.gh-ctl-h{display:none}}
+.gh-cmp-tr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}.gh-cmp-head>div:first-child{flex:1 1 360px;min-width:0}
+.gh-cmp-shot{display:inline-flex;align-items:center;justify-content:center;width:34px;background:transparent;color:#F2F2F2;border:1px solid #363636;border-radius:6px;padding:0;font-weight:600;font-size:13px;min-height:34px}
+.gh-cmp-shot:hover:not([disabled]){border-color:#C9302C}
+.gh-cmp-shot[disabled]{opacity:.4;cursor:default}
+.gh-cmp-sw{position:relative;flex:none;width:18px;height:18px;border-radius:5px;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.18);transition:transform .12s}
+.gh-cmp-sw:hover{transform:scale(1.15)}
+.gh-cmp-sw:focus-within{outline:2px solid #F26B5E;outline-offset:2px}
+.gh-cmp-sw::after{content:'';position:absolute;right:-4px;bottom:-4px;width:9px;height:9px;border-radius:50%;background:#141414 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 8l1-3 4-4 2 2-4 4z' fill='%23A6A6A6'/%3E%3C/svg%3E") center/7px no-repeat;box-shadow:0 0 0 1px #363636}
+.gh-cmp-sw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.gh-mkrl{cursor:pointer}.gh-cmp-swr{width:28px;height:28px;border-radius:6px}
+.gh-dpad{display:grid;grid-template-columns:repeat(3,36px);grid-template-rows:repeat(3,36px)}
 </style>
 </helmet>
 <div class="gh-root" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:relative;isolation:isolate;background-color:#0C0C0C;color:#F2F2F2;font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif;min-height:100vh">
@@ -330,7 +415,7 @@ html:not([data-ghx]) .gh-sc-on{display:none}html[data-ghx] .gh-sc-off{display:no
 </a>
 <div class="gh-socs" aria-label="GHUB links" style="display:flex;align-items:center;gap:6px"><a class="gh-soc" href="https://x.com/HubGIWA" target="_blank" rel="noopener noreferrer" aria-label="GHUB on X" title="GHUB on X" style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border:1px solid #363636;border-radius:6px;box-sizing:border-box"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-7l-5.5-7.2L4.5 22H1.4l8.1-9.3L1 2h7.2l5 6.6L18.9 2zm-1.2 18h1.7L7.4 3.9H5.6L17.7 20z"></path></svg></a><a class="gh-soc" href="#" target="_blank" rel="noopener noreferrer" aria-label="GHUB on Telegram" title="GHUB on Telegram" style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border:1px solid #363636;border-radius:6px;box-sizing:border-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 3.6 18.6 19.3c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 12.9l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.4c.9-.3 1.7.2 1.4 1.2z"></path></svg></a><a class="gh-soc" href="#" target="_blank" rel="noopener noreferrer" aria-label="GHUB on DexScreener" title="GHUB on DexScreener" style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border:1px solid #363636;border-radius:6px;box-sizing:border-box"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="2" y="6" width="3" height="6"></rect><rect x="3" y="4" width="1" height="10"></rect><rect x="7" y="3" width="3" height="7"></rect><rect x="8" y="1" width="1" height="11"></rect><rect x="12" y="7" width="3" height="5"></rect><rect x="13" y="5" width="1" height="9"></rect></svg></a><span aria-hidden="true" title="Coming soon" style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border:1px dashed #363636;border-radius:6px;box-sizing:border-box"></span></div></div>
 <nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:22px;font-size:15px;font-weight:500">
-<a href="prehype.html" class="gh-navph">{{ t.phEyebrow }}</a><a href="./#sales">{{ t.sales }}</a><details class="gh-more"><summary>More <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 6l5 5 5-5"></path></svg></summary><div class="gh-menu"><a href="./#markets">At hub, and away</a><a href="./#pulse">GHUB's top ten</a><hr><a href="swap.html">Swap</a><a href="bridge.html">Bridge <small>GIWA</small></a><a href="staking.html">Staking <small>SOON</small></a><a href="airdrop.html">Airdrop points <small>PREVIEW</small></a><a href="buyback.html">Buyback <small>SOON</small></a><hr><a href="builders.html">Builders &amp; API</a><a href="./#how">How it works</a><a href="./#faq">FAQ</a><a href="https://docs.giwa.io">GIWA docs</a></div></details>
+<a href="prehype.html" class="gh-navph">{{ t.phEyebrow }}</a><a href="./#sales">{{ t.sales }}</a><details class="gh-more"><summary>More <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 6l5 5 5-5"></path></svg></summary><div class="gh-menu"><a href="portfolio.html#markets">At hub, and away</a><a href="./#pulse">GHUB's top ten</a><hr><a href="swap.html">Swap</a><a href="bridge.html">Bridge <small>GIWA</small></a><a href="staking.html">Staking <small>SOON</small></a><a href="airdrop.html">Airdrop points <small>PREVIEW</small></a><a href="buyback.html">Buyback <small>SOON</small></a><hr><a href="builders.html">Builders &amp; API</a><a href="./#how">How it works</a><a href="./#faq">FAQ</a><a href="https://docs.giwa.io">GIWA docs</a></div></details>
 </nav></div>
 <form class="{{ searchCls }}" onFocus="{{ sFocus }}" onBlur="{{ sBlur }}" role="search" title="Press / to search" action="./#sales" method="get" onSubmit="{{ onSearch }}" style="position:relative;flex:1 1 120px;min-width:0;max-width:300px;display:flex;align-items:center;gap:10px;border:1px solid #363636;border-radius:6px;padding:0 6px 0 12px;min-height:44px;background:#141414;color:#A6A6A6"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none"><rect x="2" y="2" width="8" height="8"></rect><path d="M10 10l4 4" stroke-linecap="square"></path></svg><label for="gh-q" style="position:absolute;left:-9999px">{{ t.search }}</label><input id="gh-q" type="search" name="q" autocomplete="off" placeholder="{{ searchPh }}" value="{{ query }}" onInput="{{ onQuery }}" style="flex:1;width:0;min-width:0;background:transparent;border:0;color:#F2F2F2;font-size:14px;padding:0;min-height:42px;outline:none"><button type="button" onClick="{{ pasteCA }}" title="Paste contract address" aria-label="Paste contract address" style="display:flex;align-items:center;gap:6px;flex:none;background:transparent;border:0;color:#F2F2F2;font-size:13px;font-weight:600;letter-spacing:.04em;padding:0 6px;min-height:30px;white-space:nowrap"><span class="gh-paste-l">Paste CA</span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="5" width="9" height="9"></rect><path d="M5 5V2h9v9h-3"></path></svg></button><button type="button" onClick="{{ toggleFilters }}" aria-expanded="{{ filtersOpenStr }}" aria-controls="gh-filters" aria-label="Filters" title="Filters" style="{{ filterBtn }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2h14l-5.5 6.5V14l-3-1.6V8.5z"></path></svg></button><input type="hidden" name="status" value="{{ fStatusVal }}"><input type="hidden" name="sort" value="{{ fSortVal }}"><input type="hidden" name="open" value="{{ fOpenStr }}"><input type="hidden" name="from" value="{{ fFromVal }}"><input type="hidden" name="to" value="{{ fToVal }}"><input type="hidden" name="type" value="{{ fTypeVal }}"><sc-if value="{{ filtersOpen }}" hint-placeholder-val="{{ false }}"><div id="gh-filters" role="group" aria-label="Filters" style="position:absolute;top:calc(100% + 8px);right:-1px;width:290px;z-index:9998;background:#141414;border:1px solid #363636;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 16px 40px rgba(0,0,0,.6);color:#F2F2F2;text-transform:uppercase"><div style="font-size:12px;font-weight:600;letter-spacing:.12em;color:#CDA77B">Status</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:-6px"><sc-for list="{{ statusOpts }}" as="o" hint-placeholder-count="4"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" style="{{ o.style }}">{{ o.label }}</button></sc-for></div><div style="font-size:12px;font-weight:600;letter-spacing:.12em;color:#CDA77B">Token type</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:-6px"><sc-for list="{{ typeOpts }}" as="o" hint-placeholder-count="4"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.pressed }}" style="{{ o.style }}">{{ o.label }}</button></sc-for></div><label style="display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:.12em;color:#CDA77B">Sort</span><select value="{{ fSortVal }}" onChange="{{ fSetSort }}" style="background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:0 10px;color:#F2F2F2;font-size:14px;min-height:40px"><option value="ending">Ending soonest</option><option value="raised">Most raised</option><option value="new">Newest</option></select></label><div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:.12em;color:#CDA77B">Sale dates <span style="color:#6B6B6B;letter-spacing:.06em;font-weight:500">(your time)</span></span><div style="display:flex;flex-direction:column;gap:8px"><label style="display:flex;flex-direction:column;gap:4px;font-size:11px;color:#A6A6A6;letter-spacing:.08em">From<input type="datetime-local" value="{{ fFromVal }}" onChange="{{ fSetFrom }}" style="background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:0 8px;color:#F2F2F2;font-size:13px;min-height:38px;color-scheme:dark;width:100%;box-sizing:border-box"></label><label style="display:flex;flex-direction:column;gap:4px;font-size:11px;color:#A6A6A6;letter-spacing:.08em">To<input type="datetime-local" value="{{ fToVal }}" onChange="{{ fSetTo }}" style="background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:0 8px;color:#F2F2F2;font-size:13px;min-height:38px;color-scheme:dark;width:100%;box-sizing:border-box"></label></div><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ datePresets }}" as="dp" hint-placeholder-count="3"><button type="button" onClick="{{ dp.pick }}" style="background:transparent;color:#A6A6A6;border:1px solid #363636;border-radius:999px;padding:0 10px;font-size:12px;font-weight:600;min-height:28px">{{ dp.label }}</button></sc-for></div><sc-if value="{{ fDateBad }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#FFB4A8">The From date is after the To date.</div></sc-if></div><label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#A6A6A6;min-height:32px"><input type="checkbox" checked="{{ fOpenVal }}" onChange="{{ fToggleOpen }}" style="width:16px;height:16px;accent-color:#F26B5E">Open to everyone (no allowlist)</label><div style="display:flex;gap:8px;justify-content:flex-end;border-top:1px solid #262626;padding-top:12px"><button type="button" onClick="{{ fReset }}" style="background:transparent;color:#A6A6A6;border:1px solid #363636;border-radius:6px;padding:0 14px;min-height:36px;font-weight:600">Reset</button><button type="submit" style="background:#C9302C;color:#FFFFFF;border:0;border-radius:6px;padding:0 16px;min-height:36px;font-weight:600">Apply</button></div></div></sc-if></form>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
@@ -364,6 +449,33 @@ html:not([data-ghx]) .gh-sc-on{display:none}html[data-ghx] .gh-sc-off{display:no
 <section style="max-width:1100px;margin:0 auto;padding:0 24px;padding-bottom:40px;display:flex;flex-direction:column;gap:20px">
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px"><div style="display:flex;flex-direction:column;gap:6px"><h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;font-size:24px">Holdings</h2><p style="margin:0;color:#A6A6A6;font-size:14px">Tokens in your wallet that trade on GHUB.</p></div><div class="gh-hview" role="group" aria-label="Show holdings as"><button type="button" data-hv="cards" aria-pressed="true">Cards</button><button type="button" data-hv="list" aria-pressed="false">List</button></div></div><div class="gh-hold" data-view="cards"><div class="gh-hand-w"><div class="gh-hand" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Your holdings as cards. Use the arrow keys or scroll to flip through."><article class="gh-hc" tabindex="-1" aria-label="Gochujang Gold holding"><div class="gh-hc-top"><span class="gh-hc-pfp" style="background:linear-gradient(135deg,hsl(215,72%,58%),hsl(298,70%,32%))" aria-hidden="true">GG</span><span class="gh-hc-chg gh-up">+41.2%</span></div><div><div class="gh-hc-nm">Gochujang Gold</div><div class="gh-hc-tk">GOCHU/GHUB</div></div><div class="gh-hc-val">0.49 ETH</div><dl class="gh-hc-dl"><div><dt>Balance</dt><dd>120,400</dd></div><div><dt>Price</dt><dd>0.0000041 ETH</dd></div><div><dt>PnL</dt><dd class="gh-up">+0.31 ETH</dd></div></dl><a href="swap.html" class="gh-hc-btn">Trade</a></article><article class="gh-hc" tabindex="-1" aria-label="Paperclip Empire holding"><div class="gh-hc-top"><span class="gh-hc-pfp" style="background:linear-gradient(135deg,hsl(55,72%,58%),hsl(108,70%,32%))" aria-hidden="true">PE</span><span class="gh-hc-chg gh-up">+12.8%</span></div><div><div class="gh-hc-nm">Paperclip Empire</div><div class="gh-hc-tk">CLIP/GHUB</div></div><div class="gh-hc-val">1.19 ETH</div><dl class="gh-hc-dl"><div><dt>Balance</dt><dd>58,000</dd></div><div><dt>Price</dt><dd>0.0000206 ETH</dd></div><div><dt>PnL</dt><dd class="gh-up">+0.42 ETH</dd></div></dl><a href="swap.html" class="gh-hc-btn">Trade</a></article><article class="gh-hc" tabindex="-1" aria-label="Thunder Dumpling holding"><div class="gh-hc-top"><span class="gh-hc-pfp" style="background:linear-gradient(135deg,hsl(309,72%,58%),hsl(37,70%,32%))" aria-hidden="true">TD</span><span class="gh-hc-chg gh-up">+142.0%</span></div><div><div class="gh-hc-nm">Thunder Dumpling</div><div class="gh-hc-tk">DUMPL/ETH</div></div><div class="gh-hc-val">0.65 ETH</div><dl class="gh-hc-dl"><div><dt>Balance</dt><dd>910,000</dd></div><div><dt>Price</dt><dd>0.00000071 ETH</dd></div><div><dt>PnL</dt><dd class="gh-up">+0.48 ETH</dd></div></dl><a href="swap.html" class="gh-hc-btn">Trade</a></article><article class="gh-hc" tabindex="-1" aria-label="Crimson Abacus holding"><div class="gh-hc-top"><span class="gh-hc-pfp" style="background:linear-gradient(135deg,hsl(345,72%,58%),hsl(66,70%,32%))" aria-hidden="true">CA</span><span class="gh-hc-chg gh-dn">-9.8%</span></div><div><div class="gh-hc-nm">Crimson Abacus</div><div class="gh-hc-tk">ABACUS/GHUB</div></div><div class="gh-hc-val">0.29 ETH</div><dl class="gh-hc-dl"><div><dt>Balance</dt><dd>240,000</dd></div><div><dt>Price</dt><dd>0.0000012 ETH</dd></div><div><dt>PnL</dt><dd class="gh-dn">-0.08 ETH</dd></div></dl><a href="swap.html" class="gh-hc-btn">Trade</a></article><article class="gh-hc" tabindex="-1" aria-label="Snow Leopard Labs holding"><div class="gh-hc-top"><span class="gh-hc-pfp" style="background:linear-gradient(135deg,hsl(331,72%,58%),hsl(26,70%,32%))" aria-hidden="true">SL</span><span class="gh-hc-chg gh-dn">-21.0%</span></div><div><div class="gh-hc-nm">Snow Leopard Labs</div><div class="gh-hc-tk">SNOWL/GHUB</div></div><div class="gh-hc-val">0.80 ETH</div><dl class="gh-hc-dl"><div><dt>Balance</dt><dd>1,800,000</dd></div><div><dt>Price</dt><dd>0.00000044 ETH</dd></div><div><dt>PnL</dt><dd class="gh-dn">-0.07 ETH</dd></div></dl><a href="swap.html" class="gh-hc-btn">Trade</a></article><a href="index.html#sales" class="gh-hc gh-hc-e" tabindex="-1" aria-label="Empty slot: find tokens in The Hub"><span class="gh-hc-plus" aria-hidden="true">+</span><span class="gh-hc-et">Empty slot</span><span class="gh-hc-es">Find tokens in The Hub</span></a><a href="index.html#sales" class="gh-hc gh-hc-e" tabindex="-1" aria-label="Empty slot: find tokens in The Hub"><span class="gh-hc-plus" aria-hidden="true">+</span><span class="gh-hc-et">Empty slot</span><span class="gh-hc-es">Find tokens in The Hub</span></a><a href="index.html#sales" class="gh-hc gh-hc-e" tabindex="-1" aria-label="Empty slot: find tokens in The Hub"><span class="gh-hc-plus" aria-hidden="true">+</span><span class="gh-hc-et">Empty slot</span><span class="gh-hc-es">Find tokens in The Hub</span></a><a href="index.html#sales" class="gh-hc gh-hc-e" tabindex="-1" aria-label="Empty slot: find tokens in The Hub"><span class="gh-hc-plus" aria-hidden="true">+</span><span class="gh-hc-et">Empty slot</span><span class="gh-hc-es">Find tokens in The Hub</span></a><a href="index.html#sales" class="gh-hc gh-hc-e" tabindex="-1" aria-label="Empty slot: find tokens in The Hub"><span class="gh-hc-plus" aria-hidden="true">+</span><span class="gh-hc-et">Empty slot</span><span class="gh-hc-es">Find tokens in The Hub</span></a><a href="index.html#sales" class="gh-hc gh-hc-e" tabindex="-1" aria-label="Empty slot: find tokens in The Hub"><span class="gh-hc-plus" aria-hidden="true">+</span><span class="gh-hc-et">Empty slot</span><span class="gh-hc-es">Find tokens in The Hub</span></a><a href="index.html#sales" class="gh-hc gh-hc-e" tabindex="-1" aria-label="Empty slot: find tokens in The Hub"><span class="gh-hc-plus" aria-hidden="true">+</span><span class="gh-hc-et">Empty slot</span><span class="gh-hc-es">Find tokens in The Hub</span></a><a href="index.html#sales" class="gh-hc gh-hc-e" tabindex="-1" aria-label="Empty slot: find tokens in The Hub"><span class="gh-hc-plus" aria-hidden="true">+</span><span class="gh-hc-et">Empty slot</span><span class="gh-hc-es">Find tokens in The Hub</span></a><a href="index.html#sales" class="gh-hc gh-hc-e" tabindex="-1" aria-label="Empty slot: find tokens in The Hub"><span class="gh-hc-plus" aria-hidden="true">+</span><span class="gh-hc-et">Empty slot</span><span class="gh-hc-es">Find tokens in The Hub</span></a><a href="index.html#sales" class="gh-hc gh-hc-e" tabindex="-1" aria-label="Empty slot: find tokens in The Hub"><span class="gh-hc-plus" aria-hidden="true">+</span><span class="gh-hc-et">Empty slot</span><span class="gh-hc-es">Find tokens in The Hub</span></a><a href="index.html#sales" class="gh-hc gh-hc-e" tabindex="-1" aria-label="Empty slot: find tokens in The Hub"><span class="gh-hc-plus" aria-hidden="true">+</span><span class="gh-hc-et">Empty slot</span><span class="gh-hc-es">Find tokens in The Hub</span></a><a href="index.html#sales" class="gh-hc gh-hc-e" tabindex="-1" aria-label="Empty slot: find tokens in The Hub"><span class="gh-hc-plus" aria-hidden="true">+</span><span class="gh-hc-et">Empty slot</span><span class="gh-hc-es">Find tokens in The Hub</span></a><a href="index.html#sales" class="gh-hc gh-hc-e" tabindex="-1" aria-label="Empty slot: find tokens in The Hub"><span class="gh-hc-plus" aria-hidden="true">+</span><span class="gh-hc-et">Empty slot</span><span class="gh-hc-es">Find tokens in The Hub</span></a><a href="index.html#sales" class="gh-hc gh-hc-e" tabindex="-1" aria-label="Empty slot: find tokens in The Hub"><span class="gh-hc-plus" aria-hidden="true">+</span><span class="gh-hc-et">Empty slot</span><span class="gh-hc-es">Find tokens in The Hub</span></a><a href="index.html#sales" class="gh-hc gh-hc-e" tabindex="-1" aria-label="Empty slot: find tokens in The Hub"><span class="gh-hc-plus" aria-hidden="true">+</span><span class="gh-hc-et">Empty slot</span><span class="gh-hc-es">Find tokens in The Hub</span></a></div><div class="gh-hand-nav"><button type="button" class="gh-hand-b" data-hd="-1" aria-label="Previous card">‹</button><span class="gh-hand-pos" aria-live="polite"></span><button type="button" class="gh-hand-b" data-hd="1" aria-label="Next card">›</button></div></div><div class="gh-hold-list"><div class="gh-mkw"><div class="gh-mkt" style="min-width:720px"><div class="gh-mkr gh-mkh" style="grid-template-columns:2fr 1fr 1.2fr 1fr .8fr 1fr .8fr"><span>Token</span><span>Balance</span><span>Price</span><span>Value</span><span>24h</span><span>PnL</span><span></span></div><div class="gh-mkr" style="grid-template-columns:2fr 1fr 1.2fr 1fr .8fr 1fr .8fr"><span><span style="display:flex;align-items:center;gap:10px"><span style="width:26px;height:26px;border-radius:6px;background:#262626;flex:none"></span><span style="font-weight:600">Gochujang Gold</span> <span class="gh-sub">$GOCHU</span></span></span><span>120,400</span><span>0.0000041 ETH</span><span>0.49 ETH</span><span><span style="color:#5CD68A">+41.2%</span></span><span><span style="color:#5CD68A">+0.31 ETH</span></span><span><a href="swap.html" style="color:#F26B5E;font-weight:600">Trade →</a></span></div><div class="gh-mkr" style="grid-template-columns:2fr 1fr 1.2fr 1fr .8fr 1fr .8fr"><span><span style="display:flex;align-items:center;gap:10px"><span style="width:26px;height:26px;border-radius:6px;background:#262626;flex:none"></span><span style="font-weight:600">Paperclip Empire</span> <span class="gh-sub">$CLIP</span></span></span><span>58,000</span><span>0.0000206 ETH</span><span>1.19 ETH</span><span><span style="color:#5CD68A">+12.8%</span></span><span><span style="color:#5CD68A">+0.42 ETH</span></span><span><a href="swap.html" style="color:#F26B5E;font-weight:600">Trade →</a></span></div><div class="gh-mkr" style="grid-template-columns:2fr 1fr 1.2fr 1fr .8fr 1fr .8fr"><span><span style="display:flex;align-items:center;gap:10px"><span style="width:26px;height:26px;border-radius:6px;background:#262626;flex:none"></span><span style="font-weight:600">Thunder Dumpling</span> <span class="gh-sub">$DUMPL</span></span></span><span>910,000</span><span>0.00000071 ETH</span><span>0.65 ETH</span><span><span style="color:#5CD68A">+142.0%</span></span><span><span style="color:#5CD68A">+0.48 ETH</span></span><span><a href="swap.html" style="color:#F26B5E;font-weight:600">Trade →</a></span></div><div class="gh-mkr" style="grid-template-columns:2fr 1fr 1.2fr 1fr .8fr 1fr .8fr"><span><span style="display:flex;align-items:center;gap:10px"><span style="width:26px;height:26px;border-radius:6px;background:#262626;flex:none"></span><span style="font-weight:600">Crimson Abacus</span> <span class="gh-sub">$ABACUS</span></span></span><span>240,000</span><span>0.0000012 ETH</span><span>0.29 ETH</span><span><span style="color:#F26B5E">-9.8%</span></span><span><span style="color:#F26B5E">-0.08 ETH</span></span><span><a href="swap.html" style="color:#F26B5E;font-weight:600">Trade →</a></span></div><div class="gh-mkr" style="grid-template-columns:2fr 1fr 1.2fr 1fr .8fr 1fr .8fr"><span><span style="display:flex;align-items:center;gap:10px"><span style="width:26px;height:26px;border-radius:6px;background:#262626;flex:none"></span><span style="font-weight:600">Snow Leopard Labs</span> <span class="gh-sub">$SNOWL</span></span></span><span>1,800,000</span><span>0.00000044 ETH</span><span>0.80 ETH</span><span><span style="color:#F26B5E">-21.0%</span></span><span><span style="color:#F26B5E">-0.07 ETH</span></span><span><a href="swap.html" style="color:#F26B5E;font-weight:600">Trade →</a></span></div></div></div>
 </div></div></section>
+<section id="markets" style="max-width:1100px;margin:0 auto;padding:0 24px 80px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B">At hub, and away</div>
+<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">Market Compare</h2><p style="margin:0;color:#6B6B6B;font-size:13px;letter-spacing:.06em">Sample data · trading opens with GHUB contracts on GIWA</p></div>
+<div class="gh-chart gh-cmp">
+<div class="gh-cmp-head"><div><div style="font-weight:600;font-size:17px">Compare charts</div><div class="gh-sub">Add tokens by contract address or ticker. Each price line is layered on one chart so you can see how they moved side by side.</div></div>
+<div class="gh-cmp-tr"><div class="gh-cmp-seg" role="group" aria-label="Line up charts by"><sc-for list="{{ cmpXs }}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{ o.pick }}" style="{{ o.style }}" aria-pressed="{{ o.pressed }}">{{ o.label }}</button></sc-for></div><button type="button" class="gh-cmp-shot" onClick="{{ cmpShot }}" disabled="{{ cmpShotDis }}" title="{{ cmpShotT }}" aria-label="Screenshot the chart"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h3l1.2-2h3.6L11 5h3v8H2z"></path><circle cx="8" cy="9" r="2.4"></circle></svg></button></div></div>
+<form class="gh-cmp-add" onSubmit="{{ cmpAdd }}"><div class="gh-cmp-in"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg><input id="gh-cmpq" value="{{ cmpQ }}" onChange="{{ cmpSetQ }}" placeholder="Paste a CA or type a ticker, e.g. $DOGE" aria-label="Contract address or ticker to add" autocomplete="off" spellcheck="false"><button type="button" class="gh-cmp-paste" onClick="{{ cmpPaste }}">Paste</button></div><button type="submit" class="gh-cmp-go">Add to chart</button></form>
+<div class="gh-cmp-err" role="status" style="{{ cmpErrS }}">{{ cmpErr }}</div>
+<div class="gh-cmp-quick"><span class="gh-cmp-ql">Quick add</span><sc-for list="{{ cmpQuick }}" as="q" hint-placeholder-count="9"><button type="button" onClick="{{ q.add }}" style="{{ q.style }}" title="{{ q.title }}">{{ q.label }}</button></sc-for></div>
+<div class="gh-cmp-ctl">
+<div class="gh-cmp-grp"><span>Range</span><div role="group" aria-label="Range"><sc-for list="{{ cmpWins }}" as="o" hint-placeholder-count="5"><button type="button" onClick="{{ o.pick }}" style="{{ o.style }}" aria-pressed="{{ o.pressed }}">{{ o.label }}</button></sc-for></div></div>
+<div class="gh-cmp-grp"><span>Show</span><div role="group" aria-label="Show"><sc-for list="{{ cmpYs }}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{ o.pick }}" style="{{ o.style }}" aria-pressed="{{ o.pressed }}">{{ o.label }}</button></sc-for></div></div>
+<div class="gh-cmp-grp"><span>Scale</span><div role="group" aria-label="Scale"><sc-for list="{{ cmpScs }}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{ o.pick }}" style="{{ o.style }}" aria-pressed="{{ o.pressed }}">{{ o.label }}</button></sc-for></div></div>
+</div>
+<div class="gh-cmp-cv"><div class="gh-ctl gh-ctl-l" style="{{ cmpZoomS }}"><div class="gh-ctl-t"><span class="gh-pad-led" aria-hidden="true"></span>Move</div><div class="gh-stk" tabindex="0" role="button" aria-label="Move the chart: drag the stick, or focus it and use the arrow keys" onPointerDown="{{ cmpStickDown }}" onKeyDown="{{ cmpStickKey }}"><i class="gh-stk-g" aria-hidden="true"></i><div class="gh-stk-k" aria-hidden="true"></div></div><div class="gh-ctl-h">Push the stick<br>to move around</div></div><div class="gh-cmp-plot"><div class="gh-cmp-zoom" style="{{ cmpZoomS }}" role="group" aria-label="Zoom"><button type="button" onClick="{{ cmpZoomOut }}" aria-label="Zoom out" title="Zoom out">−</button><button type="button" onClick="{{ cmpZoomIn }}" aria-label="Zoom in" title="Zoom in">+</button><button type="button" onClick="{{ cmpZoomReset }}" disabled="{{ cmpUnzoomed }}" class="gh-cmp-zr">Reset zoom</button></div><canvas id="gh-chart" aria-label="Comparison chart of the selected tokens (sample data)"></canvas></div><div class="gh-ctl gh-ctl-r" style="{{ cmpZoomS }}"><div class="gh-ctl-t">Zoom</div><div class="gh-dpad"><button type="button" class="gh-dp gh-dp-u" onPointerDown="{{ cmpPadUp }}" onKeyDown="{{ cmpPadUpK }}" aria-label="Zoom in" title="Zoom in"><b>+</b></button><button type="button" class="gh-dp gh-dp-l" onPointerDown="{{ cmpPadLeft }}" onKeyDown="{{ cmpPadLeftK }}" aria-label="Show more time" title="Show more time"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8l8-6v12z" fill="currentColor"></path></svg></button><button type="button" class="gh-dp gh-dp-c" onClick="{{ cmpZoomReset }}" aria-label="Reset view" title="Reset view"><i aria-hidden="true"></i></button><button type="button" class="gh-dp gh-dp-r" onPointerDown="{{ cmpPadRight }}" onKeyDown="{{ cmpPadRightK }}" aria-label="Show less time" title="Show less time"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8L5 14V2z" fill="currentColor"></path></svg></button><button type="button" class="gh-dp gh-dp-d" onPointerDown="{{ cmpPadDown }}" onKeyDown="{{ cmpPadDownK }}" aria-label="Zoom out" title="Zoom out"><b>−</b></button></div><div class="gh-ctl-h">▲ in · ▼ out<br>◀ ▶ time only</div></div><div class="gh-cmp-empty" style="{{ cmpEmptyS }}">Add a token above to start comparing.</div></div>
+<div class="gh-cmp-hint" style="{{ cmpZoomS }}">Drag across the chart to zoom in · Shift + drag to pan · Ctrl/⌘ + scroll or pinch to zoom · Double-click to reset</div>
+<div class="gh-cmp-lg"><sc-for list="{{ cmpLg }}" as="l" hint-placeholder-count="4"><div class="gh-cmp-chip" style="{{ l.cs }}"><label class="gh-cmp-sw" style="{{ l.sw }}" title="{{ l.colL }}"><input type="color" value="{{ l.col }}" onChange="{{ l.setCol }}" aria-label="{{ l.colL }}"></label><div class="gh-cmp-cn"><b>{{ l.ticker }}</b><span>{{ l.sub }}</span></div><span class="gh-cmp-v" style="{{ l.vs }}">{{ l.val }}</span><button type="button" onClick="{{ l.toggle }}" aria-label="{{ l.eyeL }}" title="{{ l.eyeL }}">{{ l.eye }}</button><button type="button" onClick="{{ l.remove }}" aria-label="{{ l.rmL }}" title="Remove">×</button></div></sc-for></div>
+<div class="gh-sub">{{ cmpNote }}</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between"><div style="font-weight:600">Tokens on the chart <span class="gh-sub">{{ cmpCountTxt }}</span></div><span class="gh-sub">Updates as you add, hide or remove tokens above.</span></div>
+<div class="gh-mkw"><div class="gh-mkt">
+<div class="gh-mkr gh-mkh"><span>#</span><span>Token</span><span>Pair</span><span>24h</span><span>Market cap</span><span>Volume 24h</span><span>Holders</span><span>Graduation</span></div>
+<sc-for list="{{ cmpRows }}" as="r" hint-placeholder-count="4"><div role="link" tabindex="0" onClick="{{ r.go }}" onKeyDown="{{ r.go }}" class="gh-mkr gh-mkrl" style="{{ r.rowS }}"><span class="gh-mut">{{ r.rank }}</span><span style="display:flex;align-items:center;gap:10px;min-width:0"><label class="gh-cmp-sw gh-cmp-swr" style="{{ r.sw }}" title="{{ r.colL }}"><input type="color" value="{{ r.col }}" onChange="{{ r.setCol }}" aria-label="{{ r.colL }}"></label><span style="min-width:0"><span style="display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }} <span class="gh-sub">{{ r.ticker }}</span></span><span class="gh-fee" style="{{ r.feeS }}">{{ r.fee }}</span></span></span><span class="gh-sub">{{ r.pair }}</span><span style="{{ r.chS }}">{{ r.ch }}</span><span>{{ r.mc }}</span><span>{{ r.vol }}</span><span>{{ r.holders }}</span><span style="display:flex;flex-direction:column;gap:5px"><span style="height:6px;background:#262626;border-radius:999px;display:block"><span style="{{ r.gradBar }}"></span></span><span class="gh-sub">{{ r.gradL }}</span></span></div></sc-for>
+<sc-if value="{{ cmpTblEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:36px 18px;color:#A6A6A6;text-align:center">No tokens yet. Add a token to the chart above and it will show here.</div></sc-if>
+</div></div>
+</section>
+
 <section id="rewards" style="max-width:1100px;margin:0 auto;padding:0 24px;padding-bottom:40px;display:flex;flex-direction:column;gap:20px">
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px"><div style="display:flex;flex-direction:column;gap:6px"><h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;font-size:24px">Holder rewards</h2><p style="margin:0;color:#A6A6A6;font-size:14px">Some tokens share part of every trading fee with holders. Your share builds up here until you claim it. Sample data.</p></div><button type="button" class="gh-rwall" data-rwall="1">Claim all</button></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><div class="gh-pc" style="padding:18px"><div class="gh-sub" style="letter-spacing:.1em">READY TO CLAIM</div><div class="gh-rwtot" style="font-family:'Russo One','Noto Sans KR',sans-serif;font-size:22px;margin-top:6px;color:#5CD68A">1,738 GHUB + 0.0184 ETH</div></div><div class="gh-pc" style="padding:18px"><div class="gh-sub" style="letter-spacing:.1em">CLAIMED ALL TIME</div><div class="gh-rwct" style="font-family:'Russo One','Noto Sans KR',sans-serif;font-size:22px;margin-top:6px">5,475 GHUB + 0.0412 ETH</div></div><div class="gh-pc" style="padding:18px"><div class="gh-sub" style="letter-spacing:.1em">EARNING ON</div><div style="font-family:'Russo One','Noto Sans KR',sans-serif;font-size:22px;margin-top:6px">4 of 5 tokens</div></div></div>
@@ -384,7 +496,7 @@ html:not([data-ghx]) .gh-sc-on{display:none}html[data-ghx] .gh-sc-off{display:no
 
 <footer id="risk" style="border-top:1px solid #262626">
 <div style="max-width:1100px;margin:0 auto;padding:48px 24px 40px;display:flex;flex-direction:column;gap:36px">
-<div class="gh-foot"><div><b>GHUB</b><a href="./#sales">Token sales</a><a href="./#markets">At hub, and away</a><a href="prehype.html">Pre-hype</a><a href="create.html">Launch a token</a><a href="portfolio.html">Portfolio</a></div><div><b>Trade &amp; earn</b><a href="swap.html">Swap</a><a href="bridge.html">Bridge</a><a href="staking.html">Staking</a><a href="airdrop.html">Airdrop points</a><a href="buyback.html">Buyback</a></div><div><b>Learn</b><a href="./#how">How it works</a><a href="./#faq">FAQ</a><a href="./#faq">Fees</a><a href="https://docs.giwa.io">GIWA docs</a></div><div><b>Build</b><a href="builders.html">Builder programme</a><a href="builders.html#api">Public API</a><a href="builders.html#contracts">Contracts</a><a href="builders.html#network">Network details</a><a href="builders.html#listings">Listings</a></div></div>
+<div class="gh-foot"><div><b>GHUB</b><a href="./#sales">Token sales</a><a href="portfolio.html#markets">At hub, and away</a><a href="prehype.html">Pre-hype</a><a href="create.html">Launch a token</a><a href="portfolio.html">Portfolio</a></div><div><b>Trade &amp; earn</b><a href="swap.html">Swap</a><a href="bridge.html">Bridge</a><a href="staking.html">Staking</a><a href="airdrop.html">Airdrop points</a><a href="buyback.html">Buyback</a></div><div><b>Learn</b><a href="./#how">How it works</a><a href="./#faq">FAQ</a><a href="./#faq">Fees</a><a href="https://docs.giwa.io">GIWA docs</a></div><div><b>Build</b><a href="builders.html">Builder programme</a><a href="builders.html#api">Public API</a><a href="builders.html#contracts">Contracts</a><a href="builders.html#network">Network details</a><a href="builders.html#listings">Listings</a></div></div>
 <div style="display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:flex-end;border-top:1px solid #262626;padding-top:24px"><p style="margin:0;max-width:760px;color:#A6A6A6;font-size:14px;line-height:1.6"><strong style="color:#F2F2F2">Risk warning.</strong> Crypto assets are volatile and early-stage tokens can lose all value. Only participate with funds you can afford to lose. Nothing here is financial advice. Availability may be restricted in your jurisdiction. Always check that a sale's contract address matches the one shown here.</p><div style="display:flex;gap:20px;font-size:14px"><a href="#">Terms</a><a href="#">Privacy</a><a href="https://x.com/HubGIWA" target="_blank" rel="noopener noreferrer">X</a></div></div>
 </div>
 </footer>
@@ -402,35 +514,254 @@ class Component extends DCLogic {
       [150e3,-14.5,60e3,520,55,'creator',20,52,15e3,-4.2],[120e3,9.9,35e3,470,48,'holders',12,44,9e3,1.8],[95e3,-3.3,22e3,390,41,'wallet',300,18,2e3,-0.6],[88e3,57.3,70e3,410,38,'creator',8,77,33e3,12.1],
       [72e3,-21.0,18e3,300,33,'split',500,15,1e3,-2.9],[64e3,6.6,14e3,260,29,'creator',6,36,5e3,2.2],[51e3,0.8,9e3,210,24,'holders',90,12,800,0.1],[44e3,-7.7,7e3,180,20,'wallet',4,25,2e3,-1.4],
       [38e3,11.4,6e3,150,16,'creator',3,33,3e3,3.3],[31e3,-0.9,4e3,120,12,'split',700,8,300,-0.2],[26e3,2.1,3e3,95,9,'holders',2,21,1e3,0.9],[19e3,-12.2,2e3,70,5,'creator',1,10,500,-3.8]];
-    return R.map((r, i) => { const n = String(i + 1).padStart(2, '0'); return { name: '[TOKEN ' + n + ']', ticker: '$[T' + n + ']', mc: r[0], ch: r[1], vol: r[2], holders: r[3], grad: r[4], fee: r[5], age: r[6], trend: r[7], v1h: r[8], c1h: r[9] }; });
+    const TKN = [['Magpie Mainframe', 'MAGPIE'], ['Frostbite Frogs', 'FROG'], ['Paperclip Empire', 'CLIP'], ['Gochujang Gold', 'GOCHU'], ['Sleepy Satellite', 'SLEEPY'], ['Rooftop Radio', 'RADIO'], ['Pixel Tortoise', 'PXTRT'], ['Han River Ducks', 'DUCKS'], ['Crimson Abacus', 'ABACUS'], ['Moonlit Mackerel', 'MACK'], ['Thunder Dumpling', 'DUMPL'], ['Velcro Vortex', 'VORTEX'], ['Lazy Lighthouse', 'LIGHT'], ['Bamboo Byte', 'BBYTE'], ['Origami Owl', 'OWL'], ['Cactus Courier', 'CACTI'], ['Snow Leopard Labs', 'SNOWL'], ['Glitter Goblin', 'GOBLIN'], ['Marble Marmot', 'MRMT'], ['Rocket Radish', 'RADISH'], ['Tofu Titan', 'TOFU'], ['Cobalt Kite', 'KITE'], ['Jellyfish Jet', 'JFJET'], ['Sundial Swap', 'SUNDL']];
+    return R.map((r, i) => { const n = String(i + 1).padStart(2, '0'); return { name: TKN[i][0], ticker: '$' + TKN[i][1], mc: r[0], ch: r[1], vol: r[2], holders: r[3], grad: r[4], fee: r[5], age: r[6], trend: r[7], v1h: r[8], c1h: r[9] }; });
   }
-  startChart() { // sample market-cap lines for the top 12, drawn on a canvas
-    const cv = document.getElementById('gh-chart'); if (!cv) return;
-    const ctx = cv.getContext('2d'), COLS = this.mkCols(), top = this.mkData().sort((a, b) => b.mc - a.mc).slice(0, 12);
-    const WIN = { '24h': 24, '7d': 168, '30d': 720, 'All': 2400 }, N = 72; let last = '', hover = -1, lines = [];
-    const rng = (seed) => { let r = seed % 2147483646 + 1; return () => (r = r * 16807 % 2147483647) / 2147483647; };
-    const series = (m, i, tf) => { const w = WIN[tf], st = m.age < w ? Math.round(N * (1 - m.age / w)) : 0, rnd = rng((i + 1) * 9973 + w), pts = []; let v = 1;
-      for (let k = st; k < N; k++) { v *= 1 + (rnd() - 0.47) * 0.09; pts.push([k, v]); } const f = m.mc / pts[pts.length - 1][1]; return { st, pts: pts.map(([k, y]) => [k, y * f]) }; };
-    const draw = () => {
-      const tf = (this.state && this.state.chartTf) || '7d', W = cv.clientWidth, H = cv.clientHeight; if (!W) return;
-      const k = tf + W + 'x' + H + ':' + hover; if (k === last) return; last = k;
-      const dpr = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = H * dpr; } ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      const L = 52, Rm = 12, T = 10, B = 26, lo = Math.log10(8e3), hi = Math.log10(4e7), X = (i) => L + (W - L - Rm) * i / (N - 1), Y = (v) => T + (H - T - B) * (1 - (Math.log10(Math.max(v, 8e3)) - lo) / (hi - lo));
-      ctx.font = '11px Chakra Petch, sans-serif'; ctx.fillStyle = '#6B6B6B'; ctx.strokeStyle = '#222'; ctx.lineWidth = 1;
-      [1e4, 1e5, 1e6, 1e7].forEach((v) => { const y = Math.round(Y(v)) + .5; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(W - Rm, y); ctx.stroke(); ctx.fillText('$' + (v >= 1e6 ? v / 1e6 + 'M' : v / 1e3 + 'K'), 6, y + 4); });
-      const lab = { '24h': ['24h ago', 'Now'], '7d': ['7d ago', 'Now'], '30d': ['30d ago', 'Now'], 'All': ['Launch', 'Now'] }[tf]; ctx.fillText(lab[0], L, H - 8); ctx.fillText(lab[1], W - Rm - 24, H - 8);
-      lines = top.map((m, i) => { const sr = series(m, i, tf); return { m, i, pts: sr.pts.map(([k2, v]) => [X(k2), Y(v), v]), launched: sr.st > 0 }; });
-      lines.forEach((ln) => { const hot = hover === ln.i, dim = hover >= 0 && !hot; ctx.globalAlpha = dim ? .18 : 1; ctx.strokeStyle = COLS[ln.i]; ctx.lineWidth = hot ? 2.6 : 1.5; ctx.beginPath(); ln.pts.forEach(([x, y], j) => (j ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
-        if (ln.launched) { const [x, y] = ln.pts[0]; ctx.fillStyle = COLS[ln.i]; ctx.fillRect(x - 3.5, y - 3.5, 7, 7); } });
-      ctx.globalAlpha = 1;
-      if (hover >= 0) { const ln = lines.find((l) => l.i === hover), [x, y, v] = ln.pts[ln.pts.length - 1], t = ln.m.ticker + '  ' + (v >= 1e6 ? '$' + (v / 1e6).toFixed(2) + 'M' : '$' + Math.round(v / 1e3) + 'K');
-        ctx.font = '600 12px Chakra Petch, sans-serif'; const tw = ctx.measureText(t).width + 16; const bx = Math.min(W - tw - 4, Math.max(L, x - tw - 8)); ctx.fillStyle = 'rgba(12,12,12,.92)'; ctx.strokeStyle = COLS[hover]; ctx.beginPath(); ctx.rect(bx, y - 26, tw, 22); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#F2F2F2'; ctx.fillText(t, bx + 8, y - 11); }
+  cmpVals(on, off) {
+    const s = this.state, cat = this.cmpCatalog(), list = s.cmp || [], hide = s.cmpHide || {};
+    const PAL = ['#B57BFF', '#5CD68A', '#FFD98A', '#7FA2FF', '#FF6AD5', '#9AE6E0', '#E8A35C', '#F2F2F2'];
+    const seg = (cur, def, key, opts) => opts.map(([k, label]) => ({ label, style: (cur || def) === k ? on : off, pressed: (cur || def) === k ? 'true' : 'false', pick: () => this.setState(key === 'cmpWin' || key === 'cmpX' ? { [key]: k, cmpZ: null, cmpYZ: null } : { [key]: k }) }));
+    const add = (id) => { if (!id) return false; const L = this.state.cmp || []; if (L.some((x) => x.id === id)) { this.setState({ cmpErr: cat[id].ticker + ' is already on the chart.', cmpHide: Object.assign({}, this.state.cmpHide, { [id]: false }) }); return true; }
+      if (L.length >= 8) { this.setState({ cmpErr: 'Up to 8 tokens at once. Remove one to add another.' }); return true; }
+      const c = PAL.find((p) => !L.some((x) => x.c === p)) || PAL[L.length % PAL.length]; this.setState(Object.assign({ cmp: L.concat([{ id, c }]), cmpQ: '', cmpErr: '', cmpZ: null, cmpYZ: null }, L.length ? {} : { cmpWin: 'All' })); return true; };
+    const tryAdd = (q) => { const id = this.cmpFind(q); if (!add(id)) this.setState({ cmpErr: q.trim() ? 'No token found for "' + q.trim().slice(0, 42) + '". Paste a contract address (0x and 40 characters) or a ticker.' : 'Paste a contract address or type a ticker first.' }); };
+    const v = this.cmpView(), fmtM = (x) => x >= 1e9 ? '$' + +(x / 1e9).toFixed(2) + 'B' : x >= 1e6 ? '$' + +(x / 1e6).toFixed(2) + 'M' : '$' + +(x / 1e3).toFixed(1) + 'K';
+    const qOn = 'background:#1C1C1C;color:#6B6B6B;border:1px solid #2A2A2A;border-radius:999px;padding:5px 11px;font-weight:600;font-size:12px', qOff = 'background:transparent;color:#D9D9D9;border:1px solid #363636;border-radius:999px;padding:5px 11px;font-weight:600;font-size:12px';
+    const MK = this.mkData(), FEES = { creator: ['Pays creator', '#CDA77B'], holders: ['Pays holders', '#5CD68A'], wallet: ['Pays a wallet', '#8FB0FF'], split: ['Split fees', '#D2A8FF'] };
+    const setCol = (id) => (e) => { const v = e.target.value; if (/^#[0-9a-f]{6}$/i.test(v)) this.setState({ cmp: (this.state.cmp || []).map((x) => x.id === id ? Object.assign({}, x, { c: v }) : x) }); };
+    const quick = ['MAGPIE', 'FROG', 'CLIP', 'GOCHU', 'DUMPL', 'DOGE', 'SHIB', 'PEPE', 'BONK', 'WIF'].filter((id) => cat[id]);
+    return {
+      cmpQ: s.cmpQ || '', cmpErr: s.cmpErr || '', cmpErrS: s.cmpErr ? '' : 'display:none',
+      cmpSetQ: (e) => this.setState({ cmpQ: e.target.value, cmpErr: '' }),
+      cmpAdd: (e) => { e.preventDefault(); tryAdd(this.state.cmpQ || ''); },
+      cmpPaste: () => { const use = (t) => { const m = (t || '').match(/0x[a-fA-F0-9]{40}/); const q = m ? m[0] : (t || '').trim().slice(0, 60); this.setState({ cmpQ: q }); if (q) tryAdd(q); }; try { navigator.clipboard.readText().then(use, () => { const el = document.getElementById('gh-cmpq'); if (el) el.focus(); }); } catch (x) { const el = document.getElementById('gh-cmpq'); if (el) el.focus(); } },
+      cmpQuick: quick.map((id) => { const inC = list.some((x) => x.id === id); return { label: (inC ? '✓ ' : '+ ') + cat[id].ticker, title: cat[id].name + (cat[id].src === 'ext' ? ' (sample series)' : ' on GHUB (sample)'), style: inC ? qOn : qOff, add: () => add(id) }; }),
+      cmpXs: seg(s.cmpX, 'launch', 'cmpX', [['launch', 'Since launch'], ['date', 'By date']]),
+      cmpWins: seg(s.cmpWin, 'All', 'cmpWin', (s.cmpX || 'launch') === 'launch' ? [['24h', 'First 24h'], ['7d', 'First 7d'], ['30d', 'First 30d'], ['1y', 'First year'], ['All', 'All']] : [['24h', '24h'], ['7d', '7d'], ['30d', '30d'], ['1y', '1y'], ['All', 'All']]),
+      cmpYs: seg(s.cmpY, 'mc', 'cmpY', [['mc', 'Market cap'], ['mult', 'Change (x)']]),
+      cmpScs: seg(s.cmpSc, 'log', 'cmpSc', [['log', 'Log'], ['lin', 'Linear']]),
+      cmpEmptyS: v.ser.some((q) => q.pts.length) ? 'display:none' : '',
+      cmpLg: list.filter((it) => cat[it.id]).map((it) => { const c = cat[it.id], hid = !!hide[it.id], q = v.ser.find((x) => x.it.id === it.id), lp = q && q.pts.length ? q.pts[q.pts.length - 1][1] : null;
+        const val = hid ? 'Hidden' : lp == null ? 'Not in view' : v.mult ? (lp >= 1 ? '+' : '') + Math.round((lp - 1) * 100).toLocaleString('en-US') + '%' : fmtM(lp);
+        return { ticker: c.ticker, sub: (c.src === 'ghub' ? 'GHUB · ' : c.src === 'ext' ? 'Sample · ' : 'CA · ') + c.name, val, vs: 'color:' + (hid || lp == null ? '#6B6B6B' : !v.mult ? '#F2F2F2' : lp >= 1 ? '#5CD68A' : '#FF8A80'),
+          cs: hid ? 'opacity:.5' : '', sw: 'background:' + it.c, col: it.c, colL: 'Change ' + c.ticker + ' line colour', setCol: setCol(it.id), eye: hid ? '◌' : '●', eyeL: (hid ? 'Show ' : 'Hide ') + c.ticker, rmL: 'Remove ' + c.ticker,
+          toggle: () => this.setState({ cmpHide: Object.assign({}, this.state.cmpHide, { [it.id]: !hid }) }),
+          remove: () => this.setState({ cmp: (this.state.cmp || []).filter((x) => x.id !== it.id), cmpZ: null, cmpYZ: null }) }; }),
+      cmpShotDis: !list.length, cmpShotT: list.length ? 'Screenshot: download a picture of this chart' : 'Screenshot (add a token first)', cmpShot: () => this.cmpShot(),
+      cmpZoomS: list.length ? '' : 'display:none', cmpUnzoomed: !s.cmpZ && !s.cmpYZ,
+      ...this.cmpPadVals(),
+      cmpZoomIn: () => this.cmpZoomBy(.5, .6), cmpZoomOut: () => this.cmpZoomBy(.5, 1 / .6), cmpZoomReset: () => this.setState({ cmpZ: null, cmpYZ: null }),
+      cmpCountTxt: list.length ? '· ' + list.length : '',
+      cmpTblEmpty: list.length === 0,
+      cmpRows: list.filter((it) => cat[it.id]).map((it, i) => { const c = cat[it.id], m = c.src === 'ghub' ? MK.find((x) => x.ticker === c.ticker) : null, ser = this.cmpSeries(it.id), nowV = ser[ser.length - 1][1];
+        let k = ser.length - 1; while (k > 0 && ser[k][0] > ser[ser.length - 1][0] - 864e5) k--; const ch = m ? m.ch : (nowV / ser[k][1] - 1) * 100;
+        return { rank: i + 1, name: c.name, ticker: c.ticker, href: c.src === 'ghub' ? 'sale.html' : '#markets', rowS: hide[it.id] ? 'opacity:.45' : '',
+          sw: 'background:' + it.c, col: it.c, colL: 'Change ' + c.ticker + ' line colour', setCol: setCol(it.id), go: (e) => { if (e.target.closest && e.target.closest('.gh-cmp-sw')) return; if (e.type === 'keydown' && e.key !== 'Enter') return; location.href = c.src === 'ghub' ? 'sale.html' : '#markets'; },
+          fee: m ? FEES[m.fee][0] : c.src === 'ext' ? 'Sample line' : 'Unlisted CA', feeS: m ? 'color:' + FEES[m.fee][1] + ';border:1px solid ' + FEES[m.fee][1] + '55' : 'color:#6B6B6B;border:1px solid #36363699',
+          pair: m ? c.ticker.replace('$', '') + ' / ETH' : '—', ch: (ch >= 0 ? '+' : '') + ch.toFixed(1) + '%', chS: 'color:' + (ch >= 0 ? '#5CD68A' : '#FF8A80'),
+          mc: fmtM(m ? m.mc : nowV), vol: m ? fmtM(m.vol) : '—', holders: m ? m.holders.toLocaleString('en-US') : '—',
+          gradBar: m ? 'display:block;height:6px;border-radius:999px;width:' + Math.min(100, m.grad) + '%;background:' + (m.grad >= 100 ? '#5CD68A' : '#CDA77B') : 'display:none', gradL: m ? (m.grad >= 100 ? 'Graduated' : m.grad + '%') : '—' }; }),
+      cmpNote: (v.mult ? (v.byLaunch ? 'Change is measured from each token\'s launch price.' : 'Change is measured from the start of the range, or from launch if a token launched inside it.') : 'Market cap in USD.') + ' All price lines are sample data until GHUB trading is live; DOGE, SHIB, PEPE, BONK and WIF are illustrative, not real prices.'
     };
-    cv.addEventListener('mousemove', (e) => { const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top; let best = -1, bd = 14;
-      lines.forEach((ln) => ln.pts.forEach(([x, y], j) => { if (j && Math.abs(x - mx) < 8) { const d = Math.abs(y - my); if (d < bd) { bd = d; best = ln.i; } } })); hover = best; cv.style.cursor = best >= 0 ? 'pointer' : 'crosshair'; draw(); });
-    cv.addEventListener('mouseleave', () => { hover = -1; draw(); });
-    cv.addEventListener('click', () => { if (hover >= 0) location.href = 'sale.html'; });
-    this._chIv = setInterval(draw, 250); draw();
+  }
+  cmpPanBy(d) { // slide the zoomed window by d (fraction of its width)
+    const z = this.state.cmpZ; if (!z) return; const w = z[1] - z[0]; let a = Math.max(0, Math.min(1 - w, z[0] + d * w)); this.setState({ cmpZ: [a, a + w] });
+  }
+  cmpShot() { // download a PNG of the chart with labelled lines, axes and a legend
+    const cv = document.getElementById('gh-chart'); if (!cv || !cv.width || !this._ends) return;
+    const s = this.state, cat = this.cmpCatalog(), v = this.cmpView(), dpr = cv.width / cv.clientWidth, W = cv.clientWidth, H = cv.clientHeight, P = 28;
+    const fmtM = (x) => x >= 1e9 ? '$' + +(x / 1e9).toFixed(2) + 'B' : x >= 1e6 ? '$' + +(x / 1e6).toFixed(2) + 'M' : x >= 1e3 ? '$' + +(x / 1e3).toFixed(1) + 'K' : '$' + Math.round(x);
+    const pct = (r) => (r >= 1 ? '+' : '') + Math.round((r - 1) * 100).toLocaleString('en-US') + '%';
+    const items = v.ser.filter((q) => q.pts.length).map((q) => { const c = cat[q.it.id], full = this.cmpSeries(q.it.id), last = q.pts[q.pts.length - 1][1];
+      return { c, col: q.it.c, id: q.it.id, val: v.mult ? fmtX(last) : fmtM(last), now: fmtM(full[full.length - 1][1]), since: pct(full[full.length - 1][1] / full[0][1]) }; });
+    function fmtX(x) { return x >= 100 ? Math.round(x).toLocaleString('en-US') + 'x' : +x.toFixed(2) + 'x'; }
+    const cols = W > 700 ? 2 : 1, rowH = 46, legH = Math.ceil(items.length / cols) * rowH + 24, headH = 84, footH = 44;
+    const out = document.createElement('canvas'), OW = W + P * 2, OH = headH + H + legH + footH; out.width = OW * 2; out.height = OH * 2;
+    const g = out.getContext('2d'); g.scale(2, 2); g.fillStyle = '#0C0C0C'; g.fillRect(0, 0, OW, OH);
+    g.fillStyle = '#141414'; g.strokeStyle = '#262626'; g.beginPath(); g.rect(.5, .5, OW - 1, OH - 1); g.fill(); g.stroke();
+    // header
+    g.fillStyle = '#F26B5E'; g.font = '20px Russo One, sans-serif'; g.fillText('GHUB', P, 40); const gw = g.measureText('GHUB').width;
+    g.fillStyle = '#F2F2F2'; g.font = '600 18px Chakra Petch, sans-serif'; g.fillText('Compare charts', P + gw + 12, 40);
+    const winL = { '24h': '24h', '7d': '7d', '30d': '30d', '1y': '1 year', 'All': 'All' }[s.cmpWin || 'All'];
+    const sub = [v.byLaunch ? 'Since launch' : 'By date', (v.byLaunch ? 'Range: first ' : 'Range: ') + winL + ((s.cmpZ || s.cmpYZ) ? ' (zoomed)' : ''), v.mult ? 'Change from start' : 'Market cap (USD)', v.log ? 'Log scale' : 'Linear scale'].join('  ·  ');
+    g.fillStyle = '#A6A6A6'; g.font = '13px Chakra Petch, sans-serif'; g.fillText(sub.toUpperCase(), P, 64);
+    const stamp = new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }); g.fillText(stamp, OW - P - g.measureText(stamp).width, 40);
+    // chart (axes and lines as drawn on the page)
+    g.drawImage(cv, 0, 0, cv.width, cv.height, P, headH, W, H);
+    // line labels at each line's end, nudged apart so they don't overlap
+    const lab = this._ends.map((e) => { const it = items.find((x) => x.id === e.id); return it ? Object.assign({}, e, { t: it.c.ticker + '  ' + it.val }) : null; }).filter(Boolean).sort((a, b) => a.y - b.y);
+    g.font = '600 12px Chakra Petch, sans-serif';
+    const top = this._plot.T + 10, bot = this._plot.T + this._plot.ph - 10; let prev = -1e9; lab.forEach((l) => { l.ly = Math.max(l.y, prev + 20, top); prev = l.ly; });
+    for (let k = lab.length - 1; k >= 0; k--) { const lim = k === lab.length - 1 ? bot : lab[k + 1].ly - 20; if (lab[k].ly > lim) lab[k].ly = lim; }
+    lab.forEach((l) => { const tw = g.measureText(l.t).width + 14, right = l.x + 12 + tw > this._plot.L + this._plot.pw, bx = P + (right ? l.x - 12 - tw : l.x + 12), by = headH + l.ly - 10;
+      g.strokeStyle = l.c; g.globalAlpha = .6; g.beginPath(); g.moveTo(P + l.x, headH + l.y); g.lineTo(right ? bx + tw : bx, by + 10); g.stroke(); g.globalAlpha = 1;
+      g.fillStyle = 'rgba(12,12,12,.92)'; g.strokeStyle = l.c; g.beginPath(); g.rect(bx, by, tw, 20); g.fill(); g.stroke(); g.fillStyle = '#F2F2F2'; g.fillText(l.t, bx + 7, by + 14); });
+    // legend
+    const ly0 = headH + H + 12; items.forEach((it, k) => { const cw = (OW - P * 2) / cols, x = P + (k % cols) * cw, y = ly0 + Math.floor(k / cols) * rowH;
+      g.fillStyle = '#101010'; g.strokeStyle = '#2A2A2A'; g.beginPath(); g.rect(x, y, cw - 10, rowH - 8); g.fill(); g.stroke();
+      g.fillStyle = it.col; g.fillRect(x + 12, y + 13, 12, 12);
+      g.fillStyle = '#F2F2F2'; g.font = '700 14px Chakra Petch, sans-serif'; g.fillText(it.c.ticker, x + 34, y + 18); const tw = g.measureText(it.c.ticker).width;
+      g.fillStyle = '#8F8F8F'; g.font = '12px Chakra Petch, sans-serif'; g.fillText(it.c.name + (it.c.src === 'ghub' ? ' · GHUB' : it.c.src === 'ext' ? ' · sample line' : ' · unlisted CA'), x + 34 + tw + 8, y + 18);
+      g.fillText('Market cap now ' + it.now + '  ·  since launch ' + it.since, x + 34, y + 33); });
+    // footer
+    g.fillStyle = '#6B6B6B'; g.font = '11px Chakra Petch, sans-serif'; g.fillText('SAMPLE DATA. NOT REAL PRICES. GIWA SEPOLIA TESTNET DEMO. NOT FINANCIAL ADVICE.', P, OH - 18);
+    const site = 'zicodev02.github.io/ghub'; g.fillText(site.toUpperCase(), OW - P - g.measureText(site.toUpperCase()).width, OH - 18);
+    const name = 'ghub-compare-' + new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '') + '.png';
+    out.toBlob((b) => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png');
+  }
+  cmpZoomXY(f) { // zoom both axes around the centre
+    const z = this.state.cmpZ || [0, 1], yz = this.state.cmpYZ || [0, 1], fit = (r, min, lo, hi) => { const w = Math.max(min, (r[1] - r[0]) * f), c = (r[0] + r[1]) / 2; let a = c - w / 2; if (lo != null) a = Math.max(lo, Math.min(hi - w, a)); return [a, a + w]; };
+    const nz = fit(z, .002, 0, 1), ny = fit(yz, .02, null, null);
+    this.setState({ cmpZ: nz[1] - nz[0] >= .999 ? null : nz, cmpYZ: ny[1] - ny[0] >= .999 && Math.abs(ny[0]) < .02 ? null : ny });
+  }
+  cmpPadVals() { // D-pad fires on press and repeats while held; the stick pans both axes
+    const stop = () => { clearTimeout(this._padT); clearInterval(this._padI); window.removeEventListener('pointerup', stop); window.removeEventListener('pointercancel', stop); };
+    const hold = (fn) => (e) => { if (e && e.button) return; if (e && e.preventDefault) e.preventDefault(); stop(); fn(); this._padT = setTimeout(() => { this._padI = setInterval(fn, 110); }, 380); window.addEventListener('pointerup', stop); window.addEventListener('pointercancel', stop); };
+    const key = (fn) => (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } };
+    const up = () => this.cmpZoomXY(.8), dn = () => this.cmpZoomXY(1.25), lf = () => this.cmpZoomBy(.5, 1.25), rt = () => this.cmpZoomBy(.5, .8);
+    const panBoth = (z, yz, dx, dy) => { let nz = z; if (z && dx) { const w = z[1] - z[0], a = Math.max(0, Math.min(1 - w, z[0] + dx * w)); nz = [a, a + w]; }
+      let ny = yz; if (dy) { const r = yz || [0, 1], w = r[1] - r[0], a = Math.max(-3, Math.min(4 - w, r[0] + dy * w)); ny = [a, a + w]; } return [nz, ny]; };
+    return { cmpPadUp: hold(up), cmpPadUpK: key(up), cmpPadDown: hold(dn), cmpPadDownK: key(dn), cmpPadLeft: hold(lf), cmpPadLeftK: key(lf), cmpPadRight: hold(rt), cmpPadRightK: key(rt),
+      cmpStickKey: (e) => { const d = { ArrowLeft: [-.1, 0], ArrowRight: [.1, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key]; if (!d) return; e.preventDefault(); const [nz, ny] = panBoth(this.state.cmpZ, this.state.cmpYZ, d[0], d[1]); this.setState({ cmpZ: nz, cmpYZ: ny }); },
+      cmpStickDown: (e) => { if (e.button) return; e.preventDefault(); const base = e.currentTarget, knob = base.querySelector('.gh-stk-k'), r = base.getBoundingClientRect(), R = r.width / 2 - 20, st = { dx: 0, dy: 0 };
+        base.classList.add('gh-on'); if (base.focus) base.focus();
+        const move = (ev) => { let x = ev.clientX - (r.left + r.width / 2), y = ev.clientY - (r.top + r.height / 2); const d = Math.hypot(x, y); if (d > R) { x *= R / d; y *= R / d; } st.dx = x / R; st.dy = y / R; knob.style.transform = 'translate(' + x + 'px,' + y + 'px)'; };
+        move(e); let z = this.state.cmpZ, yz = this.state.cmpYZ, last = performance.now(), raf = 0;
+        const loop = (t) => { const dt = Math.min(50, t - last) / 1000; last = t; const ax = Math.abs(st.dx) > .1 ? st.dx : 0, ay = Math.abs(st.dy) > .1 ? -st.dy : 0;
+          if (ax || ay) { [z, yz] = panBoth(z, yz, ax * 1.1 * dt, ay * 1.1 * dt); this._czLive = z; this._cyLive = yz; if (this._cmpDraw) this._cmpDraw(); } raf = requestAnimationFrame(loop); };
+        raf = requestAnimationFrame(loop);
+        const up2 = () => { cancelAnimationFrame(raf); window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up2); window.removeEventListener('pointercancel', up2); base.classList.remove('gh-on'); knob.style.transform = '';
+          const patch = {}; if (this._czLive) patch.cmpZ = this._czLive; if (this._cyLive) patch.cmpYZ = this._cyLive; this._czLive = null; this._cyLive = null; if (Object.keys(patch).length) this.setState(patch); };
+        window.addEventListener('pointermove', move); window.addEventListener('pointerup', up2); window.addEventListener('pointercancel', up2); } };
+  }
+  cmpZoomBy(c, f) { // zoom the time axis around fraction c (0..1) of the current view
+    const z = this.state.cmpZ || [0, 1], w = Math.min(1, Math.max(.002, (z[1] - z[0]) * f));
+    if (w >= .999) { this.setState({ cmpZ: null, cmpYZ: null }); return; }
+    let a = z[0] + (z[1] - z[0]) * c - w * c; a = Math.max(0, Math.min(1 - w, a)); this.setState({ cmpZ: [a, a + w] });
+  }
+  cmpCatalog() { // sources the comparison chart can draw (all sample data until trading is live)
+    if (this._cmpCat) return this._cmpCat;
+    const H = 3600000, D = 24 * H, now = Math.floor(Date.now() / H) * H;
+    const hs = (t) => { let h = 2166136261; for (const c of t) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
+    const caOf = (t) => { let x = '0x', h = hs(t); for (let k = 0; k < 40; k++) { h = Math.imul(h ^ (h >>> 13), 1103515245) + 12345 >>> 0; x += (h >>> 20 & 15).toString(16); } return x; };
+    const cat = {};
+    this.mkData().forEach((m) => { const id = m.ticker.slice(1); cat[id] = { id, ticker: m.ticker, name: m.name, src: 'ghub', ca: caOf(m.ticker), launch: now - m.age * H, s0: 4200 + hs(id) % 2600, s1: m.mc, vol: .05 }; });
+    [['DOGE', 'Dogecoin', Date.UTC(2013, 11, 6), 9e6, 2.4e10, .022], ['SHIB', 'Shiba Inu', Date.UTC(2020, 7, 1), 4e5, 8e9, .03], ['PEPE', 'Pepe', Date.UTC(2023, 3, 14), 6e5, 4e9, .035], ['BONK', 'Bonk', Date.UTC(2022, 11, 25), 3e6, 1.6e9, .035], ['WIF', 'dogwifhat', Date.UTC(2023, 10, 20), 2e5, 1.1e9, .04]]
+      .forEach(([id, name, launch, s0, s1, vol]) => { cat[id] = { id, ticker: '$' + id, name, src: 'ext', launch, s0, s1, vol }; });
+    this._cmpNow = now; this._cmpHs = hs; this._cmpSer = {};
+    return (this._cmpCat = cat);
+  }
+  cmpFind(q) { // ticker, name or contract address -> catalog id (unknown CAs get a sample series)
+    const cat = this.cmpCatalog(), v = (q || '').trim(); if (!v) return null;
+    const ca = (v.match(/0x[a-fA-F0-9]{40}/) || [])[0];
+    if (ca) { const hit = Object.values(cat).find((c) => c.ca && c.ca.toLowerCase() === ca.toLowerCase()); if (hit) return hit.id;
+      const id = 'CA' + ca.slice(2, 8).toUpperCase(), h = this._cmpHs(ca.toLowerCase()), D = 86400000;
+      cat[id] = { id, ticker: ca.slice(0, 6) + '…' + ca.slice(-4), name: 'Unlisted contract', src: 'ca', ca, launch: this._cmpNow - (20 + h % 500) * D, s0: 2e4 + h % 9e4, s1: (2e4 + h % 9e4) * Math.exp(((h >>> 9) % 1000 / 1000 - .4) * 5), vol: .04 }; return id; }
+    const t = v.replace(/^\$/, '').toUpperCase();
+    if (cat[t]) return t;
+    const byName = Object.values(cat).find((c) => c.name.toUpperCase() === v.toUpperCase() || c.name.toUpperCase().startsWith(v.toUpperCase()) && v.length >= 3);
+    return byName ? byName.id : null;
+  }
+  cmpSeries(id) { // [[time, mcap]]: hourly for the first 30 days, then daily; a seeded random walk pinned to launch and current value
+    const c = this.cmpCatalog()[id]; if (!c) return null; if (this._cmpSer[id]) return this._cmpSer[id];
+    const H = 3600000, now = this._cmpNow, ts = [];
+    for (let t = c.launch; t <= now; t += (t - c.launch < 720 * H ? H : 24 * H)) ts.push(t);
+    if (ts[ts.length - 1] < now) ts.push(now);
+    let r = this._cmpHs(id) % 2147483646 + 1; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647;
+    const w = [0]; for (let k = 1; k < ts.length; k++) { const dt = (ts[k] - ts[k - 1]) / H, z = Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(6.2832 * rnd()); w.push(w[k - 1] + z * c.vol * Math.sqrt(dt) * (dt > 1 ? .3 : 1) + (k < 48 ? .02 : 0)); }
+    const a = Math.log(c.s0), b = Math.log(c.s1), span = ts[ts.length - 1] - ts[0] || 1, wN = w[w.length - 1];
+    return (this._cmpSer[id] = ts.map((t, k) => [t, Math.exp(a + w[k] + (b - a - wN) * (t - ts[0]) / span)]));
+  }
+  cmpView() { // what the chart and legend show for the current settings
+    const s = this.state || {}, H = 3600000, D = 24 * H, now = (this.cmpCatalog(), this._cmpNow);
+    const WIN = { '24h': D, '7d': 7 * D, '30d': 30 * D, '1y': 365 * D, 'All': Infinity }, win = WIN[s.cmpWin || 'All'], byLaunch = (s.cmpX || 'launch') === 'launch', mult = (s.cmpY || 'mc') === 'mult';
+    const items = (s.cmp || []).filter((it) => !(s.cmpHide || {})[it.id]);
+    const ser = items.map((it) => { const c = this.cmpCatalog()[it.id], all = this.cmpSeries(it.id); if (!c || !all) return null;
+      const pts = byLaunch ? all.filter(([t]) => t - c.launch <= win).map(([t, v]) => [t - c.launch, v]) : all.filter(([t]) => t >= now - win);
+      if (!pts.length) return { it, c, pts: [] };
+      const base = byLaunch ? all[0][1] : pts[0][1];
+      return { it, c, pts: pts.map(([x, v]) => [x, mult ? v / base : v]), launchIn: !byLaunch && c.launch >= now - win };
+    }).filter(Boolean);
+    let x0, x1;
+    if (byLaunch) { x0 = 0; x1 = isFinite(win) ? win : Math.max(D, ...ser.map((q) => q.pts.length ? q.pts[q.pts.length - 1][0] : 0)); }
+    else { x1 = now; x0 = isFinite(win) ? now - win : Math.min(now - D, ...ser.map((q) => q.pts.length ? q.pts[0][0] : now)); }
+    const z = this._czLive || s.cmpZ;
+    if (z) { const sp = x1 - x0, zx0 = x0 + sp * z[0], zx1 = x0 + sp * z[1];
+      ser.forEach((q) => { const p = q.pts; if (!p.length) return; const i0 = p.findIndex(([x]) => x >= zx0); if (i0 < 0 || p[0][0] > zx1) { q.pts = []; return; }
+        let i1 = p.length - 1; while (i1 > 0 && p[i1][0] > zx1) i1--; q.pts = p.slice(Math.max(0, i0 - 1), Math.min(p.length, i1 + 2)); if (q.launchIn && i0 > 0) q.launchIn = false; });
+      x0 = zx0; x1 = zx1; }
+    return { ser, x0, x1, byLaunch, mult, log: (s.cmpSc || 'log') === 'log' };
+  }
+  startChart() { // multi-token comparison chart, drawn on a canvas
+    const cv = document.getElementById('gh-chart'); if (!cv) return;
+    const ctx = cv.getContext('2d'); let last = '', hx = -1;
+    const fmtM = (v) => v >= 1e9 ? '$' + +(v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? '$' + +(v / 1e6).toFixed(2) + 'M' : v >= 1e3 ? '$' + +(v / 1e3).toFixed(1) + 'K' : '$' + Math.round(v);
+    const fmtX = (v) => v >= 100 ? Math.round(v).toLocaleString('en-US') + 'x' : v >= 10 ? +v.toFixed(1) + 'x' : v >= .1 ? +v.toFixed(2) + 'x' : +v.toPrecision(2) + 'x';
+    const dur = (ms) => { const h = ms / 3600000; return h < 48 ? Math.round(h) + 'h' : h < 24 * 60 ? Math.round(h / 24) + 'd' : h < 24 * 365 ? Math.round(h / 720) + 'mo' : +(h / 8760).toFixed(1) + 'y'; };
+    const dLab = (t, span) => { const d = new Date(t); return span > 2 * 365 * 864e5 ? String(d.getFullYear()) : span > 60 * 864e5 ? d.toLocaleDateString('en-US', { month: 'short', year: '2-digit' }) : span > 2 * 864e5 ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : String(d.getHours()).padStart(2, '0') + ':00'; };
+    const draw = () => {
+      const s = this.state || {}, W = cv.clientWidth, Hh = cv.clientHeight; if (!W) return;
+      const key = JSON.stringify([s.cmp, s.cmpHide, s.cmpWin, s.cmpX, s.cmpY, s.cmpSc, s.cmpZ, s.cmpYZ, this._cyLive, this._czLive, this._sel, W, Hh, hx]); if (key === last) return; last = key;
+      const dpr = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(Hh * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, Hh);
+      const v = this.cmpView(), L = 84, Rm = 14, T = 12, B = 50, pw = W - L - Rm, ph = Hh - T - B; this._plot = { L, pw, T, ph }; const ends = []; this._ends = ends;
+      const ser = v.ser.filter((q) => q.pts.length); if (!ser.length) return;
+      // thin each series to about one point per pixel
+      ser.forEach((q) => { const st = Math.max(1, Math.floor(q.pts.length / pw)); q.dp = q.pts.filter((_, k) => k % st === 0 || k === q.pts.length - 1); });
+      let lo = Infinity, hi = -Infinity; ser.forEach((q) => q.dp.forEach(([, y]) => { if (y < lo) lo = y; if (y > hi) hi = y; }));
+      if (v.mult) { lo = Math.min(lo, 1); hi = Math.max(hi, 1); }
+      const f = v.log ? (y) => Math.log10(Math.max(y, 1e-9)) : (y) => y; let fl = f(lo), fh = f(hi); if (fh - fl < 1e-6) { fh += .5; fl -= .5; } const pad = (fh - fl) * .06; fl -= pad; fh += pad; if (!v.log && lo >= 0) fl = Math.max(0, fl);
+      const yz = this._cyLive || s.cmpYZ; if (yz) { const sp = fh - fl; [fl, fh] = [fl + sp * yz[0], fl + sp * yz[1]]; }
+      const X = (x) => L + pw * (x - v.x0) / (v.x1 - v.x0 || 1), Y = (y) => T + ph * (1 - (f(y) - fl) / (fh - fl));
+      // y grid
+      let ticks = [];
+      if (v.log) { const a = Math.floor(fl), b = Math.ceil(fh), few = b - a <= 3; for (let e = a; e <= b; e++) [1, 2, 5].forEach((m) => { if (m === 1 || few) { const y = m * Math.pow(10, e), ly = f(y); if (ly >= fl && ly <= fh) ticks.push(y); } }); }
+      else { const raw = (fh - fl) / 5, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 5, 10].map((m) => m * mag).find((m) => m >= raw); for (let y = Math.ceil(fl / step) * step; y <= fh; y += step) ticks.push(y); }
+      ctx.font = '11px Chakra Petch, sans-serif'; ctx.lineWidth = 1;
+      ticks.forEach((y) => { const py = Math.round(Y(y)) + .5; ctx.strokeStyle = '#222'; ctx.beginPath(); ctx.moveTo(L, py); ctx.lineTo(W - Rm, py); ctx.stroke(); ctx.fillStyle = '#6B6B6B'; const t = v.mult ? fmtX(y) : fmtM(y); ctx.fillText(t, L - 8 - ctx.measureText(t).width, py + 4); });
+      if (v.mult) { const py = Math.round(Y(1)) + .5; ctx.strokeStyle = '#6B6B6B'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(L, py); ctx.lineTo(W - Rm, py); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = '#A6A6A6'; ctx.fillText(v.byLaunch ? 'launch price' : 'start of range', L + 6, py - 6); }
+      // x labels
+      ctx.fillStyle = '#6B6B6B'; const nx = Math.max(2, Math.min(6, Math.floor(pw / 120)));
+      for (let k = 0; k <= nx; k++) { const xv = v.x0 + (v.x1 - v.x0) * k / nx, t = v.byLaunch ? (k === 0 && xv < 36e5 ? 'Launch' : '+' + dur(xv)) : (k === nx ? 'Now' : dLab(xv, v.x1 - v.x0)), tw = ctx.measureText(t).width; ctx.fillText(t, Math.min(W - Rm - tw, Math.max(L, X(xv) - (k ? tw / 2 : 0))), T + ph + 18); }
+      ctx.font = '600 11px Chakra Petch, sans-serif'; ctx.fillStyle = '#A6A6A6'; const xt = v.byLaunch ? 'TIME SINCE LAUNCH →' : 'DATE →'; ctx.fillText(xt, L + pw / 2 - ctx.measureText(xt).width / 2, Hh - 6);
+      const yt = v.mult ? 'CHANGE FROM START (x)' : 'MARKET CAP (USD)'; ctx.save(); ctx.translate(14, T + ph / 2 + ctx.measureText(yt).width / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(yt, 0, 0); ctx.restore(); ctx.font = '11px Chakra Petch, sans-serif';
+      // lines
+      ctx.save(); ctx.beginPath(); ctx.rect(L, T - 4, pw + 4, ph + 8); ctx.clip();
+      ser.forEach((q) => { ctx.strokeStyle = q.it.c; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.beginPath(); q.dp.forEach(([x, y], k) => (k ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)))); ctx.stroke();
+        const [ex, ey] = q.dp[q.dp.length - 1]; ends.push({ x: Math.min(L + pw, Math.max(L, X(ex))), y: Math.min(T + ph, Math.max(T, Y(ey))), c: q.it.c, id: q.it.id }); ctx.fillStyle = q.it.c; ctx.beginPath(); ctx.arc(X(ex), Y(ey), 3.2, 0, 6.2832); ctx.fill();
+        if (q.launchIn) { const [lx, ly] = q.dp[0]; ctx.fillRect(X(lx) - 3.5, Y(ly) - 3.5, 7, 7); } });
+      ctx.restore();
+      if (this._sel) { const a = Math.max(L, Math.min(this._sel[0], this._sel[1])), b = Math.min(W - Rm, Math.max(this._sel[0], this._sel[1])); ctx.fillStyle = 'rgba(201,48,44,.12)'; ctx.fillRect(a, T, b - a, ph); ctx.strokeStyle = 'rgba(242,107,94,.7)'; ctx.strokeRect(a + .5, T + .5, b - a - 1, ph - 1); }
+      // hover readout
+      if (hx >= L && hx <= W - Rm) {
+        const xv = v.x0 + (hx - L) / pw * (v.x1 - v.x0); ctx.strokeStyle = 'rgba(242,242,242,.35)'; ctx.beginPath(); ctx.moveTo(Math.round(hx) + .5, T); ctx.lineTo(Math.round(hx) + .5, T + ph); ctx.stroke();
+        const rows = []; ser.forEach((q) => { const p = q.pts; if (xv < p[0][0] || xv > p[p.length - 1][0]) return; let lo2 = 0, hi2 = p.length - 1; while (hi2 - lo2 > 1) { const m = (lo2 + hi2) >> 1; if (p[m][0] < xv) lo2 = m; else hi2 = m; } const pt = Math.abs(p[lo2][0] - xv) < Math.abs(p[hi2][0] - xv) ? p[lo2] : p[hi2];
+          const py = Y(pt[1]); if (py >= T - 2 && py <= T + ph + 2) { ctx.fillStyle = q.it.c; ctx.beginPath(); ctx.arc(X(pt[0]), py, 4, 0, 6.2832); ctx.fill(); } rows.push([q.c.ticker, pt[1], q.it.c]); });
+        if (rows.length) { rows.sort((a, b) => b[1] - a[1]);
+          const head = v.byLaunch ? dur(xv) + ' after launch' : new Date(xv).toLocaleString('en-US', { month: 'short', day: 'numeric', year: (v.x1 - v.x0) > 300 * 864e5 ? 'numeric' : undefined, hour: (v.x1 - v.x0) <= 31 * 864e5 ? '2-digit' : undefined });
+          const txt = (r) => r[0] + '  ' + (v.mult ? fmtX(r[1]) + '  (' + (r[1] >= 1 ? '+' : '') + Math.round((r[1] - 1) * 100).toLocaleString('en-US') + '%)' : fmtM(r[1]));
+          ctx.font = '600 12px Chakra Petch, sans-serif'; const bw = Math.max(ctx.measureText(head).width, ...rows.map((r) => ctx.measureText(txt(r)).width + 16)) + 20, bh = 26 + rows.length * 18;
+          const bx = hx + 14 + bw > W - Rm ? hx - 14 - bw : hx + 14; ctx.fillStyle = 'rgba(12,12,12,.94)'; ctx.strokeStyle = '#363636'; ctx.beginPath(); ctx.rect(bx, T + 6, bw, bh); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#A6A6A6'; ctx.fillText(head, bx + 10, T + 23);
+          rows.forEach((r, k) => { ctx.fillStyle = r[2]; ctx.fillRect(bx + 10, T + 33 + k * 18, 8, 8); ctx.fillStyle = '#F2F2F2'; ctx.fillText(txt(r), bx + 26, T + 41 + k * 18); }); }
+      }
+    };
+    this._cmpDraw = draw;
+    cv.addEventListener('mousemove', (e) => { hx = e.clientX - cv.getBoundingClientRect().left; draw(); });
+    cv.addEventListener('mouseleave', () => { if (!drag) { hx = -1; draw(); } });
+    let drag = null; const px = (e) => e.clientX - cv.getBoundingClientRect().left;
+    cv.addEventListener('mousedown', (e) => { const P = this._plot, x = px(e); if (e.button || !P || x < P.L || x > P.L + P.pw) return; e.preventDefault(); drag = { x, pan: e.shiftKey, z: (this.state.cmpZ || [0, 1]).slice() }; });
+    window.addEventListener('mousemove', (e) => { if (!drag) return; const P = this._plot, x = px(e); hx = x;
+      if (drag.pan) { const w = drag.z[1] - drag.z[0]; let a = drag.z[0] - (x - drag.x) / P.pw * w; a = Math.max(0, Math.min(1 - w, a)); this._czLive = w < 1 ? [a, a + w] : null; }
+      else this._sel = [drag.x, x]; draw(); });
+    window.addEventListener('mouseup', (e) => { if (!drag) return; const P = this._plot, x = px(e), d = drag; drag = null;
+      if (d.pan) { const z = this._czLive; this._czLive = null; if (z) this.setState({ cmpZ: z }); }
+      else { this._sel = null; if (Math.abs(x - d.x) > 6) { const f = (v) => Math.max(0, Math.min(1, (v - P.L) / P.pw)), w = d.z[1] - d.z[0]; let a = d.z[0] + f(Math.min(x, d.x)) * w, b = d.z[0] + f(Math.max(x, d.x)) * w; if (b - a < .002) { const m = (a + b) / 2; a = Math.max(0, m - .001); b = a + .002; } this.setState({ cmpZ: [a, b] }); } }
+      draw(); });
+    cv.addEventListener('dblclick', () => this.setState({ cmpZ: null, cmpYZ: null }));
+    cv.addEventListener('wheel', (e) => { const P = this._plot; if (!(e.ctrlKey || e.metaKey) || !P || !(this.state.cmp || []).length) return; e.preventDefault();
+      const c = Math.max(0, Math.min(1, (px(e) - P.L) / P.pw)); this.cmpZoomBy(c, Math.exp(Math.max(-1, Math.min(1, e.deltaY * .01)))); }, { passive: false });
+    this._chIv = setInterval(draw, 200); draw();
   }
   startBolts() { // occasional lightning crackles along the Pre-hype border
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -666,7 +997,7 @@ class Component extends DCLogic {
       rec: p(Math.floor(up / 3600)) + ':' + p(Math.floor(up / 60) % 60) + ':' + p(up % 60)
     };
   }
-  constructor(props) { super(props); this.state = { tab: 'live', query: '', sort: 'ending', openOnly: false, view: 'cards', phOpen: false }; }
+  constructor(props) { super(props); this.state = { tab: 'live', query: '', sort: 'ending', openOnly: false, view: 'cards', phOpen: false, cmp: [] }; }
   renderVals() {
     const s = this.state;
     const on = 'background:#C9302C;color:#FFFFFF;border:1px solid #C9302C;border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px';
@@ -788,7 +1119,7 @@ class Component extends DCLogic {
       phOpen: s.phOpen ? 'true' : 'false', phWrapCls: 'gh-phwrap' + (s.phOpen ? ' gh-phopen' : ''), phBtnCls: 'gh-phtoggle' + (s.phOpen ? ' gh-on' : ''), phBtn: s.phOpen ? T.phHide : T.phOpenL,
       phToggle: () => { const o = !s.phOpen; this.setState({ phOpen: o }); if (o) setTimeout(() => { const el = document.getElementById('prehype'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60); },
       phShow: () => this.setState({ phOpen: true }),
-      trending, moving, trades, tfs, legend, mkTabs, mkRows, mkEmpty: mkRows.length === 0, mkQ: s.mkQ || '', mkPage, mkPages, mkPrevDis: mkPage <= 1, mkNextDis: mkPage >= mkPages,
+      trending, moving, trades, tfs, legend, ...this.cmpVals(tfOn, tfOff), mkTabs, mkRows, mkEmpty: mkRows.length === 0, mkQ: s.mkQ || '', mkPage, mkPages, mkPrevDis: mkPage <= 1, mkNextDis: mkPage >= mkPages,
       mkSetQ: (e) => this.setState({ mkQ: e.target.value, mkPg: 1 }), mkSetSort: (e) => this.setState({ mkSort: e.target.value, mkPg: 1 }), mkSetFee: (e) => this.setState({ mkFee: e.target.value, mkPg: 1 }),
       mkPrev: () => this.setState({ mkPg: Math.max(1, mkPage - 1) }), mkNext: () => this.setState({ mkPg: Math.min(mkPages, mkPage + 1) }),
       phPrev: () => { const r = document.getElementById('gh-phrow'); if (r) r.scrollBy({ left: -316, behavior: 'smooth' }); },
