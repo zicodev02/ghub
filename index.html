@@ -304,6 +304,7 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 .gh-pfm .gh-pfc:hover{background:#D9403B;color:#FFFFFF}
 .gh-pfm hr{border:0;border-top:1px solid #262626;margin:4px 2px}
 .gh-pfm small{color:#6B6B6B;font-size:11px;letter-spacing:.08em}
+@media (min-width:1101px){.gh-split{max-width:min(1507px,calc(90vw - 48px))}.gh-gridwrap{grid-template-columns:repeat(4,minmax(0,1fr)) !important}}
 </style>
 </helmet>
 <div class="gh-root" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:relative;isolation:isolate;background-color:#0C0C0C;color:#F2F2F2;font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif;min-height:100vh">
@@ -394,7 +395,7 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 </div>
 <div id="pulse" class="gh-rh">
 <div style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B"><span class="gh-blink" style="width:6px;height:6px;background:#5CD68A" aria-hidden="true"></span>Market pulse</div>
-<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">What's moving</h2><p style="margin:0;color:#6B6B6B;font-size:13px;letter-spacing:.06em">Sample data · live on-chain figures arrive when GHUB contracts are deployed</p></div>
+<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">What's moving</h2></div>
 </div>
 <div class="gh-lb">
 <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
