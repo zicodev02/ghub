@@ -773,7 +773,7 @@ class Component extends DCLogic {
       const status = { live:'LIVE', upcoming:'UPCOMING', ended:'FILLED', failed:'REFUNDING' }[k];
       return {
         num: String(i + 1).padStart(2, '0'), barBlock: 'display:block;' + (d.st === 'upcoming' ? 'width:0;height:6px' : bar(d.pct, d.failed ? '#E2C6FF' : d.st === 'ended' ? '#5A5A5A' : '#B57BFF').replace('height:8px', 'height:6px')),
-        caShort: d.ca.slice(0, 6) + '…' + d.ca.slice(-4), name: d.name, ticker: d.ticker, round: (d.allow ? 'Allowlist round' : 'Public round') + ' · ' + d.type[0].toUpperCase() + d.type.slice(1),
+        caShort: d.ca.slice(0, 6) + '…' + d.ca.slice(-4), name: d.name, ticker: (d.ticker.replace('$', '') + '/' + (((h) => { for (const ch of d.name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % 5 === 2 ? 'ETH' : 'GHUB'; })(7))), round: (d.allow ? 'Allowlist round' : 'Public round') + ' · ' + d.type[0].toUpperCase() + d.type.slice(1),
         cardCls: 'gh-card' + (d.hype ? ' gh-hype gh-' + d.hype : ''), gridCls: 'gh-card gh-grid-c' + (d.hype ? ' gh-hype gh-' + d.hype : ''),
         hypeLabel: d.hype === 'ath' ? '★ NEW ATH' : d.hype === 'pump' ? '▲ PUMPING +142%' : '',
         tAudit: d.audit ? 'Audited' : 'No audit', tAuditS: d.audit ? tOk : tNo, tKyc: d.kyc ? 'KYC' : 'No KYC', tKycS: d.kyc ? tOk : tNo,
@@ -853,7 +853,7 @@ class Component extends DCLogic {
           const sec = Math.floor(Math.max(0, d.start - now) / 1000), dd = Math.floor(sec / 86400), hh = Math.floor(sec / 3600) % 24, mm = Math.floor(sec / 60) % 60, ss = sec % 60;
           let h = 0; for (const c of d.name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
           const hue = 250 + h % 45, m = META[d.name] || ['', 50];
-          return { name: d.name, ticker: d.ticker, type: d.type[0].toUpperCase() + d.type.slice(1), when: when(d.start), start: d.start, ch: p(i + 1),
+          return { name: d.name, ticker: (d.ticker.replace('$', '') + '/' + (((h) => { for (const ch of d.name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % 5 === 2 ? 'ETH' : 'GHUB'; })(7))), type: d.type[0].toUpperCase() + d.type.slice(1), when: when(d.start), start: d.start, ch: p(i + 1),
             countdown: dd + 'D ' + p(hh) + ':' + p(mm) + ':' + p(ss), dd: p(dd), hh: p(hh), mm: p(mm), ss: p(ss), short: dd + 'D ' + hh + 'H',
             ini: d.name.split(' ').map((w) => w[0]).join('').slice(0, 2),
             pfp: 'background:linear-gradient(135deg,hsl(' + hue + ',85%,62%),hsl(' + (hue + 40) + ',70%,32%))',
