@@ -47,3 +47,99 @@ document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a.gh-back'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
   try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (err) {}
 });
+
+/* GHUB: "Connect wallet" opens a side panel with suggested wallets. UI only: nothing really connects.
+   On pages where the button already has a demo action (e.g. the sale page), picking a wallet runs it. */
+(function () {
+  var WALLETS = [
+    { n: 'Phantom', s: 'Popular', c: 'linear-gradient(135deg,#AB9FF2,#5B4BC4)', i: 'P' },
+    { n: 'MetaMask', s: 'Browser extension', c: 'linear-gradient(135deg,#F6851B,#C35A0B)', i: 'M' },
+    { n: 'Rabby Wallet', s: 'Browser extension', c: 'linear-gradient(135deg,#8697FF,#4C5FD5)', i: 'R' },
+    { n: 'Zerion Wallet', s: 'Mobile and extension', c: 'linear-gradient(135deg,#3E7BFA,#1D3FBF)', i: 'Z' }
+  ];
+  var RE = /^\s*(connect wallet|지갑 연결|ウォレット接続|连接钱包|conectar billetera|kết nối ví)\s*$/i, panel = null, origin = null, bypass = false, lastFocus = null;
+  function css() {
+    if (document.getElementById('gh-wd-css')) return;
+    var st = document.createElement('style'); st.id = 'gh-wd-css';
+    st.textContent = '.gh-wd-bg{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.55);backdrop-filter:blur(2px);opacity:0;transition:opacity .25s}' +
+      '.gh-wd-bg.on{opacity:1}' +
+      '.gh-wd{position:fixed;top:0;right:0;bottom:0;z-index:301;width:min(380px,100vw);box-sizing:border-box;background:#121212;border-left:1px solid #2E2E2E;box-shadow:-24px 0 60px rgba(0,0,0,.6);padding:22px;display:flex;flex-direction:column;gap:16px;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);font-family:"Chakra Petch","Noto Sans KR",sans-serif;text-transform:uppercase;color:#F2F2F2;overflow-y:auto}' +
+      '.gh-wd.on{transform:none}' +
+      '.gh-wd-h{display:flex;align-items:center;justify-content:space-between;gap:12px}' +
+      '.gh-wd-h h2{margin:0;font-family:"Russo One",sans-serif;font-weight:400;font-size:22px}' +
+      '.gh-wd-x{width:36px;height:36px;border-radius:8px;border:1px solid #363636;background:transparent;color:#F2F2F2;font-size:20px;line-height:1;cursor:pointer}' +
+      '.gh-wd-x:hover{border-color:#C9302C}' +
+      '.gh-wd-p{margin:0;color:#A6A6A6;font-size:14px;line-height:1.5}' +
+      '.gh-wd-l{display:grid;gap:8px}' +
+      '.gh-wd-w{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid #2A2A2A;background:#171717;color:#F2F2F2;font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}' +
+      '.gh-wd-w:hover,.gh-wd-w:focus-visible{border-color:#CDA77B;background:#1C1C1C;outline:none}' +
+      '.gh-wd-i{width:40px;height:40px;border-radius:10px;flex:none;display:grid;place-items:center;font-family:"Russo One",sans-serif;font-size:18px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}' +
+      '.gh-wd-n{font-weight:700;font-size:15px;letter-spacing:.02em}.gh-wd-s{font-size:12px;color:#8F8F8F;margin-top:2px}' +
+      '.gh-wd-go{margin-left:auto;color:#6B6B6B;font-size:18px}' +
+      '.gh-wd-o .gh-wd-i{background:#1F1F1F;border:1px dashed #4A4A4A;color:#A6A6A6}' +
+      '.gh-wd-sep{font-size:11px;letter-spacing:.14em;color:#6B6B6B;margin-top:4px}' +
+      '.gh-wd-st{display:none;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:28px 8px}' +
+      '.gh-wd.busy .gh-wd-st{display:flex}.gh-wd.busy .gh-wd-l,.gh-wd.busy .gh-wd-sep,.gh-wd.busy .gh-wd-p{display:none}' +
+      '.gh-wd-sp{width:46px;height:46px;border-radius:50%;border:3px solid #2A2A2A;border-top-color:#F26B5E;animation:ghwdspin .8s linear infinite}' +
+      '.gh-wd.done .gh-wd-sp{animation:none;border-color:#CDA77B;display:grid;place-items:center}' +
+      '@keyframes ghwdspin{to{transform:rotate(360deg)}}' +
+      '.gh-wd-ok{border:1px solid #363636;border-radius:8px;padding:10px 18px;background:transparent;color:#F2F2F2;font:inherit;font-weight:600;cursor:pointer;display:none}.gh-wd.done .gh-wd-ok{display:inline-block}' +
+      '.gh-wd-f{margin-top:auto;font-size:11px;letter-spacing:.06em;line-height:1.6;color:#6B6B6B;border-top:1px solid #222;padding-top:12px}' +
+      '@media (prefers-reduced-motion:reduce){.gh-wd,.gh-wd-bg{transition:none}}';
+    document.head.appendChild(st);
+  }
+  function row(w, other) {
+    return '<button type="button" class="gh-wd-w' + (other ? ' gh-wd-o' : '') + '" data-w="' + w.n + '"><span class="gh-wd-i" aria-hidden="true"' + (other ? '' : ' style="background:' + w.c + '"') + '>' + w.i + '</span><span><div class="gh-wd-n">' + w.n + '</div><div class="gh-wd-s">' + w.s + '</div></span><span class="gh-wd-go" aria-hidden="true">›</span></button>';
+  }
+  function build() {
+    css();
+    var bg = document.createElement('div'); bg.className = 'gh-wd-bg';
+    var p = document.createElement('aside'); p.className = 'gh-wd'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true'); p.setAttribute('aria-labelledby', 'gh-wd-t');
+    p.innerHTML = '<div class="gh-wd-h"><h2 id="gh-wd-t">Connect wallet</h2><button type="button" class="gh-wd-x" aria-label="Close">×</button></div>' +
+      '<p class="gh-wd-p">Pick a wallet to use on GHUB. You will need GIWA Sepolia testnet (chain 91342).</p>' +
+      '<div class="gh-wd-sep">SUGGESTED</div><div class="gh-wd-l">' + WALLETS.map(function (w) { return row(w); }).join('') + '</div>' +
+      '<div class="gh-wd-sep">MORE</div><div class="gh-wd-l">' + row({ n: 'Other wallets', s: 'WalletConnect, browser wallets and more', i: '+' }, true) + '</div>' +
+      '<div class="gh-wd-st" aria-live="polite"><div class="gh-wd-sp"></div><div class="gh-wd-n gh-wd-sn"></div><div class="gh-wd-s gh-wd-ss"></div><button type="button" class="gh-wd-ok">Done</button></div>' +
+      '<div class="gh-wd-f">DEMO. WALLETS ARE NOT CONNECTED YET: THIS IS A UI PREVIEW ON GIWA SEPOLIA TESTNET. GHUB NEVER ASKS FOR YOUR SEED PHRASE.</div>';
+    document.body.appendChild(bg); document.body.appendChild(p);
+    bg.addEventListener('click', close);
+    p.addEventListener('click', function (e) {
+      if (e.target.closest('.gh-wd-x') || e.target.closest('.gh-wd-ok')) { close(); return; }
+      var w = e.target.closest('.gh-wd-w'); if (w) pick(w.getAttribute('data-w'));
+    });
+    panel = { bg: bg, p: p };
+  }
+  function open(btn) {
+    if (!panel) build();
+    origin = btn; lastFocus = document.activeElement;
+    document.querySelectorAll('details[open]').forEach(function (d) { d.removeAttribute('open'); });
+    panel.p.classList.remove('busy', 'done'); panel.bg.style.display = ''; panel.p.style.display = '';
+    requestAnimationFrame(function () { panel.bg.classList.add('on'); panel.p.classList.add('on'); var f = panel.p.querySelector('.gh-wd-w'); if (f) f.focus(); });
+  }
+  function close() {
+    if (!panel) return; clearTimeout(panel.t);
+    panel.bg.classList.remove('on'); panel.p.classList.remove('on');
+    setTimeout(function () { if (!panel.p.classList.contains('on')) { panel.bg.style.display = 'none'; } }, 320);
+    if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus();
+  }
+  function pick(name) {
+    var p = panel.p; p.classList.add('busy'); p.classList.remove('done');
+    p.querySelector('.gh-wd-sn').textContent = 'Opening ' + name + '…';
+    p.querySelector('.gh-wd-ss').textContent = 'Approve the request in your wallet.';
+    panel.t = setTimeout(function () {
+      var btn = origin, acts = btn && btn.hasAttribute('data-gh-act');
+      p.classList.add('done');
+      p.querySelector('.gh-wd-sp').textContent = '✓';
+      p.querySelector('.gh-wd-sn').textContent = acts ? name + ' selected (demo)' : 'Demo only';
+      p.querySelector('.gh-wd-ss').textContent = acts ? 'Continuing with a demo wallet. Nothing real is connected.' : 'Wallets are not wired up yet, so nothing was connected. This is a UI preview on GIWA Sepolia testnet.';
+      if (acts && document.contains(btn)) { bypass = true; btn.click(); bypass = false; panel.t = setTimeout(close, 900); }
+    }, 1100);
+  }
+  window.addEventListener('click', function (e) {
+    if (bypass) return;
+    var b = e.target.closest && e.target.closest('button'); if (!b || !RE.test(b.textContent || '')) return;
+    if (b.closest('.gh-wd')) return;
+    e.preventDefault(); e.stopPropagation(); open(b);
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel && panel.p.classList.contains('on')) close(); });
+})();
