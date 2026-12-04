@@ -37,3 +37,8 @@
     setTimeout(function () { location.href = u.href; }, 640);
   }, true);
 })();
+/* GHUB: close the header Portfolio menu on outside click or Escape. */
+(function () {
+  document.addEventListener('click', function (e) { document.querySelectorAll('details.gh-pf[open]').forEach(function (d) { if (!d.contains(e.target) || (e.target.closest && e.target.closest('.gh-pfm a'))) d.removeAttribute('open'); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.querySelectorAll('details.gh-pf[open]').forEach(function (d) { d.removeAttribute('open'); }); });
+})();
