@@ -224,8 +224,8 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <div class="gh-lim">
 <div style="font-size:14px;color:#A6A6A6">Min/max buy per wallet <span style="color:#6B6B6B">(optional)</span></div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">{{ lMin }}<input inputmode="decimal" value="{{ f.min }}" onInput="{{ set.min }}" placeholder="No minimum" style="{{ inp }}"></label>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">{{ lMax }}<input inputmode="decimal" value="{{ f.max }}" onInput="{{ set.max }}" placeholder="No maximum" style="{{ inp }}"></label>
+<input inputmode="decimal" aria-label="Min buy per wallet" value="{{ f.min }}" onInput="{{ set.min }}" placeholder="{{ phMin }}" style="{{ inp }}">
+<input inputmode="decimal" aria-label="Max buy per wallet" value="{{ f.max }}" onInput="{{ set.max }}" placeholder="{{ phMax }}" style="{{ inp }}">
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
 <span style="font-size:14px;color:#A6A6A6;margin-right:4px">Limit applies</span>
@@ -553,7 +553,7 @@ class Component extends DCLogic {
       toggleAllow: () => this.setState({ f: Object.assign({}, f, { allow: !f.allow }) }),
       allowCount,
       hardCapText: isNaN(hard) ? '–' : fmt(hard, 4) + ' ' + pu,
-      pu, pairLabel: pairO.l, lPrice: 'Price per token (' + pu + ')', lSoft: 'Soft cap (' + pu + ')', lHard: 'Hard cap (' + pu + ', from price × tokens)', lMin: 'Min buy (' + pu + ')', lMax: 'Max buy (' + pu + ')', pairsMain: PAIRS.filter((p) => !p.st).map(pairItem), pairsStock: PAIRS.filter((p) => p.st).map(pairItem),
+      pu, pairLabel: pairO.l, lPrice: 'Price per token (' + pu + ')', lSoft: 'Soft cap (' + pu + ')', lHard: 'Hard cap (' + pu + ', from price × tokens)', phMin: 'Min (' + pu + ')', phMax: 'Max (' + pu + ')', pairsMain: PAIRS.filter((p) => !p.st).map(pairItem), pairsStock: PAIRS.filter((p) => p.st).map(pairItem),
       supplyOpts, supplyShort: short(supply), supplyNote: supply >= 1e9 ? fmt(supply, 0) + ' tokens' : 'Needs to be at least 1,000,000,000 tokens.', supplyNoteC: supply >= 1e9 ? '#8F8F8F' : '#FFB4A8',
       inpFlex: 'background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:10px 14px;color:#F2F2F2;font-size:15px;flex:1 1 160px;min-width:140px',
       feeTxt, feeSummary, taxRows, taxTotal, taxUn, donutS, taxWarnS: taxTotal === 100 || fee === 0 ? 'display:none' : '', unS: taxUn === 0 ? '' : 'color:#F26B5E',
