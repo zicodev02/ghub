@@ -185,7 +185,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">Token name<input value="{{ f.name }}" onInput="{{ set.name }}" placeholder="e.g. Project Token" style="{{ inp }}"></label>
 <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">Ticker<input value="{{ f.ticker }}" onInput="{{ set.ticker }}" placeholder="e.g. PRJ" maxlength="8" style="{{ inp }}"></label>
 </div>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">Short pitch, shown on the sale card<textarea rows="3" value="{{ f.pitch }}" onInput="{{ set.pitch }}" placeholder="One or two sentences" style="{{ inp }}"></textarea></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6"><span style="display:flex;justify-content:space-between;gap:10px"><span>Short pitch, shown on the sale card</span><span style="{{ pitchCountS }}">{{ pitchCount }}</span></span><textarea rows="2" maxlength="60" value="{{ f.pitch }}" onInput="{{ set.pitch }}" placeholder="One or two sentences" style="{{ inp }}"></textarea></label>
 <div style="display:flex;align-items:center;gap:14px;border:1px dashed #363636;border-radius:14px;padding:16px">
 <div style="width:56px;height:56px;border-radius:14px;background:#262626" aria-hidden="true"></div>
 <div style="flex:1;font-size:14px;color:#A6A6A6">Logo: square PNG or SVG, 512 px or larger</div>
@@ -320,11 +320,11 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 </div>
 </section>
 
-<aside aria-label="Buyer preview" style="flex:1 1 320px;display:flex;flex-direction:column;gap:12px">
+<aside aria-label="Buyer preview" style="flex:0 0 340px;width:340px;max-width:100%;min-width:0;display:flex;flex-direction:column;gap:12px">
 <div style="font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B">PREVIEW: HOW BUYERS SEE IT</div>
-<div class="gh-pvcard" style="background:#141414;border:1px solid #4A4A4A;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:0 18px 40px rgba(0,0,0,.6)">
+<div class="gh-pvcard" style="overflow-wrap:anywhere;word-break:break-word;min-width:0;background:#141414;border:1px solid #4A4A4A;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:0 18px 40px rgba(0,0,0,.6)">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
-<div style="display:flex;align-items:center;gap:12px;flex:1 1 170px;min-width:0"><div style="{{ pvPfp }}" aria-hidden="true">{{ pvIni }}</div><div style="min-width:0"><div style="font-weight:600">{{ pvName }}</div><div style="color:#A6A6A6;font-size:13px">{{ pvTicker }}</div></div></div>
+<div style="display:flex;align-items:center;gap:12px;flex:1 1 170px;min-width:0"><div style="{{ pvPfp }}" aria-hidden="true">{{ pvIni }}</div><div style="min-width:0"><div style="font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:normal;overflow-wrap:anywhere">{{ pvName }}</div><div style="color:#A6A6A6;font-size:13px">{{ pvTicker }}</div></div></div>
 <span style="font-size:12px;font-weight:600;color:#CDA77B;border:1px solid #CDA77B;border-radius:999px;padding:4px 10px">UPCOMING</span>
 </div>
 <p style="margin:0;color:#A6A6A6;font-size:15px;line-height:1.5">{{ pvPitch }}</p>
@@ -426,6 +426,7 @@ class Component extends DCLogic {
       if (k === 'ticker') v = v.toUpperCase().replace(/[^A-Z0-9]/g, '');
       if (['tge', 'months', 'lp', 'lock', 'fee', 'antiSecs'].includes(k)) v = Number(v);
       if (k === 'supply') v = v.replace(/[^0-9]/g, '');
+      if (k === 'pitch') v = v.slice(0, 60);
       this.setState({ f: Object.assign({}, this.state.f, { [k]: v }), deployed: false });
     };
     const set = {};
@@ -574,6 +575,7 @@ class Component extends DCLogic {
       pvStat2: 'Not trading yet · Supply ' + short(supply) + ' · TGE ' + f.tge + '%, ' + f.months + ' mo',
       pvXu: f.x || '#', pvTgu: f.tg || '#', pvWebu: f.site || '#', pvXS: f.x ? '' : 'display:none', pvTgS: f.tg ? '' : 'display:none', pvWebS: f.site ? '' : 'display:none', pvNoSocS: socials.length ? 'display:none' : '',
       pvRight: f.start ? 'Starts ' + launchTxt : 'Launches on deploy',
+      pitchCount: f.pitch.length + '/60', pitchCountS: 'font-variant-numeric:tabular-nums;color:' + (f.pitch.length >= 60 ? '#F26B5E' : f.pitch.length >= 50 ? '#CDA77B' : '#6B6B6B'),
       pvFeeTo: fee === 0 ? 'No trading fee' : 'Fees: ' + splitTxt,
       tokensNeeded: fmt(forSale + lpTokens, 0), forSaleText: fmt(forSale, 0), lpTokensText: fmt(lpTokens, 0),
       review, agreed: s.agreed, deployed: s.deployed,
