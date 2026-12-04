@@ -209,7 +209,7 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 .gh-cmp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
 .gh-cmp-seg,.gh-cmp-grp>div{display:flex;gap:6px;flex-wrap:wrap}
 .gh-cmp-add{display:flex;gap:8px;flex-wrap:wrap}
-.gh-cmp-in{flex:1 1 320px;display:flex;align-items:center;gap:8px;border:1px solid #363636;border-radius:8px;background:#0F0F0F;padding:0 6px 0 12px;color:#6B6B6B;min-height:44px}
+.gh-cmp-in{flex:1 1 320px;min-width:0;box-sizing:border-box;display:flex;align-items:center;gap:8px;border:1px solid #363636;border-radius:8px;background:#0F0F0F;padding:0 6px 0 12px;color:#6B6B6B;min-height:44px}
 .gh-cmp-in:focus-within{border-color:#C9302C}
 .gh-cmp-in input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#F2F2F2;font-size:14px;letter-spacing:.04em;padding:10px 0}
 .gh-cmp-in input::placeholder{color:#6B6B6B}
@@ -321,6 +321,10 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 .gh-tbar{position:relative}
 .gh-tbar>.gh-fwrap{position:static !important}
 @media (max-width:1700px){.gh-tbar{gap:8px !important}.gh-tbar .gh-ssearch{flex:1 1 180px !important;min-width:170px !important}.gh-sbL,.gh-ldl,.gh-fbl{display:none}.gh-sbS{display:inline}.gh-tbar [role=group]{gap:4px !important}}
+@media (max-width:640px){.gh-tot{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.gh-tot>div{padding:20px 12px 8px 0 !important;border-right:0 !important}.gh-tot>div>div:first-child{font-size:26px !important}}
+@media (max-width:700px){.gh-ldwrap [role=dialog]{position:fixed !important;left:16px !important;right:16px !important;top:80px !important;width:auto !important}}
+@media (min-width:1101px) and (max-width:1560px){.gh-hbadge{font-size:9px !important;padding:3px 7px !important;letter-spacing:.02em !important;gap:3px !important}}
+:has(> .gh-hbadge){flex-wrap:wrap;row-gap:6px}
 </style>
 </helmet>
 <div class="gh-root" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:relative;isolation:isolate;background-color:#0C0C0C;color:#F2F2F2;font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif;min-height:100vh">
@@ -378,7 +382,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 </section>
 
 <section aria-label="Platform totals" style="max-width:1100px;margin:0 auto;padding:0 24px 96px">
-<div style="border-top:1px solid #262626;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="gh-tot" style="border-top:1px solid #262626;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))">
 <div style="padding:28px 24px 8px 0;border-right:1px solid #262626"><div style="font-family:'Russo One','Noto Sans KR',sans-serif;font-size:34px">1,284</div><div style="color:#CDA77B;font-size:14px;margin-top:6px">Tokens launched</div></div>
 <div style="padding:28px 24px 8px;border-right:1px solid #262626"><div style="font-family:'Russo One','Noto Sans KR',sans-serif;font-size:34px">42.8 ETH</div><div style="color:#CDA77B;font-size:14px;margin-top:6px">Curve volume</div></div>
 <div style="padding:28px 24px 8px;border-right:1px solid #262626"><div style="font-family:'Russo One','Noto Sans KR',sans-serif;font-size:34px">18.6k</div><div style="color:#CDA77B;font-size:14px;margin-top:6px">Unique traders</div></div>
