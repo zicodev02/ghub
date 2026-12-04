@@ -283,18 +283,6 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 
 <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:18px">
-<h2 style="margin:8px 0 0;padding-top:22px;border-top:1px solid #262626;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:20px">Vesting, liquidity and protection</h2>
-<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#A6A6A6">Unlocked for buyers at TGE: <strong style="color:#F2F2F2">{{ f.tge }}%</strong><input type="range" min="0" max="100" step="5" value="{{ f.tge }}" onInput="{{ set.tge }}" style="accent-color:#F26B5E;min-height:32px"></label>
-<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#A6A6A6">Remaining unlocks monthly over: <strong style="color:#F2F2F2">{{ f.months }} months</strong><input type="range" min="0" max="24" step="1" value="{{ f.months }}" onInput="{{ set.months }}" style="accent-color:#F26B5E;min-height:32px"></label>
-<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#A6A6A6">Share of raise added to DEX liquidity: <strong style="color:#F2F2F2">{{ f.lp }}%</strong><input type="range" min="50" max="100" step="5" value="{{ f.lp }}" onInput="{{ set.lp }}" style="accent-color:#F26B5E;min-height:32px"></label>
-<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#A6A6A6">Liquidity locked for: <strong style="color:#F2F2F2">{{ f.lock }} months</strong><input type="range" min="6" max="36" step="6" value="{{ f.lock }}" onInput="{{ set.lock }}" style="accent-color:#F26B5E;min-height:32px"></label>
-<div class="gh-fees">
-<h3 style="margin:0;font-size:16px;font-weight:700;letter-spacing:.04em">Launch protection</h3>
-<label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer"><input type="checkbox" checked="{{ f.anti }}" onChange="{{ toggleAnti }}" style="width:20px;height:20px;margin-top:2px;accent-color:#F26B5E;flex:none"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;color:#F2F2F2">Anti-sniper</span><span style="font-size:13px;color:#A6A6A6;line-height:1.5">Bots that buy in the first seconds pay extra tax. Very early buys are taxed up to {{ antiMax }}%, stepping down to your normal fee over the first {{ antiSecs }} seconds after trading opens. The extra tax goes to the same places as your fees.</span></span></label>
-<sc-if value="{{ f.anti }}" hint-placeholder-val="{{ true }}">
-<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#A6A6A6">Protection window: <strong style="color:#F2F2F2">{{ antiSecs }} seconds</strong><input type="range" min="15" max="300" step="15" value="{{ f.antiSecs }}" onInput="{{ set.antiSecs }}" style="accent-color:#F26B5E;min-height:32px"></label>
-</sc-if>
-</div>
 <div class="gh-fees">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><h3 style="margin:0;font-size:16px;font-weight:700;letter-spacing:.04em">Dev buy at launch</h3><span style="font-size:13px;color:#8F8F8F">Optional. Bought at launch in the same transaction, before anyone else.</span></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
@@ -308,7 +296,6 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h3 style="margin:0;font-size:16px;font-weight:700;letter-spacing:.04em">Launch preview</h3><span style="font-size:12px;color:#6B6B6B">Updates as you type · sample curve</span></div>
 <dl class="gh-lp-dl"><sc-for list="{{ lpRows }}" as="r" hint-placeholder-count="8"><div style="{{ r.s }}"><dt>{{ r.k }}</dt><dd>{{ r.v }}</dd></div></sc-for></dl>
 </div>
-<p style="margin:0;font-size:13px;color:#A6A6A6">DEX for liquidity on GIWA: [DEX TBD]. Locker contract: [LOCKER TBD].</p>
 </div>
 </sc-if>
 
@@ -353,7 +340,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <span style="font-size:12px;font-weight:600;color:#CDA77B;border:1px solid #CDA77B;border-radius:999px;padding:4px 10px">UPCOMING</span>
 </div>
 <p style="margin:0;color:#A6A6A6;font-size:15px;line-height:1.5">{{ pvPitch }}</p>
-<div style="display:flex;flex-wrap:wrap;gap:6px" aria-label="Safety checks"><span class="gh-pvchip">{{ pvLock }}</span><span class="gh-pvchip" style="{{ pvAntiS }}">Anti-sniper on</span></div><div style="font-size:11px;font-weight:600;letter-spacing:.12em;color:#CDA77B">{{ pvTagLine }}</div><div class="gh-safeln">✓ No mint · ✓ No pause · ✓ Fee can't rise · ✓ LP locked</div><div style="font-size:12px;color:#A6A6A6;letter-spacing:.04em;line-height:1.6">{{ pvStat1 }}<br>{{ pvStat2 }}</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px" aria-label="Safety checks"><span class="gh-pvchip">{{ pvLock }}</span></div><div style="font-size:11px;font-weight:600;letter-spacing:.12em;color:#CDA77B">{{ pvTagLine }}</div><div class="gh-safeln">✓ No mint · ✓ No pause · ✓ Fee can't rise · ✓ LP locked</div><div style="font-size:12px;color:#A6A6A6;letter-spacing:.04em;line-height:1.6">{{ pvStat1 }}<br>{{ pvStat2 }}</div>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:#A6A6A6"><div class="gh-pksoc"><a href="{{ pvXu }}" target="_blank" rel="noopener noreferrer" style="{{ pvXS }}" title="X" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4L23 21.7h-6.8l-5.3-6.9-6.1 6.9H1.4l7.9-9L.9 2.3h7l4.8 6.3zm-1.2 17.4h1.9L7 4.2H5z"/></svg></a><a href="{{ pvTgu }}" target="_blank" rel="noopener noreferrer" style="{{ pvTgS }}" title="Telegram" aria-label="Telegram"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.1 18.6 19.6c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.2 1.1 11.7c-1.1-.3-1.1-1.1.2-1.6L20.5 2.7c.9-.3 1.7.2 1.4 1.4z"/></svg></a><a href="{{ pvWebu }}" target="_blank" rel="noopener noreferrer" style="{{ pvWebS }}" title="Website" aria-label="Website"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c2 2 2 10.4 0 12.4M8 1.8c-2 2-2 10.4 0 12.4"/></svg></a><span class="gh-pksoc-n" style="{{ pvNoSocS }}">No socials listed</span></div><span style="color:#F2F2F2;font-weight:600">{{ pvRight }}</span></div>
 <a href="sale.html" class="gh-pkcta">Open sale</a>
 </div>
@@ -536,7 +523,7 @@ class Component extends DCLogic {
       ['Total you\'ll pay', devAmt > 0 ? fmt(devAmt, 4) + ' ' + pu + ' incl. ' + fmt(dFee, 4) + ' fee, plus gas' : 'Gas only']
     ].map((r, i) => ({ k: r[0], v: r[1], s: i === 7 ? 'grid-column:1/-1;border-top:1px solid #262626;padding-top:10px' : '' }));
     const slipOpts = ['0.5', '1', '3', '5'].map((v) => ({ l: v + '%', on: f.slip === v ? 'true' : 'false', pick: () => setFv({ slip: v }) }));
-    const safety = [['✓', 'No mint.', 'Supply is fixed at ' + short(supply) + ' forever.', 1], ['✓', 'No pause.', 'Nobody can stop trading or freeze wallets.', 1], ['✓', 'Fee can\'t be raised.', 'It starts at ' + feeTxt + (f.ms ? ' and drops to ' + msFeeTxt + ' at the milestone' : '') + ', and can only go down.', 1], ['✓', 'Liquidity locked.', 'For ' + f.lock + ' months, in the locker contract.', 1], [f.anti ? '✓' : '–', 'Anti-sniper ' + (f.anti ? 'on.' : 'off.'), f.anti ? 'Extra tax on very early buys for ' + f.antiSecs + ' seconds.' : 'No extra tax on early buys.', f.anti]].map((r) => ({ ic: r[0], k: r[1], v: r[2], s: r[3] ? '' : 'opacity:.6' }));
+    const safety = [['✓', 'No mint.', 'Supply is fixed at ' + short(supply) + ' forever.', 1], ['✓', 'No pause.', 'Nobody can stop trading or freeze wallets.', 1], ['✓', 'Fee can\'t be raised.', 'It starts at ' + feeTxt + (f.ms ? ' and drops to ' + msFeeTxt + ' at the milestone' : '') + ', and can only go down.', 1], ['✓', 'Liquidity locked.', 'GHUB locks the pool\'s liquidity on every launch, so nobody can pull it.', 1]].map((r) => ({ ic: r[0], k: r[1], v: r[2], s: r[3] ? '' : 'opacity:.6' }));
     const launchTxt = f.start ? new Date(f.start).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'As soon as you deploy';
     const review = [
       { k: 'Token', v: (f.name || '–') + ' ($' + (f.ticker || '–') + ')' },
@@ -544,12 +531,9 @@ class Component extends DCLogic {
       { k: 'Total supply', v: fmt(supply, 0) },
       { k: 'Buy limit per wallet', v: !(min > 0) && !(max > 0) ? 'None' : (min > 0 ? fmt(min, 4) : 'No min') + ' to ' + (max > 0 ? fmt(max, 4) + ' ' + pu : 'no max') + (f.limBy === 'mc' ? ', until $' + (num(f.limMc) > 0 ? fmt(num(f.limMc), 0) : '–') + ' MC' : ', for the first ' + ({ 5: '5 min', 15: '15 min', 60: 'hour', 360: '6 hours', 1440: '24 hours' }[f.limDur])) },
       { k: 'Launch', v: launchTxt },
-      { k: 'Buyer vesting', v: f.tge + '% at TGE, rest over ' + f.months + ' months' },
-      { k: 'Liquidity', v: f.lp + '% of raise, locked ' + f.lock + ' months' },
       { k: 'Trading fee', v: feeLong },
       { k: 'Fees go to', v: fee === 0 ? '–' : splitTxt + (taxTotal !== 100 ? ' (adds up to ' + taxTotal + '%)' : '') },
       { k: 'Min for holder rewards', v: (num(f.minBal) > 0 ? fmt(num(f.minBal), 0) : '0') + ' tokens' },
-      { k: 'Anti-sniper', v: f.anti ? 'On, first ' + f.antiSecs + ' seconds' : 'Off' },
       { k: 'Dev buy at launch', v: devAmt > 0 ? fmt(devAmt, 4) + ' ' + pu : 'None' },
       { k: 'Links', v: socials.length ? socials.join(', ') : 'None added' }
     ];
@@ -608,10 +592,10 @@ class Component extends DCLogic {
       pvAntiS: f.anti ? '' : 'display:none', pvSoc: socials.join(' · '), pvSocS: socials.length ? '' : 'display:none',
       pvPfp: (() => { const nm = f.name || 'Token', px = 40; let h = 7; for (const ch of nm) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const a = h % 360, b = (a + 50 + (h >> 9) % 80) % 360; return 'flex:none;width:' + px + 'px;height:' + px + 'px;border-radius:8px;display:inline-grid;place-items:center;font-family:Russo One,sans-serif;font-size:18px;color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.4);background:' + (f.name ? 'linear-gradient(135deg,hsl(' + a + ',72%,58%),hsl(' + b + ',70%,32%))' : '#262626'); })(),
       pvIni: (f.name || '').replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase(),
-      pvLock: 'LP locked ' + Math.round(f.lock * 30.4) + 'd',
+      pvLock: 'LP locked',
       pvTagLine: ['Paired with ' + pairO.l, fee ? (f.ms ? feeTxt + '→' + msFeeTxt : feeTxt) + ' fee: ' + (usedTax.map((d) => d[1].split(' /')[0].toLowerCase()).join(' + ') || 'not allocated') : 'No trading fee'].join(' · '),
       pvStat1: 'Top 10 holders – · Dev buy ' + (devAmt > 0 ? fmt(devAmt, 4) + ' ' + pu : 'none') + (fee > 0 && al.holders > 0 ? ' · Holders earn ' + al.holders + '% of fees' : ''),
-      pvStat2: 'Not trading yet · Supply ' + short(supply) + ' · TGE ' + f.tge + '%, ' + f.months + ' mo',
+      pvStat2: 'Not trading yet · Supply ' + short(supply),
       pvXu: f.x || '#', pvTgu: f.tg || '#', pvWebu: f.site || '#', pvXS: f.x ? '' : 'display:none', pvTgS: f.tg ? '' : 'display:none', pvWebS: f.site ? '' : 'display:none', pvNoSocS: socials.length ? 'display:none' : '',
       pvRight: f.start ? 'Starts ' + launchTxt : 'Launches on deploy',
       pitchCount: f.pitch.length + '/60', pitchCountS: 'font-variant-numeric:tabular-nums;color:' + (f.pitch.length >= 60 ? '#F26B5E' : f.pitch.length >= 50 ? '#CDA77B' : '#6B6B6B'),
