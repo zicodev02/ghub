@@ -315,3 +315,27 @@ document.addEventListener('click', function (e) {
 
 /* GHUB: cursor-following glow on .gh-why-c cards (sets --mx/--my). */
 document.addEventListener('pointermove', function (e) { var c = e.target.closest && e.target.closest('.gh-why-c'); if (!c) return; var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true });
+
+/* GHUB: Why GHUB cards fade in on scroll; shooting stars light up a card's border when they pass over it (window.ghWhyHit). */
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, io = null, rects = [], rt = 0;
+  function setup() {
+    var cards = [].slice.call(document.querySelectorAll('.gh-why-c')); if (!cards.length || cards[0].__wv) return !!cards.length;
+    cards.forEach(function (c) { c.__wv = 1; });
+    if (reduce || !window.IntersectionObserver) return true;
+    io = new IntersectionObserver(function (es) {
+      var vis = es.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+      vis.forEach(function (c, i) { io.unobserve(c); c.style.setProperty('--wd', (i * 0.07) + 's'); requestAnimationFrame(function () { c.classList.add('gh-wv-in'); }); setTimeout(function () { c.classList.remove('gh-wv', 'gh-wv-in'); c.style.removeProperty('--wd'); }, 800 + i * 70); });
+    }, { threshold: 0.15 });
+    cards.forEach(function (c) { if (c.getBoundingClientRect().top > innerHeight) { c.classList.add('gh-wv'); io.observe(c); } });
+    return true;
+  }
+  var k = 0, iv = setInterval(function () { if (setup() || ++k > 40) clearInterval(iv); }, 250);
+  window.ghWhyHit = function (x, y) {
+    var now = Date.now(); if (now - rt > 400) { rt = now; rects = [].slice.call(document.querySelectorAll('.gh-why-c')).map(function (c) { return [c, c.getBoundingClientRect()]; }); }
+    for (var i = 0; i < rects.length; i++) { var c = rects[i][0], r = rects[i][1];
+      if (x >= r.left - 4 && x <= r.right + 4 && y >= r.top - 4 && y <= r.bottom + 4) { c.classList.add('gh-why-hit'); clearTimeout(c.__ht); c.__ht = setTimeout(function (el) { return function () { el.classList.remove('gh-why-hit'); }; }(c), 700); } }
+  };
+  /* scroll to #hash once the page has rendered (pages draw after load) */
+  if (location.hash.length > 1) { var n = 0, h = decodeURIComponent(location.hash.slice(1)), hv = setInterval(function () { var el = document.getElementById(h); if (el) { el.scrollIntoView(); clearInterval(hv); } else if (++n > 30) clearInterval(hv); }, 150); }
+})();
