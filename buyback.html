@@ -200,6 +200,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 .gh-bbr{border-color:rgba(205,167,123,.35) !important}
 .gh-hsel{-webkit-appearance:none;-moz-appearance:none;appearance:none;font-family:inherit !important;font-weight:500 !important;font-size:15px !important;text-transform:uppercase !important;letter-spacing:normal;width:auto !important;padding:0 24px 0 4px !important;cursor:pointer;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 16 16' fill='none' stroke='%23F2F2F2' stroke-width='2.4'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 6px center/10px 10px !important}.gh-hsel option{background:#141414;color:#F2F2F2;text-transform:none}
 </style>
+<style>.gh-hud{position:fixed;left:12px;bottom:12px;z-index:9990;pointer-events:none;display:flex;flex-direction:column;gap:1px;min-width:150px;padding:6px 9px 7px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.08);border-radius:4px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);font:600 11px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;color:#8F8F8F;text-transform:none;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 #000}.gh-hud-hd{display:flex;align-items:center;gap:6px;color:#F26B5E;font-size:10px;letter-spacing:.16em}.gh-hud-dot{width:6px;height:6px;border-radius:50%;background:#F2463C;display:inline-block}.gh-hud-r{display:flex;justify-content:space-between;gap:12px}.gh-hud-r span{color:#7A7A7A}.gh-hud-r b{font-weight:600;color:#9BF0A8;white-space:nowrap}.gh-hud-r b i{font-style:normal;color:#6B6B6B;margin-left:4px}.gh-hud-r b em{font-style:normal}.gh-hud-t{color:#CDA77B !important}@media (max-width:699px){.gh-hud{left:8px;bottom:8px;min-width:0;padding:4px 7px 5px;font-size:10px;background:rgba(0,0,0,.6)}.gh-hud-hd{font-size:9px}.gh-hud-r{gap:8px}}@media print{.gh-hud{display:none}}</style>
 </helmet>
 <div class="gh-root" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:relative;isolation:isolate;background-color:#0C0C0C;color:#F2F2F2;font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif;min-height:100vh">
 <div class="gh-spot" aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--gh-o,0);transition:opacity .3s;-webkit-mask-image:radial-gradient(150px circle at var(--gh-x,-999px) var(--gh-y,-999px),#000,transparent 75%);mask-image:radial-gradient(150px circle at var(--gh-x,-999px) var(--gh-y,-999px),#000,transparent 75%)"></div>
@@ -230,14 +231,8 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 </div>
 </div>
 </header>
-<div aria-label="Network readout" style="border-bottom:1px solid #262626;background:rgba(20,8,8,.72)">
-<div style="padding:8px 32px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:12px;font-weight:500;letter-spacing:.12em;color:#6B6B6B;font-variant-numeric:tabular-nums">
-<span style="display:flex;align-items:center;gap:8px;color:#F26B5E;font-weight:600"><span class="gh-blink" style="width:7px;height:7px;background:#C9302C" aria-hidden="true"></span>On air</span>
-<span>Gas <span style="color:#F2F2F2">{{ rd.gas }} gwei</span></span>
-<span title="Live ETH/USD price, updates every minute">ETH/USD <span style="color:#F2F2F2">{{ rd.eth }}</span> <span style="{{ rd.chgStyle }}">{{ rd.chg }}</span></span>
-<span>GIWA time <span style="color:#CDA77B">{{ rd.time }} UTC</span></span>
-</div>
-</div>
+<div class="gh-onair" aria-hidden="true" style="border-bottom:1px solid #262626;background:rgba(20,8,8,.72)"><div style="padding:8px 32px;min-height:18px"></div></div>
+<div class="gh-hud" aria-label="Network readout" role="status"><div class="gh-hud-hd"><span class="gh-blink gh-hud-dot" aria-hidden="true"></span>LIVE</div><div class="gh-hud-r"><span>GAS</span><b>{{ rd.gas }}<i>gwei</i></b></div><div class="gh-hud-r" title="Live ETH/USD price, updates every minute"><span>ETH</span><b>{{ rd.eth }} <em style="{{ rd.chgStyle }}">{{ rd.chg }}</em></b></div><div class="gh-hud-r"><span>UTC</span><b class="gh-hud-t">{{ rd.time }}</b></div></div>
 <a href="./" class="gh-back" aria-label="Go back">← Back</a>
 
 <section style="max-width:1100px;margin:0 auto;padding:0 24px;padding-top:56px;padding-bottom:32px;display:flex;flex-direction:column;gap:14px">
