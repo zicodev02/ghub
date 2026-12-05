@@ -280,6 +280,8 @@ document.addEventListener('click', function (e) {
     '.gh-pfwal span{flex:1;font-family:"Chakra Petch",monospace;font-size:14px;font-weight:600;color:#F2F2F2;letter-spacing:.04em;text-transform:none;white-space:nowrap}' +
     '.gh-pfm .gh-pfwal-x{width:34px !important;height:34px;flex:none;padding:0 !important;display:grid !important;place-items:center;border:1px solid #363636 !important;border-radius:8px;color:#A6A6A6 !important;background:transparent}' +
     '.gh-pfm .gh-pfwal-x:hover{border-color:#C9302C !important;color:#F26B5E !important;background:transparent}' +
+    '.gh-menu hr,.gh-pfm hr{border-top-color:transparent !important}.gh-pfwal{border-bottom:0 !important}' +
+    '[role=dialog][aria-label="Launch date"] div,.gh-fpanel div,#gh-filters div{border-top-color:transparent !important}' +
     '@media (max-width:640px){header .gh-cwb{order:3;flex:none;min-height:38px;padding:0 12px;font-size:13px}}';
   document.head.appendChild(st);
   function paint() {
