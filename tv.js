@@ -339,3 +339,51 @@ document.addEventListener('pointermove', function (e) { var c = e.target.closest
   /* scroll to #hash once the page has rendered (pages draw after load) */
   if (location.hash.length > 1) { var n = 0, h = decodeURIComponent(location.hash.slice(1)), hv = setInterval(function () { var el = document.getElementById(h); if (el) { el.scrollIntoView(); clearInterval(hv); } else if (++n > 30) clearInterval(hv); }, 150); }
 })();
+
+/* GHUB: launch loading screen. The jump-pad logo charges while the page loads, then takes off and the site appears.
+   Once per browser session; skipped for reduced motion and when the Pre-hype TV effect is playing. */
+(function () {
+  try {
+    if (sessionStorage.getItem('gh-ld')) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (sessionStorage.getItem('ghTv')) return;
+    sessionStorage.setItem('gh-ld', '1');
+  } catch (e) { return; }
+  var SVG = '<svg class="gh-ld-logo" viewBox="-6 -4 231 100" aria-hidden="true" ><defs><filter id="ldglow" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#C9302C" flood-opacity=".55"/></filter><pattern id="ldhz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#1A1010"/><rect width="4" height="8" fill="#CDA77B"/></pattern><linearGradient id="ldbeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F26B5E" stop-opacity=".35"/><stop offset="1" stop-color="#F26B5E" stop-opacity="0"/></linearGradient></defs><path d="M69.5 74 L63.5 6 H155.5 L149.5 74Z" fill="url(#ldbeam)"/><path d="M53.5 74L81.5 84V92L53.5 82Z" fill="#3A1C1A"/><path d="M165.5 74L137.5 84V92L165.5 82Z" fill="#2A1412"/><path d="M81.5 84H137.5V92H81.5Z" fill="url(#ldhz)"/><path d="M53.5 74L81.5 64H137.5L165.5 74L137.5 84H81.5Z" fill="#3A1E1C" stroke="#CDA77B" stroke-width="1.6" stroke-linejoin="round"/><path d="M69.18 74L89.34 66.8H129.66L149.82 74L129.66 81.2H89.34Z" fill="#C9302C" stroke="#F26B5E" stroke-width="1"/><path d="M109.5 66.5L126.5 75H116.5V80.5H102.5V75H92.5Z" fill="#FBEDEC"/><g class="gh-ld-rings" fill="none" stroke-width="2"><ellipse cx="109.5" cy="61" rx="40" ry="6" stroke="#F26B5E" stroke-opacity=".9"/><ellipse cx="109.5" cy="51" rx="33" ry="4.8" stroke="#F26B5E" stroke-opacity=".6"/><ellipse cx="109.5" cy="43" rx="27" ry="3.8" stroke="#CDA77B" stroke-opacity=".5"/></g><g fill="#CDA77B"><rect x="59.5" y="48" width="1.6" height="12" opacity=".7"/><rect x="157.5" y="44" width="1.6" height="14" opacity=".7"/><rect x="51.5" y="56" width="1.6" height="8" opacity=".45"/><rect x="166.5" y="54" width="1.6" height="8" opacity=".45"/></g><g fill="#FBEDEC" filter="url(#ldglow)"><path d="M0 0H44L38 7H14V33H31V18H44V40H0Z"/><path transform="translate(58 0)" d="M0 0H12V16.5H32V0H44V40H32V23.5H12V40H0Z"/><path transform="translate(116 0) scale(0.66667)" d="M0 0H18V50H48V0H66V60H0Z"/><path fill-rule="evenodd" transform="translate(174 0) scale(0.72727)" d="M0 0H56V21H61V55H0ZM16 7V21H45V7ZM16 29V48H45V29Z"/></g></svg>';
+  var st = document.createElement('style');
+  st.textContent = '.gh-ld{position:fixed;inset:0;z-index:100000;background:#0C0C0C;display:grid;place-items:center;overflow:hidden;transition:opacity .45s ease}' +
+    '.gh-ld.out{opacity:0;pointer-events:none}' +
+    '.gh-ld::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at 50% 55%,rgba(201,48,44,.16),transparent 70%)}' +
+    '.gh-ld-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px}' +
+    '.gh-ld-ship{position:relative;width:min(320px,70vw);animation:ghldShake .12s linear infinite paused}' +
+    '.gh-ld-logo{display:block;width:100%;height:auto;overflow:visible}' +
+    '.gh-ld-rings{animation:ghldRings .9s ease-in-out infinite;transform-origin:109.5px 61px;transform-box:view-box}' +
+    '.gh-ld-fl{position:absolute;left:50%;top:78%;width:46px;height:0;margin-left:-23px;border-radius:50% 50% 40% 40%;background:linear-gradient(#FBEDEC,#F26B5E 25%,rgba(201,48,44,.6) 60%,transparent);filter:blur(3px);opacity:0}' +
+    '.gh-ld-bar{width:180px;height:3px;border-radius:3px;background:#1E1E1E;overflow:hidden}' +
+    '.gh-ld-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C9302C,#CDA77B);transition:width .25s}' +
+    '.gh-ld-t{font:600 11px/1 "Chakra Petch",sans-serif;letter-spacing:.28em;color:#8F8F8F;text-transform:uppercase}' +
+    '.gh-ld.charge .gh-ld-ship{animation-play-state:running}' +
+    '.gh-ld.go .gh-ld-ship{animation:ghldUp .75s cubic-bezier(.55,0,.85,.35) forwards}' +
+    '.gh-ld.go .gh-ld-fl{animation:ghldFl .75s ease-in forwards}' +
+    '.gh-ld.go .gh-ld-bar,.gh-ld.go .gh-ld-t{opacity:0;transition:opacity .2s}' +
+    '@keyframes ghldRings{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-10px) scale(1.08);opacity:.4}}' +
+    '@keyframes ghldShake{0%{transform:translate(0,0)}25%{transform:translate(.6px,-.5px)}50%{transform:translate(-.6px,.4px)}75%{transform:translate(.4px,.6px)}100%{transform:translate(0,0)}}' +
+    '@keyframes ghldUp{0%{transform:translateY(0)}15%{transform:translateY(8px) scaleY(.96)}100%{transform:translateY(-120vh) scaleY(1.15);filter:blur(2px)}}' +
+    '@keyframes ghldFl{0%{opacity:0;height:0}15%{opacity:1;height:30px}100%{opacity:1;height:240px}}';
+  (document.head || document.documentElement).appendChild(st);
+  var d = document.createElement('div'); d.className = 'gh-ld charge'; d.setAttribute('aria-hidden', 'true');
+  d.innerHTML = '<div class="gh-ld-wrap"><div class="gh-ld-ship">' + SVG + '<span class="gh-ld-fl"></span></div><div class="gh-ld-bar"><i></i></div><div class="gh-ld-t">Preparing launch</div></div>';
+  document.documentElement.appendChild(d);
+  var t0 = Date.now(), bar = d.querySelector('.gh-ld-bar i'), done = false, p = 0;
+  var tick = setInterval(function () { p = Math.min(done ? 100 : 88, p + (done ? 25 : 6 + Math.random() * 8)); bar.style.width = p + '%'; }, 120);
+  function launch() {
+    if (d.__go) return; d.__go = 1; done = true; bar.style.width = '100%';
+    d.querySelector('.gh-ld-t').textContent = 'Lift-off';
+    setTimeout(function () { clearInterval(tick); d.classList.remove('charge'); d.classList.add('go'); }, 180);
+    setTimeout(function () { d.classList.add('out'); }, 820);
+    setTimeout(function () { d.remove(); st.remove(); }, 1350);
+  }
+  function ready() { var wait = Math.max(0, 1000 - (Date.now() - t0)); setTimeout(launch, wait); }
+  if (document.readyState === 'complete') ready(); else window.addEventListener('load', ready);
+  setTimeout(launch, 4000);
+})();
