@@ -312,3 +312,6 @@ document.addEventListener('click', function (e) {
   if (window.MutationObserver) new MutationObserver(function () { var pf = document.querySelector('details.gh-pf'); if (pf && (!pf.previousElementSibling || !pf.previousElementSibling.classList.contains('gh-cwb') || !pf.querySelector('.gh-pf-my') || (!!get() !== !!pf.querySelector('.gh-pfwal')))) paint(); }).observe(document.documentElement, { childList: true, subtree: true });
   paint();
 })();
+
+/* GHUB: cursor-following glow on .gh-why-c cards (sets --mx/--my). */
+document.addEventListener('pointermove', function (e) { var c = e.target.closest && e.target.closest('.gh-why-c'); if (!c) return; var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true });
