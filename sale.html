@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <script src="./support.js"></script>
-<script src="./tv.js?v=20261205s"></script><script src="./hand.js?v=20261205a"></script>
+<script src="./tv.js?v=20261205s"></script>
+<script src="./ca.js?v=20261205a"></script><script src="./hand.js?v=20261205a"></script>
 </head>
 <body>
 <x-dc>
@@ -198,7 +199,7 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 <div style="width:72px;height:72px;border-radius:18px;background:#262626" aria-hidden="true"></div>
 <div style="display:flex;flex-direction:column;gap:6px">
 <h1 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:40px;line-height:1.1">[PROJECT NAME]</h1>
-<div style="color:#A6A6A6">$[TICKER] · Fixed-price sale · {{ roundLabel }}</div>
+<div style="color:#A6A6A6">$[TICKER] · Fixed-price sale · {{ roundLabel }}</div><div class="gh-carow"><span class="gh-ca" role="button" tabindex="0" data-ca="{{ caFull }}" title="Copy contract address" aria-label="Copy contract address"><span class="gh-ca-l">CA</span><code>{{ caShort }}</code><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></span><a class="gh-cax gh-cax-t" href="{{ caUrl }}" target="_blank" rel="noopener noreferrer" title="View contract on GIWA Sepolia explorer">View contract <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 3h4v4M13 3L7 9M11 9.5V13H3V5h3.5"/></svg></a></div>
 </div>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:10px">
@@ -288,7 +289,7 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 <section style="display:flex;flex-direction:column;gap:12px">
 <h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Contracts</h2>
 <p style="margin:0;color:#A6A6A6">Check these on the explorer before you buy. Never send ETH to an address you got elsewhere.</p>
-<div style="background:#141414;border:1px solid #262626;border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><span style="color:#A6A6A6">Token</span><a href="https://sepolia-explorer.giwa.io" style="font-family:ui-monospace,monospace;color:#F2F2F2">0x[TOKEN ADDRESS]</a></div>
+<div style="background:#141414;border:1px solid #262626;border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><span style="color:#A6A6A6">Token</span><a href="{{ caUrl }}" target="_blank" rel="noopener noreferrer" style="font-family:ui-monospace,monospace;color:#F2F2F2;word-break:break-all;text-transform:none">{{ caFull }} ↗</a></div>
 <div style="background:#141414;border:1px solid #262626;border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><span style="color:#A6A6A6">Sale</span><a href="https://sepolia-explorer.giwa.io" style="font-family:ui-monospace,monospace;color:#F2F2F2">0x[SALE ADDRESS]</a></div>
 <div style="background:#141414;border:1px solid #262626;border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><span style="color:#A6A6A6">Liquidity locker</span><a href="https://sepolia-explorer.giwa.io" style="font-family:ui-monospace,monospace;color:#F2F2F2">0x[LOCKER ADDRESS]</a></div>
 </section>
@@ -528,6 +529,7 @@ class Component extends DCLogic {
       netLabel: s.wallet === 'wrong' ? 'Wrong network' : 'GIWA Sepolia',
       netPill: 'display:flex;align-items:center;gap:8px;border:1px solid ' + (s.wallet === 'wrong' ? '#FFB4A8' : '#363636') + ';border-radius:6px;padding:0 6px 0 12px;min-height:44px;color:' + (s.wallet === 'wrong' ? '#FFB4A8' : '#F2F2F2'),
       netDot: 'flex:none;width:8px;height:8px;border-radius:99px;background:' + (s.wallet === 'wrong' ? '#FFB4A8' : '#F5D26B'),
+      ...(() => { const m = (new URLSearchParams(location.search).get('ca') || '').match(/^0x[a-fA-F0-9]{40}$/), ca = m ? m[0] : '0x[TOKEN ADDRESS]'; return { caFull: ca, caShort: m ? ca.slice(0, 6) + '…' + ca.slice(-4) : '0x[TOKEN ADDRESS]', caUrl: 'https://sepolia-explorer.giwa.io' + (m ? '/address/' + ca : '') }; })(),
       roundLabel: 'Public round',
       statusLabel: status[0],
       statusChip: 'font-size:13px;font-weight:600;border-radius:999px;padding:8px 14px;' + status[1],
