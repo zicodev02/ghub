@@ -412,3 +412,15 @@ document.addEventListener('pointermove', function (e) { var c = e.target.closest
   if (document.readyState === 'complete') ready(); else window.addEventListener('load', ready);
   setTimeout(launch, 4500);
 })();
+
+/* GHUB: Newsroom carousel arrows (home). */
+(function () {
+  function upd(row) { var sec = row.closest('.gh-nws'); if (!sec) return; var b = sec.querySelectorAll('.gh-nws-b'); if (b.length < 2) return; b[0].disabled = row.scrollLeft < 4; b[1].disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 4; }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.gh-nws-b'); if (!b) return;
+    var row = b.closest('.gh-nws').querySelector('.gh-nws-row'), c = row.querySelector('.gh-nws-c'), step = c ? c.getBoundingClientRect().width + 16 : row.clientWidth * .8;
+    row.scrollBy({ left: +b.getAttribute('data-nwd') * step * Math.max(1, Math.floor(row.clientWidth / step) - 1), behavior: 'smooth' });
+  });
+  document.addEventListener('scroll', function (e) { if (e.target.classList && e.target.classList.contains('gh-nws-row')) upd(e.target); }, true);
+  var n = 0, iv = setInterval(function () { var r = document.querySelector('.gh-nws-row'); if (r || ++n > 100) { clearInterval(iv); if (r) { upd(r); window.addEventListener('resize', function () { upd(r); }); } } }, 80);
+})();
