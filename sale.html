@@ -148,6 +148,7 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 .gh-hch-tip{position:absolute;display:none;pointer-events:none;background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:3px 8px;font-size:12px;color:#F2F2F2;white-space:nowrap}
 .gh-hch-ft{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .gh-hch-note{font-size:11px;letter-spacing:.08em;color:#5A5A5A}
+@media (min-width:980px){.gh-buy{margin-top:var(--gh-buyoff,40px)}}
 .gh-schost{position:relative;height:460px;background:#141414;border:1px solid #262626;border-radius:18px;overflow:hidden}
 .gh-schost .gh-hch{position:absolute;inset:0;left:0;top:0;right:0;bottom:0;width:auto;height:auto;opacity:1;transform:none;pointer-events:auto;border:0;border-radius:0;box-shadow:none}
 .gh-schost .gh-hch-x,.gh-schost .gh-hpnl,.gh-schost .gh-hinfo{display:none}
@@ -297,7 +298,7 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 </sc-if>
 </div>
 
-<aside aria-label="Buy" style="flex:1 1 340px;background:#141414;border:1px solid #262626;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<aside aria-label="Buy" class="gh-buy" style="flex:1 1 340px;background:#141414;border:1px solid #262626;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px">
 
 <sc-if value="{{ showBuy }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:16px">
