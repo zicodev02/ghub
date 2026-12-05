@@ -150,6 +150,11 @@ a.gh-mkr:hover{background:#1A1212}
 .gh-grid-c.gh-rk3:not(.gh-hype){border-color:#6E4426 !important;box-shadow:inset 0 1px 0 rgba(217,146,91,.25),0 0 16px rgba(217,146,91,.08)}
 @media (prefers-reduced-motion:no-preference){.gh-m1 svg{animation:gh-medsh 4s ease-in-out infinite}}
 @keyframes gh-medsh{0%,82%,100%{filter:drop-shadow(0 0 6px var(--k5))}90%{filter:brightness(1.35) drop-shadow(0 0 8px rgba(242,201,76,.9))}}
+@media (min-width:1101px){.gh-split .gh-tc{align-self:stretch !important;height:auto !important;min-height:0 !important}}
+@media (min-width:1101px) and (max-width:1599px){.gh-split{max-width:none !important;padding-left:clamp(16px,2vw,24px);padding-right:clamp(16px,2vw,24px);column-gap:20px !important;grid-template-columns:minmax(0,1fr) clamp(290px,24vw,360px) !important}}
+@container (max-width:1000px){.gh-medal{width:30px}.gh-medal svg{width:24px;height:22px}.gh-medal b{font-size:9px}.gh-grid-c.gh-rk{padding-left:40px !important}
+.gh-grid-c{padding:12px !important;gap:9px !important}.gh-grid-c .gh-hbadge{font-size:9px !important;padding:3px 6px !important}.gh-grid-c [style*="font-weight:600"]:not(.gh-tk){font-size:14px}}
+@container (max-width:860px){.gh-grid-c .gh-hbadge{position:absolute;top:10px;right:10px;max-width:calc(100% - 90px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 
 .gh-mq-a{stroke:#FFD98A;filter:drop-shadow(0 0 3px #F5B54A);animation:gh-chase .5s steps(2) infinite}
 .gh-mq-b{stroke:#F26B5E;stroke-dashoffset:7;filter:drop-shadow(0 0 3px #C9302C);animation:gh-chase2 .5s steps(2) infinite}
