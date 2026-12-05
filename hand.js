@@ -3,6 +3,7 @@
   var idx = 0, focus = false, lock = 0, wAcc = 0, wLast = 0, wStep = 0, wT = null;
   var CARD_TOP = 40;
   function hand() { return document.querySelector('.gh-hand'); }
+  function chost() { return document.querySelector('.gh-schost') || hand(); }
   function lay() {
     var h = hand(); if (!h) return;
     var cs = h.querySelectorAll('.gh-hc'), n = cs.length, filled = h.querySelectorAll('.gh-hc:not(.gh-hc-e)').length, w = h.clientWidth, step = Math.min(46, Math.max(24, w / 22));
@@ -72,7 +73,7 @@
     if (t.closest('.gh-pnlv-x')) { var pv = t.closest('.gh-pnlv'); if (pv) pv.remove(); var pb = document.querySelector('.gh-hch-pnl'); if (pb) pb.focus(); return; }
     var cmb = t.closest('.gh-hch-cm button'); if (cmb && cur) { var ck = cmb.getAttribute('data-cm'), mx = +cmb.parentNode.dataset.x; cmClose(); if (ck === 'reset') resetView(); else if (ck === 'exit') rpExit(); else if (ck === 'rw') startReplay(idxAt(mx)); return; }
     if (!t.closest('.gh-hch-cm')) cmClose();
-    var tb = t.closest('.gh-hch-tl button'); if (tb && cur) { tool = tb.getAttribute('data-tl'); hand().querySelector('.gh-hch').classList.toggle('gh-tpan', tool === 'pan'); drawChart(); return; }
+    var tb = t.closest('.gh-hch-tl button'); if (tb && cur) { tool = tb.getAttribute('data-tl'); chost().querySelector('.gh-hch').classList.toggle('gh-tpan', tool === 'pan'); drawChart(); return; }
     if (t.closest('.gh-hch-rwb') && cur) { if (cur.rp) rpExit(); else rpPick(); return; }
     var rb = t.closest('.gh-hch-rp button'); if (rb && cur) { var rk = rb.getAttribute('data-rp'), sk = rb.getAttribute('data-sp');
       if (sk) { rpSpeed = +sk; if (cur.rp && cur.rp.on) rpPlay(true); else drawChart(); } else if (rk === 'play') { if (cur.rp && cur.rp.e >= cur.hist.length - 1) return; rpPlay(!(cur.rp && cur.rp.on)); } else if (rk === 'step') { rpPlay(false); rpStep(); } else if (rk === 'pick') rpPick(); else if (rk === 'exit') rpExit(); return; }
@@ -132,7 +133,7 @@
   var ivKey = '1h'; try { var sv = localStorage.getItem('gh-hiv'); if (IV[sv]) ivKey = sv; } catch (x) {}
   function seed(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return function () { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 1e6) / 1e6; }; }
   function num(t) { return parseFloat(String(t).replace(/[^0-9.\-+]/g, '')) || 0; }
-  function fp(x) { if (!x) return '0'; var d = Math.max(2, -Math.floor(Math.log10(Math.abs(x))) + 2); return x.toFixed(Math.min(12, d)); }
+  function fp(x) { if (!x) return '0'; if (Math.abs(x) < 1e-4) { var z = -Math.floor(Math.log10(Math.abs(x))) - 1, sg = Math.round(Math.abs(x) * Math.pow(10, z + 3)); if (sg >= 1000) { z--; sg = Math.round(sg / 10); } return (x < 0 ? '-' : '') + '0.0' + String(z).split('').map(function (c) { return '₀₁₂₃₄₅₆₇₈₉'[+c]; }).join('') + sg; } var d = Math.max(2, -Math.floor(Math.log10(Math.abs(x))) + 2); return x.toFixed(Math.min(12, d)); }
   function readCard(c) {
     var q = function (s) { var el = c.querySelector(s); return el ? el.textContent.trim() : ''; };
     var dd = c.querySelectorAll('.gh-hc-dl dd'), val = num(q('.gh-hc-val')), pnl = num(dd[2] ? dd[2].textContent : '0'), price = num(dd[1] ? dd[1].textContent : '0');
@@ -154,7 +155,7 @@
   }
   function series(d) { return cur && cur.d === d && cur.hist ? cur.hist : history(d); }
   function panel() {
-    var h = hand(), p = h.querySelector('.gh-hch');
+    var h = chost(), p = h.querySelector('.gh-hch');
     if (!p) {
       p = document.createElement('div'); p.className = 'gh-hch'; p.setAttribute('role', 'region'); p.setAttribute('aria-label', 'Token chart (sample data)');
       p.innerHTML = '<div class="gh-hch-hd"><div class="gh-hch-id"><span class="gh-hch-pfp" aria-hidden="true"></span><div><div class="gh-hch-nm"></div><div class="gh-hch-sub"></div></div></div>' +
@@ -203,24 +204,24 @@
   function resetView() { if (!cur) return; cur.fit = true; cur.yo = 0; drawChart(); }
   function minSpan() { return Math.max(IV[ivKey] * 8, 1 / 120); }
   function cmClose() { var m = document.querySelector('.gh-hch-cm'); if (m) m.remove(); }
-  function idxAt(x, raw) { var cv = hand().querySelector('.gh-hch canvas'), pw = cv.clientWidth - 84, f = Math.max(0, Math.min(1, (x - 8) / pw)), i = cur.a + f * (cur.b - cur.a); if (raw) return i; i = Math.round(i); var lim = cur.hist.length - 1 - IV[ivKey]; if (cur.b - cur.a > 200) i = Math.round(i); else i = Math.round(i / IV[ivKey]) * IV[ivKey]; return Math.max(IV[ivKey] * 4, Math.min(lim, i)); }
+  function idxAt(x, raw) { var cv = chost().querySelector('.gh-hch canvas'), pw = cv.clientWidth - 84, f = Math.max(0, Math.min(1, (x - 8) / pw)), i = cur.a + f * (cur.b - cur.a); if (raw) return i; i = Math.round(i); var lim = cur.hist.length - 1 - IV[ivKey]; if (cur.b - cur.a > 200) i = Math.round(i); else i = Math.round(i / IV[ivKey]) * IV[ivKey]; return Math.max(IV[ivKey] * 4, Math.min(lim, i)); }
   function setWin(a, b) { var n = cur.hist.length - 1, sp = Math.max(minSpan(), Math.min(n * 10, b - a)), keep = Math.min(6, sp * .05); if (a > n - keep) a = n - keep; if (a + sp < keep) a = keep - sp; cur.a = a; cur.b = a + sp; cur.fit = false; drawChart(); }
   /* ---- Rewind (bar replay): hide everything after a chosen point, then play it forward ---- */
   var rpT = null, rpSpeed = 1;
   function rpStop() { clearInterval(rpT); rpT = null; if (cur && cur.rp) cur.rp.on = false; }
-  function rpPick() { if (!cur) return; rpStop(); var p = hand().querySelector('.gh-hch'); cur.rp = { pick: true, px: Math.round(cur.a + (cur.b - cur.a) * .7), e: cur.rp ? cur.rp.e : null }; p.classList.add('gh-rpick'); p.classList.add('gh-rpon'); drawChart(); }
-  function startReplay(i) { var p = hand().querySelector('.gh-hch'); cur.rp = { pick: false, e: i, on: false }; p.classList.remove('gh-rpick');
+  function rpPick() { if (!cur) return; rpStop(); var p = chost().querySelector('.gh-hch'); cur.rp = { pick: true, px: Math.round(cur.a + (cur.b - cur.a) * .7), e: cur.rp ? cur.rp.e : null }; p.classList.add('gh-rpick'); p.classList.add('gh-rpon'); drawChart(); }
+  function startReplay(i) { var p = chost().querySelector('.gh-hch'); cur.rp = { pick: false, e: i, on: false }; p.classList.remove('gh-rpick');
     var sp = cur.b - cur.a; if (i > cur.b - sp * .2 || i < cur.a + sp * .2) { var a = i - sp * .75; cur.a = a; cur.b = a + sp; setWin(a, a + sp); } else drawChart(); rpPlay(true); }
   function rpStepN() { var iv = IV[ivKey]; return Math.max(1, Math.round((cur.b - cur.a) / 160 / iv)) * iv; }
   function rpStep() { if (!cur || !cur.rp || cur.rp.pick) return; var n = cur.hist.length - 1; cur.rp.e = Math.min(n, cur.rp.e + rpStepN());
     var sp = cur.b - cur.a; if (cur.rp.e > cur.b - sp * .15 && cur.b < n) { var a = Math.min(n - sp, cur.rp.e - sp * .85); cur.a = a; cur.b = a + sp; cur.fit = false; }
     if (cur.rp.e >= n) rpStop(); drawChart(); }
   function rpPlay(on) { if (!cur || !cur.rp || cur.rp.pick) return; clearInterval(rpT); rpT = null; cur.rp.on = on && cur.rp.e < cur.hist.length - 1; if (cur.rp.on) rpT = setInterval(rpStep, Math.round(360 / rpSpeed)); drawChart(); }
-  function rpExit() { rpStop(); if (!cur) return; cur.rp = null; var p = hand().querySelector('.gh-hch'); p.classList.remove('gh-rpick'); p.classList.remove('gh-rpon'); drawChart(); }
+  function rpExit() { rpStop(); if (!cur) return; cur.rp = null; var p = chost().querySelector('.gh-hch'); p.classList.remove('gh-rpick'); p.classList.remove('gh-rpon'); drawChart(); }
   function zoomAt(k, f) { var sp = cur.b - cur.a, ns = Math.max(minSpan(), Math.min((cur.hist.length - 1) * 10, sp * k)), c = cur.a + sp * f; setWin(c - ns * f, c - ns * f + ns); }
   function panBy(fr) { var sp = cur.b - cur.a; setWin(cur.a + fr * sp, cur.b + fr * sp); }
   function openChart(c) {
-    var was = focus && cur, pv0 = hand().querySelector('.gh-pnlv'); if (pv0) pv0.remove(); rpStop(); var pp0 = hand().querySelector('.gh-hch'); if (pp0) { pp0.classList.remove('gh-rpick'); pp0.classList.remove('gh-rpon'); } cur = { d: readCard(c), hx: null }; cur.hist = history(cur.d); cur.sd = Math.floor(seed(cur.d.tk + 'fine')() * 1e6); cur.fit = true; tool = 'pan'; focus = true; lay();
+    var was = focus && cur, pv0 = chost().querySelector('.gh-pnlv'); if (pv0) pv0.remove(); rpStop(); var pp0 = chost().querySelector('.gh-hch'); if (pp0) { pp0.classList.remove('gh-rpick'); pp0.classList.remove('gh-rpon'); } cur = { d: readCard(c), hx: null }; cur.hist = history(cur.d); cur.sd = Math.floor(seed(cur.d.tk + 'fine')() * 1e6); cur.fit = true; tool = 'pan'; focus = true; lay();
     var p = panel(), d = cur.d; p.classList.add('gh-tpan'); lay();
     p.querySelector('.gh-hch-pfp').setAttribute('style', d.pfp); p.querySelector('.gh-hch-pfp').textContent = d.ini;
     p.querySelector('.gh-hch-nm').textContent = d.nm; p.querySelector('.gh-hch-sub').textContent = d.tk + ' · holding ' + d.bal + ' · worth ' + d.val.toFixed(2) + ' ETH';
@@ -230,7 +231,7 @@
   }
   function big(n) { return n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e8 ? 0 : 1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : String(Math.round(n)); }
   function fillInfo(d) {
-    var el = hand().querySelector('.gh-hinfo'); if (!el) return; var r = seed(d.tk + 'info');
+    var el = chost().querySelector('.gh-hinfo'); if (!el) return; var r = seed(d.tk + 'info');
     var supply = [1e9, 1e9, 1e9, 5e8, 2.1e8][Math.floor(r() * 5)], mc = supply * d.price, vol = mc * (.08 + r() * .5), holders = Math.round(300 + r() * 4200), ch = d.chg;
     var fees = [['LP', 40, '#5CD68A'], ['Creator', 30, '#CDA77B'], ['Buyback', 20, '#4DA3FF'], ['GHUB', 10, '#C9302C']];
     el.innerHTML = '<div class="gh-hi-hd">Token info <span>sample</span></div>' +
@@ -240,13 +241,14 @@
       '<ul class="gh-hi-lg">' + fees.map(function (f) { return '<li><b style="background:' + f[2] + '"></b>' + f[0] + ' ' + f[1] + '%</li>'; }).join('') + '</ul></div>';
   }
   function closeChart() {
-    var h = hand(); if (!h) return; var p = h.querySelector('.gh-hch'); if (p) p.classList.remove('on');
+    if (document.querySelector('.gh-schost')) return;
+    var h = chost(); if (!h) return; var p = h.querySelector('.gh-hch'); if (p) p.classList.remove('on');
     var pv = h.querySelector('.gh-pnlv'); if (pv) pv.remove(); rpStop(); if (p) { p.classList.remove('gh-rpick'); p.classList.remove('gh-rpon'); }
     focus = false; cur = null; lay(); 
     h.focus();
   }
   function drawChart() {
-    var h = hand(), p = h && h.querySelector('.gh-hch'); if (!p || !cur) return;
+    var h = chost(), p = h && h.querySelector('.gh-hch'); if (!p || !cur) return;
     var d = cur.d, NF = cur.hist.length, rp = cur.rp, E = rp && !rp.pick ? rp.e : NF - 1, all = cur.hist.slice(0, Math.floor(E) + 1), N = all.length, iv = IV[ivKey];
     if (cur.fit) { var fsp = Math.max(minSpan(), Math.min(NF - 1, iv * 100)), fb = (rp && !rp.pick ? E : NF - 1) + fsp * .04; cur.b = fb; cur.a = fb - fsp; cur.fit = false; }
     var ivs = p.querySelector('.gh-hch-iv'); if (ivs.value !== ivKey) ivs.value = ivKey;
@@ -302,7 +304,7 @@
       g.beginPath(); path.forEach(function (pt, i) { i ? g.lineTo(pt[0], pt[1]) : g.moveTo(pt[0], pt[1]); }); g.strokeStyle = col; g.lineWidth = 2; g.lineJoin = 'round'; g.stroke();
       if (cur.b >= E) { g.fillStyle = col; g.beginPath(); g.arc(X(E), Y(Pe(E)), 4, 0, 7); g.fill(); }
     }
-    var ey = Y(d.entry); if (ey > T && ey < T + ph) { g.setLineDash([4, 4]); g.strokeStyle = '#CDA77B'; g.lineWidth = 1; g.beginPath(); g.moveTo(L, ey); g.lineTo(L + pw, ey); g.stroke(); g.setLineDash([]); g.fillStyle = '#CDA77B'; g.font = '11px "Chakra Petch",sans-serif'; g.fillText('Your avg entry', L + 6, ey - 6); }
+    var ey = d.noEntry ? -1 : Y(d.entry); if (ey > T && ey < T + ph) { g.setLineDash([4, 4]); g.strokeStyle = '#CDA77B'; g.lineWidth = 1; g.beginPath(); g.moveTo(L, ey); g.lineTo(L + pw, ey); g.stroke(); g.setLineDash([]); g.fillStyle = '#CDA77B'; g.font = '11px "Chakra Petch",sans-serif'; g.fillText('Your avg entry', L + 6, ey - 6); }
     if (rp && !rp.pick && E < NF - 1) { var ex = X(E); g.fillStyle = 'rgba(12,12,12,.55)'; g.fillRect(ex, T - 2, L + pw - ex, ph + 4); g.strokeStyle = 'rgba(77,163,255,.7)'; g.lineWidth = 1; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(Math.round(ex) + .5, T); g.lineTo(Math.round(ex) + .5, T + ph); g.stroke(); g.setLineDash([]); }
     if (rp && rp.pick) { var rx = Math.round(X(rp.px)) + .5; g.fillStyle = 'rgba(77,163,255,.08)'; g.fillRect(rx, T - 2, L + pw - rx, ph + 4); g.strokeStyle = '#4DA3FF'; g.lineWidth = 2; g.beginPath(); g.moveTo(rx, T - 2); g.lineTo(rx, T + ph + 2); g.stroke();
       g.fillStyle = '#4DA3FF'; g.beginPath(); g.moveTo(rx - 7, T + ph / 2 - 9); g.lineTo(rx + 7, T + ph / 2 - 9); g.lineTo(rx + 7, T + ph / 2 + 9); g.lineTo(rx - 7, T + ph / 2 + 9); g.closePath(); g.fill(); g.fillStyle = '#0C0C0C'; g.fillRect(rx - 3, T + ph / 2 - 4, 1.5, 8); g.fillRect(rx + 1.5, T + ph / 2 - 4, 1.5, 8); }
@@ -320,7 +322,7 @@
 
   /* ---- Generate PnL card: a shareable PNG for this position. Sample data. ---- */
   function pnlCard() {
-    if (!cur) return; var d = cur.d, h = hand(), W = 1200, H = 675, c = document.createElement('canvas'); c.width = W; c.height = H; var g = c.getContext('2d');
+    if (!cur) return; var d = cur.d, h = chost(), W = 1200, H = 675, c = document.createElement('canvas'); c.width = W; c.height = H; var g = c.getContext('2d');
     var pct = d.pnl / d.cost, up = d.pnl >= 0, col = up ? '#5CD68A' : '#F26B5E', xh = null; try { var xv = JSON.parse(localStorage.getItem('gh-x') || 'null'); xh = xv && xv.h; } catch (e) {}
     var bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#161616'); bg.addColorStop(1, '#0A0A0A'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
     var glow = g.createRadialGradient(W * .85, H * .2, 10, W * .85, H * .2, 520); glow.addColorStop(0, up ? 'rgba(92,214,138,.18)' : 'rgba(242,107,94,.18)'); glow.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = glow; g.fillRect(0, 0, W, H);
@@ -363,6 +365,26 @@
     if (b) { var r = b.closest('.gh-rwr'), nm = r.querySelector('b').textContent; rwClaim(r); rwTotals(); if (m) m.textContent = 'Claimed your ' + nm + ' rewards (demo, nothing was sent).'; }
     else if (a) { document.querySelectorAll('.gh-rwr').forEach(rwClaim); rwTotals(); if (m) m.textContent = 'Claimed all rewards (demo, nothing was sent).'; }
   });
+  /* sale page: same chart, opened inline for the token in the URL (?t=name&k=ticker&mc=marketcap) */
+  function openSale() {
+    var host = document.querySelector('.gh-schost'); if (!host) return;
+    var q = new URLSearchParams(location.search), h1 = document.querySelector('h1'), nm = q.get('t') || (h1 ? h1.textContent.trim() : 'Token'), tk = q.get('k') || ('$' + nm.replace(/[^A-Za-z]/g, '').slice(0, 5).toUpperCase());
+    if (tk.charAt(0) !== '$') tk = '$' + tk;
+    var r = seed(tk + 'sale'), mc = +q.get('mc') || Math.round(8000 + r() * 60000), price = mc / 1e9 / 3500, chg = (r() - .35) * .6;
+    var ini = nm.replace(/[^A-Za-z ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase() || tk.slice(1, 3);
+    var hu = Math.floor(r() * 360), pfp = 'background:linear-gradient(135deg,hsl(' + hu + ',70%,55%),hsl(' + ((hu + 60) % 360) + ',70%,35%))';
+    var d = { nm: nm, tk: tk, val: 0, pnl: 0, price: price, bal: '', chg: chg, cost: 0, entry: price * (.5 + r() * .3), noEntry: true, pfp: pfp, ini: ini };
+    cur = { d: d, hx: null }; cur.hist = history(d); cur.sd = Math.floor(seed(tk + 'fine')() * 1e6); cur.fit = true; tool = 'pan'; focus = true;
+    var p = panel(); p.classList.add('gh-tpan');
+    p.querySelector('.gh-hch-pfp').setAttribute('style', pfp); p.querySelector('.gh-hch-pfp').textContent = ini;
+    p.querySelector('.gh-hch-nm').textContent = nm; p.querySelector('.gh-hch-sub').textContent = tk + ' · MC $' + big(mc) + ' · sample data';
+    p.querySelector('.gh-hch-now').textContent = fp(price) + ' ETH';
+    if (q.get('t')) { if (h1) h1.textContent = nm; var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n; while ((n = tw.nextNode())) { if (n.data.indexOf('$[TICKER]') >= 0) n.data = n.data.replace('$[TICKER]', tk); }
+      var lg = h1 && h1.parentNode.previousElementSibling; if (lg && !lg.children.length) { lg.setAttribute('style', lg.getAttribute('style') + ';' + pfp + ';display:flex;align-items:center;justify-content:center;font:400 24px "Russo One",sans-serif;color:#fff'); lg.textContent = ini; } document.title = nm + ' · GHUB'; }
+    p.classList.add('on'); drawChart();
+    if (window.ResizeObserver) new ResizeObserver(function () { drawChart(); }).observe(host);
+  }
+  var sTries = 0, sIv = setInterval(function () { if (document.querySelector('.gh-schost') || ++sTries > 100) { clearInterval(sIv); openSale(); } }, 60);
   function scHandle() { var h = document.documentElement.getAttribute('data-ghx'), e = document.querySelector('.gh-sch'); var t = h ? '@' + h : 'your linked account'; if (e && e.textContent !== t) e.textContent = t; }
   scHandle(); new MutationObserver(scHandle).observe(document.documentElement, { attributes: true, attributeFilter: ['data-ghx'] });
   document.addEventListener('click', function (ev) {

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <script src="./support.js"></script>
-<script src="./tv.js?v=20261205n"></script>
+<script src="./tv.js?v=20261205n"></script><script src="./hand.js?v=20261205a"></script>
 </head>
 <body>
 <x-dc>
@@ -87,6 +87,72 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 .gh-menu small{color:#6B6B6B;font-size:11px;letter-spacing:.06em}
 .gh-menu hr{border:0;border-top:1px solid #262626;margin:4px 2px}
 main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min-width:0;width:0;flex:1 1 auto}
+.gh-up{color:#5CD68A}
+.gh-dn{color:#F26B5E}
+.gh-hch{position:absolute;left:272px;right:0;top:0;bottom:0;z-index:120;display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,#171717,#111);border:1px solid #2E2E2E;border-radius:16px;padding:16px;box-sizing:border-box;opacity:0;transform:translateX(40px);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.gh-hch.on{opacity:1;transform:none;pointer-events:auto}
+.gh-hch-hd{display:flex;align-items:center;gap:14px}
+.gh-hch-id{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.gh-hch-pfp{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;font-family:'Russo One',sans-serif;font-size:15px;color:#fff;flex:none}
+.gh-hch-id>div{min-width:0}
+.gh-hch-nm{font-weight:700;font-size:16px}
+.gh-hch-sub{font-size:12px;color:#8F8F8F;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gh-hch-px{text-align:right}
+.gh-hch-now{font-family:'Russo One',sans-serif;font-size:18px}
+.gh-hch-chg{font-size:12px;font-weight:600;margin-top:2px}
+.gh-hch-x{width:34px;height:34px;flex:none;border-radius:8px;border:1px solid #363636;background:transparent;color:#F2F2F2;font-size:20px;line-height:1;cursor:pointer}
+.gh-hch-x:hover{border-color:#C9302C}
+.gh-hch-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.gh-hch-ty{border:1px solid #262626;border-radius:8px;padding:2px}
+.gh-hch-rg{display:flex;gap:4px}
+.gh-hch-rg button{background:transparent;border:1px solid transparent;color:#8F8F8F;font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer}
+.gh-hch-rg button[aria-pressed="true"]{border-color:#363636;color:#F2F2F2;background:#1C1C1C}
+.gh-hch-cv{position:relative;flex:1;min-height:0}
+.gh-hch-cv canvas{display:block;cursor:grab;touch-action:pan-y}
+.gh-hch-zm{display:flex;gap:4px;margin-left:auto}
+.gh-hch-zm button{background:transparent;border:1px solid #2A2A2A;color:#A6A6A6;font:inherit;font-size:13px;font-weight:600;min-width:30px;height:28px;padding:0 9px;border-radius:6px;cursor:pointer}
+.gh-hch-zm button:hover{border-color:#CDA77B;color:#F2F2F2}
+.gh-hch-tl{display:flex;gap:2px;border:1px solid #262626;border-radius:8px;padding:2px}
+.gh-hch-tl button,.gh-hch-rwb,.gh-hch-rp button{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid transparent;color:#8F8F8F;font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:6px;cursor:pointer}
+.gh-hch-tl button[aria-pressed="true"]{border-color:#363636;color:#F2F2F2;background:#1C1C1C}
+.gh-hch-rwb{border-color:#2A2A2A}
+.gh-hch-rwb:hover,.gh-hch-rwb[aria-pressed="true"]{border-color:#4DA3FF;color:#F2F2F2}
+.gh-hch-rwb[aria-pressed="true"]{background:rgba(77,163,255,.12)}
+.gh-hch-cv canvas{cursor:crosshair}
+.gh-hch.gh-tpan .gh-hch-cv canvas{cursor:grab}
+.gh-hch.gh-rpick .gh-hch-cv canvas{cursor:ew-resize}
+.gh-hch-rphint{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:none;pointer-events:none;background:#0C0C0C;border:1px solid #4DA3FF;color:#CFE4FF;border-radius:999px;padding:5px 12px;font-size:12px;white-space:nowrap}
+.gh-hch.gh-rpick .gh-hch-rphint{display:block}
+.gh-hch-rp{display:none;flex-wrap:wrap;align-items:center;gap:6px;border:1px solid rgba(77,163,255,.35);background:rgba(77,163,255,.06);border-radius:10px;padding:5px 8px}
+.gh-hch.gh-rpon .gh-hch-rp{display:flex}
+.gh-hch-rpl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4DA3FF;font-weight:700;margin-right:4px}
+.gh-hch-rp button{border-color:#2A2A2A;color:#D6D6D6}
+.gh-hch-rp button:hover:not(:disabled){border-color:#4DA3FF;color:#fff}
+.gh-hch-rp button:disabled{opacity:.4;cursor:default}
+.gh-hch-rp button[data-rp="play"]{background:#4DA3FF;border-color:#4DA3FF;color:#0C0C0C;min-width:74px;justify-content:center}
+.gh-hch-sp{display:inline-flex;gap:2px;border:1px solid #262626;border-radius:8px;padding:2px}
+.gh-hch-sp button{border-color:transparent;padding:3px 8px}
+.gh-hch-sp button[aria-pressed="true"]{border-color:#4DA3FF;color:#fff}
+.gh-hch-rpt{flex:1;min-width:120px;text-align:right;font-size:12px;color:#A6A6A6;font-variant-numeric:tabular-nums}
+.gh-hch-rp button[data-rp="exit"]{color:#F26B5E}
+.gh-hch-ivw{position:relative;display:inline-flex;align-items:center}
+.gh-hch-iv,.gh-hch-iv option{text-transform:none !important}
+.gh-hch-iv{appearance:none;-webkit-appearance:none;background:#1C1C1C;border:1px solid #363636;color:#F2F2F2;font:inherit;font-size:12px;font-weight:600;padding:5px 28px 5px 10px;border-radius:8px;cursor:pointer}
+.gh-hch-iv:hover,.gh-hch-iv:focus-visible{border-color:#CDA77B;outline:none}
+.gh-hch-iv option{background:#141414;color:#F2F2F2}
+.gh-hch-ivw svg{position:absolute;right:10px;pointer-events:none;color:#8F8F8F}
+.gh-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.gh-hch-cm{position:absolute;z-index:5;min-width:170px;display:flex;flex-direction:column;padding:4px;background:#141414;border:1px solid #363636;border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.6)}
+.gh-hch-cm button{display:flex;align-items:center;gap:8px;background:transparent;border:0;color:#E6E6E6;font:inherit;font-size:13px;font-weight:600;text-align:left;padding:8px 10px;border-radius:6px;cursor:pointer}
+.gh-hch-cm button:hover,.gh-hch-cm button:focus-visible{background:#222;color:#fff;outline:none}
+.gh-hch-tip{position:absolute;display:none;pointer-events:none;background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:3px 8px;font-size:12px;color:#F2F2F2;white-space:nowrap}
+.gh-hch-ft{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gh-hch-note{font-size:11px;letter-spacing:.08em;color:#5A5A5A}
+.gh-schost{position:relative;height:460px;background:#141414;border:1px solid #262626;border-radius:18px;overflow:hidden}
+.gh-schost .gh-hch{position:absolute;inset:0;left:0;top:0;right:0;bottom:0;width:auto;height:auto;opacity:1;transform:none;pointer-events:auto;border:0;border-radius:0;box-shadow:none}
+.gh-schost .gh-hch-x,.gh-schost .gh-hpnl,.gh-schost .gh-hinfo{display:none}
+@media (max-width:699px){.gh-schost{height:400px}.gh-schost .gh-hch-note{display:none}.gh-schost .gh-hch-px{display:none}}
+
 </style>
 </helmet>
 <div class="gh-root" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:relative;isolation:isolate;background-color:#0C0C0C;color:#F2F2F2;font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif;min-height:100vh">
@@ -148,6 +214,8 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
 
 <div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B">Chart</div>
+<div class="gh-schost" id="chart"></div>
 <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B">Progress</div>
 <section style="background:#141414;border:1px solid #262626;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:28px">{{ raisedText }} ETH</span><span style="color:#A6A6A6;align-self:flex-end">of {{ hardCap }} ETH hard cap</span></div>
