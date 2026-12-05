@@ -65,7 +65,7 @@ a.gh-mkr:hover{background:#1A1212}
 .gh-rb{grid-area:rb;min-width:0}
 .gh-rb .gh-p3{grid-template-columns:1fr}
 .gh-rh h2{font-size:26px!important}
-@media (max-width:1100px){.gh-split{grid-template-columns:minmax(0,1fr);grid-template-areas:"lh" "lb" "rh" "rb"}.gh-rh{margin-top:40px}.gh-rb .gh-p3{grid-template-columns:1fr 1fr}}
+@media (max-width:1100px){.gh-split{grid-template-columns:minmax(0,1fr);grid-template-areas:"lh" "lb" "rh" "rb"}.gh-rh{margin-top:16px}.gh-rb .gh-p3{grid-template-columns:1fr 1fr}}
 @media (max-width:960px){.gh-rb .gh-p3{grid-template-columns:1fr}}
 .gh-gridwrap{max-height:512px;align-content:start;overflow-y:auto;padding:6px 10px 6px 6px;margin:-6px -10px -6px -6px;scrollbar-width:thin;scrollbar-color:#3A3A3A transparent}
 @media (min-width:1101px){.gh-lb{align-self:stretch}.gh-gridwrap{flex:1 1 auto;contain:size;max-height:none;min-height:320px;margin-bottom:0}}
@@ -445,10 +445,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <button onClick="{{ views.list.pick }}" aria-pressed="{{ views.list.pressed }}" aria-label="List" title="List" style="{{ views.list.style }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2h14v3H1zM1 6.5h14v3H1zM1 11h14v3H1z"></path></svg></button></div>
 </div>
 </div>
-<div id="pulse" class="gh-rh">
-<div style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B"><span class="gh-blink" style="width:6px;height:6px;background:#5CD68A" aria-hidden="true"></span>Market pulse</div>
-<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0;font-size:32px">What's moving</h2></div>
-</div>
+<div id="pulse" class="gh-rh"></div>
 <div class="gh-lb">
 <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
 <div style="background:#141414;border:1px dashed #363636;border-radius:18px;padding:40px;text-align:center;color:#A6A6A6">No sales match these filters. Reset the filters, clear the search, or switch tabs.</div>
@@ -916,8 +913,8 @@ class Component extends DCLogic {
       const D = cv.dataset, iv = +D.iv || 3600, mc = +D.mc || 1, key = D.tok + '|' + iv;
       if (key !== st.key) { st.key = key; st.ser = null; }
       const sk = key + '|' + mc + '|' + D.ty + '|' + Wd + 'x' + Ht; if (sk === st.sk && !st.dirty) return; st.sk = sk; st.dirty = false;
-      const C = series(D.tok, mc, +D.t0 || Date.now() - 864e5, iv); if (!st.ser) { st.N = C.length; reset(); st.ser = true; } st.N = C.length;
-      const dpr = window.devicePixelRatio || 1; if (cv.width !== Wd * dpr || cv.height !== Ht * dpr) { cv.width = Wd * dpr; cv.height = Ht * dpr; cv.style.width = Wd + 'px'; cv.style.height = Ht + 'px'; }
+      const ck = key + '|' + mc + '|' + D.t0; if (st.ck !== ck) { st.ck = ck; st.C = series(D.tok, mc, +D.t0 || Date.now() - 864e5, iv); } const C = st.C; if (!st.ser) { st.N = C.length; reset(); st.ser = true; } st.N = C.length;
+      const dpr = window.devicePixelRatio || 1; if (cv.width !== Math.round(Wd * dpr) || cv.height !== Math.round(Ht * dpr)) { cv.width = Math.round(Wd * dpr); cv.height = Math.round(Ht * dpr); cv.style.width = Wd + 'px'; cv.style.height = Ht + 'px'; }
       const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, Wd, Ht);
       const Lp = 10, Rp = 64, Tp = 8, Bp = 22, pw = Wd - Lp - Rp, ph = Ht - Tp - Bp, span = st.b - st.a;
       let i0 = Math.max(0, Math.floor(st.a)), i1 = Math.min(C.length, Math.ceil(st.b)); if (i1 <= i0) { if (st.a >= C.length) { i0 = C.length - 1; i1 = C.length; } else { i0 = 0; i1 = 1; } }
@@ -937,7 +934,9 @@ class Component extends DCLogic {
         x.lineTo(X(i1 - 1), Tp + ph); x.lineTo(X(i0), Tp + ph); x.closePath(); x.fillStyle = g; x.fill();
       } else {
         const cw = Math.max(1, pw / span * 0.68);
-        for (let i = i0; i < i1; i++) { const c = C[i], up = c.c >= c.o, col = up ? '#5CD68A' : '#F26B5E', xx = X(i); x.strokeStyle = col; x.lineWidth = 1; x.beginPath(); x.moveTo(xx, Y(c.h)); x.lineTo(xx, Y(c.l)); x.stroke(); const y1 = Y(Math.max(c.o, c.c)), y2 = Y(Math.min(c.o, c.c)); x.fillStyle = col; x.fillRect(xx - cw / 2, y1, cw, Math.max(1, y2 - y1)); }
+        x.lineWidth = 1; for (const upP of [true, false]) { const col = upP ? '#5CD68A' : '#F26B5E'; x.strokeStyle = col; x.fillStyle = col; const wk = new Path2D(), bd = new Path2D();
+          for (let i = i0; i < i1; i++) { const c = C[i]; if ((c.c >= c.o) !== upP) continue; const xx = Math.round(X(i)) + 0.5; wk.moveTo(xx, Y(c.h)); wk.lineTo(xx, Y(c.l)); const y1 = Y(Math.max(c.o, c.c)), y2 = Y(Math.min(c.o, c.c)); bd.rect(xx - cw / 2, y1, cw, Math.max(1, y2 - y1)); }
+          x.stroke(wk); x.fill(bd); }
       }
       x.restore();
       const last = C[C.length - 1].c, ly = Y(last);
@@ -951,7 +950,7 @@ class Component extends DCLogic {
       const back = Math.max(0, C.length - 1 - Math.round(86400 / iv)), ch = (last / C[back].o - 1) * 100, chg = document.querySelector('.gh-tc-chg');
       if (chg) { const t = (ch >= 0 ? '+' : '') + ch.toFixed(1) + '% 24h'; if (chg.textContent !== t) chg.textContent = t; chg.style.color = ch >= 0 ? '#5CD68A' : '#F26B5E'; }
     };
-    this._tcIv = setInterval(draw, 100); draw();
+    const loop = () => { try { draw(); } catch (e) {} this._tcRaf = requestAnimationFrame(loop); }; loop();
   }
   startBolts() { // occasional lightning crackles along the Pre-hype border
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1093,6 +1092,7 @@ class Component extends DCLogic {
       const dt = Math.min(0.05, (t - lastT) / 1000); lastT = t;
       if (t - boxStamp > 2000) { boxStamp = t; scanText(); if (Math.abs(root.scrollHeight - RH) > 48 || Math.abs(root.scrollWidth - RW) > 48) build(); }
       if (t > nextSpawn && stars.length < 1) { const p = pick(); if (p) stars.push({ p, d: 0, len: (p.length - 1) * 48 }); nextSpawn = t + 5000; }
+      if (!stars.length) { if (!this._zapClr) { ctx.clearRect(0, 0, VW, VH); this._zapClr = true; } return; } this._zapClr = false;
       ctx.clearRect(0, 0, VW, VH);
       const rr = root.getBoundingClientRect(), ox = rr.left, oy = rr.top;
       const phEl = document.getElementById('prehype'), pb = phEl ? phEl.getBoundingClientRect() : null;
