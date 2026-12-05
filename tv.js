@@ -131,15 +131,19 @@ document.addEventListener('click', function (e) {
       var btn = origin, acts = btn && btn.hasAttribute('data-gh-act');
       p.classList.add('done');
       p.querySelector('.gh-wd-sp').textContent = '✓';
-      p.querySelector('.gh-wd-sn').textContent = acts ? name + ' selected (demo)' : 'Demo only';
-      p.querySelector('.gh-wd-ss').textContent = acts ? 'Continuing with a demo wallet. Nothing real is connected.' : 'Wallets are not wired up yet, so nothing was connected. This is a UI preview on GIWA Sepolia testnet.';
-      if (acts && document.contains(btn)) { bypass = true; btn.click(); bypass = false; panel.t = setTimeout(close, 900); }
+      var addr = '0x'; for (var i = 0; i < 40; i++) addr += '0123456789abcdef'[Math.floor(Math.random() * 16)];
+      if (window.ghWallet) window.ghWallet.set({ a: addr, n: name });
+      p.querySelector('.gh-wd-sn').textContent = name + ' connected (demo)';
+      p.querySelector('.gh-wd-ss').textContent = 'Demo wallet ' + addr.slice(0, 6) + '…' + addr.slice(-4) + ' on GIWA Sepolia. Nothing real is connected yet.';
+      if (acts && document.contains(btn)) { bypass = true; btn.click(); bypass = false; }
+      panel.t = setTimeout(close, 1100);
     }, 1100);
   }
   window.addEventListener('click', function (e) {
     if (bypass) return;
     var b = e.target.closest && e.target.closest('button'); if (!b || !RE.test(b.textContent || '')) return;
     if (b.closest('.gh-wd')) return;
+    if (window.ghWallet && window.ghWallet.get() && !b.classList.contains('gh-cwb')) return;
     e.preventDefault(); e.stopPropagation(); open(b);
   }, true);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel && panel.p.classList.contains('on')) close(); });
@@ -257,4 +261,47 @@ document.addEventListener('click', function (e) {
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
   var k = 0, iv = setInterval(function () { ensure(); if (++k > 40) clearInterval(iv); }, 250);
   if (window.MutationObserver) new MutationObserver(function () { if (!document.querySelector('header .gh-mb')) ensure(); }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+
+/* GHUB: demo wallet state. Disconnected: header shows a "Connect wallet" button. Connected: it becomes "My GHUB" (the old Profile menu),
+   whose first row shows the wallet as 0x1234…abcd with a disconnect button. Kept in this browser only (localStorage gh-w). */
+(function () {
+  var KEY = 'gh-w';
+  function get() { try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && /^0x[0-9a-fA-F]{40}$/.test(v.a) ? v : null; } catch (e) { return null; } }
+  function short(a) { return a.slice(0, 6) + '…' + a.slice(-4); }
+  var IDIS = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h5"/><path d="M15 8l4 4-4 4"/><path d="M19 12H9"/></svg>';
+  var st = document.createElement('style');
+  st.textContent = 'html:not([data-ghw]) details.gh-pf{display:none !important}html[data-ghw] .gh-cwb{display:none !important}' +
+    '.gh-cwb{background:#C9302C;color:#FFFFFF;border:0;border-radius:6px;padding:0 18px;min-height:44px;font:inherit;font-size:15px;font-weight:600;white-space:nowrap;cursor:pointer;text-transform:inherit}.gh-cwb:hover{background:#D9403B}' +
+    '.gh-pf .gh-pf-l,.gh-pf .gh-pf-h{display:none !important}.gh-pf-my{display:inline-flex;align-items:center;gap:8px}.gh-pf-my i{width:7px;height:7px;border-radius:50%;background:#5CD68A;box-shadow:0 0 8px rgba(92,214,138,.7)}' +
+    'html[data-ghw] .gh-pfm .gh-pfc{display:none !important}' +
+    '.gh-pfwal{display:flex;align-items:center;gap:8px;padding:6px 6px 8px 10px;margin-bottom:4px;border-bottom:1px solid #262626}' +
+    '.gh-pfwal span{flex:1;font-family:"Chakra Petch",monospace;font-size:14px;font-weight:600;color:#F2F2F2;letter-spacing:.04em;text-transform:none;white-space:nowrap}' +
+    '.gh-pfm .gh-pfwal-x{width:34px !important;height:34px;flex:none;padding:0 !important;display:grid !important;place-items:center;border:1px solid #363636 !important;border-radius:8px;color:#A6A6A6 !important;background:transparent}' +
+    '.gh-pfm .gh-pfwal-x:hover{border-color:#C9302C !important;color:#F26B5E !important;background:transparent}' +
+    '@media (max-width:640px){header .gh-cwb{order:3;flex:none;min-height:38px;padding:0 12px;font-size:13px}}';
+  document.head.appendChild(st);
+  function paint() {
+    var v = get(), root = document.documentElement;
+    if (v) root.setAttribute('data-ghw', '1'); else root.removeAttribute('data-ghw');
+    document.querySelectorAll('details.gh-pf').forEach(function (pf) {
+      var prev = pf.previousElementSibling;
+      if (!prev || !prev.classList.contains('gh-cwb')) { var c = pf.querySelector('.gh-pfc'), b = document.createElement('button'); b.type = 'button'; b.className = 'gh-cwb'; b.textContent = (c && c.textContent.trim()) || 'Connect wallet'; pf.parentNode.insertBefore(b, pf); }
+      var sm = pf.querySelector('summary'); if (sm && !sm.querySelector('.gh-pf-my')) { var m = document.createElement('span'); m.className = 'gh-pf-my'; m.innerHTML = '<i aria-hidden="true"></i>My GHUB'; sm.insertBefore(m, sm.firstChild); }
+      var menu = pf.querySelector('.gh-pfm'); if (!menu) return;
+      var row = menu.querySelector('.gh-pfwal');
+      if (v) { if (!row) { row = document.createElement('div'); row.className = 'gh-pfwal'; row.innerHTML = '<span></span><button type="button" class="gh-pfwal-x" aria-label="Disconnect wallet" title="Disconnect wallet">' + IDIS + '</button>'; menu.insertBefore(row, menu.firstChild); }
+        var sp = row.querySelector('span'); if (sp.textContent !== short(v.a)) { sp.textContent = short(v.a); sp.title = v.a + (v.n ? ' · ' + v.n : '') + ' (demo)'; } }
+      else if (row) row.remove();
+    });
+  }
+  window.ghWallet = { get: get, set: function (v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} paint(); } };
+  document.addEventListener('click', function (e) {
+    var x = e.target.closest && e.target.closest('.gh-pfwal-x'); if (!x) return;
+    e.preventDefault(); try { localStorage.removeItem(KEY); } catch (er) {} document.querySelectorAll('details.gh-pf[open]').forEach(function (d) { d.removeAttribute('open'); }); paint();
+  });
+  window.addEventListener('storage', function (e) { if (e.key === KEY) paint(); });
+  var k = 0, iv = setInterval(function () { paint(); if (++k > 40) clearInterval(iv); }, 250);
+  if (window.MutationObserver) new MutationObserver(function () { var pf = document.querySelector('details.gh-pf'); if (pf && (!pf.previousElementSibling || !pf.previousElementSibling.classList.contains('gh-cwb') || !pf.querySelector('.gh-pf-my') || (!!get() !== !!pf.querySelector('.gh-pfwal')))) paint(); }).observe(document.documentElement, { childList: true, subtree: true });
+  paint();
 })();
