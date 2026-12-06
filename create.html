@@ -272,6 +272,16 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 </div>
 </div>
 <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6;max-width:360px"><span>Launch date and time</span><input type="text" placeholder="Optional" data-opt="1" data-dt="1" value="{{ f.start }}" onInput="{{ set.start }}" style="{{ inp }}"></label>
+<div class="gh-raise" style="{{ raiseWrapS }}">
+<label style="{{ raiseLblS }}"><input type="checkbox" checked="{{ raiseOn }}" disabled="{{ raiseLock }}" onChange="{{ toggleRaise }}" style="width:20px;height:20px;margin-top:2px;accent-color:#F26B5E;flex:none"><span style="display:flex;flex-direction:column;gap:4px"><span class="gh-caps" style="font-weight:600;color:#F2F2F2">Start a raise before launch <span style="color:#8F8F8F;font-weight:500">(optional)</span></span><span style="font-size:13px;color:#A6A6A6">{{ raiseHint }}</span></span></label>
+<sc-if value="{{ raiseOn }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px;padding-left:39px">
+<span style="font-size:14px;color:#A6A6A6">How much do you want to raise?</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><sc-for list="{{ raiseOpts }}" as="o" hint-placeholder-count="4"><button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" class="gh-chipb">{{ o.l }}</button></sc-for><label style="display:flex;align-items:center;gap:8px;flex:1 1 180px;max-width:260px"><span style="position:absolute;left:-9999px">Custom raise amount</span><input inputmode="decimal" value="{{ f.raiseAmt }}" onInput="{{ set.raiseAmt }}" placeholder="Custom amount" style="{{ inp }}"><span style="font-size:13px;color:#A6A6A6;white-space:nowrap">{{ pu }}</span></label></div>
+<div class="gh-note">{{ raiseNote }}</div>
+</div>
+</sc-if>
+</div>
 <div class="gh-fees">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><h3 style="margin:0;font-size:16px;font-weight:700;letter-spacing:.04em">Trading fees</h3><span style="font-size:13px;color:#8F8F8F">Charged on every buy and sell after launch</span></div>
 <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#A6A6A6">Fee per trade: <strong style="color:#F2F2F2">{{ feeTxt }}</strong><input type="range" min="0" max="10" step="0.5" value="{{ f.fee }}" onInput="{{ set.fee }}" style="accent-color:#F26B5E;min-height:32px"></label>
@@ -506,7 +516,7 @@ class Component extends DCLogic {
     super(props);
     this.state = {
       step: 1, agreed: false, deployed: false,
-      f: { name: '', ticker: '', supply: '1000000000', site: '', tg: '', x: '', pair: 'GHUB', fee: 2, alloc: { team: 30, holders: 40, charity: 0, burn: 10, liq: 20 }, minBal: '', limBy: 'time', limDur: '60', limMc: '', slip: '1', ms: false, msMc: '', msFee: '', feeTo: 'wallet', feeW: '', feeH: '', cap: '50000', sc: false, scMode: 'ms', scSteps: [{ p: '10', m: '10000000' }, { p: '20', m: '25000000' }], scPerm: '10', scW: '', rs: false, rsPf: 'x', rsH: '', rsPct: 25, charityW: '', anti: true, antiSecs: 60, devBuy: '', pitch: '', price: '', forSale: '', soft: '', min: '', max: '', start: '', end: '', allow: false, allowList: '', tge: 25, months: 6, lp: 60, lock: 12 }
+      f: { name: '', ticker: '', supply: '1000000000', site: '', tg: '', x: '', pair: 'GHUB', fee: 2, alloc: { team: 30, holders: 40, charity: 0, burn: 10, liq: 20 }, minBal: '', limBy: 'time', limDur: '60', limMc: '', slip: '1', ms: false, msMc: '', msFee: '', feeTo: 'wallet', feeW: '', raise: false, raiseAmt: '', feeH: '', cap: '50000', sc: false, scMode: 'ms', scSteps: [{ p: '10', m: '10000000' }, { p: '20', m: '25000000' }], scPerm: '10', scW: '', rs: false, rsPf: 'x', rsH: '', rsPct: 25, charityW: '', anti: true, antiSecs: 60, devBuy: '', pitch: '', price: '', forSale: '', soft: '', min: '', max: '', start: '', end: '', allow: false, allowList: '', tge: 25, months: 6, lp: 60, lock: 12 }
     };
   }
   renderVals() {
@@ -522,7 +532,7 @@ class Component extends DCLogic {
       this.setState({ f: Object.assign({}, this.state.f, { [k]: v }), deployed: false });
     };
     const set = {};
-    ['name','ticker','supply','site','tg','x','charityW','devBuy','fee','antiSecs','minBal','limDur','limMc','msMc','msFee','feeW','feeH','cap','scPerm','scW','rsH','rsPct','pitch','price','forSale','soft','min','max','start','end','allowList','tge','months','lp','lock'].forEach(k => set[k] = setF(k));
+    ['name','ticker','supply','site','tg','x','charityW','devBuy','fee','antiSecs','minBal','limDur','limMc','msMc','msFee','feeW','feeH','cap','raiseAmt','scPerm','scW','rsH','rsPct','pitch','price','forSale','soft','min','max','start','end','allowList','tge','months','lp','lock'].forEach(k => set[k] = setF(k));
 
     const price = num(f.price), forSale = num(f.forSale), supply = num(f.supply), soft = num(f.soft), min = num(f.min), max = num(f.max);
     const hard = price * forSale;
@@ -622,12 +632,14 @@ class Component extends DCLogic {
     const rsH = f.rsH.trim() ? hClean(f.rsH) : '', rsTok = devAmt > 0 ? (() => { const OPN = { GHUB: 250000, ETH: 1.5 }[pairO.k] || 25, net = devAmt * (1 - fee / 100); return supply * net / (OPN + net) * f.rsPct / 100; })() : 0;
     const rsTxt = !f.rs ? 'None' : f.rsPct + '% of dev buy' + (rsTok ? ' (~' + fmt(rsTok, 0) + ' tokens)' : '') + ' for ' + (rsH || '[handle]') + ' on ' + pfName(f.rsPf);
     const launchTxt = f.start ? new Date(f.start).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'As soon as you deploy';
+    const rFuture = !!f.start && new Date(f.start).getTime() > Date.now(), rOn = rFuture && f.raise, rPre = pairO.k === 'ETH' ? [1, 5, 10, 25] : [50000, 100000, 250000, 500000];
     const review = [
       { k: 'Token', v: (f.name || '–') + ' ($' + (f.ticker || '–') + ')' },
       { k: 'Pair', v: pairO.l + (pairO.st ? ' (tokenized stock)' : '') },
       { k: 'Total supply', v: fmt(supply, 0) },
       { k: 'Buy limit per wallet', v: !(min > 0) && !(max > 0) ? 'None' : (min > 0 ? fmt(min, 4) : 'No min') + ' to ' + (max > 0 ? fmt(max, 4) + ' ' + pu : 'no max') + (f.limBy === 'mc' ? ', until $' + (num(f.limMc) > 0 ? fmt(num(f.limMc), 0) : '–') + ' MC' : ', for the first ' + ({ 5: '5 min', 15: '15 min', 60: 'hour', 360: '6 hours', 1440: '24 hours' }[f.limDur])) },
       { k: 'Launch', v: launchTxt },
+      { k: 'Raise before launch', v: rOn ? (num(f.raiseAmt) > 0 ? fmt(num(f.raiseAmt), 4) + ' ' + pu : 'Amount not set') : 'None' },
       { k: 'Trading fee', v: feeLong },
       { k: 'Fees go to', v: fee === 0 ? '–' : splitTxt + (taxTotal !== 100 ? ' (adds up to ' + taxTotal + '%)' : '') },
       { k: 'Min for holder rewards', v: (num(f.minBal) > 0 ? fmt(num(f.minBal), 0) : '0') + ' tokens' },
@@ -697,6 +709,13 @@ class Component extends DCLogic {
         rd.onload = () => { this.setState({ logoErr: '' }); setFv({ logo: String(rd.result), logoName: file.name }); };
         rd.readAsDataURL(file);
       },
+      raiseWrapS: 'display:flex;flex-direction:column;gap:12px;border-top:1px solid #262626;padding-top:16px;margin-top:4px',
+      raiseLblS: 'display:flex;align-items:flex-start;gap:12px;transition:opacity .2s;' + (rFuture ? 'cursor:pointer' : 'opacity:.4;cursor:not-allowed'),
+      raiseLock: !rFuture, raiseOn: rOn,
+      raiseHint: rFuture ? 'Let supporters put in ' + pu + ' before your launch date, up to the amount you choose.' : 'Set a launch date in the future above to unlock this.',
+      toggleRaise: () => { if (rFuture) setFv({ raise: !f.raise }); },
+      raiseOpts: rPre.map((v) => ({ l: short(v) + ' ' + pu, on: num(f.raiseAmt) === v ? 'true' : 'false', pick: () => setFv({ raiseAmt: String(v) }) })),
+      raiseNote: num(f.raiseAmt) > 0 ? 'Target: ' + fmt(num(f.raiseAmt), 4) + ' ' + pu + ', open until ' + launchTxt + '.' : 'Pick an amount or type your own.',
       feeTxt, feeSummary, lpRows, slipOpts, safety, msFeeTxt, msFeeV: msFee, toggleMs: () => setFv({ ms: !f.ms, msFee: f.ms ? '' : Math.max(0, fee - 1) }), taxRows, taxTotal, taxUn, donutS, taxWarnS: taxTotal === 100 || fee === 0 ? 'display:none' : '', unS: taxUn === 0 ? '' : 'color:#F26B5E',
       taxReset: () => setFv({ alloc: { team: 0, holders: 0, charity: 0, burn: 0, liq: 0 } }), charityOn: al.charity > 0,
       minBalNote: 'Wallets holding fewer tokens than this are skipped when holder rewards are paid out. 0 means every holder qualifies.',
