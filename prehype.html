@@ -402,6 +402,19 @@ html.gh-live .gh-phtv{position:relative}html.gh-live .gh-phtv::after{content:"Ex
 </div>
 </section>
 
+<section id="ph-perks" class="gh-phin gh-phsec" aria-labelledby="ph-perkt">
+<div class="gh-phhead"><div><div class="gh-pheb">{{ pk.eb }}</div><h2 id="ph-perkt">{{ pk.h }}</h2></div><span class="gh-pkplan">{{ pk.pl }}</span></div>
+<p class="gh-pksub">{{ pk.sub }}</p>
+<div class="gh-pkdir" aria-hidden="true"><span>{{ pk.lo }}</span><i></i><span>{{ pk.hi }}</span></div>
+<ol class="gh-pk">
+<sc-for list="{{ pkSteps }}" as="p" hint-placeholder-count="6">
+<li class="{{ p.cls }}"><div class="gh-pknode"><span>{{ p.n }}</span></div><div class="gh-pkcard"><div class="gh-pklv"><span>{{ p.lv }}</span><em>{{ p.pl }}</em></div><b>{{ p.t }}</b><p>{{ p.d }}</p><div class="gh-pkun"><small>{{ p.ul }}</small><span>{{ p.u }}</span></div></div></li>
+</sc-for>
+</ol>
+<div class="gh-pkrule"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l9 16H3z"></path><path d="M12 10v4M12 17h.01"></path></svg><div><b>{{ pk.rt }}</b><p>{{ pk.r }}</p></div></div>
+<p class="gh-phfine">{{ pk.fine }}</p>
+</section>
+
 <section class="gh-phin gh-phsec" aria-labelledby="ph-line">
 <div class="gh-phhead"><div><div class="gh-pheb">The lineup</div><h2 id="ph-line">Verified projects</h2></div><span class="gh-phspon">{{ t.phSponsored }}</span></div>
 <div class="gh-phlist">
@@ -438,19 +451,6 @@ html.gh-live .gh-phtv{position:relative}html.gh-live .gh-phtv::after{content:"Ex
 <div><b>Get verified</b><p>Accepted projects pay for a featured spot and get the Hub Verified badge. Upcoming launches show a countdown; live tokens link straight to their page.</p></div>
 </div>
 <p class="gh-phfine"><b>Paid placement.</b> Featured does not mean endorsed. A review lowers risk but cannot remove it. Always do your own research.</p>
-</section>
-
-<section id="ph-perks" class="gh-phin gh-phsec" aria-labelledby="ph-perkt">
-<div class="gh-phhead"><div><div class="gh-pheb">{{ pk.eb }}</div><h2 id="ph-perkt">{{ pk.h }}</h2></div><span class="gh-pkplan">{{ pk.pl }}</span></div>
-<p class="gh-pksub">{{ pk.sub }}</p>
-<div class="gh-pkdir" aria-hidden="true"><span>{{ pk.lo }}</span><i></i><span>{{ pk.hi }}</span></div>
-<ol class="gh-pk">
-<sc-for list="{{ pkSteps }}" as="p" hint-placeholder-count="6">
-<li class="{{ p.cls }}"><div class="gh-pknode"><span>{{ p.n }}</span></div><div class="gh-pkcard"><div class="gh-pklv"><span>{{ p.lv }}</span><em>{{ p.pl }}</em></div><b>{{ p.t }}</b><p>{{ p.d }}</p><div class="gh-pkun"><small>{{ p.ul }}</small><span>{{ p.u }}</span></div></div></li>
-</sc-for>
-</ol>
-<div class="gh-pkrule"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l9 16H3z"></path><path d="M12 10v4M12 17h.01"></path></svg><div><b>{{ pk.rt }}</b><p>{{ pk.r }}</p></div></div>
-<p class="gh-phfine">{{ pk.fine }}</p>
 </section>
 
 <section id="ph-apply" class="gh-phin gh-phsec" style="padding-bottom:96px" aria-labelledby="ph-applyt">
