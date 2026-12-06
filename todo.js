@@ -1,0 +1,102 @@
+/* GHUB demo: "Apply for Pre-hype" form on create.html (#gh-phapply) and the Dashboard to-do list on
+   portfolio.html (#gh-todo). Demo only: everything is kept in this browser (localStorage), nothing is sent.
+   Keys: ghPhDraft (form draft), ghPhSent (submitted), ghTodoGone (cleared to-dos), ghTodoPh (draft to-do). */
+(function () {
+  var S = {
+    en: { apT: 'Apply for Pre-hype', apS: 'Get your launch featured before it goes live. We review the contract, team and tokenomics first.', apOpen: 'Start application', apCont: 'Continue application', apHide: 'Hide', fName: 'Project name', fCt: 'Contact (Telegram, X or email)', fDate: 'Planned launch date', fLinks: 'Website and socials', fWhy: 'Why should we feature it?', fSub: 'Submit application', fLater: 'Complete later', mLater: 'Saved. You can finish it any time from the to-do list on your Dashboard.', mSent: 'Thanks! Demo only: applications are not sent yet while GHUB is in preview.', mNeed: 'Add a project name and a contact first.', toDash: 'Go to Dashboard',
+      tdT: 'To-do', tdE: 'All done. Nothing left on your list.', tdPh: 'Finish your Pre-hype application', tdPhS: 'Saved for later in Launch a token', tdAd: 'Check out Airdrop points', tdAdS: 'Season 1: earn GHUB points', tdSt: 'Have a look at Staking', tdStS: 'Coming soon: see the preview' },
+    ko: { apT: '프리하이프 신청', apS: '런치 전에 추천 노출을 받으세요. 컨트랙트, 팀, 토크노믹스를 먼저 검토합니다.', apOpen: '신청 시작', apCont: '신청 이어서 하기', apHide: '숨기기', fName: '프로젝트 이름', fCt: '연락처 (텔레그램, X 또는 이메일)', fDate: '예정 런치 날짜', fLinks: '웹사이트 및 소셜', fWhy: '추천해야 하는 이유', fSub: '신청 제출', fLater: '나중에 완료', mLater: '저장했습니다. 대시보드의 할 일 목록에서 언제든 이어서 작성할 수 있습니다.', mSent: '감사합니다! 데모 단계라 신청서는 아직 전송되지 않습니다.', mNeed: '프로젝트 이름과 연락처를 먼저 입력하세요.', toDash: '대시보드로 이동',
+      tdT: '할 일', tdE: '모두 완료했습니다. 남은 할 일이 없습니다.', tdPh: '프리하이프 신청 마무리하기', tdPhS: '런치하기에서 나중에 하기로 저장됨', tdAd: '에어드롭 포인트 확인하기', tdAdS: '시즌 1: GHUB 포인트 적립', tdSt: '스테이킹 살펴보기', tdStS: '출시 예정: 미리보기 보기' },
+    ja: { apT: 'プレハイプに申し込む', apS: 'ローンチ前に注目枠で紹介されます。まずコントラクト、チーム、トークノミクスを審査します。', apOpen: '申し込みを始める', apCont: '申し込みを続ける', apHide: '閉じる', fName: 'プロジェクト名', fCt: '連絡先（Telegram、X、メール）', fDate: 'ローンチ予定日', fLinks: 'ウェブサイトとSNS', fWhy: '紹介すべき理由', fSub: '申し込みを送信', fLater: 'あとで完了する', mLater: '保存しました。ダッシュボードのTo-doリストからいつでも続きを入力できます。', mSent: 'ありがとうございます。デモのため、申し込みはまだ送信されません。', mNeed: 'まずプロジェクト名と連絡先を入力してください。', toDash: 'ダッシュボードへ',
+      tdT: 'To-do', tdE: 'すべて完了しました。残りのタスクはありません。', tdPh: 'プレハイプの申し込みを完了する', tdPhS: 'トークンのローンチで「あとで」に保存済み', tdAd: 'エアドロップポイントを確認する', tdAdS: 'シーズン1：GHUBポイントを獲得', tdSt: 'ステーキングを見てみる', tdStS: '近日公開：プレビューを見る' },
+    zh: { apT: '申请预热', apS: '在上线前获得精选展示。我们会先审核合约、团队和代币经济。', apOpen: '开始申请', apCont: '继续申请', apHide: '收起', fName: '项目名称', fCt: '联系方式（Telegram、X 或邮箱）', fDate: '计划发行日期', fLinks: '网站和社交账号', fWhy: '为什么应该精选你的项目？', fSub: '提交申请', fLater: '稍后完成', mLater: '已保存。你可以随时在控制台的待办列表中继续填写。', mSent: '谢谢！目前为演示版本，申请暂不会发送。', mNeed: '请先填写项目名称和联系方式。', toDash: '前往控制台',
+      tdT: '待办', tdE: '全部完成，列表已清空。', tdPh: '完成你的预热申请', tdPhS: '已在发行代币中保存为稍后完成', tdAd: '查看空投积分', tdAdS: '第 1 季：赚取 GHUB 积分', tdSt: '了解质押', tdStS: '即将推出：查看预览' },
+    es: { apT: 'Solicitar Pre-hype', apS: 'Destaca tu lanzamiento antes de que salga. Primero revisamos el contrato, el equipo y la tokenómica.', apOpen: 'Empezar solicitud', apCont: 'Continuar solicitud', apHide: 'Ocultar', fName: 'Nombre del proyecto', fCt: 'Contacto (Telegram, X o email)', fDate: 'Fecha de lanzamiento prevista', fLinks: 'Web y redes', fWhy: '¿Por qué deberíamos destacarlo?', fSub: 'Enviar solicitud', fLater: 'Completar más tarde', mLater: 'Guardado. Puedes terminarla cuando quieras desde la lista de tareas de tu Dashboard.', mSent: '¡Gracias! Es una demo: las solicitudes aún no se envían.', mNeed: 'Añade primero el nombre del proyecto y un contacto.', toDash: 'Ir al Dashboard',
+      tdT: 'Pendientes', tdE: 'Todo listo. No te queda nada pendiente.', tdPh: 'Termina tu solicitud de Pre-hype', tdPhS: 'Guardada para después en Lanzar un token', tdAd: 'Mira los puntos de airdrop', tdAdS: 'Temporada 1: gana puntos GHUB', tdSt: 'Echa un vistazo al staking', tdStS: 'Próximamente: ver la vista previa' },
+    vi: { apT: 'Đăng ký Pre-hype', apS: 'Được giới thiệu nổi bật trước khi ra mắt. Chúng tôi sẽ xem xét hợp đồng, đội ngũ và tokenomics trước.', apOpen: 'Bắt đầu đăng ký', apCont: 'Tiếp tục đăng ký', apHide: 'Ẩn', fName: 'Tên dự án', fCt: 'Liên hệ (Telegram, X hoặc email)', fDate: 'Ngày ra mắt dự kiến', fLinks: 'Website và mạng xã hội', fWhy: 'Vì sao nên giới thiệu dự án?', fSub: 'Gửi đăng ký', fLater: 'Hoàn thành sau', mLater: 'Đã lưu. Bạn có thể hoàn thành bất cứ lúc nào từ danh sách việc cần làm trong Dashboard.', mSent: 'Cảm ơn! Đây là bản demo nên đăng ký chưa được gửi đi.', mNeed: 'Hãy nhập tên dự án và thông tin liên hệ trước.', toDash: 'Đến Dashboard',
+      tdT: 'Việc cần làm', tdE: 'Đã xong hết. Không còn việc nào.', tdPh: 'Hoàn tất đăng ký Pre-hype', tdPhS: 'Đã lưu để làm sau trong Ra mắt token', tdAd: 'Xem điểm airdrop', tdAdS: 'Mùa 1: kiếm điểm GHUB', tdSt: 'Tìm hiểu staking', tdStS: 'Sắp ra mắt: xem bản xem trước' }
+  };
+  function L() { var l = document.documentElement.lang || 'en'; return S[l] || S.en; }
+  function get(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  var css = '.gh-pa{max-width:1200px;margin:8px auto 64px;padding:0 24px;box-sizing:border-box}.gh-pa-box{border:1px solid rgba(157,77,255,.55);border-radius:16px;background:linear-gradient(180deg,rgba(40,14,78,.35),rgba(18,18,18,.9) 60%);box-shadow:0 0 30px -8px rgba(157,77,255,.45);padding:22px 24px;display:flex;flex-direction:column;gap:16px}'
+    + '.gh-pa-hd{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.gh-pa-hd h2{margin:0;font-family:"Russo One",var(--gh-cjk),sans-serif;font-weight:400;font-size:24px;display:flex;align-items:center;gap:10px}.gh-pa-hd h2 i{width:9px;height:9px;border-radius:50%;background:#B57BFF;box-shadow:0 0 10px #9D4DFF}.gh-pa-hd p{margin:6px 0 0;color:#A6A6A6;font-size:14px;line-height:1.55;max-width:620px}'
+    + '.gh-pa-btn{background:linear-gradient(90deg,#6A2BD8,#9D4DFF);color:#fff;border:0;border-radius:8px;padding:0 18px;min-height:44px;font-weight:600;cursor:pointer;font-family:inherit;text-transform:uppercase;letter-spacing:.04em}.gh-pa-btn.gh-pa-ghost{background:transparent;border:1px solid #5A3A8A;color:#D9C2FF}'
+    + '.gh-pa-f{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gh-pa-f label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#A6A6A6;letter-spacing:.08em}.gh-pa-f .gh-pa-w{grid-column:1/-1}.gh-pa-f input,.gh-pa-f textarea{background:#0C0C0C;border:1px solid #363636;border-radius:8px;padding:10px 12px;color:#F2F2F2;font-size:14px;font-family:inherit;text-transform:none;color-scheme:dark;box-sizing:border-box;width:100%}.gh-pa-f textarea{min-height:84px;resize:vertical}.gh-pa-f input:focus,.gh-pa-f textarea:focus{outline:none;border-color:#9D4DFF}'
+    + '.gh-pa-act{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.gh-pa-msg{font-size:13px;color:#C9A2FF;text-transform:none}.gh-pa-msg a{color:#E2C6FF;text-decoration:underline;margin-left:6px}@media (max-width:699px){.gh-pa-f{grid-template-columns:1fr}}'
+    + '.gh-td{border:1px solid #262626;border-radius:14px;background:#121212;padding:16px 18px;display:flex;flex-direction:column;gap:10px}.gh-td-hd{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B}.gh-td-hd b{background:#C9302C;color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;letter-spacing:0}'
+    + '.gh-td-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.gh-td-i{display:flex;align-items:center;gap:12px;border:1px solid #2E2E2E;border-radius:10px;padding:12px 14px;background:#0F0F0F;color:#F2F2F2;cursor:pointer;text-align:left;font-family:inherit;transition:border-color .15s,transform .15s}.gh-td-i:hover{border-color:#C9302C;transform:translateY(-1px)}.gh-td-ph:hover{border-color:#9D4DFF}'
+    + '.gh-td-c{flex:none;width:18px;height:18px;border-radius:5px;border:2px solid #4A4A4A}.gh-td-ph .gh-td-c{border-color:#9D4DFF}.gh-td-t{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.gh-td-t b{font-size:14px;font-weight:600}.gh-td-t span{font-size:12px;color:#8F8F8F;text-transform:none}.gh-td-a{flex:none;color:#6B6B6B}.gh-td-e{font-size:13px;color:#8F8F8F;text-transform:none}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  // ---------- Create page: Apply for Pre-hype ----------
+  var FIELDS = [['name', 'fName', 'input', ''], ['ct', 'fCt', 'input', ''], ['date', 'fDate', 'date', ''], ['links', 'fLinks', 'input', ''], ['why', 'fWhy', 'textarea', 'gh-pa-w']];
+  var paOpen = false, paMsg = '';
+  function drawApply(root) {
+    var t = L(), d = get('ghPhDraft', null) || {}, hasDraft = !!get('ghPhDraft', null);
+    var h = '<div class="gh-pa-box"><div class="gh-pa-hd"><div><h2><i aria-hidden="true"></i>' + esc(t.apT) + '</h2><p>' + esc(t.apS) + '</p></div>'
+      + '<button type="button" class="gh-pa-btn' + (paOpen ? ' gh-pa-ghost' : '') + '" data-pa="tog">' + esc(paOpen ? t.apHide : hasDraft ? t.apCont : t.apOpen) + '</button></div>';
+    if (paOpen) {
+      h += '<div class="gh-pa-f">' + FIELDS.map(function (f) {
+        var v = esc(d[f[0]] || '');
+        var c = f[2] === 'textarea' ? '<textarea data-k="' + f[0] + '">' + v + '</textarea>' : '<input type="' + (f[2] === 'date' ? 'date' : 'text') + '" data-k="' + f[0] + '" value="' + v + '">';
+        return '<label class="' + f[3] + '">' + esc(t[f[1]]) + c + '</label>';
+      }).join('') + '</div><div class="gh-pa-act"><button type="button" class="gh-pa-btn" data-pa="send">' + esc(t.fSub) + '</button><button type="button" class="gh-pa-btn gh-pa-ghost" data-pa="later">' + esc(t.fLater) + '</button></div>';
+    }
+    if (paMsg) h += '<div class="gh-pa-msg" role="status">' + esc(t[paMsg]) + (paMsg === 'mLater' ? '<a href="portfolio.html#gh-todo">' + esc(t.toDash) + ' →</a>' : '') + '</div>';
+    root.innerHTML = h + '</div>';
+  }
+  function readForm(root) { var o = {}; root.querySelectorAll('[data-k]').forEach(function (el) { o[el.getAttribute('data-k')] = el.value.trim(); }); return o; }
+  function initApply() {
+    var root = document.getElementById('gh-phapply'); if (!root || root.getAttribute('data-on')) return; root.setAttribute('data-on', '1'); root.className = 'gh-pa';
+    if (/apply/.test(location.hash)) { paOpen = true; setTimeout(function () { root.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 400); }
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pa]'); if (!b) return; var a = b.getAttribute('data-pa');
+      if (a === 'tog') { if (paOpen) put('ghPhDraft', Object.assign(get('ghPhDraft', {}) || {}, readForm(root))); paOpen = !paOpen; paMsg = ''; }
+      else {
+        var f = readForm(root);
+        if (!f.name || !f.ct) { if (a === 'send') { paMsg = 'mNeed'; drawApply(root); return; } }
+        if (a === 'later') { put('ghPhDraft', f); put('ghTodoPh', true); paOpen = false; paMsg = 'mLater'; }
+        if (a === 'send') { try { localStorage.removeItem('ghPhDraft'); } catch (x) {} put('ghTodoPh', false); put('ghPhSent', true); paOpen = false; paMsg = 'mSent'; }
+      }
+      drawApply(root);
+    });
+    root.addEventListener('input', function () { put('ghPhDraft', readForm(root)); });
+    drawApply(root);
+  }
+
+  // ---------- Dashboard: to-do list ----------
+  function items() {
+    var t = L(), gone = get('ghTodoGone', []) || [], out = [];
+    if (get('ghTodoPh', false)) out.push({ id: 'ph', c: 'gh-td-ph', t: t.tdPh, s: t.tdPhS, h: 'create.html#apply' });
+    if (gone.indexOf('air') < 0) out.push({ id: 'air', c: '', t: t.tdAd, s: t.tdAdS, h: 'airdrop.html' });
+    if (gone.indexOf('stk') < 0) out.push({ id: 'stk', c: '', t: t.tdSt, s: t.tdStS, h: 'staking.html' });
+    return out;
+  }
+  function drawTodo(root) {
+    var t = L(), it = items();
+    root.innerHTML = '<div class="gh-td"><div class="gh-td-hd">' + esc(t.tdT) + (it.length ? '<b>' + it.length + '</b>' : '') + '</div>'
+      + (it.length ? '<div class="gh-td-l">' + it.map(function (x) {
+        return '<a class="gh-td-i ' + x.c + '" href="' + x.h + '" data-td="' + x.id + '"><span class="gh-td-c" aria-hidden="true"></span><span class="gh-td-t"><b>' + esc(x.t) + '</b><span>' + esc(x.s) + '</span></span><span class="gh-td-a" aria-hidden="true">→</span></a>';
+      }).join('') + '</div>' : '<div class="gh-td-e">' + esc(t.tdE) + '</div>') + '</div>';
+  }
+  function initTodo() {
+    var root = document.getElementById('gh-todo'); if (!root || root.getAttribute('data-on')) return; root.setAttribute('data-on', '1');
+    root.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-td]'); if (!a) return; var id = a.getAttribute('data-td');
+      if (id === 'ph') put('ghTodoPh', false); else { var g = get('ghTodoGone', []) || []; if (g.indexOf(id) < 0) g.push(id); put('ghTodoGone', g); }
+    });
+    drawTodo(root);
+  }
+
+  var lastLang = '';
+  function tick() {
+    initApply(); initTodo();
+    var l = document.documentElement.lang || 'en';
+    if (l !== lastLang) { lastLang = l; var a = document.getElementById('gh-phapply'), b = document.getElementById('gh-todo'); if (a && a.getAttribute('data-on')) drawApply(a); if (b && b.getAttribute('data-on')) drawTodo(b); }
+  }
+  var n = 0, iv = setInterval(function () { tick(); if (++n > 40) clearInterval(iv); }, 150);
+  new MutationObserver(tick).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  window.addEventListener('pageshow', function () { var b = document.getElementById('gh-todo'); if (b && b.getAttribute('data-on')) drawTodo(b); });
+})();
