@@ -438,10 +438,13 @@ document.addEventListener('pointermove', function (e) { var c = e.target.closest
    "Community" row at the top of the Navigate menu. */
 (function () {
   var st = document.createElement('style');
-  st.textContent = 'header .gh-socs{display:none !important}'
+  st.textContent = 'header .gh-socs{display:none !important}header nav details.gh-more:not(.gh-nx){display:none !important}'
+    + '@media (max-width:1799px){header nav{gap:16px !important}}@media (max-width:1439px){header nav{gap:13px !important}header nav .gh-nx summary{font-size:14px}}@media (min-width:1200px) and (max-width:1799px){header>div>.gh-search{width:clamp(220px,calc(100vw - 1180px),460px) !important}}'
+    + '@media (max-width:640px){html.gh-mopen header nav{gap:14px !important}header nav .gh-nx summary{font-size:14px}}'
     /* Navigate sits right beside the search bar (Dev, 2026-12-06) */
-    + '@media (min-width:1200px){header .gh-hl{justify-self:stretch !important}header .gh-hl>nav{margin:0 auto}}'
-    + '@media (min-width:641px) and (max-width:1199px){header .gh-hl>nav{margin:0 auto}}'
+    + '@media (min-width:1280px){header .gh-hl{justify-self:stretch !important}header .gh-hl>nav{margin:0 auto}}'
+    + '@media (min-width:641px) and (max-width:1279px){header .gh-hl>nav{margin:0 auto}}'
+    + '@media (min-width:1200px) and (max-width:1279px){header>div{display:flex !important}header .gh-hl{display:contents !important}header>div>.gh-search{width:auto !important;max-width:300px !important}}@media (min-width:1280px) and (max-width:1359px){header>div>.gh-search{width:170px !important}header nav{gap:10px !important}header nav .gh-nx summary{font-size:13px}}'
     + '.gh-menu .gh-msoc{display:flex;gap:8px;padding:6px 10px 4px}'
     + '.gh-cmenu{min-width:200px}.gh-cmenu a{justify-content:flex-start !important;align-items:center;gap:12px !important}'
     + '.gh-cmenu .gh-cic{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border:1px solid #363636;border-radius:7px;color:#A6A6A6}'
@@ -449,28 +452,63 @@ document.addEventListener('pointermove', function (e) { var c = e.target.closest
     + '.gh-menu .gh-msoc a{display:flex !important;align-items:center;justify-content:center;width:34px !important;height:34px;padding:0 !important;border:1px solid #363636 !important;border-radius:8px;color:#A6A6A6}'
     + '.gh-menu .gh-msoc a:hover{color:#F2F2F2;border-color:#CDA77B !important;background:transparent}';
   document.head.appendChild(st);
-  /* 2026-12-06 (Dev): Community gets its own dropdown beside Navigate instead of a row inside it. */
+  /* 2026-12-06 (Dev): Navigate split into Trade / Earn / Learn / Community dropdowns (6 languages).
+     The template's own Navigate menu stays in the DOM but hidden; Sales and Hub Verified text is read from it. */
+  var NT = {
+    en: { trade: 'Trade', earn: 'Earn', learn: 'Learn', comm: 'Community', launch: 'Launch a token', swap: 'Swap', bridge: 'Bridge', air: 'Airdrop points', stake: 'Staking', buy: 'Buyback', ref: 'Referrals', why: 'Why GHUB', sec: 'Security', faq: 'FAQ', api: 'Builders & API', docs: 'GIWA docs', disp: 'Display', stats: 'Stats overlay', soon: 'SOON', prev: 'PREVIEW' },
+    ko: { trade: '거래', earn: '수익', learn: '알아보기', comm: '커뮤니티', launch: '토큰 발행', swap: '스왑', bridge: '브리지', air: '에어드롭 포인트', stake: '스테이킹', buy: '바이백', ref: '추천', why: '왜 GHUB인가', sec: '보안', faq: '자주 묻는 질문', api: '빌더 & API', docs: 'GIWA 문서', disp: '화면', stats: '통계 오버레이', soon: '곧 출시', prev: '미리보기' },
+    ja: { trade: 'トレード', earn: '稼ぐ', learn: '学ぶ', comm: 'コミュニティ', launch: 'トークンを発行', swap: 'スワップ', bridge: 'ブリッジ', air: 'エアドロップポイント', stake: 'ステーキング', buy: 'バイバック', ref: '紹介', why: 'GHUBを選ぶ理由', sec: 'セキュリティ', faq: 'よくある質問', api: 'ビルダー & API', docs: 'GIWAドキュメント', disp: '表示', stats: '統計オーバーレイ', soon: '近日', prev: 'プレビュー' },
+    zh: { trade: '交易', earn: '赚取', learn: '了解', comm: '社区', launch: '发行代币', swap: '兑换', bridge: '跨链桥', air: '空投积分', stake: '质押', buy: '回购', ref: '推荐', why: '为什么选择 GHUB', sec: '安全', faq: '常见问题', api: '开发者与 API', docs: 'GIWA 文档', disp: '显示', stats: '数据浮窗', soon: '即将推出', prev: '预览' },
+    es: { trade: 'Operar', earn: 'Ganar', learn: 'Aprender', comm: 'Comunidad', launch: 'Lanzar un token', swap: 'Swap', bridge: 'Puente', air: 'Puntos de airdrop', stake: 'Staking', buy: 'Recompra', ref: 'Referidos', why: 'Por qué GHUB', sec: 'Seguridad', faq: 'Preguntas frecuentes', api: 'Desarrolladores y API', docs: 'Docs de GIWA', disp: 'Pantalla', stats: 'Panel de estadísticas', soon: 'PRONTO', prev: 'AVANCE' },
+    vi: { trade: 'Giao dịch', earn: 'Kiếm', learn: 'Tìm hiểu', comm: 'Cộng đồng', launch: 'Phát hành token', swap: 'Hoán đổi', bridge: 'Cầu nối', air: 'Điểm airdrop', stake: 'Staking', buy: 'Mua lại', ref: 'Giới thiệu', why: 'Vì sao chọn GHUB', sec: 'Bảo mật', faq: 'Câu hỏi thường gặp', api: 'Nhà phát triển & API', docs: 'Tài liệu GIWA', disp: 'Hiển thị', stats: 'Lớp phủ thống kê', soon: 'SẮP CÓ', prev: 'XEM TRƯỚC' }
+  };
+  function lang() {
+    var out = 'en';
+    document.querySelectorAll('header .gh-lang select').forEach(function (x) { if (NT[x.value]) out = x.value; });
+    return out;
+  }
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  var CHEV = '<svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 6l5 5 5-5"></path></svg>';
+  var built = '';
   function ensure() {
     var src = document.querySelector('header .gh-socs');
-    if (!src) return;
-    document.querySelectorAll('header details.gh-more:not(.gh-comm)').forEach(function (nv) {
-      var nx = nv.nextElementSibling;
-      if (nx && nx.classList.contains('gh-comm')) return;
-      var d = document.createElement('details'); d.className = 'gh-more gh-comm';
-      var sm = nv.querySelector('summary').cloneNode(true);
-      sm.firstChild.nodeValue = 'Community ';
-      d.appendChild(sm);
-      var m = document.createElement('div'); m.className = 'gh-menu gh-cmenu'; m.setAttribute('role', 'menu');
-      src.querySelectorAll('a').forEach(function (a) {
-        var c = document.createElement('a'); c.href = a.getAttribute('href'); c.target = '_blank'; c.rel = 'noopener noreferrer'; c.setAttribute('role', 'menuitem');
-        var ic = document.createElement('span'); ic.className = 'gh-cic'; var svg = a.querySelector('svg'); if (svg) ic.appendChild(svg.cloneNode(true));
-        var tx = document.createElement('span'); tx.textContent = (a.getAttribute('aria-label') || '').replace(/^GHUB on /, '');
-        c.appendChild(ic); c.appendChild(tx); m.appendChild(c);
-      });
-      d.appendChild(m);
-      nv.parentNode.insertBefore(d, nx);
+    var nv = document.querySelector('header nav details.gh-more:not(.gh-nx)');
+    if (!src || !nv) return;
+    var L = lang(), t = NT[L], om = nv.querySelector('.gh-menu');
+    var salesA = om && om.querySelector('a[href="./#sales"]'), hvA = om && om.querySelector('a.gh-mph');
+    var sales = salesA ? salesA.textContent : 'Sales', hv = hvA ? hvA.textContent : 'Hub Verified';
+    var key = L + '|' + sales + '|' + hv;
+    var have = nv.parentNode.querySelector('.gh-nx');
+    if (have && built === key) return;
+    nv.parentNode.querySelectorAll('.gh-nx').forEach(function (x) { x.remove(); });
+    built = key;
+    function a(h, l, sm, cls, ext) { return '<a href="' + h + '"' + (cls ? ' class="' + cls + '"' : '') + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + ' role="menuitem">' + esc(l) + (sm ? ' <small>' + esc(sm) + '</small>' : '') + '</a>'; }
+    var hud = nv.querySelector('.gh-hudtg small'), hudOn = hud ? hud.textContent : 'ON';
+    var groups = [
+      ['trade', a('create.html', t.launch) + a('./#sales', sales) + a('prehype.html', hv, '', 'gh-mph') + a('swap.html', t.swap) + a('bridge.html', t.bridge, 'GIWA')],
+      ['earn', a('airdrop.html', t.air, t.prev) + a('staking.html', t.stake, t.soon) + a('buyback.html', t.buy, t.soon) + a('referral.html', t.ref, t.soon)],
+      ['learn', a('./#why', t.why) + a('security.html', t.sec) + a('./#faq', t.faq) + a('builders.html', t.api) + a('https://docs.giwa.io', t.docs, '', '', true)
+        + '<hr><span class="gh-mgl">' + esc(t.disp) + '</span><button type="button" class="gh-hudtg" role="menuitem">' + esc(t.stats) + ' <small class="' + (hudOn === 'ON' ? 'on' : '') + '">' + esc(hudOn) + '</small></button>'],
+      ['comm', '']
+    ];
+    var ref = nv.nextSibling;
+    groups.forEach(function (g) {
+      var d = document.createElement('details'); d.className = 'gh-more gh-nx' + (g[0] === 'comm' ? ' gh-comm' : '');
+      d.innerHTML = '<summary>' + esc(t[g[0]]) + ' ' + CHEV + '</summary><div class="gh-menu' + (g[0] === 'comm' ? ' gh-cmenu' : '') + '" role="menu">' + g[1] + '</div>';
+      if (g[0] === 'comm') {
+        var m = d.querySelector('.gh-menu');
+        src.querySelectorAll('a').forEach(function (x) {
+          var c = document.createElement('a'); c.href = x.getAttribute('href'); c.target = '_blank'; c.rel = 'noopener noreferrer'; c.setAttribute('role', 'menuitem');
+          var ic = document.createElement('span'); ic.className = 'gh-cic'; var svg = x.querySelector('svg'); if (svg) ic.appendChild(svg.cloneNode(true));
+          var tx = document.createElement('span'); tx.textContent = (x.getAttribute('aria-label') || '').replace(/^GHUB on /, '');
+          c.appendChild(ic); c.appendChild(tx); m.appendChild(c);
+        });
+      }
+      nv.parentNode.insertBefore(d, ref);
     });
   }
+  document.addEventListener('change', function (e) { if (e.target.closest && e.target.closest('.gh-lang')) setTimeout(ensure, 60); }, true);
+  setInterval(ensure, 1500);
   var k = 0, iv = setInterval(function () { ensure(); if (++k > 40) clearInterval(iv); }, 250);
   document.addEventListener('toggle', function (e) { if (e.target.classList && e.target.classList.contains('gh-more')) ensure(); }, true);
 })();
