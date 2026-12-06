@@ -304,11 +304,15 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <div class="gh-cr">
 <div class="gh-cr-h">Creator share</div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="font-size:14px;color:#A6A6A6;margin-right:4px">Send creator fees to</span><sc-for list="{{ feeToOpts }}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" class="gh-chipb">{{ o.l }}</button></sc-for></div>
+<sc-if value="{{ feeToWal }}" hint-placeholder-val="{{ false }}">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">Wallet address<input value="{{ f.feeW }}" onInput="{{ set.feeW }}" placeholder="0x… (leave empty to use your connected wallet)" style="{{ inpMono }}"></label>
+<div class="gh-note" style="{{ feeWNoteS }}">{{ feeWNote }}</div>
+</sc-if>
 <sc-if value="{{ feeToSoc }}" hint-placeholder-val="{{ false }}">
 <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">{{ feeHLabel }}<input value="{{ f.feeH }}" onInput="{{ set.feeH }}" placeholder="{{ feeHPh }}" style="{{ inp }}"></label>
 <div class="gh-note">{{ feeToNote }}</div>
 </sc-if>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">Creator fee cap ($)<input inputmode="numeric" value="{{ f.cap }}" onInput="{{ set.cap }}" placeholder="50000" style="{{ inp }}"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">Creator fee cap (total, in US dollars)<input inputmode="numeric" value="{{ f.cap }}" onInput="{{ set.cap }}" placeholder="50000" style="{{ inp }}"></label>
 <div class="gh-note">{{ capNote }}</div>
 </div>
 </sc-if>
@@ -502,7 +506,7 @@ class Component extends DCLogic {
     super(props);
     this.state = {
       step: 1, agreed: false, deployed: false,
-      f: { name: '', ticker: '', supply: '1000000000', site: '', tg: '', x: '', pair: 'GHUB', fee: 2, alloc: { team: 30, holders: 40, charity: 0, burn: 10, liq: 20 }, minBal: '', limBy: 'time', limDur: '60', limMc: '', slip: '1', ms: false, msMc: '', msFee: '', feeTo: 'wallet', feeH: '', cap: '50000', sc: false, scMode: 'ms', scSteps: [{ p: '10', m: '10000000' }, { p: '20', m: '25000000' }], scPerm: '10', scW: '', rs: false, rsPf: 'x', rsH: '', rsPct: 25, charityW: '', anti: true, antiSecs: 60, devBuy: '', pitch: '', price: '', forSale: '', soft: '', min: '', max: '', start: '', end: '', allow: false, allowList: '', tge: 25, months: 6, lp: 60, lock: 12 }
+      f: { name: '', ticker: '', supply: '1000000000', site: '', tg: '', x: '', pair: 'GHUB', fee: 2, alloc: { team: 30, holders: 40, charity: 0, burn: 10, liq: 20 }, minBal: '', limBy: 'time', limDur: '60', limMc: '', slip: '1', ms: false, msMc: '', msFee: '', feeTo: 'wallet', feeW: '', feeH: '', cap: '50000', sc: false, scMode: 'ms', scSteps: [{ p: '10', m: '10000000' }, { p: '20', m: '25000000' }], scPerm: '10', scW: '', rs: false, rsPf: 'x', rsH: '', rsPct: 25, charityW: '', anti: true, antiSecs: 60, devBuy: '', pitch: '', price: '', forSale: '', soft: '', min: '', max: '', start: '', end: '', allow: false, allowList: '', tge: 25, months: 6, lp: 60, lock: 12 }
     };
   }
   renderVals() {
@@ -518,7 +522,7 @@ class Component extends DCLogic {
       this.setState({ f: Object.assign({}, this.state.f, { [k]: v }), deployed: false });
     };
     const set = {};
-    ['name','ticker','supply','site','tg','x','charityW','devBuy','fee','antiSecs','minBal','limDur','limMc','msMc','msFee','feeH','cap','scPerm','scW','rsH','rsPct','pitch','price','forSale','soft','min','max','start','end','allowList','tge','months','lp','lock'].forEach(k => set[k] = setF(k));
+    ['name','ticker','supply','site','tg','x','charityW','devBuy','fee','antiSecs','minBal','limDur','limMc','msMc','msFee','feeW','feeH','cap','scPerm','scW','rsH','rsPct','pitch','price','forSale','soft','min','max','start','end','allowList','tge','months','lp','lock'].forEach(k => set[k] = setF(k));
 
     const price = num(f.price), forSale = num(f.forSale), supply = num(f.supply), soft = num(f.soft), min = num(f.min), max = num(f.max);
     const hard = price * forSale;
@@ -604,7 +608,8 @@ class Component extends DCLogic {
     const feeSoc = f.feeTo !== 'wallet', pfName = (k) => k === 'yt' ? 'YouTube' : 'X';
     const hClean = (h) => String(h || '').trim().replace(/^https?:\/\/(www\.)?(x|twitter|youtube)\.com\//i, '').replace(/^@?/, '@');
     const feeH = f.feeH.trim() ? hClean(f.feeH) : '';
-    const feeToTxt = !feeSoc ? 'Your wallet' : (feeH || '[handle]') + ' on ' + pfName(f.feeTo) + ' (vault until claimed)';
+    const feeWOk = /^0x[0-9a-fA-F]{40}$/.test(f.feeW.trim());
+    const feeToTxt = !feeSoc ? (feeWOk ? f.feeW.trim().slice(0, 6) + '…' + f.feeW.trim().slice(-4) : 'Your connected wallet') : (feeH || '[handle]') + ' on ' + pfName(f.feeTo) + ' (vault until claimed)';
     const scSteps = f.scSteps, scTot = f.sc ? (f.scMode === 'ms' ? scSteps.reduce((t, r) => t + (num(r.p) || 0), 0) : (num(f.scPerm) || 0)) : 0;
     const setStep = (i, k) => (e) => { const a = this.state.f.scSteps.map((r) => Object.assign({}, r)); a[i][k] = String(e.target.value).replace(k === 'p' ? /[^0-9.]/g : /[^0-9]/g, ''); setFv({ scSteps: a }); };
     const scRows = scSteps.map((r, i) => ({ n: String(i + 1), p: r.p, m: r.m, setP: setStep(i, 'p'), setM: setStep(i, 'm'), aP: 'Step ' + (i + 1) + ' percent of supply', aM: 'Step ' + (i + 1) + ' market cap', aX: 'Remove step ' + (i + 1), xS: scSteps.length > 1 ? '' : 'visibility:hidden', rm: () => setFv({ scSteps: this.state.f.scSteps.filter((_, j) => j !== i) }) }));
@@ -704,7 +709,8 @@ class Component extends DCLogic {
       feeToOpts: [['wallet', 'Wallet'], ['x', 'X account'], ['yt', 'YouTube channel']].map(([k, l]) => ({ l, on: f.feeTo === k ? 'true' : 'false', pick: () => setFv({ feeTo: k }) })),
       feeHLabel: f.feeTo === 'yt' ? 'YouTube channel' : 'X handle', feeHPh: f.feeTo === 'yt' ? '@channel or channel link' : '@handle',
       feeToNote: 'Creator fees build up in a vault for ' + (feeH || 'that account') + '. The owner verifies it on GHUB and claims whenever they like. Nobody else can touch them.',
-      capNote: 'Once the creator share has earned ' + capTxt + ', the rest of it goes to GHUB buybacks for good. Shown on your token page with a progress bar.',
+      capNote: 'The most the creator share can ever earn in total. Once it has paid out ' + capTxt + ', its part of every fee goes to GHUB buybacks instead, for good. Leave empty for the default $50,000.' + (f.cap.trim() !== '' && !(num(f.cap) > 0) ? ' $0 is not allowed, so the default is used.' : '') + ' Buyers see the progress on your token page.',
+      feeToWal: f.feeTo === 'wallet', feeWNote: f.feeW.trim() && !feeWOk ? 'That does not look like a wallet address (0x followed by 40 characters).' : 'Fees go straight to this wallet. Leave it empty to use the wallet you deploy from.', feeWNoteS: f.feeW.trim() && !feeWOk ? 'color:#F2B35E' : '',
       toggleSc: () => setFv({ sc: !f.sc }), scMs: f.scMode === 'ms', scForever: f.scMode === 'perm', scRows, scFull: scSteps.length >= 20,
       scModeOpts: [['ms', 'Unlock at milestones'], ['perm', 'Lock forever']].map(([k, l]) => ({ l, on: f.scMode === k ? 'true' : 'false', pick: () => setFv({ scMode: k }) })),
       scAdd: () => { const a = this.state.f.scSteps; if (a.length >= 20) return; const last = num(a[a.length - 1].m) || 1e6; setFv({ scSteps: a.concat([{ p: '10', m: String(Math.round(last * 2)) }]) }); },
