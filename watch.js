@@ -114,18 +114,20 @@
   }, true);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var w = document.querySelector('.gh-wl'); if (w && !w.classList.contains('gh-wl-c')) setCollapsed(true); } });
 
-  // line the drawer (and its tab) up with the Cards/List toggle row; when open it runs down to the bottom of the screen
+  // pinned to the page beside the holdings (scrolls with the page, Dev 2026-12-06): top lines up with the
+  // Cards/List toggle row; when open it runs down to just above the left/right arrows (or the end of the list)
   function align() {
     var w = document.querySelector('.gh-wl'), t = document.querySelector('.gh-hview'); if (!w || !t) return;
-    var top = t.getBoundingClientRect().top, open = !w.classList.contains('gh-wl-c');
-    top = Math.max(12, Math.min(window.innerHeight - (open ? 220 : 200), top));
-    w.style.top = Math.round(top) + 'px';
-    if (!open) { w.style.bottom = ''; return; }
-    // stop just above the left/right arrows (cards view) or at the end of the list (list view)
+    w.style.position = 'absolute';
+    var op = w.offsetParent || document.body, or = op.getBoundingClientRect();
+    var tr = t.getBoundingClientRect(), open = !w.classList.contains('gh-wl-c');
+    w.style.top = Math.round(tr.top - or.top) + 'px';
+    w.style.left = Math.round(-or.left) + 'px';
+    w.style.bottom = '';
+    if (!open) { w.style.height = ''; return; }
     var nav = document.querySelector('.gh-hand-nav'), end = nav && nav.offsetParent ? nav.getBoundingClientRect().top - 12 : 0;
-    if (!end) { var h = document.querySelector('.gh-hold'); end = h ? h.getBoundingClientRect().bottom : window.innerHeight - 12; }
-    end = Math.min(window.innerHeight - 12, Math.max(top + 180, end));
-    w.style.bottom = Math.round(window.innerHeight - end) + 'px';
+    if (!end) { var h = document.querySelector('.gh-hold'); end = h ? h.getBoundingClientRect().bottom : tr.top + 400; }
+    w.style.height = Math.round(Math.max(180, end - tr.top)) + 'px';
   }
   window.addEventListener('scroll', align, { passive: true }); window.addEventListener('resize', align);
   setInterval(align, 500);
