@@ -6089,5 +6089,8 @@ window.GH_I18N = {
 "Gas 数值将随主网上线",
 "La lectura de gas llegará con la mainnet",
 "Chỉ số gas sẽ có khi mainnet ra mắt"
-]
+],
+"Reviewed projects on GIWA": ["GIWA의 검토된 프로젝트","GIWAで審査済みのプロジェクト","GIWA 上经过审核的项目","Proyectos revisados en GIWA","Các dự án đã được thẩm định trên GIWA"],
+"Verified and featured before or after launch.": ["출시 전후 언제든 인증 및 추천.","ローンチ前でも後でも、認証してピックアップ。","无论上线前后，均可认证并推荐。","Verificados y destacados antes o después del lanzamiento.","Được xác minh và nổi bật trước hoặc sau khi ra mắt."],
+"See the perks ladder": ["혜택 단계 보기","特典ラダーを見る","查看权益阶梯","Ver la escalera de beneficios","Xem bậc thang đặc quyền"]
 };
