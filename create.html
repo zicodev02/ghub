@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <script src="./support.js"></script>
-<script src="./tv.js?v=20261205s"></script>
+<script src="./tv.js?v=20261206a"></script>
 <script src="./hud.js?v=20261205b"></script>
 <script src="./news.js?v=20261206e"></script>
 <script src="./preview.js?v=20261206a"></script>
@@ -17,7 +17,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;family=Noto+Sans+SC:wght@400;700&amp;family=Russo+One&amp;display=swap">
-<link rel="stylesheet" href="./type.css?v=20261206c">
+<link rel="stylesheet" href="./type.css?v=20261206d">
 <style>
 .gh-root{background-image:none}
 .gh-spot{background-image:radial-gradient(180px circle at var(--gh-x,-999px) var(--gh-y,-999px),rgba(201,48,44,.14),transparent 70%),url(assets/maze-glow.svg);background-size:100% 100%,384px 384px;background-position:0 0,var(--gh-bx,0) var(--gh-by,0);background-repeat:no-repeat,repeat}
@@ -633,7 +633,7 @@ class Component extends DCLogic {
     const rsTxt = !f.rs ? 'None' : f.rsPct + '% of dev buy' + (rsTok ? ' (~' + fmt(rsTok, 0) + ' tokens)' : '') + ' for ' + (rsH || '[handle]') + ' on ' + pfName(f.rsPf);
     const tzOff = (ms, tz) => { const o = {}; new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(ms)).forEach((x) => { o[x.type] = +x.value; }); return Date.UTC(o.year, o.month - 1, o.day, o.hour % 24, o.minute, o.second) - Math.floor(ms / 1000) * 1000; };
     const startMs = (() => { const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(f.start || ''); if (!m) return NaN; const g = Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5]); try { let t = g - tzOff(g, f.tz); t = g - tzOff(t, f.tz); return t; } catch (e) { return g; } })();
-    const tzName = f.tz === 'UTC' ? 'UTC' : ({ 'Asia/Seoul': 'KST', 'Asia/Tokyo': 'JST', 'Asia/Shanghai': 'CST', 'Asia/Singapore': 'SGT', 'Asia/Ho_Chi_Minh': 'ICT', 'Asia/Dubai': 'GST' })[f.tz] || (() => { try { return new Intl.DateTimeFormat('en-US', { timeZone: f.tz, timeZoneName: 'short' }).formatToParts(new Date(isNaN(startMs) ? Date.now() : startMs)).find((x) => x.type === 'timeZoneName').value; } catch (e) { return f.tz; } })();
+    const tzName = f.tz === 'UTC' ? 'UTC' : ({ 'Asia/Seoul': 'KST', 'Asia/Tokyo': 'JST', 'Asia/Shanghai': 'HKT', 'Asia/Singapore': 'SGT', 'Asia/Ho_Chi_Minh': 'ICT', 'Asia/Dubai': 'GST' })[f.tz] || (() => { try { return new Intl.DateTimeFormat('en-US', { timeZone: f.tz, timeZoneName: 'short' }).formatToParts(new Date(isNaN(startMs) ? Date.now() : startMs)).find((x) => x.type === 'timeZoneName').value; } catch (e) { return f.tz; } })();
     const launchTxt = !isNaN(startMs) ? new Date(startMs).toLocaleString('en-US', { timeZone: f.tz, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ' + tzName : 'As soon as you deploy';
     const rFuture = !isNaN(startMs) && startMs > Date.now(), rOn = rFuture && f.raise, rPre = pairO.k === 'ETH' ? [1, 5, 10, 25] : [50000, 100000, 250000, 500000];
     const review = [
@@ -713,9 +713,9 @@ class Component extends DCLogic {
         rd.readAsDataURL(file);
       },
       inpDt: 'background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:12px 14px;color:#F2F2F2;font-size:15px;flex:1 1 220px;min-width:0;max-width:300px;color-scheme:dark',
-      tzSel: 'background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:0 10px;color:#F2F2F2;font-size:14px;min-height:46px;max-width:240px',
+      tzSel: 'background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:0 4px;color:#D9D9D9;font-size:12px;height:30px;width:auto;align-self:center;cursor:pointer',
       setTz: (e) => setFv({ tz: e.target.value }),
-      tzOpts: (() => { const loc = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return ''; } })(); const Z = [['UTC', 'UTC'], ['Asia/Seoul', 'Seoul (KST)'], ['Asia/Tokyo', 'Tokyo (JST)'], ['Asia/Shanghai', 'Shanghai / HK (CST)'], ['Asia/Singapore', 'Singapore (SGT)'], ['Asia/Ho_Chi_Minh', 'Ho Chi Minh (ICT)'], ['Asia/Dubai', 'Dubai (GST)'], ['Europe/London', 'London'], ['Europe/Berlin', 'Berlin / Paris (CET)'], ['America/New_York', 'New York (ET)'], ['America/Chicago', 'Chicago (CT)'], ['America/Los_Angeles', 'Los Angeles (PT)'], ['America/Sao_Paulo', 'São Paulo'], ['Australia/Sydney', 'Sydney']]; if (loc && !Z.some((z) => z[0] === loc)) Z.splice(1, 0, [loc, 'Your time zone (' + loc.replace(/_/g, ' ') + ')']); else if (loc) Z.forEach((z) => { if (z[0] === loc && loc !== 'UTC') z[1] += ' · yours'; }); if (f.tz && !Z.some((z) => z[0] === f.tz)) Z.push([f.tz, f.tz]); return Z.map((z) => ({ v: z[0], l: z[1] })); })(),
+      tzOpts: (() => { const loc = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return ''; } })(); const Z = [['UTC', 'UTC'], ['Asia/Seoul', 'KST'], ['Asia/Tokyo', 'JST'], ['Asia/Shanghai', 'HKT'], ['Asia/Singapore', 'SGT'], ['Asia/Ho_Chi_Minh', 'ICT'], ['Asia/Dubai', 'GST'], ['Europe/London', 'UK'], ['Europe/Berlin', 'CET'], ['America/New_York', 'ET'], ['America/Chicago', 'CT'], ['America/Los_Angeles', 'PT'], ['America/Sao_Paulo', 'BRT'], ['Australia/Sydney', 'AET']]; if (loc && !Z.some((z) => z[0] === loc)) Z.splice(1, 0, [loc, 'Local']); if (f.tz && !Z.some((z) => z[0] === f.tz)) Z.push([f.tz, f.tz]); return Z.map((z) => ({ v: z[0], l: z[1] })); })(),
       startNote: isNaN(startMs) ? '' : startMs <= Date.now() ? 'That time has already passed. Pick a time in the future, or leave it empty to launch on deploy.' : 'Launches ' + launchTxt + (f.tz === 'UTC' ? '' : ' (' + new Date(startMs).toLocaleString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' UTC)') + '.',
       startNoteS: isNaN(startMs) ? 'display:none' : startMs <= Date.now() ? 'font-size:12px;color:#F2B35E' : 'font-size:12px;color:#8F8F8F',
       raiseWrapS: 'display:flex;flex-direction:column;gap:12px;border-top:1px solid #262626;padding-top:16px;margin-top:4px',

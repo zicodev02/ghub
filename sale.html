@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <script src="./support.js"></script>
-<script src="./tv.js?v=20261205s"></script>
+<script src="./tv.js?v=20261206a"></script>
 <script src="./hud.js?v=20261205b"></script>
 <script src="./news.js?v=20261206e"></script>
 <script src="./preview.js?v=20261206a"></script>
@@ -17,7 +17,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;family=Noto+Sans+SC:wght@400;700&amp;family=Russo+One&amp;display=swap">
-<link rel="stylesheet" href="./type.css?v=20261206c">
+<link rel="stylesheet" href="./type.css?v=20261206d">
 <style>
 .gh-root{background-image:none}
 .gh-spot{background-image:radial-gradient(180px circle at var(--gh-x,-999px) var(--gh-y,-999px),rgba(201,48,44,.14),transparent 70%),url(assets/maze-glow.svg);background-size:100% 100%,384px 384px;background-position:0 0,var(--gh-bx,0) var(--gh-by,0);background-repeat:no-repeat,repeat}
@@ -212,11 +212,11 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 <div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B">Chart</div>
 <div class="gh-schost" id="chart"></div>
-<div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B">Progress</div>
-<section style="background:#141414;border:1px solid #262626;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px">
-<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span style="font-family:'Russo One',var(--gh-cjk),sans-serif;font-weight:400;letter-spacing:-.01em;font-size:28px">{{ raisedText }} ETH</span><span style="color:#A6A6A6;align-self:flex-end">of {{ hardCap }} ETH hard cap</span></div>
+<div style="{{ progHS }}">{{ progH }}</div>
+<section style="{{ progSecS }}background:#141414;border:1px solid #262626;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span style="font-family:'Russo One',var(--gh-cjk),sans-serif;font-weight:400;letter-spacing:-.01em;font-size:28px">{{ progBig }}</span><span style="color:#A6A6A6;align-self:flex-end">{{ progOf }}</span></div>
 <div style="position:relative;height:12px;background:#262626;border-radius:999px"><div style="{{ barStyle }}"></div><div style="{{ softMark }}" aria-hidden="true"></div></div>
-<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:#A6A6A6"><span>Soft cap {{ softCap }} ETH (white marker)</span><span>{{ timeText }}</span></div>
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:#A6A6A6"><span>{{ progL }}</span><span>{{ progR }}</span></div>
 </section>
 
 <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B">Spec sheet</div>
@@ -484,6 +484,12 @@ class Component extends DCLogic {
 
     const walletLabel = s.wallet === 'none' ? ({en:'Connect wallet',ko:'지갑 연결',ja:'ウォレット接続',zh:'连接钱包',es:'Conectar billetera',vi:'Kết nối ví'})[(this.state && this.state.lang) || 'en'] : '0x[YOUR]…[ADDR]';
     const pct = Math.min(100, raised / hardCap * 100);
+    const PG = (() => {
+      const q = new URLSearchParams(location.search), rz = /^([\d.]+)_([\d.]+)$/.exec(q.get('r') || ''), mc = +q.get('mc');
+      if (rz) { const got = +rz[1] + s.committed, t = +rz[2], p = Math.min(100, got / t * 100); return { mode: 'raise', h: 'Raise', pct: p, c: '#5CD68A', big: fmt(got, 2) + ' ETH', of: 'of ' + fmt(t, 2) + ' ETH raise target', l: Math.round(p) + '% filled', r: 'Closes when the token launches' }; }
+      if (q.get('mc') && mc > 0) { if (mc >= 5e4) return { mode: 'none' }; const p = Math.max(2, mc / 5e4 * 100); return { mode: 'grad', h: 'Graduation', pct: p, c: '#F26B5E', big: '$' + fmt(mc, 0) + ' MC', of: 'of $50,000 to graduate', l: Math.round(mc / 5e4 * 100) + '% of the way to graduating', r: 'Sample target' }; }
+      return { mode: 'demo', h: 'Progress', pct, c: '#F26B5E', big: fmt(raised, 2) + ' ETH', of: 'of ' + hardCap + ' ETH hard cap', l: 'Soft cap ' + softCap + ' ETH (white marker)', r: phase === 'live' ? 'Ends in [COUNTDOWN]' : 'Ended [END DATE]' };
+    })();
     const status = { live: ['LIVE', 'background:#C9302C;color:#FFFFFF'], claim: ['ENDED · CLAIMING', 'background:#262626;color:#F2F2F2'], refund: ['REFUNDING', 'background:#3A1E1A;color:#FFB4A8'] }[phase];
 
     const L = (this.state && this.state.lang) || 'en';
@@ -531,8 +537,10 @@ class Component extends DCLogic {
       statusLabel: status[0],
       statusChip: 'font-size:13px;font-weight:600;border-radius:999px;padding:8px 14px;' + status[1],
       raisedText: fmt(raised, 2), hardCap, softCap,
-      barStyle: 'width:' + pct + '%;height:12px;background:' + (phase === 'refund' ? '#FFB4A8' : '#F26B5E') + ';border-radius:999px',
-      softMark: 'position:absolute;left:' + (softCap / hardCap * 100) + '%;top:-4px;width:2px;height:20px;background:#F2F2F2',
+      barStyle: 'width:' + PG.pct + '%;height:12px;background:' + (phase === 'refund' ? '#FFB4A8' : PG.c) + ';border-radius:999px',
+      progH: PG.h, progHS: PG.mode === 'none' ? 'display:none' : 'display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B', progSecS: PG.mode === 'none' ? 'display:none;' : '',
+      progBig: PG.big, progOf: PG.of, progL: PG.l, progR: PG.r,
+      softMark: PG.mode !== 'demo' ? 'display:none' : 'position:absolute;left:' + (softCap / hardCap * 100) + '%;top:-4px;width:2px;height:20px;background:#F2F2F2',
       timeText: phase === 'live' ? 'Ends in [COUNTDOWN]' : 'Ended [END DATE]',
       priceText: fmt(price, 8), minBuy, maxBuy,
       tabs, tabAbout: s.tab === 'about', tabVesting: s.tab === 'vesting', tabToken: s.tab === 'token', tabContracts: s.tab === 'contracts', vestBars,

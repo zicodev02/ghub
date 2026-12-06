@@ -39,8 +39,8 @@
 })();
 /* GHUB: close the header Portfolio menu on outside click or Escape. */
 (function () {
-  document.addEventListener('click', function (e) { document.querySelectorAll('details.gh-pf[open]').forEach(function (d) { if (!d.contains(e.target) || (e.target.closest && e.target.closest('.gh-pfm a'))) d.removeAttribute('open'); }); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.querySelectorAll('details.gh-pf[open]').forEach(function (d) { d.removeAttribute('open'); }); });
+  document.addEventListener('click', function (e) { document.querySelectorAll('details.gh-pf[open],details.gh-more[open]').forEach(function (d) { if ((e.target.isConnected && !d.contains(e.target)) || (e.target.closest && e.target.closest('.gh-pfm a,.gh-menu a'))) d.removeAttribute('open'); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.querySelectorAll('details.gh-pf[open],details.gh-more[open]').forEach(function (d) { d.removeAttribute('open'); }); });
 })();
 /* GHUB: the corner back link returns to the previous GHUB page when there is one, else home. */
 document.addEventListener('click', function (e) {
