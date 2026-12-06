@@ -299,6 +299,7 @@ document.addEventListener('click', function (e) {
     document.querySelectorAll('details.gh-pf').forEach(function (pf) {
       var prev = pf.previousElementSibling;
       if (!prev || !prev.classList.contains('gh-cwb')) { var c = pf.querySelector('.gh-pfc'), b = document.createElement('button'); b.type = 'button'; b.className = 'gh-cwb'; b.textContent = (c && c.textContent.trim()) || 'Connect wallet'; pf.parentNode.insertBefore(b, pf); }
+      else { var c2 = pf.querySelector('.gh-pfc'), t2 = c2 && c2.textContent.trim(); if (t2 && prev.textContent !== t2) prev.textContent = t2; }
       var sm = pf.querySelector('summary'); if (sm && !sm.querySelector('.gh-pf-my')) { var m = document.createElement('span'); m.className = 'gh-pf-my'; m.textContent = 'My GHUB'; sm.insertBefore(m, sm.firstChild); }
       if (sm) { var avs = sm.querySelector('.gh-pf-av'); if (!avs) { avs = document.createElement('span'); avs.className = 'gh-pf-av'; avs.setAttribute('aria-hidden', 'true'); sm.appendChild(avs); }
         var xh = ''; try { var xv = JSON.parse(localStorage.getItem('gh-x') || 'null'); if (xv && /^[A-Za-z0-9_]{1,15}$/.test(xv.h)) xh = xv.h; } catch (e) {}
@@ -317,7 +318,7 @@ document.addEventListener('click', function (e) {
   });
   window.addEventListener('storage', function (e) { if (e.key === KEY) paint(); });
   var k = 0, iv = setInterval(function () { paint(); if (++k > 40) clearInterval(iv); }, 250);
-  if (window.MutationObserver) new MutationObserver(function () { var pf = document.querySelector('details.gh-pf'); if (pf && (!pf.previousElementSibling || !pf.previousElementSibling.classList.contains('gh-cwb') || !pf.querySelector('.gh-pf-my') || (!!get() !== !!pf.querySelector('.gh-pfwal')))) paint(); }).observe(document.documentElement, { childList: true, subtree: true });
+  if (window.MutationObserver) new MutationObserver(function () { var pf = document.querySelector('details.gh-pf'); if (pf && (!pf.previousElementSibling || !pf.previousElementSibling.classList.contains('gh-cwb') || !pf.querySelector('.gh-pf-my') || (!!get() !== !!pf.querySelector('.gh-pfwal')) || (pf.querySelector('.gh-pfc') && pf.previousElementSibling.textContent !== pf.querySelector('.gh-pfc').textContent.trim()))) paint(); }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
   paint();
 })();
 

@@ -6,8 +6,8 @@
 (function () {
   var LANGS = ['ko', 'ja', 'zh', 'es', 'vi'];
   var D = window.GH_I18N || {};
-  var TOK = /0x[0-9a-fA-F]+(?:…[0-9a-fA-F]*)?|\d[\d,.]*/g;
-  var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, NOSCRIPT: 1, CODE: 1 };
+  var TOK = /0x[0-9a-fA-F]+(?:…[0-9a-fA-F]*)?|\d(?:[\d,.]*\d)?/g;
+  var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, NOSCRIPT: 1 };
   var ATTRS = ['placeholder', 'aria-label', 'title'];
   var txt = new WeakMap(), att = new WeakMap();
 
@@ -41,10 +41,11 @@
   }
   function walk(root, L) {
     if (root.nodeType === 3) { if (!skip(root.parentElement)) doText(root, L); return; }
-    if (root.nodeType !== 1 || skip(root)) return;
+    if (root.nodeType !== 1) return;
+    if (skip(root)) { if (root.tagName === 'TEXTAREA') doAttrs(root, L); return; }
     doAttrs(root, L);
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
-      acceptNode: function (n) { return n.nodeType === 1 && skip(n) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+      acceptNode: function (n) { if (n.nodeType === 1 && skip(n)) { if (n.tagName === 'TEXTAREA') doAttrs(n, L); return NodeFilter.FILTER_REJECT; } return NodeFilter.FILTER_ACCEPT; }
     }), n;
     while ((n = w.nextNode())) { if (n.nodeType === 3) doText(n, L); else doAttrs(n, L); }
   }
