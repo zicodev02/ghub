@@ -46,6 +46,7 @@
     var w = document.querySelector('.gh-wl'); if (!w) return;
     w.classList.toggle('gh-wl-c', c); var h = w.querySelector('.gh-wl-hd'); if (h) h.setAttribute('aria-expanded', String(!c));
     try { localStorage.setItem(KC, c ? '1' : '0'); } catch (e) {}
+    if (typeof align === 'function') align();
   }
   document.addEventListener('click', function (e) {
     var t = e.target; if (!t.closest) return;
@@ -63,6 +64,16 @@
     if (hd) { e.preventDefault(); setCollapsed(!hd.closest('.gh-wl').classList.contains('gh-wl-c')); }
   }, true);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var w = document.querySelector('.gh-wl'); if (w && !w.classList.contains('gh-wl-c')) setCollapsed(true); } });
+
+  // line the drawer (and its tab) up with the Cards/List toggle row; when open it runs down to the bottom of the screen
+  function align() {
+    var w = document.querySelector('.gh-wl'), t = document.querySelector('.gh-hview'); if (!w || !t) return;
+    var top = t.getBoundingClientRect().top, open = !w.classList.contains('gh-wl-c');
+    top = Math.max(12, Math.min(window.innerHeight - (open ? 220 : 200), top));
+    w.style.top = Math.round(top) + 'px';
+  }
+  window.addEventListener('scroll', align, { passive: true }); window.addEventListener('resize', align);
+  setInterval(align, 500);
   // keep the + bars from starting a card drag in the holdings fan
   document.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('.gh-wl-add')) e.stopPropagation(); }, true);
   var n = 0, iv = setInterval(function () {
