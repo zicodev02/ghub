@@ -443,17 +443,32 @@ document.addEventListener('pointermove', function (e) { var c = e.target.closest
     + '@media (min-width:1200px){header .gh-hl{justify-self:stretch !important}header .gh-hl>nav{margin:0 auto}}'
     + '@media (min-width:641px) and (max-width:1199px){header .gh-hl>nav{margin:0 auto}}'
     + '.gh-menu .gh-msoc{display:flex;gap:8px;padding:6px 10px 4px}'
+    + '.gh-cmenu{min-width:200px}.gh-cmenu a{justify-content:flex-start !important;align-items:center;gap:12px !important}'
+    + '.gh-cmenu .gh-cic{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border:1px solid #363636;border-radius:7px;color:#A6A6A6}'
+    + '.gh-cmenu a:hover .gh-cic{color:#F2F2F2;border-color:#CDA77B}'
     + '.gh-menu .gh-msoc a{display:flex !important;align-items:center;justify-content:center;width:34px !important;height:34px;padding:0 !important;border:1px solid #363636 !important;border-radius:8px;color:#A6A6A6}'
     + '.gh-menu .gh-msoc a:hover{color:#F2F2F2;border-color:#CDA77B !important;background:transparent}';
   document.head.appendChild(st);
+  /* 2026-12-06 (Dev): Community gets its own dropdown beside Navigate instead of a row inside it. */
   function ensure() {
     var src = document.querySelector('header .gh-socs');
-    document.querySelectorAll('details.gh-more .gh-menu').forEach(function (m) {
-      if (!src || m.querySelector('.gh-msoc')) return;
-      var lab = document.createElement('span'); lab.className = 'gh-mgl gh-msoc-l'; lab.textContent = 'Community';
-      var row = document.createElement('div'); row.className = 'gh-msoc';
-      src.querySelectorAll('a').forEach(function (a) { var c = a.cloneNode(true); c.removeAttribute('style'); c.setAttribute('role', 'menuitem'); row.appendChild(c); });
-      var f = m.firstChild, hr = document.createElement('hr'); m.insertBefore(lab, f); m.insertBefore(row, f); m.insertBefore(hr, f);
+    if (!src) return;
+    document.querySelectorAll('header details.gh-more:not(.gh-comm)').forEach(function (nv) {
+      var nx = nv.nextElementSibling;
+      if (nx && nx.classList.contains('gh-comm')) return;
+      var d = document.createElement('details'); d.className = 'gh-more gh-comm';
+      var sm = nv.querySelector('summary').cloneNode(true);
+      sm.firstChild.nodeValue = 'Community ';
+      d.appendChild(sm);
+      var m = document.createElement('div'); m.className = 'gh-menu gh-cmenu'; m.setAttribute('role', 'menu');
+      src.querySelectorAll('a').forEach(function (a) {
+        var c = document.createElement('a'); c.href = a.getAttribute('href'); c.target = '_blank'; c.rel = 'noopener noreferrer'; c.setAttribute('role', 'menuitem');
+        var ic = document.createElement('span'); ic.className = 'gh-cic'; var svg = a.querySelector('svg'); if (svg) ic.appendChild(svg.cloneNode(true));
+        var tx = document.createElement('span'); tx.textContent = (a.getAttribute('aria-label') || '').replace(/^GHUB on /, '');
+        c.appendChild(ic); c.appendChild(tx); m.appendChild(c);
+      });
+      d.appendChild(m);
+      nv.parentNode.insertBefore(d, nx);
     });
   }
   var k = 0, iv = setInterval(function () { ensure(); if (++k > 40) clearInterval(iv); }, 250);
