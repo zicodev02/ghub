@@ -7,11 +7,12 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <script src="./preview.js?v=20261207b"></script>
 <script src="./support.js"></script>
-<script src="./tv.js?v=20261207i"></script>
+<script src="./tv.js?v=20261207j"></script>
 <script src="./hud.js?v=20261205b"></script>
 <script src="./news.js?v=20261207c"></script>
-<script src="./type.js?v=20261206b"></script><script src="./i18n-dict.js?v=3"></script><script src="./i18n.js?v=1"></script>
+<script src="./type.js?v=20261206b"></script><script src="./i18n-dict.js?v=5"></script><script src="./i18n.js?v=1"></script>
 <script src="./todo.js?v=20261207a"></script>
+<style>.gh-rzr{border:1px solid rgba(92,214,138,.3);background:rgba(92,214,138,.05);border-radius:10px;padding:12px 14px;font-size:13px;color:#BDBDBD}.gh-rzr b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5CD68A;margin-bottom:6px}.gh-rzr ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;line-height:1.5}</style>
 </head>
 <body>
 <x-dc>
@@ -279,6 +280,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <span style="font-size:14px;color:#A6A6A6">How much do you want to raise?</span>
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><sc-for list="{{ raiseOpts }}" as="o" hint-placeholder-count="4"><button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" class="gh-chipb">{{ o.l }}</button></sc-for><label style="display:flex;align-items:center;gap:8px;flex:1 1 180px;max-width:260px"><span style="position:absolute;left:-9999px">Custom raise amount</span><input inputmode="decimal" value="{{ f.raiseAmt }}" onInput="{{ set.raiseAmt }}" placeholder="Custom amount" style="{{ inp }}"><span style="font-size:13px;color:#A6A6A6;white-space:nowrap">{{ pu }}</span></label></div>
 <div class="gh-note">{{ raiseNote }}</div>
+<div class="gh-rzr"><b>If the raise misses its target</b><ul><li>You can extend it once, by 1 to 5 days. Your launch moves back by the same time.</li><li>During the extension, anyone who put in can withdraw.</li><li>If you don't extend, or the raise still misses, everyone is refunded and the launch is cancelled.</li></ul></div>
 </div>
 </sc-if>
 </div>
