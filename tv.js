@@ -147,7 +147,7 @@ document.addEventListener('click', function (e) {
   }
   window.addEventListener('click', function (e) {
     if (bypass) return;
-    var b = e.target.closest && e.target.closest('button'); if (!b || !RE.test(b.textContent || '')) return;
+    var b = e.target.closest && e.target.closest('button'); if (!b || !(RE.test(b.textContent || '') || b.hasAttribute('data-gh-wd'))) return;
     if (b.closest('.gh-wd')) return;
     if (window.ghWallet && window.ghWallet.get() && !b.classList.contains('gh-cwb')) return;
     e.preventDefault(); e.stopPropagation(); open(b);

@@ -7,10 +7,10 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <script src="./preview.js?v=20261207b"></script>
 <script src="./support.js"></script>
-<script src="./tv.js?v=20261207j"></script>
+<script src="./tv.js?v=20261207k"></script>
 <script src="./hud.js?v=20261205b"></script>
 <script src="./news.js?v=20261207c"></script>
-<script src="./type.js?v=20261206b"></script><script src="./i18n-dict.js?v=5"></script><script src="./i18n.js?v=1"></script>
+<script src="./type.js?v=20261206b"></script><script src="./i18n-dict.js?v=7"></script><script src="./i18n.js?v=1"></script>
 <script src="./ca.js?v=20261207a"></script>
 </head>
 <body>
@@ -1397,7 +1397,7 @@ class Component extends DCLogic {
       return {
         num: String(i + 1).padStart(2, '0'), barBlock: 'display:block;' + (rz ? bar(Math.max(2, rzP), '#5CD68A') : onCurve ? bar(Math.max(2, Math.round(mcOf(d) / GRAD_MC * 100)), '#F26B5E') : 'width:0').replace('height:8px', 'height:6px'), barWrapS: rz || onCurve ? 'height:6px;background:#262626;border-radius:999px;display:block' : 'display:none',
         caShort: d.ca.slice(0, 6) + '…' + d.ca.slice(-4), ca: d.ca, caUrl: 'https://sepolia-explorer.giwa.io/address/' + d.ca, name: d.name, ticker: (d.ticker.replace('$', '') + '/' + (((h) => { for (const ch of d.name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % 5 === 2 ? 'ETH' : 'GHUB'; })(7))), round: (d.allow ? 'Allowlist round' : 'Public round') + ' · ' + d.type[0].toUpperCase() + d.type.slice(1),
-        saleHref: 'sale.html?t=' + encodeURIComponent(d.name) + '&k=' + encodeURIComponent(d.ticker.replace('$', '')) + '&mc=' + Math.round(mcOf(d)) + '&ca=' + d.ca + (rz ? '&r=' + rz.got + '_' + rz.t : '') + '&s=' + (() => { const m = metaOf(d); return (m.web ? 'w' : '') + (m.x ? 'x' : '') + (m.tg ? 't' : ''); })(),
+        saleHref: 'sale.html?t=' + encodeURIComponent(d.name) + '&k=' + encodeURIComponent(d.ticker.replace('$', '')) + '&mc=' + Math.round(mcOf(d)) + '&ca=' + d.ca + (rz ? '&r=' + rz.got + '_' + rz.t + (d.name === 'Mochi Rocket' ? '&x=3' : '') : '') + '&s=' + (() => { const m = metaOf(d); return (m.web ? 'w' : '') + (m.x ? 'x' : '') + (m.tg ? 't' : ''); })(),
         cardCls: 'gh-card' + (d.hype ? ' gh-hype gh-' + d.hype : ''), gridCls: 'gh-card gh-grid-c' + (d.hype ? ' gh-hype gh-' + d.hype : '') + (i < 3 ? ' gh-rk gh-rk' + (i + 1) : ''), cfS: (s.flDs && metaOf(d).ds) || (s.flSm && metaOf(d).sm) ? '' : 'display:none', dsS: s.flDs && metaOf(d).ds ? '' : 'display:none', dsL: FLX.ds, dsT: FLX.dsT, smS: s.flSm && metaOf(d).sm ? '' : 'display:none', smTxt: metaOf(d).sm + ' ' + FLX.smU, smT: FLX.smT.replace('{n}', metaOf(d).sm), medCls: i < 3 ? 'gh-medal gh-m' + (i + 1) : 'gh-medal gh-m0', medN: i < 3 ? ['1st', '2nd', '3rd'][i] : '', medT: i < 3 ? ['1st place', '2nd place', '3rd place'][i] + ' in the current sort' : '',
         hypeLabel: d.hype === 'ath' ? '★ NEW ATH' : d.hype === 'pump' ? '▲ PUMPING +' + (d.pump || 142) + '%' : '',
         tAudit: d.audit ? 'Audited' : 'No audit', tAuditS: d.audit ? tOk : tNo, tKyc: d.kyc ? 'KYC' : 'No KYC', tKycS: d.kyc ? tOk : tNo,
