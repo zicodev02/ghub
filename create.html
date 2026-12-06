@@ -5,11 +5,11 @@
 <title>Launch a token · GHUB</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script src="./preview.js?v=20261207a"></script>
 <script src="./support.js"></script>
-<script src="./tv.js?v=20261206a"></script>
+<script src="./tv.js?v=20261207a"></script>
 <script src="./hud.js?v=20261205b"></script>
-<script src="./news.js?v=20261206e"></script>
-<script src="./preview.js?v=20261206a"></script>
+<script src="./news.js?v=20261207a"></script>
 <script src="./type.js?v=20261206b"></script>
 <script src="./todo.js?v=20261206c"></script>
 </head>
@@ -194,7 +194,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 </div>
 </header>
 <div class="gh-onair" aria-hidden="true" style="border-bottom:1px solid #262626;background:rgba(20,8,8,.72)"><div style="padding:8px 32px;min-height:18px"></div></div>
-<div class="gh-hud" aria-label="Network readout" role="status"><span class="gh-hud-x" role="button" tabindex="0" title="Hide stats" aria-label="Hide stats overlay">×</span><div class="gh-hud-hd"><span class="gh-blink gh-hud-dot" aria-hidden="true"></span>LIVE</div><div class="gh-hud-r"><span>GAS</span><b>{{ rd.gas }}<i>gwei</i></b></div><div class="gh-hud-r" title="Live ETH/USD price, updates every minute"><span>ETH</span><b>{{ rd.eth }} <em style="{{ rd.chgStyle }}">{{ rd.chg }}</em></b></div><div class="gh-hud-r"><span>UTC</span><b class="gh-hud-t">{{ rd.time }}</b></div></div>
+<div class="gh-hud" aria-label="Network readout" role="status"><span class="gh-hud-x" role="button" tabindex="0" title="Hide stats" aria-label="Hide stats overlay">×</span><div class="gh-hud-hd"><span class="gh-blink gh-hud-dot" aria-hidden="true"></span>LIVE</div><div class="gh-hud-r" data-gh-sample><span>GAS</span><b>{{ rd.gas }}<i>gwei</i></b></div><div class="gh-hud-r" title="Live ETH/USD price, updates every minute"><span>ETH</span><b>{{ rd.eth }} <em style="{{ rd.chgStyle }}">{{ rd.chg }}</em></b></div><div class="gh-hud-r"><span>UTC</span><b class="gh-hud-t">{{ rd.time }}</b></div></div>
 
 <main style="max-width:1200px;margin:0 auto;padding:40px 24px 80px;display:flex;flex-direction:column;gap:28px">
 <div style="display:flex;flex-direction:column;gap:8px">
@@ -237,8 +237,8 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <div class="gh-pairs">
 <sc-for list="{{ pairsMain }}" as="o" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" class="gh-pair"><span class="gh-pair-ic" style="{{ o.ic }}">{{ o.ini }}</span><span class="gh-pair-t"><b>{{ o.l }}</b><small>{{ o.sub }}</small></span><span class="gh-pair-tag" style="{{ o.tagS }}">{{ o.tag }}</span></button></sc-for>
 </div>
-<div style="font-size:12px;letter-spacing:.1em;color:#8F8F8F;margin-top:4px">TOKENIZED STOCKS <span style="color:#5A5A5A">· SAMPLE, AVAILABILITY ON GIWA TBD</span></div>
-<div class="gh-pairs gh-pairs-s">
+<div data-gh-sample style="font-size:12px;letter-spacing:.1em;color:#8F8F8F;margin-top:4px">TOKENIZED STOCKS <span style="color:#5A5A5A">· SAMPLE, AVAILABILITY ON GIWA TBD</span></div>
+<div data-gh-sample class="gh-pairs gh-pairs-s">
 <sc-for list="{{ pairsStock }}" as="o" hint-placeholder-count="6"><button type="button" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" class="gh-pair"><span class="gh-pair-ic" style="{{ o.ic }}">{{ o.ini }}</span><span class="gh-pair-t"><b>{{ o.l }}</b><small>{{ o.sub }}</small></span></button></sc-for>
 </div>
 </div>
@@ -399,12 +399,13 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <div class="gh-safe"><div class="gh-safe-h"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5 2.5 3.8v4c0 3.3 2.3 5.7 5.5 6.7 3.2-1 5.5-3.4 5.5-6.7v-4z"/><path d="m5.6 8.2 1.7 1.7 3.2-3.4"/></svg>Contract safety</div><ul><sc-for list="{{ safety }}" as="o" hint-placeholder-count="5"><li style="{{ o.s }}"><b>{{ o.ic }}</b><span><strong>{{ o.k }}</strong> {{ o.v }}</span></li></sc-for></ul></div>
 <div style="background:#0C0C0C;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;font-size:14px">
 <div style="display:flex;justify-content:space-between"><span style="color:#A6A6A6">Network</span><span>GIWA Sepolia · 91342</span></div>
-<div style="display:flex;justify-content:space-between"><span style="color:#A6A6A6">Platform fee</span><span>[FEE]% of raise</span></div>
-<div style="display:flex;justify-content:space-between"><span style="color:#A6A6A6">Est. gas</span><span>[GAS] ETH</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#A6A6A6">Platform fee</span><span>Announced before launch</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#A6A6A6">Est. gas</span><span>Shown in your wallet</span></div>
 </div>
 <label style="display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#A6A6A6;line-height:1.5;min-height:44px"><input type="checkbox" checked="{{ agreed }}" onChange="{{ toggleAgree }}" style="width:20px;height:20px;margin-top:2px;accent-color:#F26B5E"><span>I understand these terms are written on-chain and can't be changed after deploy.</span></label>
 <sc-if value="{{ deployed }}" hint-placeholder-val="{{ false }}">
-<div role="status" style="background:#1B2410;border:1px solid #4E6B14;border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><span>Deployed (mock). Your sale page is ready.</span><a href="sale.html" style="background:#C9302C;color:#FFFFFF;border-radius:6px;padding:12px 18px;font-weight:600">Open sale page</a></div>
+<div data-gh-empty role="status" style="background:#141414;border:1px solid #5A4A2A;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px"><b style="color:#CDA77B">Launching opens soon</b><span style="text-transform:none;color:#A6A6A6;font-size:14px;line-height:1.5">Your settings are ready, but GHUB contracts are not deployed on GIWA yet, so nothing was launched. Follow @HubonGIWA on X for the opening date, or apply for Pre-hype below to be featured first.</span></div>
+<div data-gh-sample role="status" style="background:#1B2410;border:1px solid #4E6B14;border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><span>Deployed (mock). Your sale page is ready.</span><a href="sale.html" style="background:#C9302C;color:#FFFFFF;border-radius:6px;padding:12px 18px;font-weight:600">Open sale page</a></div>
 </sc-if>
 </div>
 </sc-if>
@@ -765,7 +766,7 @@ class Component extends DCLogic {
       errors: shown, hasErrors: shown.length > 0,
       atFirst: s.step === 1, back: () => this.setState({ step: Math.max(1, s.step - 1), showErr: false }),
       next, nextDisabled: s.step === 3 && s.deployed,
-      nextLabel: s.step < 3 ? 'Continue' : (s.deployed ? 'Deployed' : 'Deploy token'),
+      nextLabel: s.step < 3 ? 'Continue' : (s.deployed ? (window.GH_LIVE ? 'Opens soon' : 'Deployed') : 'Deploy token'),
       pvName: f.name || '[Token name]', pvTicker: (f.ticker || 'TICKER') + '/' + pairO.l.replace('$', ''),
       pvRound: f.allow ? 'Allowlist round' : 'Public round',
       pvPitch: f.pitch || 'Your short pitch appears here.',

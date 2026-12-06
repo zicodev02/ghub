@@ -5,11 +5,11 @@
 <title>GHUB Pre-hype</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script src="./preview.js?v=20261207a"></script>
 <script src="./support.js"></script>
-<script src="./tv.js?v=20261206a"></script>
+<script src="./tv.js?v=20261207a"></script>
 <script src="./hud.js?v=20261205b"></script>
-<script src="./news.js?v=20261206e"></script>
-<script src="./preview.js?v=20261206a"></script>
+<script src="./news.js?v=20261207a"></script>
 <script src="./type.js?v=20261206b"></script>
 </head>
 <body>
@@ -337,7 +337,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 </div>
 </header>
 <div class="gh-onair gh-onair-ph" aria-hidden="true" style="border-bottom:1px solid rgba(157,77,255,.45);background:linear-gradient(90deg,rgba(26,10,48,.88),rgba(14,8,26,.82) 50%,rgba(26,10,48,.88))"><div style="padding:8px 32px;min-height:18px"></div></div>
-<div class="gh-hud" aria-label="Network readout" role="status"><span class="gh-hud-x" role="button" tabindex="0" title="Hide stats" aria-label="Hide stats overlay">×</span><div class="gh-hud-hd"><span class="gh-blink gh-hud-dot" aria-hidden="true"></span>LIVE</div><div class="gh-hud-r"><span>GAS</span><b>{{ rd.gas }}<i>gwei</i></b></div><div class="gh-hud-r" title="Live ETH/USD price, updates every minute"><span>ETH</span><b>{{ rd.eth }} <em style="{{ rd.chgStyle }}">{{ rd.chg }}</em></b></div><div class="gh-hud-r"><span>UTC</span><b class="gh-hud-t">{{ rd.time }}</b></div></div>
+<div class="gh-hud" aria-label="Network readout" role="status"><span class="gh-hud-x" role="button" tabindex="0" title="Hide stats" aria-label="Hide stats overlay">×</span><div class="gh-hud-hd"><span class="gh-blink gh-hud-dot" aria-hidden="true"></span>LIVE</div><div class="gh-hud-r" data-gh-sample><span>GAS</span><b>{{ rd.gas }}<i>gwei</i></b></div><div class="gh-hud-r" title="Live ETH/USD price, updates every minute"><span>ETH</span><b>{{ rd.eth }} <em style="{{ rd.chgStyle }}">{{ rd.chg }}</em></b></div><div class="gh-hud-r"><span>UTC</span><b class="gh-hud-t">{{ rd.time }}</b></div></div>
 
 <div class="gh-phwrap gh-phopen">
 <div class="gh-phin" style="padding-top:36px;padding-bottom:18px"><a href="./" class="gh-phback">← Back to all launches</a></div>
@@ -352,12 +352,14 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <p class="gh-phsub">{{ t.phSub }}</p>
 <div class="gh-phctas"><a href="#ph-apply" class="gh-phbtn gh-phbtnp">{{ t.phApply }}</a><a href="#ph-how" class="gh-phbtn gh-phbtng">How featuring works</a></div>
 <div class="gh-phstats">
-<div><b>{{ phCount }}</b><span>Featured launches</span></div>
-<div><b>{{ spot.short }}</b><span>Until the next one</span></div>
+<div data-gh-sample><b>{{ phCount }}</b><span>Featured launches</span></div>
+<div data-gh-sample><b>{{ spot.short }}</b><span>Until the next one</span></div>
+<div data-gh-empty><b>Open</b><span>Applications for the first lineup</span></div>
 <div><b>3 checks</b><span>Contract, team, tokenomics</span></div>
 </div>
 </div>
-<a href="sale.html" class="gh-phtv" aria-label="Next up: {{ spot.name }}">
+<div data-gh-empty class="gh-phtv"><div class="gh-phscr" style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;min-height:300px"><div class="gh-phscr-top" style="width:100%"><span class="gh-phnext"><span class="gh-phrec" aria-hidden="true"></span>Next up</span></div><div class="gh-phname" style="font-size:26px">First lineup coming soon</div><p class="gh-phpitch">Featured launches appear here with a live countdown once they pass review. Want yours to be first?</p><a href="#ph-apply" class="gh-phbtn gh-phbtnp">{{ t.phApply }}</a></div><div class="gh-phtvbase" aria-hidden="true"><span>GHUB · CH 01</span><span class="gh-phknobs"><i></i><i></i></span></div></div>
+<a data-gh-sample href="sale.html" class="gh-phtv" aria-label="Next up: {{ spot.name }}">
 <div class="gh-phscr">
 <div class="gh-phscr-top"><span class="gh-phnext"><span class="gh-phrec" aria-hidden="true"></span>Next up</span><span class="gh-phspon">{{ t.phSponsored }}</span></div>
 <div class="gh-phid"><div class="gh-phpfp gh-phpfpl" style="{{ spot.pfp }}" aria-hidden="true">{{ spot.ini }}</div><div><div class="gh-phname">{{ spot.name }}</div><div class="gh-phtk">{{ spot.ticker }} · {{ spot.type }}</div></div></div>
@@ -378,7 +380,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <div class="gh-phhead"><div><div class="gh-pheb">The lineup</div><h2 id="ph-line">Coming up next</h2></div><span class="gh-phspon">{{ t.phSponsored }}</span></div>
 <div class="gh-phlist">
 <sc-for list="{{ lineup }}" as="f" hint-placeholder-count="5">
-<a href="sale.html" class="gh-card gh-phc">
+<a data-gh-sample href="sale.html" class="gh-card gh-phc">
 <div class="gh-phc-top"><span class="gh-phch">CH {{ f.ch }}</span><span class="gh-phvet"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke-linecap="square"></path></svg>{{ t.phVetted }}</span></div>
 <div class="gh-phid"><div class="gh-phpfp" style="{{ f.pfp }}" aria-hidden="true">{{ f.ini }}</div><div><div class="gh-phname">{{ f.name }}</div><div class="gh-phtk">{{ f.ticker }} · {{ f.type }}</div></div></div>
 <p class="gh-phpitch">{{ f.pitch }}</p>
@@ -391,7 +393,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 </div>
 </section>
 
-<section class="gh-phin gh-phsec" aria-labelledby="ph-sched">
+<section data-gh-sample class="gh-phin gh-phsec" aria-labelledby="ph-sched">
 <div class="gh-phhead"><div><div class="gh-pheb">Schedule</div><h2 id="ph-sched">Next two weeks</h2></div><span class="gh-phnote">Times in your local time zone</span></div>
 <div class="gh-phtl-wrap"><div class="gh-phtl">
 <div class="gh-phtl-line" aria-hidden="true"></div>

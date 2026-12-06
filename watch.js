@@ -121,6 +121,9 @@
     w.style.position = 'absolute';
     var op = w.offsetParent || document.body, or = op.getBoundingClientRect();
     var tr = t.getBoundingClientRect(), open = !w.classList.contains('gh-wl-c');
+    var hh = Array.prototype.find.call(document.querySelectorAll('h2'), function (h) { return /^holdings$/i.test(h.textContent.trim()); });
+    var hb = hh && hh.parentElement && hh.parentElement.parentElement ? hh.parentElement.parentElement.getBoundingClientRect().bottom + 20 : tr.bottom + 20;
+    tr = { top: Math.max(tr.bottom + 12, hb) };
     w.style.top = Math.round(tr.top - or.top) + 'px';
     w.style.left = Math.round(-or.left) + 'px';
     w.style.bottom = '';

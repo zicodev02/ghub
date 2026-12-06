@@ -101,7 +101,7 @@ document.addEventListener('click', function (e) {
       '<div class="gh-wd-sep">SUGGESTED</div><div class="gh-wd-l">' + WALLETS.map(function (w) { return row(w); }).join('') + '</div>' +
       '<div class="gh-wd-sep">MORE</div><div class="gh-wd-l">' + row({ n: 'Other wallets', s: 'WalletConnect, browser wallets and more', i: '+' }, true) + '</div>' +
       '<div class="gh-wd-st" aria-live="polite"><div class="gh-wd-sp"></div><div class="gh-wd-n gh-wd-sn"></div><div class="gh-wd-s gh-wd-ss"></div><button type="button" class="gh-wd-ok">Done</button></div>' +
-      '<div class="gh-wd-f">DEMO. WALLETS ARE NOT CONNECTED YET: THIS IS A UI PREVIEW ON GIWA SEPOLIA TESTNET. GHUB NEVER ASKS FOR YOUR SEED PHRASE.</div>';
+      '<div class="gh-wd-f">' + (window.GH_LIVE ? 'GHUB NEVER ASKS FOR YOUR SEED PHRASE.' : 'DEMO. WALLETS ARE NOT CONNECTED YET: THIS IS A UI PREVIEW ON GIWA SEPOLIA TESTNET. GHUB NEVER ASKS FOR YOUR SEED PHRASE.') + '</div>';
     document.body.appendChild(bg); document.body.appendChild(p);
     bg.addEventListener('click', close);
     p.addEventListener('click', function (e) {
@@ -125,6 +125,12 @@ document.addEventListener('click', function (e) {
   }
   function pick(name) {
     var p = panel.p; p.classList.add('busy'); p.classList.remove('done');
+    if (window.GH_LIVE) {
+      p.classList.add('done'); p.querySelector('.gh-wd-sp').textContent = '⏳';
+      p.querySelector('.gh-wd-sn').textContent = 'Wallet connections open soon';
+      p.querySelector('.gh-wd-ss').textContent = 'GHUB is finishing its contracts on GIWA. You will be able to connect ' + name + ' here when launches open. Follow @HubonGIWA on X for the date.';
+      return;
+    }
     p.querySelector('.gh-wd-sn').textContent = 'Opening ' + name + '…';
     p.querySelector('.gh-wd-ss').textContent = 'Approve the request in your wallet.';
     panel.t = setTimeout(function () {
@@ -267,6 +273,7 @@ document.addEventListener('click', function (e) {
    whose first row shows the wallet as 0x1234…abcd with a disconnect button. Kept in this browser only (localStorage gh-w). */
 (function () {
   var KEY = 'gh-w';
+  try { if (window.GH_LIVE) localStorage.removeItem(KEY); } catch (e) {}
   function get() { try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && /^0x[0-9a-fA-F]{40}$/.test(v.a) ? v : null; } catch (e) { return null; } }
   function short(a) { return a.slice(0, 6) + '…' + a.slice(-4); }
   var IDIS = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h5"/><path d="M15 8l4 4-4 4"/><path d="M19 12H9"/></svg>';
@@ -280,6 +287,7 @@ document.addEventListener('click', function (e) {
     '.gh-pfwal span{flex:1;font-family:"Chakra Petch",monospace;font-size:14px;font-weight:600;color:#F2F2F2;letter-spacing:.04em;text-transform:none;white-space:nowrap}' +
     '.gh-pfm .gh-pfwal-x{width:32px !important;height:32px;flex:none;padding:0 !important;display:grid !important;place-items:center;border:0 !important;border-radius:6px;color:#A6A6A6 !important;background:transparent}' +
     '.gh-pfm .gh-pfwal-x:hover{color:#F26B5E !important;background:transparent}' +
+    '.gh-pfm a[href="portfolio.html"]{color:#CDA77B !important;font-weight:600}.gh-pfm a[href="portfolio.html"]:hover{color:#E3C49A !important}' +
     '.gh-pfm{gap:4px !important;padding:10px !important;min-width:240px !important}.gh-pfm>a,.gh-pfm>button{padding-top:13px !important;padding-bottom:13px !important}'+
     '.gh-menu hr,.gh-pfm hr{display:none !important}.gh-pfwal{border-bottom:0 !important}' +
     '[role=dialog][aria-label="Launch date"] div,.gh-fpanel div,#gh-filters div{border-top-color:transparent !important}' +
@@ -423,4 +431,27 @@ document.addEventListener('pointermove', function (e) { var c = e.target.closest
   });
   document.addEventListener('scroll', function (e) { if (e.target.classList && e.target.classList.contains('gh-nws-row')) upd(e.target); }, true);
   var n = 0, iv = setInterval(function () { var r = document.querySelector('.gh-nws-row'); if (r || ++n > 100) { clearInterval(iv); if (r) { upd(r); window.addEventListener('resize', function () { upd(r); }); } } }, 80);
+})();
+
+/* GHUB: header logo area kept clean (Dev, 2026-12-06): the X / Telegram / chart icons move out of the header into a
+   "Community" row at the top of the Navigate menu. */
+(function () {
+  var st = document.createElement('style');
+  st.textContent = 'header .gh-socs{display:none !important}'
+    + '.gh-menu .gh-msoc{display:flex;gap:8px;padding:6px 10px 4px}'
+    + '.gh-menu .gh-msoc a{display:flex !important;align-items:center;justify-content:center;width:34px !important;height:34px;padding:0 !important;border:1px solid #363636 !important;border-radius:8px;color:#A6A6A6}'
+    + '.gh-menu .gh-msoc a:hover{color:#F2F2F2;border-color:#CDA77B !important;background:transparent}';
+  document.head.appendChild(st);
+  function ensure() {
+    var src = document.querySelector('header .gh-socs');
+    document.querySelectorAll('details.gh-more .gh-menu').forEach(function (m) {
+      if (!src || m.querySelector('.gh-msoc')) return;
+      var lab = document.createElement('span'); lab.className = 'gh-mgl gh-msoc-l'; lab.textContent = 'Community';
+      var row = document.createElement('div'); row.className = 'gh-msoc';
+      src.querySelectorAll('a').forEach(function (a) { var c = a.cloneNode(true); c.removeAttribute('style'); c.setAttribute('role', 'menuitem'); row.appendChild(c); });
+      var f = m.firstChild, hr = document.createElement('hr'); m.insertBefore(lab, f); m.insertBefore(row, f); m.insertBefore(hr, f);
+    });
+  }
+  var k = 0, iv = setInterval(function () { ensure(); if (++k > 40) clearInterval(iv); }, 250);
+  document.addEventListener('toggle', function (e) { if (e.target.classList && e.target.classList.contains('gh-more')) ensure(); }, true);
 })();
