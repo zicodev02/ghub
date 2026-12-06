@@ -439,6 +439,9 @@ document.addEventListener('pointermove', function (e) { var c = e.target.closest
 (function () {
   var st = document.createElement('style');
   st.textContent = 'header .gh-socs{display:none !important}'
+    /* Navigate sits right beside the search bar (Dev, 2026-12-06) */
+    + '@media (min-width:1200px){header .gh-hl{justify-self:stretch !important}header .gh-hl>nav{margin-left:auto}}'
+    + '@media (min-width:641px) and (max-width:1199px){header .gh-hl>nav{margin-left:auto}}'
     + '.gh-menu .gh-msoc{display:flex;gap:8px;padding:6px 10px 4px}'
     + '.gh-menu .gh-msoc a{display:flex !important;align-items:center;justify-content:center;width:34px !important;height:34px;padding:0 !important;border:1px solid #363636 !important;border-radius:8px;color:#A6A6A6}'
     + '.gh-menu .gh-msoc a:hover{color:#F2F2F2;border-color:#CDA77B !important;background:transparent}';
