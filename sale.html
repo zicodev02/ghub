@@ -10,18 +10,20 @@
 <script src="./hud.js?v=20261205b"></script>
 <script src="./news.js?v=20261205a"></script>
 <script src="./preview.js?v=20261205a"></script>
+<script src="./type.js?v=20261206a"></script>
 <script src="./ca.js?v=20261205a"></script><script src="./hand.js?v=20261205a"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;700&amp;family=Russo+One&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;family=Noto+Sans+SC:wght@400;700&amp;family=Russo+One&amp;display=swap">
+<link rel="stylesheet" href="./type.css?v=20261206a">
 <style>
 .gh-root{background-image:none}
 .gh-spot{background-image:radial-gradient(180px circle at var(--gh-x,-999px) var(--gh-y,-999px),rgba(201,48,44,.14),transparent 70%),url(assets/maze-glow.svg);background-size:100% 100%,384px 384px;background-position:0 0,var(--gh-bx,0) var(--gh-by,0);background-repeat:no-repeat,repeat}
 body{margin:0;background:#0C0C0C}
 a{color:#A6A6A6;text-decoration:none}a:hover{color:#CDA77B}
-button,input{font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif}
+button,input{font-family:'Chakra Petch',var(--gh-cjk),system-ui,sans-serif}
 button{cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.5}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #F26B5E;outline-offset:2px}
@@ -159,9 +161,9 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 @media (max-width:699px){.gh-schost{height:400px}.gh-schost .gh-hch-note{display:none}.gh-schost .gh-hch-px{display:none}}
 
 </style>
-<style>.gh-hud{position:fixed;left:12px;bottom:12px;z-index:9990;pointer-events:none;display:flex;flex-direction:column;gap:1px;min-width:150px;padding:6px 9px 7px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.08);border-radius:4px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);font:600 11px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;color:#8F8F8F;text-transform:none;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 #000}.gh-hud-hd{display:flex;align-items:center;gap:6px;color:#F26B5E;font-size:10px;letter-spacing:.16em}.gh-hud-dot{width:6px;height:6px;border-radius:50%;background:#F2463C;display:inline-block}.gh-hud-r{display:flex;justify-content:space-between;gap:12px}.gh-hud-r span{color:#7A7A7A}.gh-hud-r b{font-weight:600;color:#9BF0A8;white-space:nowrap}.gh-hud-r b i{font-style:normal;color:#6B6B6B;margin-left:4px}.gh-hud-r b em{font-style:normal}.gh-hud-t{color:#CDA77B !important}@media (max-width:699px){.gh-hud{left:8px;bottom:8px;min-width:0;padding:4px 7px 5px;font-size:10px;background:rgba(0,0,0,.6)}.gh-hud-hd{font-size:9px}.gh-hud-r{gap:8px}}@media print{.gh-hud{display:none}}</style>
+<style>.gh-hud{position:fixed;left:12px;bottom:12px;z-index:9990;pointer-events:none;display:flex;flex-direction:column;gap:1px;min-width:150px;padding:6px 9px 7px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.08);border-radius:4px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);font:600 11px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;color:#8F8F8F;text-transform:none;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 #000}.gh-hud-hd{display:flex;align-items:center;gap:6px;color:#F26B5E;font-size:11px;letter-spacing:.16em}.gh-hud-dot{width:6px;height:6px;border-radius:50%;background:#F2463C;display:inline-block}.gh-hud-r{display:flex;justify-content:space-between;gap:12px}.gh-hud-r span{color:#7A7A7A}.gh-hud-r b{font-weight:600;color:#9BF0A8;white-space:nowrap}.gh-hud-r b i{font-style:normal;color:#6B6B6B;margin-left:4px}.gh-hud-r b em{font-style:normal}.gh-hud-t{color:#CDA77B !important}@media (max-width:699px){.gh-hud{left:8px;bottom:8px;min-width:0;padding:4px 7px 5px;font-size:11px;background:rgba(0,0,0,.6)}.gh-hud-hd{font-size:11px}.gh-hud-r{gap:8px}}@media print{.gh-hud{display:none}}</style>
 </helmet>
-<div class="gh-root" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:relative;isolation:isolate;background-color:#0C0C0C;color:#F2F2F2;font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif;min-height:100vh">
+<div class="gh-root" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:relative;isolation:isolate;background-color:#0C0C0C;color:#F2F2F2;font-family:'Chakra Petch',var(--gh-cjk),system-ui,sans-serif;min-height:100vh">
 <div class="gh-spot" aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--gh-o,0);transition:opacity .3s;-webkit-mask-image:radial-gradient(150px circle at var(--gh-x,-999px) var(--gh-y,-999px),#000,transparent 75%);mask-image:radial-gradient(150px circle at var(--gh-x,-999px) var(--gh-y,-999px),#000,transparent 75%)"></div>
 <div class="gh-cur" aria-hidden="true" style="position:fixed;left:0;top:0;z-index:9999;pointer-events:none;width:var(--gh-s,12px);height:var(--gh-s,12px);margin:calc(var(--gh-s,12px) / -2) 0 0 calc(var(--gh-s,12px) / -2);background-color:var(--gh-c,#C9302C);border:2px solid var(--gh-b,#F26B5E);box-sizing:border-box;opacity:var(--gh-o,0);transform:translate(var(--gh-x,-999px),var(--gh-y,-999px));box-shadow:0 0 12px rgba(201,48,44,.6)"></div>
 
@@ -196,7 +198,7 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 <div style="display:flex;align-items:center;gap:16px">
 <div style="width:72px;height:72px;border-radius:18px;background:#262626" aria-hidden="true"></div>
 <div style="display:flex;flex-direction:column;gap:6px">
-<h1 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:40px;line-height:1.1">[PROJECT NAME]</h1>
+<h1 style="margin:0;font-family:'Russo One',var(--gh-cjk),sans-serif;font-weight:400;letter-spacing:-.01em;font-size:40px;line-height:1.1">[PROJECT NAME]</h1>
 <div style="color:#A6A6A6">$[TICKER] · Fixed-price sale · {{ roundLabel }}</div><div class="gh-carow"><span class="gh-ca" role="button" tabindex="0" data-ca="{{ caFull }}" title="Copy contract address" aria-label="Copy contract address"><span class="gh-ca-l">CA</span><code>{{ caShort }}</code><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></span><a class="gh-cax gh-cax-t" href="{{ caUrl }}" target="_blank" rel="noopener noreferrer" title="View contract on GIWA Sepolia explorer">View contract <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 3h4v4M13 3L7 9M11 9.5V13H3V5h3.5"/></svg></a></div>
 </div>
 </div>
@@ -215,7 +217,7 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 <div class="gh-schost" id="chart"></div>
 <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B">Progress</div>
 <section style="background:#141414;border:1px solid #262626;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px">
-<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:28px">{{ raisedText }} ETH</span><span style="color:#A6A6A6;align-self:flex-end">of {{ hardCap }} ETH hard cap</span></div>
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span style="font-family:'Russo One',var(--gh-cjk),sans-serif;font-weight:400;letter-spacing:-.01em;font-size:28px">{{ raisedText }} ETH</span><span style="color:#A6A6A6;align-self:flex-end">of {{ hardCap }} ETH hard cap</span></div>
 <div style="position:relative;height:12px;background:#262626;border-radius:999px"><div style="{{ barStyle }}"></div><div style="{{ softMark }}" aria-hidden="true"></div></div>
 <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:#A6A6A6"><span>Soft cap {{ softCap }} ETH (white marker)</span><span>{{ timeText }}</span></div>
 </section>
@@ -253,7 +255,7 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 
 <sc-if value="{{ tabAbout }}" hint-placeholder-val="{{ true }}">
 <section style="display:flex;flex-direction:column;gap:14px;color:#A6A6A6;line-height:1.7;font-size:16px">
-<h2 style="margin:0;color:#F2F2F2;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">About the project</h2>
+<h2 style="margin:0;color:#F2F2F2;font-family:'Russo One',var(--gh-cjk),sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">About the project</h2>
 <p style="margin:0">[Project description supplied by the team: what it does, who it is for, what the raise funds.]</p>
 <p style="margin:0">[Team, backers and audit details, with links.]</p>
 </section>
@@ -261,7 +263,7 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 
 <sc-if value="{{ tabVesting }}" hint-placeholder-val="{{ false }}">
 <section style="display:flex;flex-direction:column;gap:16px">
-<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Vesting for buyers</h2>
+<h2 style="margin:0;font-family:'Russo One',var(--gh-cjk),sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Vesting for buyers</h2>
 <div style="display:flex;align-items:flex-end;gap:6px;height:140px;padding:12px;background:#141414;border:1px solid #262626;border-radius:14px" role="img" aria-label="Unlock schedule: share unlocked at TGE, then equal monthly unlocks">
 <sc-for list="{{ vestBars }}" as="b" hint-placeholder-count="7">
 <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end"><div style="{{ b.style }}"></div><span style="font-size:11px;color:#A6A6A6">{{ b.label }}</span></div>
@@ -273,7 +275,7 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 
 <sc-if value="{{ tabToken }}" hint-placeholder-val="{{ false }}">
 <section style="display:flex;flex-direction:column;gap:12px">
-<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Token</h2>
+<h2 style="margin:0;font-family:'Russo One',var(--gh-cjk),sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Token</h2>
 <dl style="margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
 <div style="background:#141414;border:1px solid #262626;border-radius:12px;padding:16px"><dt style="color:#CDA77B;font-size:13px">Total supply</dt><dd style="margin:4px 0 0;font-weight:600">[TOTAL SUPPLY]</dd></div>
 <div style="background:#141414;border:1px solid #262626;border-radius:12px;padding:16px"><dt style="color:#CDA77B;font-size:13px">Sold in this sale</dt><dd style="margin:4px 0 0;font-weight:600">[SALE %]</dd></div>
@@ -285,7 +287,7 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 
 <sc-if value="{{ tabContracts }}" hint-placeholder-val="{{ false }}">
 <section style="display:flex;flex-direction:column;gap:12px">
-<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Contracts</h2>
+<h2 style="margin:0;font-family:'Russo One',var(--gh-cjk),sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Contracts</h2>
 <p style="margin:0;color:#A6A6A6">Check these on the explorer before you buy. Never send ETH to an address you got elsewhere.</p>
 <div style="background:#141414;border:1px solid #262626;border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><span style="color:#A6A6A6">Token</span><a href="{{ caUrl }}" target="_blank" rel="noopener noreferrer" style="font-family:ui-monospace,monospace;color:#F2F2F2;word-break:break-all;text-transform:none">{{ caFull }} ↗</a></div>
 <div style="background:#141414;border:1px solid #262626;border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><span style="color:#A6A6A6">Sale</span><a href="https://sepolia-explorer.giwa.io" style="font-family:ui-monospace,monospace;color:#F2F2F2">0x[SALE ADDRESS]</a></div>
@@ -298,7 +300,7 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 
 <sc-if value="{{ showBuy }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:16px">
-<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:22px">Commit ETH</h2>
+<h2 style="margin:0;font-family:'Russo One',var(--gh-cjk),sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Commit ETH</h2>
 <div style="display:flex;flex-direction:column;gap:8px">
 <div style="display:flex;justify-content:space-between;font-size:14px;color:#A6A6A6"><label for="amt">Amount</label><span>Balance {{ balanceText }} ETH</span></div>
 <div style="display:flex;align-items:center;gap:8px;background:#0C0C0C;border:1px solid {{ inputBorder }};border-radius:12px;padding:6px 6px 6px 14px">
@@ -338,7 +340,7 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 
 <sc-if value="{{ showClaim }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:14px">
-<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:22px">Your tokens</h2>
+<h2 style="margin:0;font-family:'Russo One',var(--gh-cjk),sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Your tokens</h2>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
 <div style="background:#0C0C0C;border-radius:12px;padding:14px"><div style="color:#CDA77B;font-size:13px">Claimable now</div><div style="font-weight:600;margin-top:4px">[CLAIMABLE]</div></div>
 <div style="background:#0C0C0C;border-radius:12px;padding:14px"><div style="color:#CDA77B;font-size:13px">Still vesting</div><div style="font-weight:600;margin-top:4px">[LOCKED]</div></div>
@@ -350,7 +352,7 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 
 <sc-if value="{{ showRefund }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:14px">
-<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:22px">Soft cap missed</h2>
+<h2 style="margin:0;font-family:'Russo One',var(--gh-cjk),sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Soft cap missed</h2>
 <p style="margin:0;color:#A6A6A6;line-height:1.5">This sale didn't reach its soft cap, so every commitment can be refunded in full.</p>
 <div style="background:#0C0C0C;border-radius:12px;padding:14px;display:flex;justify-content:space-between"><span style="color:#A6A6A6">Refundable</span><span style="font-weight:600">[YOUR COMMITMENT] ETH</span></div>
 <button style="background:#FFB4A8;color:#0C0C0C;border:0;border-radius:6px;padding:16px;font-weight:600;font-size:16px;min-height:52px">Claim refund</button>
@@ -363,7 +365,7 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B">Next launch</div>
 <a href="sale.html" class="gh-card" style="background:#141414;border:1px solid #262626;border-radius:18px;padding:24px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;color:#F2F2F2">
 <div style="width:56px;height:56px;border-radius:14px;background:#262626;flex:none" aria-hidden="true"></div>
-<div style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Russo One','Noto Sans KR',sans-serif;font-size:24px">Seoul Signal Network</span><span style="color:#A6A6A6;font-size:14px">$SSIG · Fixed-price sale · Allowlist round</span></div>
+<div style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Russo One',var(--gh-cjk),sans-serif;font-size:24px">Seoul Signal Network</span><span style="color:#A6A6A6;font-size:14px">$SSIG · Fixed-price sale · Allowlist round</span></div>
 <dl style="margin:0;display:flex;flex-wrap:wrap;gap:12px 32px">
 <div><dt style="color:#CDA77B;font-size:12px;letter-spacing:.08em">Starts</dt><dd style="margin:4px 0 0;font-weight:600">[DATE, UTC]</dd></div>
 <div><dt style="color:#CDA77B;font-size:12px;letter-spacing:.08em">Hard cap</dt><dd style="margin:4px 0 0;font-weight:600">[HARD CAP] ETH</dd></div>

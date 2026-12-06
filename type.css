@@ -1,0 +1,7 @@
+/* GHUB typography layer (loaded on every page). */
+:root{--gh-cjk:'Noto Sans KR'}
+html[lang=ja]{--gh-cjk:'Noto Sans JP'}
+html[lang=zh]{--gh-cjk:'Noto Sans SC'}
+/* Capitals stay for headings, buttons and labels; sentences read in normal case. */
+p,li,details>:not(summary),.gh-cmp-t,[data-ghlc]{text-transform:none !important}
+.gh-onair p,.gh-onair li,.gh-onair [data-ghlc],.gh-hud [data-ghlc]{text-transform:uppercase !important}

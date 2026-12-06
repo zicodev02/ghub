@@ -10,17 +10,19 @@
 <script src="./hud.js?v=20261205b"></script>
 <script src="./news.js?v=20261205a"></script>
 <script src="./preview.js?v=20261205a"></script>
+<script src="./type.js?v=20261206a"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;700&amp;family=Russo+One&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;family=Noto+Sans+SC:wght@400;700&amp;family=Russo+One&amp;display=swap">
+<link rel="stylesheet" href="./type.css?v=20261206a">
 <style>
 .gh-root{background-image:none}
 .gh-spot{background-image:radial-gradient(180px circle at var(--gh-x,-999px) var(--gh-y,-999px),rgba(201,48,44,.14),transparent 70%),url(assets/maze-glow.svg);background-size:100% 100%,384px 384px;background-position:0 0,var(--gh-bx,0) var(--gh-by,0);background-repeat:no-repeat,repeat}
 body{margin:0;background:#0C0C0C}
 a{color:#A6A6A6;text-decoration:none}a:hover{color:#CDA77B}
-button,input,textarea{font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif}
+button,input,textarea{font-family:'Chakra Petch',var(--gh-cjk),system-ui,sans-serif}
 button{cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.5}
 .gh-lp{display:flex;flex-direction:column;gap:12px;border:1px solid #2E2E2E;border-radius:14px;padding:16px 18px;background:#0F0F0F}
@@ -87,7 +89,7 @@ button:disabled{cursor:not-allowed;opacity:.5}
 .gh-pair-t{display:flex;flex-direction:column;min-width:0;flex:1}
 .gh-pair-t b{font-weight:700;font-size:14px;text-transform:none}
 .gh-pair-t small{font-size:11px;color:#8F8F8F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gh-pair-tag{font-size:10px;font-weight:700;letter-spacing:.08em;color:#CDA77B;border:1px solid #5A4A12;border-radius:4px;padding:2px 6px}
+.gh-pair-tag{font-size:11px;font-weight:700;letter-spacing:.08em;color:#CDA77B;border:1px solid #5A4A12;border-radius:4px;padding:2px 6px}
 .gh-chipb{display:inline-flex;align-items:center;gap:8px;background:#0C0C0C;border:1px solid #2A2A2A;border-radius:999px;padding:8px 14px;color:#D6D6D6;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:38px}
 .gh-chipb:hover{border-color:#4A4A4A}
 .gh-chipb[aria-pressed="true"]{border-color:#F26B5E;color:#fff;background:#1A1210}
@@ -164,9 +166,9 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 .gh-fees>div:first-child{flex-wrap:wrap}
 @media (max-width:560px){.gh-ms div[style*="grid-template-columns"]{grid-template-columns:1fr !important}.gh-fees>div:first-child>span{flex-basis:100%}}
 </style>
-<style>.gh-hud{position:fixed;left:12px;bottom:12px;z-index:9990;pointer-events:none;display:flex;flex-direction:column;gap:1px;min-width:150px;padding:6px 9px 7px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.08);border-radius:4px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);font:600 11px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;color:#8F8F8F;text-transform:none;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 #000}.gh-hud-hd{display:flex;align-items:center;gap:6px;color:#F26B5E;font-size:10px;letter-spacing:.16em}.gh-hud-dot{width:6px;height:6px;border-radius:50%;background:#F2463C;display:inline-block}.gh-hud-r{display:flex;justify-content:space-between;gap:12px}.gh-hud-r span{color:#7A7A7A}.gh-hud-r b{font-weight:600;color:#9BF0A8;white-space:nowrap}.gh-hud-r b i{font-style:normal;color:#6B6B6B;margin-left:4px}.gh-hud-r b em{font-style:normal}.gh-hud-t{color:#CDA77B !important}@media (max-width:699px){.gh-hud{left:8px;bottom:8px;min-width:0;padding:4px 7px 5px;font-size:10px;background:rgba(0,0,0,.6)}.gh-hud-hd{font-size:9px}.gh-hud-r{gap:8px}}@media print{.gh-hud{display:none}}</style>
+<style>.gh-hud{position:fixed;left:12px;bottom:12px;z-index:9990;pointer-events:none;display:flex;flex-direction:column;gap:1px;min-width:150px;padding:6px 9px 7px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.08);border-radius:4px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);font:600 11px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;color:#8F8F8F;text-transform:none;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 #000}.gh-hud-hd{display:flex;align-items:center;gap:6px;color:#F26B5E;font-size:11px;letter-spacing:.16em}.gh-hud-dot{width:6px;height:6px;border-radius:50%;background:#F2463C;display:inline-block}.gh-hud-r{display:flex;justify-content:space-between;gap:12px}.gh-hud-r span{color:#7A7A7A}.gh-hud-r b{font-weight:600;color:#9BF0A8;white-space:nowrap}.gh-hud-r b i{font-style:normal;color:#6B6B6B;margin-left:4px}.gh-hud-r b em{font-style:normal}.gh-hud-t{color:#CDA77B !important}@media (max-width:699px){.gh-hud{left:8px;bottom:8px;min-width:0;padding:4px 7px 5px;font-size:11px;background:rgba(0,0,0,.6)}.gh-hud-hd{font-size:11px}.gh-hud-r{gap:8px}}@media print{.gh-hud{display:none}}</style>
 </helmet>
-<div class="gh-root" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:relative;isolation:isolate;background-color:#0C0C0C;color:#F2F2F2;font-family:'Chakra Petch','Noto Sans KR',system-ui,sans-serif;min-height:100vh">
+<div class="gh-root" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:relative;isolation:isolate;background-color:#0C0C0C;color:#F2F2F2;font-family:'Chakra Petch',var(--gh-cjk),system-ui,sans-serif;min-height:100vh">
 <div class="gh-spot" aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--gh-o,0);transition:opacity .3s;-webkit-mask-image:radial-gradient(150px circle at var(--gh-x,-999px) var(--gh-y,-999px),#000,transparent 75%);mask-image:radial-gradient(150px circle at var(--gh-x,-999px) var(--gh-y,-999px),#000,transparent 75%)"></div>
 <div class="gh-cur" aria-hidden="true" style="position:fixed;left:0;top:0;z-index:9999;pointer-events:none;width:var(--gh-s,12px);height:var(--gh-s,12px);margin:calc(var(--gh-s,12px) / -2) 0 0 calc(var(--gh-s,12px) / -2);background-color:var(--gh-c,#C9302C);border:2px solid var(--gh-b,#F26B5E);box-sizing:border-box;opacity:var(--gh-o,0);transform:translate(var(--gh-x,-999px),var(--gh-y,-999px));box-shadow:0 0 12px rgba(201,48,44,.6)"></div>
 
@@ -195,8 +197,8 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 
 <main style="max-width:1200px;margin:0 auto;padding:40px 24px 80px;display:flex;flex-direction:column;gap:28px">
 <div style="display:flex;flex-direction:column;gap:8px">
-<h1 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:40px">Launch a token</h1>
-<p style="margin:0;color:#A6A6A6;font-size:17px">Pick what to pair with and your supply, set trading fees and where they go, then launch now or schedule ahead.</p>
+<h1 style="margin:0;font-family:'Russo One',var(--gh-cjk),sans-serif;font-weight:400;letter-spacing:-.01em;font-size:40px">Launch a token</h1>
+<p style="margin:0;color:#A6A6A6;font-size:16px">Pick what to pair with and your supply, set trading fees and where they go, then launch now or schedule ahead.</p>
 <p style="margin:4px 0 0;align-self:flex-start;font-size:12px;letter-spacing:.08em;color:#CDA77B;border:1px dashed #5A4A12;border-radius:6px;padding:6px 10px">Preview mode: every step is open. Click any step to jump to it. Nothing is deployed.</p>
 </div>
 
@@ -211,7 +213,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 
 <sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:18px">
-<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Token details</h2>
+<h2 style="margin:0;font-family:'Russo One',var(--gh-cjk),sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Token details</h2>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
 <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">Token name<input value="{{ f.name }}" onInput="{{ set.name }}" placeholder="e.g. Project Token" style="{{ inp }}"></label>
 <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6">Ticker<input value="{{ f.ticker }}" onInput="{{ set.ticker }}" placeholder="e.g. PRJ" maxlength="8" style="{{ inp }}"></label>
@@ -243,7 +245,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 
 <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:18px">
-<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Launch settings</h2>
+<h2 style="margin:0;font-family:'Russo One',var(--gh-cjk),sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Launch settings</h2>
 <div style="display:flex;flex-direction:column;gap:10px">
 <div style="font-size:14px;color:#A6A6A6">Total supply <span style="color:#5A5A5A">(minimum 1 billion)</span></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
@@ -371,7 +373,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 
 <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:18px">
-<h2 style="margin:0;font-family:'Russo One','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Review and deploy</h2>
+<h2 style="margin:0;font-family:'Russo One',var(--gh-cjk),sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Review and deploy</h2>
 <dl style="margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
 <sc-for list="{{ review }}" as="r" hint-placeholder-count="8">
 <div style="background:#0C0C0C;border-radius:12px;padding:14px"><dt style="color:#CDA77B;font-size:13px">{{ r.k }}</dt><dd style="margin:4px 0 0;font-weight:600">{{ r.v }}</dd></div>
