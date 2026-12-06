@@ -71,6 +71,12 @@
     var top = t.getBoundingClientRect().top, open = !w.classList.contains('gh-wl-c');
     top = Math.max(12, Math.min(window.innerHeight - (open ? 220 : 200), top));
     w.style.top = Math.round(top) + 'px';
+    if (!open) { w.style.bottom = ''; return; }
+    // stop just above the left/right arrows (cards view) or at the end of the list (list view)
+    var nav = document.querySelector('.gh-hand-nav'), end = nav && nav.offsetParent ? nav.getBoundingClientRect().top - 12 : 0;
+    if (!end) { var h = document.querySelector('.gh-hold'); end = h ? h.getBoundingClientRect().bottom : window.innerHeight - 12; }
+    end = Math.min(window.innerHeight - 12, Math.max(top + 180, end));
+    w.style.bottom = Math.round(window.innerHeight - end) + 'px';
   }
   window.addEventListener('scroll', align, { passive: true }); window.addEventListener('resize', align);
   setInterval(align, 500);
