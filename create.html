@@ -11,7 +11,7 @@
 <script src="./news.js?v=20261206e"></script>
 <script src="./preview.js?v=20261206a"></script>
 <script src="./type.js?v=20261206a"></script>
-<script src="./todo.js?v=20261206a"></script>
+<script src="./todo.js?v=20261206b"></script>
 </head>
 <body>
 <x-dc>
@@ -256,10 +256,10 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <div style="font-size:13px;color:{{ supplyNoteC }}">{{ supplyNote }}</div>
 </div>
 <div class="gh-lim">
-<div style="font-size:14px;color:#A6A6A6">Min/max buy per wallet at launch <span style="color:#6B6B6B">(optional)</span></div>
+<div style="font-size:14px;color:#A6A6A6">Min/max buy per wallet at launch</div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
-<input inputmode="decimal" aria-label="Min buy per wallet" value="{{ f.min }}" onInput="{{ set.min }}" placeholder="{{ phMin }}" style="{{ inp }}">
-<input inputmode="decimal" aria-label="Max buy per wallet" value="{{ f.max }}" onInput="{{ set.max }}" placeholder="{{ phMax }}" style="{{ inp }}">
+<input inputmode="decimal" aria-label="Min buy per wallet" value="{{ f.min }}" onInput="{{ set.min }}" placeholder="Optional" data-opt="1" data-ph="{{ phMin }}" style="{{ inp }}">
+<input inputmode="decimal" aria-label="Max buy per wallet" value="{{ f.max }}" onInput="{{ set.max }}" placeholder="Optional" data-opt="1" data-ph="{{ phMax }}" style="{{ inp }}">
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
 <span style="font-size:14px;color:#A6A6A6;margin-right:4px">Limit applies</span>
@@ -269,7 +269,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <sc-if value="{{ limIsMc }}" hint-placeholder-val="{{ false }}"><input inputmode="numeric" aria-label="Market cap in dollars" value="{{ f.limMc }}" onInput="{{ set.limMc }}" placeholder="e.g. 50000 ($)" style="{{ inpFlex }}"></sc-if>
 </div>
 </div>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6;max-width:360px"><span>Launch date and time <span style="color:#6B6B6B">(optional)</span></span><input type="datetime-local" value="{{ f.start }}" onInput="{{ set.start }}" style="{{ inp }}"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6;max-width:360px"><span>Launch date and time</span><input type="text" placeholder="Optional" data-opt="1" data-dt="1" value="{{ f.start }}" onInput="{{ set.start }}" style="{{ inp }}"></label>
 <div class="gh-fees">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><h3 style="margin:0;font-size:16px;font-weight:700;letter-spacing:.04em">Trading fees</h3><span style="font-size:13px;color:#8F8F8F">Charged on every buy and sell after launch</span></div>
 <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#A6A6A6">Fee per trade: <strong style="color:#F2F2F2">{{ feeTxt }}</strong><input type="range" min="0" max="10" step="0.5" value="{{ f.fee }}" onInput="{{ set.fee }}" style="accent-color:#F26B5E;min-height:32px"></label>
@@ -321,7 +321,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <div style="display:flex;flex-direction:column;gap:18px">
 <div class="gh-fees">
 
-<label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer"><input type="checkbox" checked="{{ f.sc }}" onChange="{{ toggleSc }}" style="width:20px;height:20px;margin-top:2px;accent-color:#F26B5E;flex:none"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;color:#F2F2F2">Commit supply</span><span style="font-size:13px;color:#A6A6A6">Locked tokens unlock step by step as the token hits market cap milestones, or stay locked forever. Can't be changed after deploy.</span></span></label>
+<label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer"><input type="checkbox" checked="{{ f.sc }}" onChange="{{ toggleSc }}" style="width:20px;height:20px;margin-top:2px;accent-color:#F26B5E;flex:none"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;color:#F2F2F2">Commit supply <span style="color:#8F8F8F;font-weight:500">(optional)</span></span><span style="font-size:13px;color:#A6A6A6">Locked tokens unlock step by step as the token hits market cap milestones, or stay locked forever. Can't be changed after deploy.</span></span></label>
 <sc-if value="{{ f.sc }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ scModeOpts }}" as="o" hint-placeholder-count="2"><button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" class="gh-chipb">{{ o.l }}</button></sc-for></div>
 <sc-if value="{{ scMs }}" hint-placeholder-val="{{ true }}">
@@ -340,7 +340,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 </sc-if>
 </div>
 <div class="gh-fees">
-<label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer"><input type="checkbox" checked="{{ f.anti }}" onChange="{{ toggleAnti }}" style="width:20px;height:20px;margin-top:2px;accent-color:#F26B5E;flex:none"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;color:#F2F2F2">Anti-sniper</span><span style="font-size:13px;color:#A6A6A6;line-height:1.5">Bots that buy in the first seconds pay extra tax. Very early buys are taxed up to {{ antiMax }}%, stepping down to your normal fee over the first {{ antiSecs }} seconds after trading opens. The extra tax goes to the same places as your fees.</span></span></label>
+<label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer"><input type="checkbox" checked="{{ f.anti }}" onChange="{{ toggleAnti }}" style="width:20px;height:20px;margin-top:2px;accent-color:#F26B5E;flex:none"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600;color:#F2F2F2">Anti-sniper <span style="color:#8F8F8F;font-weight:500">(optional)</span></span><span style="font-size:13px;color:#A6A6A6;line-height:1.5">Bots that buy in the first seconds pay extra tax. Very early buys are taxed up to {{ antiMax }}%, stepping down to your normal fee over the first {{ antiSecs }} seconds after trading opens. The extra tax goes to the same places as your fees.</span></span></label>
 <sc-if value="{{ f.anti }}" hint-placeholder-val="{{ true }}">
 <label style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#A6A6A6">Protection window: <strong style="color:#F2F2F2">{{ antiSecs }} seconds</strong><input type="range" min="15" max="300" step="15" value="{{ f.antiSecs }}" onInput="{{ set.antiSecs }}" style="accent-color:#F26B5E;min-height:32px"></label>
 </sc-if>

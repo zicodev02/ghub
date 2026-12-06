@@ -100,3 +100,18 @@
   new MutationObserver(tick).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   window.addEventListener('pageshow', function () { var b = document.getElementById('gh-todo'); if (b && b.getAttribute('data-on')) drawTodo(b); });
 })();
+/* Launch settings: "Optional" sits inside optional fields; on focus the real example text shows instead.
+   Inputs carry data-opt (and data-ph = example text; data-dt = date field shown as text until focused). */
+(function () {
+  var OPT = { en: 'Optional', ko: '선택 사항', ja: '任意', zh: '可选', es: 'Opcional', vi: 'Không bắt buộc' };
+  function word() { return OPT[document.documentElement.lang] || OPT.en; }
+  function rest(el) { if (el.getAttribute('data-dt') && !el.value) el.type = 'text'; el.placeholder = word(); }
+  document.addEventListener('focusin', function (e) {
+    var el = e.target; if (!el.getAttribute || !el.hasAttribute('data-opt')) return;
+    if (el.getAttribute('data-dt')) { el.type = 'datetime-local'; el.style.colorScheme = 'dark'; }
+    el.placeholder = el.getAttribute('data-ph') || '';
+  });
+  document.addEventListener('focusout', function (e) { var el = e.target; if (el.hasAttribute && el.hasAttribute('data-opt')) rest(el); });
+  function all() { document.querySelectorAll('input[data-opt]').forEach(function (el) { if (el !== document.activeElement) { if (el.getAttribute('data-dt') && el.value) el.type = 'datetime-local'; el.placeholder = word(); } }); }
+  setInterval(all, 800);
+})();
