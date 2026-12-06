@@ -13,7 +13,7 @@
     for (var i = 0; i < all.length; i++) {
       var el = all[i];
       if (SKIP.indexOf(el.tagName) >= 0 || el.hasAttribute('data-ghlc')) continue;
-      if (el.closest('.gh-onair,.gh-hud,button,h1,h2,h3,summary,svg')) continue;
+      if (el.closest('.gh-onair,.gh-hud,.gh-caps,button,h1,h2,h3,summary,svg')) continue;
       if (words(el) >= 7) el.setAttribute('data-ghlc', '');
     }
     var lg = 'en';
