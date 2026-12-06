@@ -25,8 +25,8 @@
     + '.gh-pa-btn{background:linear-gradient(90deg,#6A2BD8,#9D4DFF);color:#fff;border:0;border-radius:8px;padding:0 18px;min-height:44px;font-weight:600;cursor:pointer;font-family:inherit;text-transform:uppercase;letter-spacing:.04em}.gh-pa-btn.gh-pa-ghost{background:transparent;border:1px solid #5A3A8A;color:#D9C2FF}'
     + '.gh-pa-f{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gh-pa-f label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#A6A6A6;letter-spacing:.08em}.gh-pa-f .gh-pa-w{grid-column:1/-1}.gh-pa-f input,.gh-pa-f textarea{background:#0C0C0C;border:1px solid #363636;border-radius:8px;padding:10px 12px;color:#F2F2F2;font-size:14px;font-family:inherit;text-transform:none;color-scheme:dark;box-sizing:border-box;width:100%}.gh-pa-f textarea{min-height:84px;resize:vertical}.gh-pa-f input:focus,.gh-pa-f textarea:focus{outline:none;border-color:#9D4DFF}'
     + '.gh-pa-act{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.gh-pa-msg{font-size:13px;color:#C9A2FF;text-transform:none}.gh-pa-msg a{color:#E2C6FF;text-decoration:underline;margin-left:6px}@media (max-width:699px){.gh-pa-f{grid-template-columns:1fr}}'
-    + '.gh-td{border:1px solid #262626;border-radius:14px;background:#121212;padding:16px 18px;display:flex;flex-direction:column;gap:10px}.gh-td-hd{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B}.gh-td-hd b{background:#C9302C;color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;letter-spacing:0}'
-    + '.gh-td-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.gh-td-i{display:flex;align-items:center;gap:12px;border:1px solid #2E2E2E;border-radius:10px;padding:12px 14px;background:#0F0F0F;color:#F2F2F2;cursor:pointer;text-align:left;font-family:inherit;transition:border-color .15s,transform .15s}.gh-td-i:hover{border-color:#C9302C;transform:translateY(-1px)}.gh-td-ph:hover{border-color:#9D4DFF}'
+    + '.gh-tdw{position:absolute;top:52px;right:24px;z-index:40}.gh-tdb{position:relative;width:48px;height:48px;border-radius:12px;border:1px solid #363636;background:#141414;color:#D9D9D9;display:grid;place-items:center;cursor:pointer;transition:border-color .15s,color .15s}.gh-tdb:hover,.gh-tdb[aria-expanded="true"]{border-color:#C9302C;color:#fff}.gh-tdb-n{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;border-radius:99px;background:#C9302C;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px;box-sizing:border-box;box-shadow:0 0 0 3px #0C0C0C}.gh-td{position:absolute;top:calc(100% + 10px);right:0;width:min(360px,calc(100vw - 32px));border:1px solid #363636;border-radius:14px;background:#121212;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 40px rgba(0,0,0,.6)}.gh-td-hd{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B}.gh-td-hd b{background:#C9302C;color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;letter-spacing:0}'
+    + '.gh-td-l{display:flex;flex-direction:column;gap:8px}.gh-td-i{display:flex;align-items:center;gap:12px;border:1px solid #2E2E2E;border-radius:10px;padding:12px 14px;background:#0F0F0F;color:#F2F2F2;cursor:pointer;text-align:left;font-family:inherit;transition:border-color .15s,transform .15s}.gh-td-i:hover{border-color:#C9302C;transform:translateY(-1px)}.gh-td-ph:hover{border-color:#9D4DFF}'
     + '.gh-td-c{flex:none;width:18px;height:18px;border-radius:5px;border:2px solid #4A4A4A}.gh-td-ph .gh-td-c{border-color:#9D4DFF}.gh-td-t{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.gh-td-t b{font-size:14px;font-weight:600}.gh-td-t span{font-size:12px;color:#8F8F8F;text-transform:none}.gh-td-a{flex:none;color:#6B6B6B}.gh-td-e{font-size:13px;color:#8F8F8F;text-transform:none}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -74,19 +74,29 @@
     if (gone.indexOf('stk') < 0) out.push({ id: 'stk', c: '', t: t.tdSt, s: t.tdStS, h: 'staking.html' });
     return out;
   }
+  var tdOpen = false;
   function drawTodo(root) {
     var t = L(), it = items();
-    root.innerHTML = '<div class="gh-td"><div class="gh-td-hd">' + esc(t.tdT) + (it.length ? '<b>' + it.length + '</b>' : '') + '</div>'
+    var h = '<button type="button" class="gh-tdb" data-tdb="1" aria-expanded="' + tdOpen + '" aria-label="' + esc(t.tdT) + ' (' + it.length + ')" title="' + esc(t.tdT) + '">'
+      + '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 6.5 12 13l8.5-6.5"></path></svg>'
+      + (it.length ? '<b class="gh-tdb-n">' + it.length + '</b>' : '') + '</button>';
+    if (tdOpen) h += '<div class="gh-td" role="dialog" aria-label="' + esc(t.tdT) + '"><div class="gh-td-hd">' + esc(t.tdT) + (it.length ? '<b>' + it.length + '</b>' : '') + '</div>'
       + (it.length ? '<div class="gh-td-l">' + it.map(function (x) {
         return '<a class="gh-td-i ' + x.c + '" href="' + x.h + '" data-td="' + x.id + '"><span class="gh-td-c" aria-hidden="true"></span><span class="gh-td-t"><b>' + esc(x.t) + '</b><span>' + esc(x.s) + '</span></span><span class="gh-td-a" aria-hidden="true">→</span></a>';
       }).join('') + '</div>' : '<div class="gh-td-e">' + esc(t.tdE) + '</div>') + '</div>';
+    root.innerHTML = h;
   }
   function initTodo() {
     var root = document.getElementById('gh-todo'); if (!root || root.getAttribute('data-on')) return; root.setAttribute('data-on', '1');
     root.addEventListener('click', function (e) {
+      if (e.target.closest('[data-tdb]')) { tdOpen = !tdOpen; drawTodo(root); return; }
       var a = e.target.closest('[data-td]'); if (!a) return; var id = a.getAttribute('data-td');
       if (id === 'ph') put('ghTodoPh', false); else { var g = get('ghTodoGone', []) || []; if (g.indexOf(id) < 0) g.push(id); put('ghTodoGone', g); }
+      tdOpen = false;
     });
+    document.addEventListener('click', function (e) { if (tdOpen && e.target.isConnected && !root.contains(e.target)) { tdOpen = false; drawTodo(root); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tdOpen) { tdOpen = false; drawTodo(root); } });
+    if (/gh-todo/.test(location.hash)) tdOpen = true;
     drawTodo(root);
   }
 
