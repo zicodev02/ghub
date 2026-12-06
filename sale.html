@@ -11,7 +11,7 @@
 <script src="./news.js?v=20261206e"></script>
 <script src="./preview.js?v=20261206a"></script>
 <script src="./type.js?v=20261206b"></script>
-<script src="./ca.js?v=20261205a"></script><script src="./hand.js?v=20261205a"></script>
+<script src="./ca.js?v=20261206a"></script><script src="./hand.js?v=20261205a"></script>
 </head>
 <body>
 <x-dc>
@@ -199,14 +199,11 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 <div style="width:72px;height:72px;border-radius:18px;background:#262626" aria-hidden="true"></div>
 <div style="display:flex;flex-direction:column;gap:6px">
 <h1 style="margin:0;font-family:'Russo One',var(--gh-cjk),sans-serif;font-weight:400;letter-spacing:-.01em;font-size:40px;line-height:1.1">[PROJECT NAME]</h1>
-<div style="color:#A6A6A6">$[TICKER] · Fixed-price sale · {{ roundLabel }}</div><div class="gh-carow"><span class="gh-ca" role="button" tabindex="0" data-ca="{{ caFull }}" title="Copy contract address" aria-label="Copy contract address"><span class="gh-ca-l">CA</span><code>{{ caShort }}</code><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></span><a class="gh-cax gh-cax-t" href="{{ caUrl }}" target="_blank" rel="noopener noreferrer" title="View contract on GIWA Sepolia explorer">View contract <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 3h4v4M13 3L7 9M11 9.5V13H3V5h3.5"/></svg></a></div>
+<div class="gh-slrow"><span class="gh-sltk">$[TICKER]</span><span class="gh-slk"></span></div><div class="gh-carow"><span class="gh-ca" role="button" tabindex="0" data-ca="{{ caFull }}" title="Copy contract address" aria-label="Copy contract address"><span class="gh-ca-l">CA</span><code>{{ caShort }}</code><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></span><a class="gh-cax gh-cax-t" href="{{ caUrl }}" target="_blank" rel="noopener noreferrer" title="View contract on GIWA Sepolia explorer">View contract <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 3h4v4M13 3L7 9M11 9.5V13H3V5h3.5"/></svg></a></div>
 </div>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:10px">
 <span style="{{ statusChip }}">{{ statusLabel }}</span>
-<a href="#" style="border:1px solid #363636;border-radius:999px;padding:8px 14px;font-size:14px">Website</a>
-<a href="#" style="border:1px solid #363636;border-radius:999px;padding:8px 14px;font-size:14px">X</a>
-<a href="#" style="border:1px solid #363636;border-radius:999px;padding:8px 14px;font-size:14px">Docs</a>
 </div>
 </div>
 

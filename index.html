@@ -11,7 +11,7 @@
 <script src="./news.js?v=20261206e"></script>
 <script src="./preview.js?v=20261206a"></script>
 <script src="./type.js?v=20261206b"></script>
-<script src="./ca.js?v=20261205a"></script>
+<script src="./ca.js?v=20261206a"></script>
 </head>
 <body>
 <x-dc>
@@ -1395,7 +1395,7 @@ class Component extends DCLogic {
       return {
         num: String(i + 1).padStart(2, '0'), barBlock: 'display:block;' + (d.st === 'upcoming' ? 'width:0;height:6px' : bar(d.pct, d.failed ? '#FFB4A8' : d.st === 'ended' ? '#5A5A5A' : '#F26B5E').replace('height:8px', 'height:6px')),
         caShort: d.ca.slice(0, 6) + '…' + d.ca.slice(-4), ca: d.ca, caUrl: 'https://sepolia-explorer.giwa.io/address/' + d.ca, name: d.name, ticker: (d.ticker.replace('$', '') + '/' + (((h) => { for (const ch of d.name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % 5 === 2 ? 'ETH' : 'GHUB'; })(7))), round: (d.allow ? 'Allowlist round' : 'Public round') + ' · ' + d.type[0].toUpperCase() + d.type.slice(1),
-        saleHref: 'sale.html?t=' + encodeURIComponent(d.name) + '&k=' + encodeURIComponent(d.ticker.replace('$', '')) + '&mc=' + Math.round(mcOf(d)) + '&ca=' + d.ca,
+        saleHref: 'sale.html?t=' + encodeURIComponent(d.name) + '&k=' + encodeURIComponent(d.ticker.replace('$', '')) + '&mc=' + Math.round(mcOf(d)) + '&ca=' + d.ca + '&s=' + (() => { const m = metaOf(d); return (m.web ? 'w' : '') + (m.x ? 'x' : '') + (m.tg ? 't' : ''); })(),
         cardCls: 'gh-card' + (d.hype ? ' gh-hype gh-' + d.hype : ''), gridCls: 'gh-card gh-grid-c' + (d.hype ? ' gh-hype gh-' + d.hype : '') + (i < 3 ? ' gh-rk gh-rk' + (i + 1) : ''), cfS: (s.flDs && metaOf(d).ds) || (s.flSm && metaOf(d).sm) ? '' : 'display:none', dsS: s.flDs && metaOf(d).ds ? '' : 'display:none', dsL: FLX.ds, dsT: FLX.dsT, smS: s.flSm && metaOf(d).sm ? '' : 'display:none', smTxt: metaOf(d).sm + ' ' + FLX.smU, smT: FLX.smT.replace('{n}', metaOf(d).sm), medCls: i < 3 ? 'gh-medal gh-m' + (i + 1) : 'gh-medal gh-m0', medN: i < 3 ? ['1st', '2nd', '3rd'][i] : '', medT: i < 3 ? ['1st place', '2nd place', '3rd place'][i] + ' in the current sort' : '',
         hypeLabel: d.hype === 'ath' ? '★ NEW ATH' : d.hype === 'pump' ? '▲ PUMPING +' + (d.pump || 142) + '%' : '',
         tAudit: d.audit ? 'Audited' : 'No audit', tAuditS: d.audit ? tOk : tNo, tKyc: d.kyc ? 'KYC' : 'No KYC', tKycS: d.kyc ? tOk : tNo,
