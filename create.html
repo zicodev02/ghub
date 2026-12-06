@@ -221,9 +221,11 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 </div>
 <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6"><span style="display:flex;justify-content:space-between;gap:10px"><span class="gh-caps">Short pitch, shown on the sale card</span><span style="{{ pitchCountS }}">{{ pitchCount }}</span></span><textarea rows="2" maxlength="60" value="{{ f.pitch }}" onInput="{{ set.pitch }}" placeholder="One or two sentences" style="{{ inp }}"></textarea></label>
 <div style="display:flex;align-items:center;gap:14px;border:1px dashed #363636;border-radius:14px;padding:16px">
-<div style="width:56px;height:56px;border-radius:14px;background:#262626" aria-hidden="true"></div>
-<div style="flex:1;font-size:14px;color:#A6A6A6">Logo: square PNG or SVG, 512 px or larger</div>
-<button style="background:#262626;color:#F2F2F2;border:0;border-radius:6px;padding:12px 16px;font-weight:600;min-height:44px">Upload</button>
+<div style="{{ logoBox }}" aria-hidden="true"></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:14px;color:#A6A6A6;min-width:0;overflow-wrap:anywhere"><span>{{ logoMsg }}</span><span style="{{ logoErrS }}">{{ logoErr }}</span></div>
+<input id="gh-logo-in" type="file" accept="image/png,image/svg+xml,image/jpeg,image/webp,image/gif" onChange="{{ pickLogo }}" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+<button type="button" onClick="{{ rmLogo }}" style="{{ rmLogoS }}">Remove</button>
+<label for="gh-logo-in" role="button" tabindex="0" onKeyDown="{{ logoKey }}" style="display:inline-flex;align-items:center;background:#262626;color:#F2F2F2;border:0;border-radius:6px;padding:0 16px;font-size:14px;font-weight:600;min-height:44px;cursor:pointer">{{ logoBtn }}</label>
 </div>
 <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#A6A6A6"><span>Website <span style="color:#6B6B6B;font-weight:500">(optional)</span></span><input value="{{ f.site }}" onInput="{{ set.site }}" placeholder="https://" style="{{ inp }}"></label>
 <div class="gh-2c" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
@@ -675,6 +677,21 @@ class Component extends DCLogic {
       pu, pairLabel: pairO.l, lPrice: 'Price per token (' + pu + ')', lSoft: 'Soft cap (' + pu + ')', lHard: 'Hard cap (' + pu + ', from price × tokens)', phMin: 'Min (' + pu + ')', phMax: 'Max (' + pu + ')', pairsMain: PAIRS.filter((p) => !p.st).map(pairItem), pairsStock: PAIRS.filter((p) => p.st).map(pairItem),
       supplyOpts, supplyShort: short(supply), supplyNote: supply >= 1e9 ? fmt(supply, 0) + ' tokens' : 'Needs to be at least 1,000,000,000 tokens.', supplyNoteC: supply >= 1e9 ? '#8F8F8F' : '#FFB4A8',
       inpFlex: 'background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:10px 14px;color:#F2F2F2;font-size:15px;flex:1 1 160px;min-width:140px',
+      logoBox: 'flex:none;width:56px;height:56px;border-radius:14px;background:' + (f.logo ? '#141414 url("' + f.logo + '") center/cover no-repeat' : '#262626'),
+      logoMsg: f.logo ? (f.logoName || 'Logo added') : 'Logo: square PNG or SVG, 512 px or larger',
+      logoErr: (this.state && this.state.logoErr) || '', logoErrS: (this.state && this.state.logoErr) ? 'font-size:12px;color:#F26B5E' : 'display:none',
+      logoBtn: f.logo ? 'Change' : 'Upload',
+      rmLogoS: f.logo ? 'background:transparent;color:#A6A6A6;border:1px solid #363636;border-radius:6px;padding:0 14px;font-size:14px;font-weight:600;min-height:44px' : 'display:none',
+      rmLogo: () => { setFv({ logo: '', logoName: '' }); const i = document.getElementById('gh-logo-in'); if (i) i.value = ''; },
+      logoKey: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const i = document.getElementById('gh-logo-in'); if (i) i.click(); } },
+      pickLogo: (e) => {
+        const file = e.target.files && e.target.files[0]; if (!file) return;
+        if (!/^image\//.test(file.type)) { this.setState({ logoErr: 'That file is not an image. Use PNG, SVG, JPG or WebP.' }); return; }
+        if (file.size > 2 * 1024 * 1024) { this.setState({ logoErr: 'That image is over 2 MB. Please use a smaller file.' }); return; }
+        const rd = new FileReader();
+        rd.onload = () => { this.setState({ logoErr: '' }); setFv({ logo: String(rd.result), logoName: file.name }); };
+        rd.readAsDataURL(file);
+      },
       feeTxt, feeSummary, lpRows, slipOpts, safety, msFeeTxt, msFeeV: msFee, toggleMs: () => setFv({ ms: !f.ms, msFee: f.ms ? '' : Math.max(0, fee - 1) }), taxRows, taxTotal, taxUn, donutS, taxWarnS: taxTotal === 100 || fee === 0 ? 'display:none' : '', unS: taxUn === 0 ? '' : 'color:#F26B5E',
       taxReset: () => setFv({ alloc: { team: 0, holders: 0, charity: 0, burn: 0, liq: 0 } }), charityOn: al.charity > 0,
       minBalNote: 'Wallets holding fewer tokens than this are skipped when holder rewards are paid out. 0 means every holder qualifies.',
@@ -698,8 +715,8 @@ class Component extends DCLogic {
       rsNote: devAmt > 0 ? 'About ' + fmt(rsTok, 0) + ' tokens held for ' + (rsH || 'that account') + '. If nobody claims them, they stay locked. You can\'t take them back.' : 'Set a dev buy above first. The reserved tokens come out of it.',
       devOpts, devNote, devPh: 'Custom (' + pu + ')',
       pvAntiS: f.anti ? '' : 'display:none', pvSoc: socials.join(' · '), pvSocS: socials.length ? '' : 'display:none',
-      pvPfp: (() => { const nm = f.name || 'Token', px = 40; let h = 7; for (const ch of nm) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const a = h % 360, b = (a + 50 + (h >> 9) % 80) % 360; return 'flex:none;width:' + px + 'px;height:' + px + 'px;border-radius:8px;display:inline-grid;place-items:center;font-family:Russo One,sans-serif;font-size:18px;color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.4);background:' + (f.name ? 'linear-gradient(135deg,hsl(' + a + ',72%,58%),hsl(' + b + ',70%,32%))' : '#262626'); })(),
-      pvIni: (f.name || '').replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase(),
+      pvPfp: (() => { const nm = f.name || 'Token', px = 40; let h = 7; for (const ch of nm) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const a = h % 360, b = (a + 50 + (h >> 9) % 80) % 360; return 'flex:none;width:' + px + 'px;height:' + px + 'px;border-radius:8px;display:inline-grid;place-items:center;font-family:Russo One,sans-serif;font-size:18px;color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.4);background:' + (f.logo ? '#141414 url("' + f.logo + '") center/cover no-repeat' : f.name ? 'linear-gradient(135deg,hsl(' + a + ',72%,58%),hsl(' + b + ',70%,32%))' : '#262626'); })(),
+      pvIni: f.logo ? '' : (f.name || '').replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase(),
       pvLock: 'LP locked',
       pvTagLine: ['Paired with ' + pairO.l, fee ? (f.ms ? feeTxt + '→' + msFeeTxt : feeTxt) + ' fee: ' + (usedTax.map((d) => d[1].split(' /')[0].toLowerCase()).join(' + ') || 'not allocated') : 'No trading fee'].join(' · '),
       pvStat1: 'Top 10 holders – · Dev buy ' + (devAmt > 0 ? fmt(devAmt, 4) + ' ' + pu : 'none') + (fee > 0 && al.holders > 0 ? ' · Holders earn ' + al.holders + '% of fees' : ''),
