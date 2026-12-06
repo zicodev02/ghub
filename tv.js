@@ -1,4 +1,4 @@
-/* GHUB: old-TV switch-off when going to Pre-hype, switch-on when it opens. */
+/* GHUB: old-TV switch-off when going to Hub Verified, switch-on when it opens. */
 (function () {
   var css = '.gh-tv{position:fixed;inset:0;z-index:2147483000;pointer-events:none}'
     + '.gh-tv i{position:absolute;left:0;right:0;height:0;background:#000}.gh-tv .t{top:0}.gh-tv .b{bottom:0}'
@@ -350,7 +350,7 @@ document.addEventListener('pointermove', function (e) { var c = e.target.closest
 
 /* GHUB: launch loading screen. A wide jump pad holds the GHUB wordmark; flames and an aura build while the page loads,
    then the wordmark lifts off (the pad stays) and the site appears. Once per browser session; skipped for reduced motion
-   and when the Pre-hype TV effect is playing. */
+   and when the Hub Verified TV effect is playing. */
 (function () {
   try {
     if (sessionStorage.getItem('gh-ld')) return;
