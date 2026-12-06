@@ -6082,5 +6082,12 @@ window.GH_I18N = {
 "连接钱包",
 "Conectar billetera",
 "Kết nối ví"
+],
+"Gas reading comes with mainnet": [
+"가스 수치는 메인넷과 함께 제공됩니다",
+"ガス表示はメインネット開始後に対応",
+"Gas 数值将随主网上线",
+"La lectura de gas llegará con la mainnet",
+"Chỉ số gas sẽ có khi mainnet ra mắt"
 ]
 };

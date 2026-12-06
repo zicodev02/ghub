@@ -514,3 +514,14 @@ document.addEventListener('pointermove', function (e) { var c = e.target.closest
   var k = 0, iv = setInterval(function () { ensure(); if (++k > 40) clearInterval(iv); }, 250);
   document.addEventListener('toggle', function (e) { if (e.target.classList && e.target.classList.contains('gh-more')) ensure(); }, true);
 })();
+
+/* GHUB: Hub Verified perks ladder levels rise in one by one when scrolled into view (Dev, 2026-12-06). */
+(function () {
+  function go() {
+    var el = document.getElementById('ph-perks'); if (!el) return false;
+    if (!('IntersectionObserver' in window)) { el.classList.add('gh-pkin'); return true; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { el.classList.add('gh-pkin'); io.disconnect(); } }); }, { threshold: 0.15 });
+    io.observe(el); return true;
+  }
+  var k = 0, iv = setInterval(function () { if (go() || ++k > 40) clearInterval(iv); }, 250);
+})();

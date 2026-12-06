@@ -7,10 +7,10 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <script src="./preview.js?v=20261207b"></script>
 <script src="./support.js"></script>
-<script src="./tv.js?v=20261207h"></script>
+<script src="./tv.js?v=20261207i"></script>
 <script src="./hud.js?v=20261205b"></script>
 <script src="./news.js?v=20261207c"></script>
-<script src="./type.js?v=20261206b"></script><script src="./i18n-dict.js?v=1"></script><script src="./i18n.js?v=1"></script>
+<script src="./type.js?v=20261206b"></script><script src="./i18n-dict.js?v=2"></script><script src="./i18n.js?v=1"></script>
 <script src="./ca.js?v=20261207a"></script><script src="./hand.js?v=20261207a"></script>
 </head>
 <body>
@@ -161,7 +161,7 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 @media (max-width:699px){.gh-schost{height:400px}.gh-schost .gh-hch-note{display:none}.gh-schost .gh-hch-px{display:none}}
 
 </style>
-<style>.gh-hud{position:fixed;left:12px;bottom:12px;z-index:9990;pointer-events:none;display:flex;flex-direction:column;gap:1px;min-width:150px;padding:6px 9px 7px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.08);border-radius:4px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);font:600 11px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;color:#8F8F8F;text-transform:none;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 #000}.gh-hud-hd{display:flex;align-items:center;gap:6px;color:#F26B5E;font-size:11px;letter-spacing:.16em}.gh-hud-dot{width:6px;height:6px;border-radius:50%;background:#F2463C;display:inline-block}.gh-hud-r{display:flex;justify-content:space-between;gap:12px}.gh-hud-r span{color:#7A7A7A}.gh-hud-r b{font-weight:600;color:#9BF0A8;white-space:nowrap}.gh-hud-r b i{font-style:normal;color:#6B6B6B;margin-left:4px}.gh-hud-r b em{font-style:normal}.gh-hud-t{color:#CDA77B !important}@media (max-width:699px){.gh-hud{left:8px;bottom:8px;min-width:0;padding:4px 7px 5px;font-size:11px;background:rgba(0,0,0,.6)}.gh-hud-hd{font-size:11px}.gh-hud-r{gap:8px}}@media print{.gh-hud{display:none}}</style>
+<style>.gh-hud{position:fixed;left:12px;bottom:12px;z-index:9990;pointer-events:none;display:flex;flex-direction:column;gap:1px;min-width:150px;padding:6px 9px 7px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.08);border-radius:4px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);font:600 11px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;color:#8F8F8F;text-transform:none;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 #000}.gh-hud-hd{display:flex;align-items:center;gap:6px;color:#F26B5E;font-size:11px;letter-spacing:.16em}.gh-hud-dot{width:6px;height:6px;border-radius:50%;background:#F2463C;display:inline-block}.gh-hud-r{display:flex;justify-content:space-between;gap:12px}.gh-hud-r span{color:#7A7A7A}.gh-hud-r b{font-weight:600;color:#9BF0A8;white-space:nowrap}.gh-hud-r b i{font-style:normal;color:#6B6B6B;margin-left:4px}.gh-hud-r b em{font-style:normal}.gh-hud-t{color:#CDA77B !important}.gh-hud-r b.gh-hud-na{color:#6B6B6B}@media (max-width:699px){.gh-hud{left:8px;bottom:8px;min-width:0;padding:4px 7px 5px;font-size:11px;background:rgba(0,0,0,.6)}.gh-hud-hd{font-size:11px}.gh-hud-r{gap:8px}}@media print{.gh-hud{display:none}}</style>
 </helmet>
 <div class="gh-root" onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position:relative;isolation:isolate;background-color:#0C0C0C;color:#F2F2F2;font-family:'Chakra Petch',var(--gh-cjk),system-ui,sans-serif;min-height:100vh">
 <div class="gh-spot" aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--gh-o,0);transition:opacity .3s;-webkit-mask-image:radial-gradient(150px circle at var(--gh-x,-999px) var(--gh-y,-999px),#000,transparent 75%);mask-image:radial-gradient(150px circle at var(--gh-x,-999px) var(--gh-y,-999px),#000,transparent 75%)"></div>
@@ -189,7 +189,7 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 </div>
 </header>
 <div class="gh-onair" aria-hidden="true" style="border-bottom:1px solid #262626;background:rgba(20,8,8,.72)"><div style="padding:8px 32px;min-height:18px"></div></div>
-<div class="gh-hud" aria-label="Network readout" role="status"><span class="gh-hud-x" role="button" tabindex="0" title="Hide stats" aria-label="Hide stats overlay">×</span><div class="gh-hud-hd"><span class="gh-blink gh-hud-dot" aria-hidden="true"></span>LIVE</div><div class="gh-hud-r" data-gh-sample><span>GAS</span><b>{{ rd.gas }}<i>gwei</i></b></div><div class="gh-hud-r" title="Live ETH/USD price, updates every minute"><span>ETH</span><b>{{ rd.eth }} <em style="{{ rd.chgStyle }}">{{ rd.chg }}</em></b></div><div class="gh-hud-r"><span>UTC</span><b class="gh-hud-t">{{ rd.time }}</b></div></div>
+<div class="gh-hud" aria-label="Network readout" role="status"><span class="gh-hud-x" role="button" tabindex="0" title="Hide stats" aria-label="Hide stats overlay">×</span><div class="gh-hud-hd"><span class="gh-blink gh-hud-dot" aria-hidden="true"></span>LIVE</div><div class="gh-hud-r" title="Gas reading comes with mainnet"><span>GAS</span><b class="gh-hud-na">—</b></div><div class="gh-hud-r" title="Live ETH/USD price, updates every minute"><span>ETH</span><b>{{ rd.eth }} <em style="{{ rd.chgStyle }}">{{ rd.chg }}</em></b></div><div class="gh-hud-r"><span>UTC</span><b class="gh-hud-t">{{ rd.time }}</b></div></div>
 <a href="./" class="gh-back" aria-label="Go back">← Back</a>
 
 <main style="max-width:1200px;margin:0 auto;padding:60px 24px 80px;display:flex;flex-direction:column;gap:32px">
