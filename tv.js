@@ -439,6 +439,7 @@ document.addEventListener('pointermove', function (e) { var c = e.target.closest
 (function () {
   var st = document.createElement('style');
   st.textContent = 'header .gh-socs{display:none !important}header nav details.gh-more:not(.gh-nx){display:none !important}'
+    + '.gh-menu a.gh-mhv{color:#B57BFF !important}.gh-menu a.gh-mhv:hover{color:#D3AEFF !important}'
     + '@media (max-width:1799px){header nav{gap:16px !important}}@media (max-width:1439px){header nav{gap:13px !important}header nav .gh-nx summary{font-size:14px}}@media (min-width:1200px) and (max-width:1799px){header>div>.gh-search{width:clamp(220px,calc(100vw - 1180px),460px) !important}}'
     + '@media (max-width:640px){html.gh-mopen header nav{gap:14px !important}header nav .gh-nx summary{font-size:14px}}'
     /* Navigate sits right beside the search bar (Dev, 2026-12-06) */
@@ -485,7 +486,7 @@ document.addEventListener('pointermove', function (e) { var c = e.target.closest
     function a(h, l, sm, cls, ext) { return '<a href="' + h + '"' + (cls ? ' class="' + cls + '"' : '') + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + ' role="menuitem">' + esc(l) + (sm ? ' <small>' + esc(sm) + '</small>' : '') + '</a>'; }
     var hud = nv.querySelector('.gh-hudtg small'), hudOn = hud ? hud.textContent : 'ON';
     var groups = [
-      ['trade', a('create.html', t.launch) + a('./#sales', sales) + a('prehype.html', hv, '', 'gh-mph') + a('swap.html', t.swap) + a('bridge.html', t.bridge, 'GIWA')],
+      ['trade', a('create.html', t.launch) + a('prehype.html', hv, '', 'gh-mhv') + a('./#sales', sales) + a('swap.html', t.swap) + a('bridge.html', t.bridge, 'GIWA')],
       ['earn', a('airdrop.html', t.air, t.prev) + a('staking.html', t.stake, t.soon) + a('buyback.html', t.buy, t.soon) + a('referral.html', t.ref, t.soon)],
       ['learn', a('./#why', t.why) + a('security.html', t.sec) + a('./#faq', t.faq) + a('builders.html', t.api) + a('https://docs.giwa.io', t.docs, '', '', true)
         + '<hr><span class="gh-mgl">' + esc(t.disp) + '</span><button type="button" class="gh-hudtg" role="menuitem">' + esc(t.stats) + ' <small class="' + (hudOn === 'ON' ? 'on' : '') + '">' + esc(hudOn) + '</small></button>'],
