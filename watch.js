@@ -19,8 +19,53 @@
     if (card) return fromCard(card.querySelector('.gh-wl-add') || card);
     return { n: name, tk: tk ? tk.textContent.trim().replace('$', '') : '', chg: cells[4] ? cells[4].textContent.trim() : '', px: cells[2] ? cells[2].textContent.trim() : '', ini: name.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2), bg: '#262626' };
   }
+
+  // tokens people can add from the panel's + button (sample catalog until the API is live) + current holdings
+  var CAT = [['Quiet Quokka','QUOKKA/ETH'],['Cloud Kimchi','CKIM/GHUB'],['Ironbark Compute','IRNBK/GHUB'],['Ember Engine','EMBER/GHUB'],['Copper Comet Club','CCOMET/GHUB'],['Silverline Oracle','SLVR/GHUB'],['Waffle Wizard','WAFFLE/GHUB'],['Lunar Lychee','LYCHEE/GHUB'],['Prism Harbor','PRISM/GHUB'],['Orbital Lantern DAO','ORBIT/ETH'],['Hotpot Heroes','HOTPOT/GHUB'],['Hanok Heights Finance','HANOK/GHUB'],['Neon Tiger Club','NTIGER/GHUB']];
+  function hs(t) { var h = 7; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return h; }
+  function mk(n, tk) {
+    var h = hs(n), hue = h % 360, px = (2 + h % 900) / 1e7, chg = ((h >>> 8) % 900) / 10 - 30;
+    return { n: n, tk: tk, px: px.toPrecision(2).replace(/e-(\d+)/, function (m, d) { return 'e-' + d; }) + ' ETH', chg: (chg >= 0 ? '+' : '') + chg.toFixed(1) + '%',
+      ini: n.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase(), bg: 'linear-gradient(135deg,hsl(' + hue + ',72%,58%),hsl(' + ((hue + 80) % 360) + ',70%,32%))' };
+  }
+  function fixPx(t) { var v = parseFloat(t.px); if (v && v < 1) t.px = v.toFixed(Math.max(2, 1 - Math.floor(Math.log10(v)) + 1)) + ' ETH'; return t; }
+  function catalog() {
+    var out = [], seen = {};
+    document.querySelectorAll('.gh-hc:not(.gh-hc-e) .gh-wl-add').forEach(function (b) { var t = fromCard(b); if (t && t.n && !seen[t.n]) { seen[t.n] = 1; t.held = 1; out.push(t); } });
+    CAT.forEach(function (c) { if (!seen[c[0]]) { seen[c[0]] = 1; out.push(fixPx(mk(c[0], c[1]))); } });
+    return out;
+  }
+  var pickQ = '', picking = false;
+  function renderPick() {
+    var box = document.querySelector('.gh-wl-pick'); if (!box) return;
+    var a = load(), q = pickQ.trim().toLowerCase(), ca = (pickQ.match(/0x[a-fA-F0-9]{40}/) || [])[0], items = catalog();
+    if (ca) items = [fixPx(Object.assign(mk('Unlisted ' + ca.slice(0, 6) + '…' + ca.slice(-4), 'CA ' + ca.slice(0, 6) + '…' + ca.slice(-4)), { ca: ca }))];
+    else if (q) items = items.filter(function (t) { return (t.n + ' ' + t.tk).toLowerCase().indexOf(q) >= 0; });
+    box.querySelector('.gh-wl-res').innerHTML = items.length ? items.map(function (t, i) {
+      var on = has(a, t.n);
+      return '<button type="button" class="gh-wl-pr' + (on ? ' on' : '') + '" data-k="' + esc(JSON.stringify(t)) + '"><span class="gh-wl-pf" style="background:' + esc(t.bg) + '">' + esc(t.ini) + '</span>'
+        + '<span class="gh-wl-nm"><b>' + esc(t.n) + '</b><span>' + esc(t.tk) + (t.held ? ' · held' : '') + '</span></span><span class="gh-wl-pa">' + (on ? '✓' : '+') + '</span></button>';
+    }).join('') : '<div class="gh-wl-empty">No match. Try a name, a ticker, or paste a contract address.</div>';
+  }
+  function setPicking(on) {
+    picking = on; var w = document.querySelector('.gh-wl'); if (!w) return;
+    w.classList.toggle('gh-wl-picking', on);
+    if (on) { pickQ = ''; var i = w.querySelector('.gh-wl-q'); if (i) { i.value = ''; setTimeout(function () { i.focus(); }, 50); } renderPick(); }
+  }
+  function ensureUI() {
+    var body = document.querySelector('.gh-wl-body'); if (!body || body.querySelector('.gh-wl-plus')) return;
+    var plus = document.createElement('div'); plus.className = 'gh-wl-plus';
+    plus.innerHTML = '<button type="button" class="gh-wl-pbtn" aria-label="Add a token to your watchlist"><span aria-hidden="true">+</span></button><span>Add a token</span>';
+    body.appendChild(plus);
+    var pick = document.createElement('div'); pick.className = 'gh-wl-pick';
+    pick.innerHTML = '<div class="gh-wl-ph"><input class="gh-wl-q" type="text" placeholder="Search name, ticker or paste CA" aria-label="Search tokens to add" autocomplete="off"><button type="button" class="gh-wl-done">Done</button></div><div class="gh-wl-res"></div>';
+    body.appendChild(pick);
+    pick.querySelector('.gh-wl-q').addEventListener('input', function (e) { pickQ = e.target.value; renderPick(); });
+    pick.querySelector('.gh-wl-q').addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); setPicking(false); } });
+  }
   function has(a, n) { return a.some(function (x) { return x.n === n; }); }
   function render() {
+    ensureUI();
     var a = load(), list = document.querySelector('.gh-wl-list'), cnt = document.querySelector('.gh-wl-n');
     if (cnt) cnt.textContent = a.length;
     if (list) {
@@ -60,6 +105,10 @@
     }
     var rm = t.closest('.gh-wl-rm');
     if (rm) { e.preventDefault(); var a2 = load(); a2.splice(+rm.getAttribute('data-i'), 1); save(a2); render(); return; }
+    if (t.closest('.gh-wl-pbtn')) { e.preventDefault(); setPicking(true); return; }
+    if (t.closest('.gh-wl-done')) { e.preventDefault(); setPicking(false); return; }
+    var pr = t.closest('.gh-wl-pr');
+    if (pr) { e.preventDefault(); var tk = JSON.parse(pr.getAttribute('data-k')), a3 = load(); delete tk.held; if (has(a3, tk.n)) a3 = a3.filter(function (x) { return x.n !== tk.n; }); else a3.unshift(tk); save(a3); render(); renderPick(); return; }
     var hd = t.closest('.gh-wl-hd');
     if (hd) { e.preventDefault(); setCollapsed(!hd.closest('.gh-wl').classList.contains('gh-wl-c')); }
   }, true);
