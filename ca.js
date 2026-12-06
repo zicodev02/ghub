@@ -44,12 +44,12 @@
     var box = document.querySelector('.gh-slk'); if (!box) return false;
     if (box.getAttribute('data-done')) return true;
     if (!document.getElementById('gh-slk-css')) { var st = document.createElement('style'); st.id = 'gh-slk-css'; st.textContent = css; document.head.appendChild(st); }
-    var q = new URLSearchParams(location.search), k = (q.get('k') || 'token').replace('$', ''), slug = k.toLowerCase();
+    var q = new URLSearchParams(location.search), k = (q.get('k') || (q.get('t') ? 'token' : 'DUMPL')).replace('$', ''), slug = k.toLowerCase();
     var have = q.has('s') ? q.get('s') : 'wxt';
     var url = { w: 'https://example.com/' + slug, x: 'https://x.com/search?q=%24' + k.toUpperCase(), t: 'https://t.me/s/' + slug + '_sample' };
     var h = '';
     'wxt'.split('').forEach(function (c) { if (have.indexOf(c) >= 0) h += '<a href="' + url[c] + '" target="_blank" rel="noopener noreferrer" title="' + NM[c] + ' (sample link)" aria-label="' + NM[c] + ' (sample link)">' + IC[c] + NM[c] + '</a>'; });
-    var tkEl = document.querySelector('.gh-sltk'); if (tkEl && q.get('k') && tkEl.textContent.indexOf('[TICKER]') >= 0) tkEl.textContent = '$' + k.toUpperCase();
+    var tkEl = document.querySelector('.gh-sltk'); if (tkEl && tkEl.textContent.indexOf('[TICKER]') >= 0) tkEl.textContent = '$' + k.toUpperCase();
     box.innerHTML = h || '<span class="gh-slk-n">No links listed</span>';
     box.setAttribute('data-done', '1');
     return true;

@@ -44,6 +44,7 @@
     }
     t = t.replace(/@sample_creator/g, '@creator');
     t = t.replace(/0x\[[A-Z ]+\](…\[[A-Z]+\])?/g, 'Not deployed yet').replace(/^\[(CONTRACT ADDRESS)\]$/, 'Not deployed yet');
+    t = t.replace(/\[COUNTDOWN\]/g, 'soon').replace(/\[TGE %\] at TGE, then monthly/, 'Set by the team').replace(/^\[(TOKENS FOR SALE|START DATE, UTC|END DATE, UTC|LOCK PERIOD|DATE, UTC|END DATE)\]$/, 'TBA').replace(/\[(HARD CAP|PRICE|RAISED)\] ETH/g, 'TBA');
     t = t.replace(/\[(FEE|X|APR)\]%/g, 'TBA').replace(/^\[(AMOUNT|DATE|USD)\]$/, 'TBA').replace(/\[GHUB TOKEN\]/g, 'GHUB').replace(/≈ \$\[USD\]/g, '');
     return t === o ? null : t;
   }
@@ -56,6 +57,7 @@
       var t = n.data.trim(); if (!t) return;
       if (NOTICE.test(t)) { hide(p.closest('div,p') || p); return; }
       if (LABEL.test(t) && p.textContent.trim() === t) { hide(p); return; }
+      if (/^\[[^\]]{25,}\]$/.test(t)) { hide(p); return; }
       var c = clean(n.data);
       if (c != null) { n.data = c; if (!p.textContent.trim()) hide(p); }
     });

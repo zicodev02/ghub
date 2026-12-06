@@ -37,7 +37,7 @@
   function fill(bar) {
     var inner = bar.firstElementChild; if (!inner || inner.getAttribute('data-tk') === lg()) return;
     inner.setAttribute('data-tk', lg()); bar.removeAttribute('aria-hidden'); bar.setAttribute('aria-label', 'Announcements');
-    var one = N.map(function (x) { return window.GH_LIVE && x.c === 'ph' ? Object.assign({}, x, { h: 'prehype.html', t: PHL }) : x; }).map(item).join('');
+    var one = N.map(item).join('');
     inner.innerHTML = '<div class="gh-tk-w"><span class="gh-tk-lb"><i aria-hidden="true"></i>' + LB[lg()] + '</span><div class="gh-tk-vp"><div class="gh-tk-tr">' + one + one.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ') + '</div></div></div>';
     var tr = inner.querySelector('.gh-tk-tr');
     requestAnimationFrame(function () { var w = tr.scrollWidth / 2; tr.style.setProperty('--gh-tk-d', Math.max(40, w / 55).toFixed(1) + 's'); });

@@ -5,13 +5,13 @@
 <title>Sale · GHUB</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<script src="./preview.js?v=20261207a"></script>
+<script src="./preview.js?v=20261207b"></script>
 <script src="./support.js"></script>
 <script src="./tv.js?v=20261207b"></script>
 <script src="./hud.js?v=20261205b"></script>
-<script src="./news.js?v=20261207b"></script>
+<script src="./news.js?v=20261207c"></script>
 <script src="./type.js?v=20261206b"></script>
-<script src="./ca.js?v=20261206a"></script><script src="./hand.js?v=20261205a"></script>
+<script src="./ca.js?v=20261207a"></script><script src="./hand.js?v=20261207a"></script>
 </head>
 <body>
 <x-dc>
@@ -192,8 +192,7 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 <div class="gh-hud" aria-label="Network readout" role="status"><span class="gh-hud-x" role="button" tabindex="0" title="Hide stats" aria-label="Hide stats overlay">×</span><div class="gh-hud-hd"><span class="gh-blink gh-hud-dot" aria-hidden="true"></span>LIVE</div><div class="gh-hud-r" data-gh-sample><span>GAS</span><b>{{ rd.gas }}<i>gwei</i></b></div><div class="gh-hud-r" title="Live ETH/USD price, updates every minute"><span>ETH</span><b>{{ rd.eth }} <em style="{{ rd.chgStyle }}">{{ rd.chg }}</em></b></div><div class="gh-hud-r"><span>UTC</span><b class="gh-hud-t">{{ rd.time }}</b></div></div>
 <a href="./" class="gh-back" aria-label="Go back">← Back</a>
 
-<div data-gh-empty style="max-width:1100px;margin:0 auto;padding:60px 24px 80px"><div class="gh-empty"><h3>This sale is not live yet</h3><p>No tokens have launched on GHUB so far. When a sale opens, its page shows the chart, raise progress, contract details and the team's links here.</p><div class="gh-empty-b"><a class="p" href="create.html">Launch a token</a><a class="ph" href="prehype.html">Hub Verified: featured projects</a><a href="./">Back to home</a></div></div></div>
-<main data-gh-sample style="max-width:1200px;margin:0 auto;padding:60px 24px 80px;display:flex;flex-direction:column;gap:32px">
+<main style="max-width:1200px;margin:0 auto;padding:60px 24px 80px;display:flex;flex-direction:column;gap:32px">
 
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:20px;justify-content:space-between">
 <div style="display:flex;align-items:center;gap:16px">
@@ -204,7 +203,7 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 </div>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:10px">
-<span style="{{ statusChip }}">{{ statusLabel }}</span>
+<span style="{{ statusChip }}">{{ statusLabel }}</span><span data-gh-empty title="Example token shown while GHUB gets ready to launch" style="align-self:center;border:1px solid #363636;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;letter-spacing:.12em;color:#8F8F8F">Example</span>
 </div>
 </div>
 
@@ -539,7 +538,7 @@ class Component extends DCLogic {
       statusChip: 'font-size:13px;font-weight:600;border-radius:999px;padding:8px 14px;' + status[1],
       raisedText: fmt(raised, 2), hardCap, softCap,
       barStyle: 'width:' + PG.pct + '%;height:12px;background:' + (phase === 'refund' ? '#FFB4A8' : PG.c) + ';border-radius:999px',
-      progH: PG.h, progHS: PG.mode === 'none' ? 'display:none' : 'display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B', progSecS: PG.mode === 'none' ? 'display:none;' : '',
+      progH: PG.h, progHS: PG.mode === 'none' ? 'display:none' : 'display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B', progSecS: PG.mode === 'none' ? 'display:none !important;' : '',
       progBig: PG.big, progOf: PG.of, progL: PG.l, progR: PG.r,
       softMark: PG.mode !== 'demo' ? 'display:none' : 'position:absolute;left:' + (softCap / hardCap * 100) + '%;top:-4px;width:2px;height:20px;background:#F2F2F2',
       timeText: phase === 'live' ? 'Ends in [COUNTDOWN]' : 'Ended [END DATE]',

@@ -5,11 +5,11 @@
 <title>GHUB Hub Verified</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<script src="./preview.js?v=20261207a"></script>
+<script src="./preview.js?v=20261207b"></script>
 <script src="./support.js"></script>
 <script src="./tv.js?v=20261207b"></script>
 <script src="./hud.js?v=20261205b"></script>
-<script src="./news.js?v=20261207b"></script>
+<script src="./news.js?v=20261207c"></script>
 <script src="./type.js?v=20261206b"></script>
 </head>
 <body>
@@ -304,6 +304,8 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 .gh-pfm .gh-pfxb{justify-content:flex-start;gap:10px}
 .gh-pfxb .gh-pfx-on{display:none;text-transform:none}html[data-ghx] .gh-pfxb .gh-pfx-off{display:none}html[data-ghx] .gh-pfxb .gh-pfx-on{display:inline}
 .gh-hsel{-webkit-appearance:none;-moz-appearance:none;appearance:none;font-family:inherit !important;font-weight:500 !important;font-size:15px !important;text-transform:uppercase !important;letter-spacing:normal;width:auto !important;padding:0 24px 0 4px !important;cursor:pointer;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 16 16' fill='none' stroke='%23F2F2F2' stroke-width='2.4'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 6px center/10px 10px !important}.gh-hsel option{background:#141414;color:#F2F2F2;text-transform:none}
+html.gh-live .gh-grid-c::after,html.gh-live a.gh-phc:not(.gh-phslot)::after{content:"Example";position:absolute;right:10px;bottom:8px;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#5A5A5A;pointer-events:none}html.gh-live a.gh-phc{position:relative}
+html.gh-live .gh-phtv{position:relative}html.gh-live .gh-phtv::after{content:"Example";position:absolute;right:14px;top:10px;font-size:10px;font-weight:600;letter-spacing:.12em;color:#7A6A9A}
 </style>
 <style>.gh-hud{position:fixed;left:12px;bottom:12px;z-index:9990;pointer-events:none;display:flex;flex-direction:column;gap:1px;min-width:150px;padding:6px 9px 7px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.08);border-radius:4px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);font:600 11px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;color:#8F8F8F;text-transform:none;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 #000}.gh-hud-hd{display:flex;align-items:center;gap:6px;color:#F26B5E;font-size:11px;letter-spacing:.16em}.gh-hud-dot{width:6px;height:6px;border-radius:50%;background:#F2463C;display:inline-block}.gh-hud-r{display:flex;justify-content:space-between;gap:12px}.gh-hud-r span{color:#7A7A7A}.gh-hud-r b{font-weight:600;color:#9BF0A8;white-space:nowrap}.gh-hud-r b i{font-style:normal;color:#6B6B6B;margin-left:4px}.gh-hud-r b em{font-style:normal}.gh-hud-t{color:#CDA77B !important}@media (max-width:699px){.gh-hud{left:8px;bottom:8px;min-width:0;padding:4px 7px 5px;font-size:11px;background:rgba(0,0,0,.6)}.gh-hud-hd{font-size:11px}.gh-hud-r{gap:8px}}@media print{.gh-hud{display:none}}</style>
 </helmet>
@@ -352,14 +354,12 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <p class="gh-phsub">{{ t.phSub }}</p>
 <div class="gh-phctas"><a href="#ph-apply" class="gh-phbtn gh-phbtnp">{{ t.phApply }}</a><a href="#ph-how" class="gh-phbtn gh-phbtng">How featuring works</a></div>
 <div class="gh-phstats">
-<div data-gh-sample><b>{{ phCount }}</b><span>Featured launches</span></div>
-<div data-gh-sample><b>{{ spot.short }}</b><span>Until the next one</span></div>
-<div data-gh-empty><b>Open</b><span>Applications, before or after launch</span></div>
+<div><b>{{ phCount }}</b><span>Featured launches</span></div>
+<div><b>{{ spot.short }}</b><span>Until the next one</span></div>
 <div><b>3 checks</b><span>Contract, team, tokenomics</span></div>
 </div>
 </div>
-<div data-gh-empty class="gh-phtv"><div class="gh-phscr" style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;min-height:300px"><div class="gh-phscr-top" style="width:100%"><span class="gh-phnext"><span class="gh-phrec" aria-hidden="true"></span>Next up</span></div><div class="gh-phname" style="font-size:26px">First verified projects coming soon</div><p class="gh-phpitch">Projects appear here once they pass review, whether they are still to launch or already trading. Want yours to be first?</p><a href="#ph-apply" class="gh-phbtn gh-phbtnp">{{ t.phApply }}</a></div><div class="gh-phtvbase" aria-hidden="true"><span>GHUB · CH 01</span><span class="gh-phknobs"><i></i><i></i></span></div></div>
-<a data-gh-sample href="sale.html" class="gh-phtv" aria-label="Next up: {{ spot.name }}">
+<a href="{{ spot.href }}" class="gh-phtv" aria-label="Next up: {{ spot.name }}">
 <div class="gh-phscr">
 <div class="gh-phscr-top"><span class="gh-phnext"><span class="gh-phrec" aria-hidden="true"></span>Next up</span><span class="gh-phspon">{{ t.phSponsored }}</span></div>
 <div class="gh-phid"><div class="gh-phpfp gh-phpfpl" style="{{ spot.pfp }}" aria-hidden="true">{{ spot.ini }}</div><div><div class="gh-phname">{{ spot.name }}</div><div class="gh-phtk">{{ spot.ticker }} · {{ spot.type }}</div></div></div>
@@ -380,7 +380,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <div class="gh-phhead"><div><div class="gh-pheb">The lineup</div><h2 id="ph-line">Verified projects</h2></div><span class="gh-phspon">{{ t.phSponsored }}</span></div>
 <div class="gh-phlist">
 <sc-for list="{{ lineup }}" as="f" hint-placeholder-count="5">
-<a data-gh-sample href="sale.html" class="gh-card gh-phc">
+<a href="{{ f.href }}" class="gh-card gh-phc">
 <div class="gh-phc-top"><span class="gh-phch">CH {{ f.ch }}</span><span class="gh-phvet"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke-linecap="square"></path></svg>{{ t.phVetted }}</span></div>
 <div class="gh-phid"><div class="gh-phpfp" style="{{ f.pfp }}" aria-hidden="true">{{ f.ini }}</div><div><div class="gh-phname">{{ f.name }}</div><div class="gh-phtk">{{ f.ticker }} · {{ f.type }}</div></div></div>
 <p class="gh-phpitch">{{ f.pitch }}</p>
@@ -393,13 +393,13 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 </div>
 </section>
 
-<section data-gh-sample class="gh-phin gh-phsec" aria-labelledby="ph-sched">
+<section class="gh-phin gh-phsec" aria-labelledby="ph-sched">
 <div class="gh-phhead"><div><div class="gh-pheb">Schedule</div><h2 id="ph-sched">Next two weeks</h2></div><span class="gh-phnote">Times in your local time zone</span></div>
 <div class="gh-phtl-wrap"><div class="gh-phtl">
 <div class="gh-phtl-line" aria-hidden="true"></div>
 <div class="gh-phtl-now" aria-hidden="true"><i></i><span>Now</span></div>
 <sc-for list="{{ sched }}" as="m">
-<a href="sale.html" class="{{ m.cls }}" style="{{ m.pos }}"><i aria-hidden="true"></i><b>{{ m.ticker }}</b><span>{{ m.date }}</span></a>
+<a href="{{ m.href }}" class="{{ m.cls }}" style="{{ m.pos }}"><i aria-hidden="true"></i><b>{{ m.ticker }}</b><span>{{ m.date }}</span></a>
 </sc-for>
 </div></div>
 </section>
@@ -853,7 +853,7 @@ class Component extends DCLogic {
           const sec = Math.floor(Math.max(0, d.start - now) / 1000), dd = Math.floor(sec / 86400), hh = Math.floor(sec / 3600) % 24, mm = Math.floor(sec / 60) % 60, ss = sec % 60;
           let h = 0; for (const c of d.name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
           const hue = 250 + h % 45, m = META[d.name] || ['', 50];
-          return { name: d.name, ticker: (d.ticker.replace('$', '') + '/' + (((h) => { for (const ch of d.name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % 5 === 2 ? 'ETH' : 'GHUB'; })(7))), type: d.type[0].toUpperCase() + d.type.slice(1), when: when(d.start), start: d.start, ch: p(i + 1),
+          return { href: 'sale.html?t=' + encodeURIComponent(d.name) + '&k=' + d.ticker.replace('$', '') + '&s=wxt', name: d.name, ticker: (d.ticker.replace('$', '') + '/' + (((h) => { for (const ch of d.name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % 5 === 2 ? 'ETH' : 'GHUB'; })(7))), type: d.type[0].toUpperCase() + d.type.slice(1), when: when(d.start), start: d.start, ch: p(i + 1),
             countdown: dd + 'D ' + p(hh) + ':' + p(mm) + ':' + p(ss), dd: p(dd), hh: p(hh), mm: p(mm), ss: p(ss), short: dd + 'D ' + hh + 'H',
             ini: d.name.split(' ').map((w) => w[0]).join('').slice(0, 2),
             pfp: 'background:linear-gradient(135deg,hsl(' + hue + ',85%,62%),hsl(' + (hue + 40) + ',70%,32%))',
@@ -864,7 +864,7 @@ class Component extends DCLogic {
         const span = Math.max(14 * 24 * H, list[list.length - 1].start - now + 24 * H);
         const sched = list.map((f, i) => {
           const dt = new Date(f.start);
-          return { ticker: f.ticker, date: dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' · ' + p(dt.getHours()) + ':' + p(dt.getMinutes()),
+          return { href: f.href, ticker: f.ticker, date: dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' · ' + p(dt.getHours()) + ':' + p(dt.getMinutes()),
             cls: 'gh-phm ' + (i % 2 ? 'gh-phm-dn' : 'gh-phm-up'), pos: 'left:' + Math.min(97, Math.max(4, (f.start - now) / span * 100)).toFixed(2) + '%' };
         });
         return { featured: list, spot: list[0], lineup: list.slice(1), sched, phCount: list.length };

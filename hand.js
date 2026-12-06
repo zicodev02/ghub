@@ -368,7 +368,7 @@
   /* sale page: same chart, opened inline for the token in the URL (?t=name&k=ticker&mc=marketcap) */
   function openSale() {
     var host = document.querySelector('.gh-schost'); if (!host) return;
-    var q = new URLSearchParams(location.search), h1 = document.querySelector('h1'), nm = q.get('t') || (h1 ? h1.textContent.trim() : 'Token'), tk = q.get('k') || ('$' + nm.replace(/[^A-Za-z]/g, '').slice(0, 5).toUpperCase());
+    var q = new URLSearchParams(location.search), h1 = document.querySelector('h1'), nm = q.get('t') || 'Thunder Dumpling', tk = q.get('k') || (q.get('t') ? '' : 'DUMPL') || ('$' + nm.replace(/[^A-Za-z]/g, '').slice(0, 5).toUpperCase());
     if (tk.charAt(0) !== '$') tk = '$' + tk;
     var r = seed(tk + 'sale'), mc = +q.get('mc') || Math.round(8000 + r() * 60000), price = mc / 1e9 / 3500, chg = (r() - .35) * .6;
     var ini = nm.replace(/[^A-Za-z ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase() || tk.slice(1, 3);
@@ -379,7 +379,7 @@
     p.querySelector('.gh-hch-pfp').setAttribute('style', pfp); p.querySelector('.gh-hch-pfp').textContent = ini;
     p.querySelector('.gh-hch-nm').textContent = nm; p.querySelector('.gh-hch-sub').textContent = tk + ' · MC $' + big(mc) + ' · sample data';
     p.querySelector('.gh-hch-now').textContent = fp(price) + ' ETH';
-    if (q.get('t')) { if (h1) h1.textContent = nm; var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n; while ((n = tw.nextNode())) { if (n.data.indexOf('$[TICKER]') >= 0) n.data = n.data.replace('$[TICKER]', tk); }
+    if (true) { if (h1) h1.textContent = nm; var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n; while ((n = tw.nextNode())) { if (n.data.indexOf('$[TICKER]') >= 0) n.data = n.data.replace('$[TICKER]', tk); }
       var lg = h1 && h1.parentNode.previousElementSibling; if (lg && !lg.children.length) { lg.setAttribute('style', lg.getAttribute('style') + ';' + pfp + ';display:flex;align-items:center;justify-content:center;font:400 24px "Russo One",sans-serif;color:#fff'); lg.textContent = ini; } document.title = nm + ' · GHUB'; }
     p.classList.add('on'); drawChart();
     if (window.ResizeObserver) new ResizeObserver(function () { drawChart(); }).observe(host);
