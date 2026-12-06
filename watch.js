@@ -46,7 +46,6 @@
     var w = document.querySelector('.gh-wl'); if (!w) return;
     w.classList.toggle('gh-wl-c', c); var h = w.querySelector('.gh-wl-hd'); if (h) h.setAttribute('aria-expanded', String(!c));
     try { localStorage.setItem(KC, c ? '1' : '0'); } catch (e) {}
-    window.dispatchEvent(new Event('resize'));
   }
   document.addEventListener('click', function (e) {
     var t = e.target; if (!t.closest) return;
@@ -56,20 +55,21 @@
       var tok = fromCard(add); if (!tok || !tok.n) return;
       var a = load();
       if (has(a, tok.n)) a = a.filter(function (x) { return x.n !== tok.n; }); else a.unshift(tok);
-      save(a); render(); return;
+      save(a); render(); var cn = document.querySelector('.gh-wl-n'); if (cn) { cn.classList.remove('gh-wl-pop'); void cn.offsetWidth; cn.classList.add('gh-wl-pop'); } return;
     }
     var rm = t.closest('.gh-wl-rm');
     if (rm) { e.preventDefault(); var a2 = load(); a2.splice(+rm.getAttribute('data-i'), 1); save(a2); render(); return; }
     var hd = t.closest('.gh-wl-hd');
     if (hd) { e.preventDefault(); setCollapsed(!hd.closest('.gh-wl').classList.contains('gh-wl-c')); }
   }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var w = document.querySelector('.gh-wl'); if (w && !w.classList.contains('gh-wl-c')) setCollapsed(true); } });
   // keep the + bars from starting a card drag in the holdings fan
   document.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('.gh-wl-add')) e.stopPropagation(); }, true);
   var n = 0, iv = setInterval(function () {
     if (document.querySelector('.gh-wl') || ++n > 150) {
       clearInterval(iv);
       var c = false; try { c = localStorage.getItem(KC) === '1'; } catch (e) {}
-      if (window.innerWidth < 900 && localStorage.getItem(KC) == null) c = true;
+      if (localStorage.getItem(KC) == null) c = true;
       setCollapsed(c); render();
     }
   }, 60);
