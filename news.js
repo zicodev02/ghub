@@ -14,7 +14,15 @@
     + '.gh-tk-tg{flex:none;font-size:11px;font-weight:700;letter-spacing:.14em;padding:2px 5px;border-radius:3px;border:1px solid}'
     + '.gh-tk-live{color:#fff;border-color:rgba(242,107,94,.7);background:rgba(201,48,44,.85)}.gh-tk-air{color:#F0D3AE;border-color:rgba(205,167,123,.6);background:rgba(26,18,8,.8)}'
     + '.gh-tk-giwa{color:#7FB8FF;border-color:rgba(127,184,255,.4);background:rgba(127,184,255,.08)}.gh-tk-ghub{color:#F26B5E;border-color:rgba(242,107,94,.4);background:rgba(242,107,94,.08)}.gh-tk-ph{color:#E2C6FF;border-color:rgba(181,123,255,.6);background:rgba(22,10,42,.78)}'
-    + '@media (max-width:699px){.gh-tk-w{height:34px}.gh-tk-lb{padding:0 10px 0 14px}.gh-tk-i{font-size:12px;padding:0 16px}.gh-tk-ic{width:20px;height:20px}}'
+    + '.gh-onair-ph{box-shadow:0 1px 0 rgba(157,77,255,.25),0 6px 24px -6px rgba(157,77,255,.45);border-top:1px solid rgba(157,77,255,.3)}' +
+    '.gh-onair-ph::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(100deg,transparent 0,rgba(181,123,255,.16) 45%,rgba(226,198,255,.22) 50%,rgba(181,123,255,.16) 55%,transparent 100%);background-size:40% 100%;background-repeat:no-repeat;animation:gh-tk-sh 6s ease-in-out infinite}' +
+    '@keyframes gh-tk-sh{0%{background-position:-60% 0}60%,100%{background-position:160% 0}}' +
+    '.gh-onair-ph .gh-tk-lb{color:#C9A2FF;background:linear-gradient(90deg,rgba(26,10,48,1) 80%,rgba(26,10,48,0));text-shadow:0 0 10px rgba(157,77,255,.8)}' +
+    '.gh-onair-ph .gh-tk-lb i{background:#B57BFF;box-shadow:0 0 8px #9D4DFF}' +
+    '.gh-onair-ph .gh-tk-i{border-right-color:rgba(157,77,255,.22)}.gh-onair-ph .gh-tk-i:hover{color:#E2C6FF}' +
+    '.gh-onair-ph .gh-tk-ic{border-color:rgba(157,77,255,.4)}' +
+    '@media (prefers-reduced-motion:reduce){.gh-onair-ph::after{animation:none;display:none}}' +
+    '@media (max-width:699px){.gh-tk-w{height:34px}.gh-tk-lb{padding:0 10px 0 14px}.gh-tk-i{font-size:12px;padding:0 16px}.gh-tk-ic{width:20px;height:20px}}'
     + '@media (prefers-reduced-motion:reduce){.gh-tk-tr{animation:none}.gh-tk-vp{overflow-x:auto;scrollbar-width:none}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
