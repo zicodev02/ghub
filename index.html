@@ -81,7 +81,7 @@ a.gh-mkr:hover{background:#1A1212}
 @media (max-width:960px){.gh-rb .gh-p3{grid-template-columns:1fr}}
 .gh-gridwrap{max-height:512px;align-content:start;overflow-y:auto;padding:6px 10px 6px 6px;margin:-6px -10px -6px -6px;scrollbar-width:thin;scrollbar-color:#3A3A3A transparent}
 @media (min-width:1101px){.gh-lb{align-self:stretch}.gh-gridwrap{flex:1 1 auto;contain:size;max-height:none;min-height:320px;margin-bottom:0}}
-@media (min-width:1101px){.gh-gridwrap.gh-gflow{overflow:hidden;scrollbar-width:none;overscroll-behavior:contain}.gh-gridwrap.gh-gflow .gh-tc{position:relative;box-shadow:none}.gh-gflow .gh-grid-c.gh-gin{animation:gh-gin .45s ease-out both}}
+@media (min-width:1101px){.gh-gridwrap.gh-gflow{overflow:hidden;scrollbar-width:none;overscroll-behavior:contain}.gh-gridwrap.gh-gflow .gh-tc{position:relative;box-shadow:none}}
 @keyframes gh-gin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .gh-gridwrap::-webkit-scrollbar{width:8px}.gh-gridwrap::-webkit-scrollbar-thumb{background:#3A3A3A;border-radius:8px}
 .gh-peek{position:absolute;z-index:50;pointer-events:auto;animation:gh-peekin .18s ease-out;filter:drop-shadow(0 18px 40px rgba(0,0,0,.7))}
@@ -604,21 +604,36 @@ class Component extends DCLogic {
     const setW = () => { if (this.state.gWide !== mq.matches) this.setState({ gWide: mq.matches, gOff: 0 }); };
     setW(); (mq.addEventListener ? mq.addEventListener('change', setW) : mq.addListener(setW));
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let acc = 0, last = 0;
+    let acc = 0, q = 0, tick = 0;
+    const DUR = 360, EASE = 'cubic-bezier(.33,.0,.2,1)';
     const max = () => Math.max(0, document.querySelectorAll('.gh-gridwrap .gh-grid-c[data-k]').length + (this.state.gOff || 0) - 7);
     const step = (n) => {
       const cur = this.state.gOff || 0, nx = Math.max(0, Math.min(max(), cur + n));
       if (nx === cur) return false;
-      const m = {}; document.querySelectorAll('.gh-gflow .gh-grid-c[data-k]').forEach((el) => { m[el.getAttribute('data-k')] = el.getBoundingClientRect(); });
+      this._gScrollT = performance.now();
+      const m = {}, els = {};
+      document.querySelectorAll('.gh-gflow .gh-grid-c[data-k]').forEach((el) => { const k = el.getAttribute('data-k'); m[k] = el.getBoundingClientRect(); els[k] = el; });
       clearTimeout(this._pk);
       this.setState({ gOff: nx, peek: null }, () => {
         if (reduce) return;
+        const seen = new Set();
         document.querySelectorAll('.gh-gflow .gh-grid-c[data-k]').forEach((el) => {
-          const o = m[el.getAttribute('data-k')];
-          if (!o) { el.classList.remove('gh-gin'); void el.offsetWidth; el.classList.add('gh-gin'); return; }
-          const r = el.getBoundingClientRect(), dx = o.left - r.left, dy = o.top - r.top; if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
-          el.style.transition = 'none'; el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; el.getBoundingClientRect();
-          requestAnimationFrame(() => { el.style.transition = 'transform .42s cubic-bezier(.2,.75,.2,1)'; el.style.transform = ''; clearTimeout(el._flipT); el._flipT = setTimeout(() => { el.style.transition = ''; }, 460); });
+          const k = el.getAttribute('data-k'), o = m[k]; seen.add(k);
+          el.getAnimations().forEach((a) => a.cancel());
+          const r = el.getBoundingClientRect();
+          if (!o) { el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: DUR, easing: EASE }); return; }
+          const dx = o.left - r.left, dy = o.top - r.top; if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+          el.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: DUR, easing: EASE });
+        });
+        // the card that leaves the grid fades out where it was instead of vanishing
+        Object.keys(m).forEach((k) => {
+          if (seen.has(k)) return; const o = m[k], src = els[k]; if (!src) return;
+          const gh = src.cloneNode(true); gh.removeAttribute('data-k'); gh.setAttribute('aria-hidden', 'true');
+          gh.style.cssText += ';position:fixed;margin:0;left:' + o.left + 'px;top:' + o.top + 'px;width:' + o.width + 'px;height:' + o.height + 'px;z-index:5;pointer-events:none;box-sizing:border-box';
+          document.body.appendChild(gh);
+          const up = n > 0 ? -18 : 18;
+          gh.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(' + up + 'px) scale(.96)' }], { duration: DUR * .8, easing: 'ease-out', fill: 'forwards' }).onfinish = () => gh.remove();
+          const box = document.querySelector('.gh-gflow'); if (box) { const br = box.getBoundingClientRect(); gh.style.clipPath = 'inset(' + Math.max(0, br.top - o.top) + 'px 0 ' + Math.max(0, o.bottom - br.bottom) + 'px 0)'; }
         });
       });
       return true;
@@ -626,6 +641,7 @@ class Component extends DCLogic {
     // Dev (2026-12-08): show exactly 4 full rows of cards under the chart. Row heights vary (hype cards are taller), so measure.
     const fit = () => {
       const g = document.querySelector('.gh-gridwrap'); if (!g) return;
+      if (this._gScrollT && performance.now() - this._gScrollT < 900) return;
       if (!g.classList.contains('gh-gflow')) { if (g.style.minHeight) g.style.minHeight = ''; return; }
       const tc = g.querySelector('.gh-tc'); if (!tc) return;
       const gr = g.getBoundingClientRect(), cb = tc.getBoundingClientRect().bottom, rows = new Map();
@@ -635,13 +651,23 @@ class Component extends DCLogic {
       if (g.style.minHeight !== h) g.style.minHeight = h;
     };
     this._fitIv = setInterval(fit, 700); window.addEventListener('resize', fit); setTimeout(fit, 300);
-    const STEP_PX = 70, GAP_MS = 110;
+    // Smooth pacing: wheel/trackpad distance becomes queued one-card steps, played at a steady rhythm
+    // (at most 2 waiting) so a fast flick or trackpad momentum can't make the cards jump around.
+    const STEP_PX = 90, GAP_MS = 170;
+    const run = () => {
+      if (!q) { tick = 0; return; }
+      const d = Math.sign(q); q -= d;
+      if (!step(d)) { q = 0; tick = 0; return; }
+      tick = setTimeout(run, GAP_MS);
+    };
     const move = (dy, e) => {
       const cur = this.state.gOff || 0;
-      if ((dy < 0 && cur <= 0) || (dy > 0 && cur >= max())) { acc = 0; return false; } // let the page scroll at either end
+      if ((dy < 0 && cur <= 0) || (dy > 0 && cur >= max())) { acc = 0; q = 0; return false; } // let the page scroll at either end
       if (e && e.cancelable) e.preventDefault();
-      acc += dy; const now = performance.now();
-      if (Math.abs(acc) >= STEP_PX && now - last >= GAP_MS) { const n = Math.sign(acc) * Math.min(4, Math.floor(Math.abs(acc) / STEP_PX)); acc = 0; last = now; step(n); }
+      if (Math.sign(dy) !== Math.sign(acc)) acc = 0;
+      acc += dy;
+      while (Math.abs(acc) >= STEP_PX) { const d = Math.sign(acc); acc -= d * STEP_PX; if (Math.sign(q) !== d) q = 0; if (Math.abs(q) < 2) q += d; }
+      if (q && !tick) run();
       return true;
     };
     document.addEventListener('wheel', (e) => {
@@ -652,7 +678,7 @@ class Component extends DCLogic {
     let ty = null;
     document.addEventListener('touchstart', (e) => { const g = e.target.closest && e.target.closest('.gh-gflow'); ty = g && !e.target.closest('.gh-tc') && e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
     document.addEventListener('touchmove', (e) => { if (ty == null) return; const y = e.touches[0].clientY; if (move((ty - y) * 2, e)) ty = y; }, { passive: false });
-    document.addEventListener('keydown', (e) => { const g = document.activeElement && document.activeElement.closest && document.activeElement.closest('.gh-gflow'); if (!g) return; if (e.key === 'PageDown') { if (step(4)) e.preventDefault(); } else if (e.key === 'PageUp') { if (step(-4)) e.preventDefault(); } });
+    document.addEventListener('keydown', (e) => { const g = document.activeElement && document.activeElement.closest && document.activeElement.closest('.gh-gflow'); if (!g) return; if (e.key === 'PageDown' || e.key === 'ArrowDown') { e.preventDefault(); q = Math.min(4, Math.max(0, q) + (e.key === 'PageDown' ? 4 : 1)); if (!tick) run(); } else if (e.key === 'PageUp' || e.key === 'ArrowUp') { e.preventDefault(); q = Math.max(-4, Math.min(0, q) - (e.key === 'PageUp' ? 4 : 1)); if (!tick) run(); } });
   }
   _startMc() {
     const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1481,7 +1507,7 @@ class Component extends DCLogic {
         right: rz ? 'Raise target ' + rz.t + ' ETH' : d.st === 'upcoming' ? 'Starts ' + when(d.start) : d.failed ? 'Soft cap missed' : (d.mc ? fmc(this.mc[d.name] || pmc(d.mc)) : '—') + ' MC',
         pfp40: pfp(d.name, 40), pfp32: pfp(d.name, 32), pfp28: pfp(d.name, 28), ini: ini(d.name),
         hover: () => { if (this.state.hov !== d.name) this.setState({ hov: d.name }); },
-        gridIn: (e) => { clearTimeout(this._pkOut); { const S = this.state, o = {}; if (S.hov !== d.name) o.hov = d.name; if (!S.tcLock && S.tcPick !== d.name) o.tcPick = d.name; if (!S.trLock && S.trPick !== d.name) o.trPick = d.name; if (Object.keys(o).length) this.setState(o); } clearTimeout(this._pk); const el = e.currentTarget; const fire = () => { const box = el.closest('.gh-lb'); if (!box || !el.isConnected) return; if (el.matches(':hover') && el.querySelector('.gh-carow:hover')) { this._pk = setTimeout(fire, 400); return; } const r = el.getBoundingClientRect(), br = box.getBoundingClientRect(), W = Math.min(340, br.width); let L = r.left - br.left + r.width / 2 - W / 2; L = Math.max(0, Math.min(L, br.width - W)); const T = Math.max(-30, r.top - br.top + r.height / 2 - 185); this.setState({ peek: d.name, pkL: Math.round(L), pkT: Math.round(T), pkW: Math.round(W) }); }; this._pk = setTimeout(fire, 500); },
+        gridIn: (e) => { clearTimeout(this._pkOut); if (this._gScrollT && performance.now() - this._gScrollT < 700) return; { const S = this.state, o = {}; if (S.hov !== d.name) o.hov = d.name; if (!S.tcLock && S.tcPick !== d.name) o.tcPick = d.name; if (!S.trLock && S.trPick !== d.name) o.trPick = d.name; if (Object.keys(o).length) this.setState(o); } clearTimeout(this._pk); const el = e.currentTarget; const fire = () => { const box = el.closest('.gh-lb'); if (!box || !el.isConnected) return; if (el.matches(':hover') && el.querySelector('.gh-carow:hover')) { this._pk = setTimeout(fire, 400); return; } const r = el.getBoundingClientRect(), br = box.getBoundingClientRect(), W = Math.min(340, br.width); let L = r.left - br.left + r.width / 2 - W / 2; L = Math.max(0, Math.min(L, br.width - W)); const T = Math.max(-30, r.top - br.top + r.height / 2 - 185); this.setState({ peek: d.name, pkL: Math.round(L), pkT: Math.round(T), pkW: Math.round(W) }); }; this._pk = setTimeout(fire, 500); },
         gridOut: () => { clearTimeout(this._pk); clearTimeout(this._pkOut); this._pkOut = setTimeout(() => { if (!this._onPeek && (this.state.peek || this.state.hov)) this.setState({ peek: null, hov: null }); }, 120); },
         unhover: () => { if (this.state.hov) this.setState({ hov: null }); },
         cta: { live:'Open sale', upcoming:'View details', ended:'View results', failed:'Claim refund' }[k]
