@@ -619,7 +619,7 @@ class Component extends DCLogic {
         const seen = new Set();
         document.querySelectorAll('.gh-gflow .gh-grid-c[data-k]').forEach((el) => {
           const k = el.getAttribute('data-k'), o = m[k]; seen.add(k);
-          el.getAnimations().forEach((a) => a.cancel());
+          el.getAnimations().forEach((a) => { if (!(window.CSSAnimation && a instanceof CSSAnimation)) a.cancel(); });
           const r = el.getBoundingClientRect();
           if (!o) { el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: DUR, easing: EASE }); return; }
           const dx = o.left - r.left, dy = o.top - r.top; if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
@@ -642,6 +642,7 @@ class Component extends DCLogic {
     const fit = () => {
       const g = document.querySelector('.gh-gridwrap'); if (!g) return;
       if (this._gScrollT && performance.now() - this._gScrollT < 900) return;
+      if ([...g.querySelectorAll('.gh-grid-c[data-k]')].some((el) => el.style.transform || el.getAnimations().some((x) => !(window.CSSAnimation && x instanceof CSSAnimation)))) return; // wait until nothing is moving
       if (!g.classList.contains('gh-gflow')) { if (g.style.minHeight) g.style.minHeight = ''; return; }
       const tc = g.querySelector('.gh-tc'); if (!tc) return;
       const gr = g.getBoundingClientRect(), cb = tc.getBoundingClientRect().bottom, rows = new Map();
@@ -671,7 +672,7 @@ class Component extends DCLogic {
       return true;
     };
     document.addEventListener('wheel', (e) => {
-      const g = e.target.closest && e.target.closest('.gh-gflow'); if (!g || e.target.closest('.gh-tc') || e.ctrlKey) return;
+      const g = document.querySelector('.gh-gflow'); if (!g || e.ctrlKey) return; const gr = g.getBoundingClientRect(); if (e.clientX < gr.left || e.clientX > gr.right || e.clientY < gr.top || e.clientY > gr.bottom) return; const tcEl = g.querySelector('.gh-tc'); if (tcEl) { const tr = tcEl.getBoundingClientRect(); if (e.clientX >= tr.left && e.clientX <= tr.right && e.clientY >= tr.top && e.clientY <= tr.bottom) return; }
       const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY; if (Math.abs(dy) < Math.abs(e.deltaX)) return;
       move(dy, e);
     }, { passive: false });
