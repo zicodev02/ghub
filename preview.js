@@ -3,6 +3,16 @@
    leftover "sample/demo/preview" wording is stripped. Sample view for design work: open any page with ?demo=1 (remembered in this
    browser until ?demo=0 or the Exit pill). */
 (function () {
+  // Guard against a crash where something other than the page (browser auto-translate, extensions, a late script)
+  // moves or replaces a node the page renderer still owns. Without this the whole page can blank out with
+  // "Failed to execute 'removeChild'". Same workaround React's own issue tracker recommends (facebook/react#11538).
+  if (typeof Node !== 'function' || !Node.prototype || Node.prototype.__ghGuard) return;
+  var rm = Node.prototype.removeChild, ins = Node.prototype.insertBefore;
+  Node.prototype.removeChild = function (child) { if (child && child.parentNode !== this) return child; return rm.apply(this, arguments); };
+  Node.prototype.insertBefore = function (node, ref) { if (ref && ref.parentNode !== this) return node; return ins.apply(this, arguments); };
+  Node.prototype.__ghGuard = true;
+})();
+(function () {
   var K = 'ghDemo', demo = false;
   try {
     var q = new URLSearchParams(location.search).get('demo');
@@ -14,7 +24,8 @@
   window.GH_LIVE = !demo;
   document.documentElement.classList.add(demo ? 'gh-demo' : 'gh-live');
   var base = document.createElement('style');
-  base.textContent = 'html.gh-live [data-gh-sample]{display:none !important}html.gh-demo [data-gh-empty]{display:none !important}'
+  base.textContent = 'html{--gh-ex:"Example"}html[lang=ko]{--gh-ex:"예시"}html[lang=ja]{--gh-ex:"例"}html[lang=zh]{--gh-ex:"示例"}html[lang=es]{--gh-ex:"Ejemplo"}html[lang=vi]{--gh-ex:"Ví dụ"}'
+    + 'html.gh-live [data-gh-sample]{display:none !important}html.gh-demo [data-gh-empty]{display:none !important}'
     + '.gh-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:48px 24px;border:1px dashed #2E2E2E;border-radius:18px;background:rgba(20,20,20,.6);color:#A6A6A6}'
     + '.gh-empty h3{margin:0;font-family:"Russo One",var(--gh-cjk),sans-serif;font-weight:400;font-size:22px;color:#F2F2F2;letter-spacing:.01em}'
     + '.gh-empty p{margin:0;max-width:520px;font-size:14px;line-height:1.6;text-transform:none}'

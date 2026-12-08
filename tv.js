@@ -240,6 +240,9 @@ document.addEventListener('click', function (e) {
     'header svg.gh-logo{height:30px !important}' +
     'header>div>form.gh-search{order:2;flex:1 1 0 !important;min-width:0 !important;max-width:none !important;width:auto !important;min-height:38px !important}' +
     'header>div>form.gh-search input{min-height:36px !important}header>div>form.gh-search button{display:none !important}' +
+    'header>div>form.gh-search:not(:focus-within){flex:0 0 38px !important;width:38px !important;padding:0 !important;justify-content:center !important;cursor:pointer}header>div>form.gh-search:not(:focus-within) input{position:absolute !important;inset:0;opacity:0;width:100% !important;cursor:pointer}header>div>form.gh-search{position:relative}header>div>form.gh-search:not(:focus-within) svg{margin:0 auto !important}' +
+    'header>div>form.gh-search:focus-within{order:6 !important;flex:1 1 100% !important}' +
+    '.gh-hud{display:none !important}' +
     'header>div>div:not(.gh-hl){display:contents !important}header>div>*,header>div>div>*{order:5}' +
     'header .gh-pf{order:3;flex:none}header .gh-pf>summary{min-height:38px !important;padding:0 10px !important;font-size:13px !important;gap:5px !important}' +
     '.gh-mb{order:4;flex:none;display:inline-grid !important;place-items:center;width:38px;height:38px;border:1px solid #363636;border-radius:6px;background:transparent;color:#F2F2F2;cursor:pointer;padding:0}' +

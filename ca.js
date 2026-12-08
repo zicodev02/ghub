@@ -2,10 +2,11 @@
 (function () {
   var EXP = 'https://sepolia-explorer.giwa.io';
   window.GHUB_EXPLORER = EXP;
-  var css = '.gh-ca{position:relative;display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;font-size:12px;color:#A6A6A6;border:1px solid #2E2E2E;background:#0F0F0F;border-radius:6px;padding:3px 8px;cursor:pointer;text-transform:none;letter-spacing:0;vertical-align:middle;transition:border-color .15s,color .15s}'
+  var css = 'html{--gh-cp:"Copied"}html[lang=ko]{--gh-cp:"복사됨"}html[lang=ja]{--gh-cp:"コピーしました"}html[lang=zh]{--gh-cp:"已复制"}html[lang=es]{--gh-cp:"Copiado"}html[lang=vi]{--gh-cp:"Đã sao chép"}'
+    + '.gh-ca{position:relative;display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;font-size:12px;color:#A6A6A6;border:1px solid #2E2E2E;background:#0F0F0F;border-radius:6px;padding:3px 8px;cursor:pointer;text-transform:none;letter-spacing:0;vertical-align:middle;transition:border-color .15s,color .15s}'
     + '.gh-ca code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#D9D9D9}.gh-ca-l{font-size:11px;font-weight:700;letter-spacing:.12em;color:#CDA77B}'
     + '.gh-ca:hover,.gh-ca:focus-visible{border-color:#C9302C;color:#F2F2F2;outline:none}.gh-ca.is-copied{border-color:#5CD68A;color:#5CD68A}'
-    + '.gh-ca::after{content:"Copied";position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,4px);background:#5CD68A;color:#0C0C0C;font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;white-space:nowrap;text-transform:uppercase;z-index:5}'
+    + '.gh-ca::after{content:var(--gh-cp,"Copied");position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,4px);background:#5CD68A;color:#0C0C0C;font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;white-space:nowrap;text-transform:uppercase;z-index:5}'
     + '.gh-ca.is-copied::after{opacity:1;transform:translate(-50%,0)}'
     + '.gh-carow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}'
     + '.gh-cax{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1px solid #2E2E2E;background:#0F0F0F;border-radius:6px;color:#A6A6A6;cursor:pointer;flex:none;transition:border-color .15s,color .15s}'

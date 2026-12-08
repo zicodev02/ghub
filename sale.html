@@ -5,14 +5,18 @@
 <title>Sale · GHUB</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<script src="./preview.js?v=20261207b"></script>
+<script src="./preview.js?v=20261208a"></script>
 <script src="./support.js"></script>
-<script src="./tv.js?v=20261207k"></script>
+<script src="./tv.js?v=20261208a"></script>
 <script src="./hud.js?v=20261205b"></script>
 <script src="./news.js?v=20261207c"></script>
-<script src="./type.js?v=20261206b"></script><script src="./i18n-dict.js?v=7"></script><script src="./i18n.js?v=1"></script>
-<script src="./ca.js?v=20261207a"></script><script src="./hand.js?v=20261207a"></script>
-<style>.gh-rzr{border:1px solid rgba(92,214,138,.3);background:rgba(92,214,138,.05);border-radius:10px;padding:12px 14px;font-size:13px;color:#BDBDBD}.gh-rzr b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5CD68A;margin-bottom:6px}.gh-rzr ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;line-height:1.5}</style>
+<script src="./type.js?v=20261206b"></script><script src="./i18n-dict.js?v=9"></script><script src="./i18n.js?v=1"></script>
+<script src="./ca.js?v=20261208a"></script><script src="./hand.js?v=20261207a"></script>
+<style>.gh-rzr{border:1px solid rgba(92,214,138,.3);background:rgba(92,214,138,.05);border-radius:10px;padding:12px 14px;font-size:13px;color:#BDBDBD}.gh-rzr b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5CD68A;margin-bottom:6px}.gh-rzr ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;line-height:1.5}.gh-foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media (max-width:760px){.gh-foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gh-foot div{display:flex;flex-direction:column;gap:10px;font-size:14px}
+.gh-foot b{font-size:12px;letter-spacing:.12em;color:#CDA77B;font-weight:600}
+</style>
 <style>.gh-rzx{border:1px solid rgba(245,210,107,.4);background:rgba(245,210,107,.06);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px;color:#D8D8D8}.gh-rzx-t{display:flex;align-items:center;gap:10px;font-weight:600;color:#F5D26B}.gh-rzx-c{font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(245,210,107,.6);border-radius:99px;padding:3px 9px}.gh-rzx p{margin:0;line-height:1.5}.gh-rzx-b{align-self:flex-start;background:transparent;color:#F2F2F2;border:1px solid #5A5A5A;border-radius:6px;padding:10px 18px;font:600 14px inherit;font-family:inherit;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}.gh-rzx-b:hover{border-color:#F5D26B;color:#F5D26B}</style>
 </head>
 <body>
@@ -257,8 +261,9 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 <sc-if value="{{ tabAbout }}" hint-placeholder-val="{{ true }}">
 <section style="display:flex;flex-direction:column;gap:14px;color:#A6A6A6;line-height:1.7;font-size:16px">
 <h2 style="margin:0;color:#F2F2F2;font-family:'Russo One',var(--gh-cjk),sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">About the project</h2>
-<p style="margin:0">[Project description supplied by the team: what it does, who it is for, what the raise funds.]</p>
-<p style="margin:0">[Team, backers and audit details, with links.]</p>
+<p data-gh-sample style="margin:0">[Project description supplied by the team: what it does, who it is for, what the raise funds.]</p>
+<p data-gh-sample style="margin:0">[Team, backers and audit details, with links.]</p>
+<p data-gh-empty style="margin:0;color:#8F8F8F">The team's project description, team details and audit links appear here once the sale is listed.</p>
 </section>
 </sc-if>
 
@@ -364,8 +369,8 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 
 <section aria-label="Next launch" style="display:flex;flex-direction:column;gap:14px;margin-top:24px">
 <div style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B">Next launch</div>
-<a href="sale.html" class="gh-card" style="background:#141414;border:1px solid #262626;border-radius:18px;padding:24px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;color:#F2F2F2">
-<div style="width:56px;height:56px;border-radius:14px;background:#262626;flex:none" aria-hidden="true"></div>
+<a href="sale.html?t=Seoul%20Signal%20Network&k=SSIG&s=wxt" class="gh-card" style="background:#141414;border:1px solid #262626;border-radius:18px;padding:24px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;color:#F2F2F2">
+<div style="flex:none;width:56px;height:56px;border-radius:14px;display:inline-grid;place-items:center;font-family:Russo One,sans-serif;font-size:25px;color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.4);background:linear-gradient(135deg,hsl(145,72%,58%),hsl(233,70%,32%))" aria-hidden="true">SS</div>
 <div style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Russo One',var(--gh-cjk),sans-serif;font-size:24px">Seoul Signal Network</span><span style="color:#A6A6A6;font-size:14px">$SSIG · Fixed-price sale · Allowlist round</span></div>
 <dl style="margin:0;display:flex;flex-wrap:wrap;gap:12px 32px">
 <div><dt style="color:#CDA77B;font-size:12px;letter-spacing:.08em">Starts</dt><dd style="margin:4px 0 0;font-weight:600">[DATE, UTC]</dd></div>
@@ -377,6 +382,12 @@ main aside{min-width:0;max-width:100%;box-sizing:border-box}main aside input{min
 </a>
 </section>
 </main>
+<footer id="risk" style="border-top:1px solid #262626">
+<div style="max-width:1100px;margin:0 auto;padding:48px 24px 40px;display:flex;flex-direction:column;gap:36px">
+<div class="gh-foot"><div><b>GHUB</b><a href="./#sales">Token sales</a><a href="prehype.html">Hub Verified</a><a href="create.html">Launch a token</a><a href="portfolio.html">Dashboard</a></div><div><b>Trade &amp; earn</b><a href="swap.html">Swap</a><a href="bridge.html">Bridge</a><a href="staking.html">Staking</a><a href="airdrop.html">Airdrop points</a><a href="buyback.html">Buyback</a></div><div><b>Learn</b><a href="./#why">Why GHUB</a><a href="security.html">Security</a><a href="./#faq">FAQ</a><a href="./#faq">Fees</a><a href="https://docs.giwa.io">GIWA docs</a></div><div><b>Build</b><a href="builders.html">Builder programme</a><a href="builders.html#api">Public API</a><a href="builders.html#contracts">Contracts</a><a href="builders.html#network">Network details</a><a href="builders.html#listings">Listings</a></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:flex-end;border-top:1px solid #262626;padding-top:24px"><p style="margin:0;max-width:760px;color:#A6A6A6;font-size:14px;line-height:1.6"><strong style="color:#F2F2F2">Risk warning.</strong> Crypto assets are volatile and early-stage tokens can lose all value. Only participate with funds you can afford to lose. Nothing here is financial advice. Availability may be restricted in your jurisdiction. Always check that a sale's contract address matches the one shown here.</p><div style="display:flex;gap:20px;font-size:14px"><a href="#">Terms</a><a href="#">Privacy</a><a href="https://x.com/HubonGIWA" target="_blank" rel="noopener noreferrer">X</a></div></div>
+</div>
+</footer>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"phase":{"editor":"enum","options":["live","claim","refund"],"default":"live","section":"Demo"},"price":{"editor":"float","default":0.0005,"min":0.000001,"step":0.0001,"section":"Demo"},"$preview":{"width":1360,"height":2000}}'>
@@ -492,7 +503,7 @@ class Component extends DCLogic {
       const q = new URLSearchParams(location.search), rz = /^([\d.]+)_([\d.]+)$/.exec(q.get('r') || ''), mc = +q.get('mc');
       if (rz) { const got = +rz[1] + s.committed, t = +rz[2], p = Math.min(100, got / t * 100); return { mode: 'raise', h: 'Raise', pct: p, c: '#5CD68A', big: fmt(got, 2) + ' ETH', of: 'of ' + fmt(t, 2) + ' ETH raise target', l: Math.round(p) + '% filled', r: 'Closes when the token launches', x: Math.min(5, Math.max(0, Math.round(+q.get('x') || 0))) }; }
       if (q.get('mc') && mc > 0) { if (mc >= 5e4) return { mode: 'none' }; const p = Math.max(2, mc / 5e4 * 100); return { mode: 'grad', h: 'Graduation', pct: p, c: '#F26B5E', big: '$' + fmt(mc, 0) + ' MC', of: 'of $50,000 to graduate', l: Math.round(mc / 5e4 * 100) + '% of the way to graduating', r: 'Sample target' }; }
-      return { mode: 'demo', h: 'Progress', pct, c: '#F26B5E', big: fmt(raised, 2) + ' ETH', of: 'of ' + hardCap + ' ETH hard cap', l: 'Soft cap ' + softCap + ' ETH (white marker)', r: phase === 'live' ? 'Ends in [COUNTDOWN]' : 'Ended [END DATE]' };
+      return { mode: 'demo', h: 'Progress', pct, c: '#F26B5E', big: fmt(raised, 2) + ' ETH', of: 'of ' + hardCap + ' ETH hard cap', l: 'Soft cap ' + softCap + ' ETH (white marker)', r: phase === 'live' ? 'Ends soon' : 'Ended [END DATE]' };
     })();
     const status = { live: ['LIVE', 'background:#C9302C;color:#FFFFFF'], claim: ['ENDED · CLAIMING', 'background:#262626;color:#F2F2F2'], refund: ['REFUNDING', 'background:#3A1E1A;color:#FFB4A8'] }[phase];
 
@@ -545,7 +556,7 @@ class Component extends DCLogic {
       progH: PG.h, progHS: PG.mode === 'none' ? 'display:none' : 'display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.12em;color:#CDA77B', progSecS: PG.mode === 'none' ? 'display:none !important;' : '',
       rzRuleS: PG.mode === 'raise' ? '' : 'display:none', rzExtS: PG.mode === 'raise' && PG.x ? '' : 'display:none', rzExtL: PG.x ? '+' + PG.x + (PG.x === 1 ? ' day' : ' days') : '', progBig: PG.big, progOf: PG.of, progL: PG.l, progR: PG.r,
       softMark: PG.mode !== 'demo' ? 'display:none' : 'position:absolute;left:' + (softCap / hardCap * 100) + '%;top:-4px;width:2px;height:20px;background:#F2F2F2',
-      timeText: phase === 'live' ? 'Ends in [COUNTDOWN]' : 'Ended [END DATE]',
+      timeText: phase === 'live' ? 'Ends soon' : 'Ended [END DATE]',
       priceText: fmt(price, 8), minBuy, maxBuy,
       tabs, tabAbout: s.tab === 'about', tabVesting: s.tab === 'vesting', tabToken: s.tab === 'token', tabContracts: s.tab === 'contracts', vestBars,
       showBuy: phase === 'live' && s.step === 'form',
