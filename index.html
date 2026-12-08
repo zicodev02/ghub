@@ -605,7 +605,7 @@ class Component extends DCLogic {
     setW(); (mq.addEventListener ? mq.addEventListener('change', setW) : mq.addListener(setW));
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let acc = 0, q = 0, tick = 0;
-    const DUR = 360, EASE = 'cubic-bezier(.33,.0,.2,1)';
+    const DUR = 620, EASE = 'cubic-bezier(.33,.0,.2,1)';
     const max = () => Math.max(0, document.querySelectorAll('.gh-gridwrap .gh-grid-c[data-k]').length + (this.state.gOff || 0) - 7);
     const step = (n) => {
       const cur = this.state.gOff || 0, nx = Math.max(0, Math.min(max(), cur + n));
@@ -652,8 +652,8 @@ class Component extends DCLogic {
     };
     this._fitIv = setInterval(fit, 700); window.addEventListener('resize', fit); setTimeout(fit, 300);
     // Smooth pacing: wheel/trackpad distance becomes queued one-card steps, played at a steady rhythm
-    // (at most 2 waiting) so a fast flick or trackpad momentum can't make the cards jump around.
-    const STEP_PX = 90, GAP_MS = 170;
+    // (at most 1 waiting; Dev asked for slow, readable movement) so a fast flick or trackpad momentum can't make the cards jump around.
+    const STEP_PX = 160, GAP_MS = 560;
     const run = () => {
       if (!q) { tick = 0; return; }
       const d = Math.sign(q); q -= d;
@@ -666,7 +666,7 @@ class Component extends DCLogic {
       if (e && e.cancelable) e.preventDefault();
       if (Math.sign(dy) !== Math.sign(acc)) acc = 0;
       acc += dy;
-      while (Math.abs(acc) >= STEP_PX) { const d = Math.sign(acc); acc -= d * STEP_PX; if (Math.sign(q) !== d) q = 0; if (Math.abs(q) < 2) q += d; }
+      while (Math.abs(acc) >= STEP_PX) { const d = Math.sign(acc); acc -= d * STEP_PX; if (Math.sign(q) !== d) q = 0; if (Math.abs(q) < 1) q += d; }
       if (q && !tick) run();
       return true;
     };
