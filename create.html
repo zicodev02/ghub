@@ -10,7 +10,7 @@
 <script src="./tv.js?v=20261208a"></script>
 <script src="./hud.js?v=20261210b"></script>
 <script src="./news.js?v=20261207c"></script>
-<script src="./type.js?v=20261210b"></script><script src="./i18n-dict.js?v=12"></script><script src="./i18n.js?v=1"></script>
+<script src="./type.js?v=20261210c"></script><script src="./i18n-dict.js?v=12"></script><script src="./i18n.js?v=1"></script>
 <script src="./todo.js?v=20261210f"></script>
 <style>.gh-rzr{border:1px solid rgba(92,214,138,.3);background:rgba(92,214,138,.05);border-radius:10px;padding:12px 14px;font-size:13px;color:#BDBDBD}.gh-rzr b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5CD68A;margin-bottom:6px}.gh-rzr ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;line-height:1.5}.gh-foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 @media (max-width:760px){.gh-foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -23,7 +23,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&amp;family=Noto+Sans+KR:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;family=Noto+Sans+SC:wght@400;700&amp;family=Russo+One&amp;display=swap">
-<link rel="stylesheet" href="./type.css?v=20261210a">
+<link rel="stylesheet" href="./type.css?v=20261210d">
 <style>
 .gh-root{background-image:none}
 .gh-spot{background-image:radial-gradient(180px circle at 50% 50%,rgba(201,48,44,.14),transparent 70%),url(assets/maze-glow.svg);background-size:100% 100%,384px 384px;background-position:0 0,calc(var(--gh-bx,0px) - var(--gh-x,-999px) + 180px) calc(var(--gh-by,0px) - var(--gh-y,-999px) + 180px);background-repeat:no-repeat,repeat}
@@ -754,7 +754,7 @@ class Component extends DCLogic {
         rd.readAsDataURL(file);
       },
       inpDt: 'background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:12px 14px;color:#F2F2F2;font-size:15px;flex:1 1 220px;min-width:0;max-width:300px;color-scheme:dark',
-      tzSel: 'background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:0 4px;color:#D9D9D9;font-size:12px;height:30px;width:auto;align-self:center;cursor:pointer',
+      tzSel: 'background:#0C0C0C;border:1px solid #363636;border-radius:6px;color:#D9D9D9;font-size:13px;font-weight:600;height:38px;align-self:center;cursor:pointer',
       setTz: (e) => setFv({ tz: e.target.value }),
       tzOpts: (() => { const loc = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return ''; } })(); const Z = [['UTC', 'UTC'], ['Asia/Seoul', 'KST'], ['Asia/Tokyo', 'JST'], ['Asia/Shanghai', 'HKT'], ['Asia/Singapore', 'SGT'], ['Asia/Ho_Chi_Minh', 'ICT'], ['Asia/Dubai', 'GST'], ['Europe/London', 'UK'], ['Europe/Berlin', 'CET'], ['America/New_York', 'ET'], ['America/Chicago', 'CT'], ['America/Los_Angeles', 'PT'], ['America/Sao_Paulo', 'BRT'], ['Australia/Sydney', 'AET']]; if (loc && !Z.some((z) => z[0] === loc)) Z.splice(1, 0, [loc, 'Local']); if (f.tz && !Z.some((z) => z[0] === f.tz)) Z.push([f.tz, f.tz]); return Z.map((z) => ({ v: z[0], l: z[1] })); })(),
       startNote: isNaN(startMs) ? '' : startMs <= Date.now() ? 'That time has already passed. Pick a time in the future, or leave it empty to launch on deploy.' : 'Launches ' + launchTxt + (f.tz === 'UTC' ? '' : ' (' + new Date(startMs).toLocaleString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' UTC)') + '.',
@@ -772,7 +772,7 @@ class Component extends DCLogic {
       limTimeOn: f.limBy === 'time' ? 'true' : 'false', limMcOn: f.limBy === 'mc' ? 'true' : 'false', limIsTime: f.limBy === 'time', limIsMc: f.limBy === 'mc',
       limTime: () => setFv({ limBy: 'time' }), limMc: () => setFv({ limBy: 'mc' }),
       durOpts: [['5', '5 minutes'], ['15', '15 minutes'], ['60', '1 hour'], ['360', '6 hours'], ['1440', '24 hours']].map((o) => ({ v: o[0], l: 'for ' + o[1], sel: o[0] === f.limDur })),
-      inpSel: 'background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:9px 12px;color:#F2F2F2;font:inherit;font-size:14px',
+      inpSel: 'background:#0C0C0C;border:1px solid #363636;border-radius:6px;height:38px;color:#F2F2F2;font:inherit;font-size:14px',
       // Launch type (Dev, 2026-12-10): Regular or Floor, picked at launch. Floor adds a 'Floor vault' part to the fee split, funded from the existing parts.
       isFloor, isReg: !isFloor, ltReg: isFloor ? 'false' : 'true', ltFlr: isFloor ? 'true' : 'false',
       pickReg: () => { if (!isFloor) return; const a = Object.assign({}, al), fl = a.floor || 0; a.floor = 0; if (fl) { const big = TAX0.reduce((m, d) => (a[d[0]] || 0) > (a[m] || 0) ? d[0] : m, 'team'); a[big] = (a[big] || 0) + fl; } setFv({ ltype: 'regular', alloc: a }); },
