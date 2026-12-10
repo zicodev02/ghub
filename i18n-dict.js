@@ -6123,4 +6123,144 @@ window.GH_I18N = {
 "The team's project description, team details and audit links appear here once the sale is listed.": ["판매가 등록되면 팀의 프로젝트 소개, 팀 정보, 감사 링크가 여기에 표시됩니다.", "販売が掲載されると、チームによるプロジェクト紹介、チーム情報、監査リンクがここに表示されます。", "销售上线后，团队的项目介绍、团队信息和审计链接将显示在这里。", "La descripción del proyecto, los datos del equipo y los enlaces de auditoría aparecerán aquí cuando la venta esté publicada.", "Mô tả dự án, thông tin đội ngũ và liên kết kiểm toán của đội sẽ hiển thị tại đây khi đợt bán được niêm yết."],
 "Learn": ["알아보기", "学ぶ", "了解", "Aprender", "Tìm hiểu"],
 "Launches on deploy": ["배포 시 출시", "デプロイ時にローンチ", "部署即上线", "Se lanza al desplegar", "Ra mắt khi triển khai"],
+"Soon": [
+"곧 출시",
+"近日公開",
+"即将推出",
+"Pronto",
+"Sắp có"
+],
+"Opens when $GHUB launches": [
+"$GHUB 출시 후 열립니다",
+"$GHUBのローンチ後に利用可能",
+"$GHUB 上线后开放",
+"Se abre cuando se lance $GHUB",
+"Mở khi $GHUB ra mắt"
+],
+"Availability on GIWA to be confirmed": [
+"GIWA 지원 여부는 추후 확정",
+"GIWAでの提供は確認中",
+"GIWA 上是否可用待确认",
+"Disponibilidad en GIWA por confirmar",
+"Khả dụng trên GIWA sẽ được xác nhận sau"
+],
+"Launch type": [
+"출시 유형",
+"ローンチの種類",
+"发行类型",
+"Tipo de lanzamiento",
+"Loại ra mắt"
+],
+"(pick one, fixed after launch)": [
+"(하나 선택, 출시 후 변경 불가)",
+"(1つ選択、ローンチ後は固定)",
+"(选择一种,发行后不可更改)",
+"(elige uno, fijo tras el lanzamiento)",
+"(chọn một, cố định sau khi ra mắt)"
+],
+"Regular": [
+"일반",
+"レギュラー",
+"常规",
+"Regular",
+"Thường"
+],
+"Floor": [
+"플로어",
+"フロア",
+"底价",
+"Suelo",
+"Giá sàn"
+],
+"Trades as usual. No floor vault.": [
+"평소처럼 거래됩니다. 플로어 금고가 없습니다.",
+"通常どおり取引されます。フロア金庫はありません。",
+"正常交易,没有底价金库。",
+"Se negocia como siempre. Sin bóveda de suelo.",
+"Giao dịch như bình thường. Không có kho giá sàn."
+],
+"A locked vault buys your token back at a floor price that can only rise.": [
+"잠긴 금고가 오르기만 하는 플로어 가격으로 토큰을 되삽니다.",
+"ロックされた金庫が、上がる一方のフロア価格でトークンを買い戻します。",
+"锁定金库以只升不降的底价回购你的代币。",
+"Una bóveda bloqueada recompra tu token a un precio suelo que solo puede subir.",
+"Một kho bị khóa mua lại token của bạn ở mức giá sàn chỉ có thể tăng."
+],
+"HOW FLOOR WORKS": [
+"플로어 작동 방식",
+"フロアの仕組み",
+"底价机制如何运作",
+"CÓMO FUNCIONA EL SUELO",
+"CÁCH GIÁ SÀN HOẠT ĐỘNG"
+],
+"Your token gets its own Floor vault. It is locked: nobody can withdraw from it, including your team.": [
+"토큰마다 전용 플로어 금고가 생깁니다. 금고는 잠겨 있어 팀을 포함해 누구도 인출할 수 없습니다.",
+"トークンごとに専用のフロア金庫ができます。ロックされており、チームを含め誰も引き出せません。",
+"你的代币拥有专属底价金库。金库已锁定,包括你的团队在内,任何人都无法提取。",
+"Tu token tiene su propia bóveda de suelo. Está bloqueada: nadie puede retirar fondos, ni siquiera tu equipo.",
+"Token của bạn có kho giá sàn riêng. Kho bị khóa: không ai rút được, kể cả đội của bạn."
+],
+"Anyone can sell to the vault at the floor price. Tokens sold to it are burned, so the floor price can only go up over time.": [
+"누구나 플로어 가격으로 금고에 팔 수 있습니다. 금고에 팔린 토큰은 소각되므로 플로어 가격은 시간이 지나며 오르기만 합니다.",
+"誰でもフロア価格で金庫に売却できます。売却されたトークンはバーンされるため、フロア価格は時間とともに上がる一方です。",
+"任何人都可以按底价卖给金库。卖给金库的代币会被销毁,因此底价只会随时间上升。",
+"Cualquiera puede vender a la bóveda al precio suelo. Los tokens vendidos se queman, así que el precio suelo solo puede subir con el tiempo.",
+"Bất kỳ ai cũng có thể bán cho kho ở giá sàn. Token bán cho kho sẽ bị đốt, nên giá sàn chỉ có thể tăng theo thời gian."
+],
+"The vault is funded by a seed of TBA% of your raise at launch, the Floor vault share of your trading fee (minimum TBA%, set in the fee split below) and any creator fee above your cap.": [
+"금고 자금은 출시 시 모금액의 TBA% 시드, 거래 수수료 중 플로어 금고 몫(최소 TBA%, 아래 수수료 배분에서 설정), 그리고 한도를 넘는 크리에이터 수수료로 채워집니다.",
+"金庫の資金は、ローンチ時の調達額のTBA%のシード、取引手数料のフロア金庫分(最低TBA%、下の手数料配分で設定)、上限を超えたクリエイター手数料です。",
+"金库资金来自:发行时募资额的 TBA% 作为初始资金、交易费中的底价金库份额(最低 TBA%,在下方费用分配中设置),以及超出上限的创作者费用。",
+"La bóveda se financia con una semilla del TBA% de tu recaudación al lanzar, la parte de la bóveda de suelo de tu comisión de trading (mínimo TBA%, se define en el reparto de comisiones abajo) y cualquier comisión de creador por encima de tu tope.",
+"Kho được nạp bằng khoản khởi đầu TBA% số vốn huy động khi ra mắt, phần kho giá sàn trong phí giao dịch (tối thiểu TBA%, đặt ở phần chia phí bên dưới) và phần phí người tạo vượt mức trần."
+],
+"Your total trading fee stays the same. The floor share comes out of your existing split.": [
+"총 거래 수수료는 그대로입니다. 플로어 몫은 기존 배분에서 나옵니다.",
+"取引手数料の合計は変わりません。フロア分は既存の配分から出ます。",
+"总交易费不变。底价份额来自你现有的分配。",
+"Tu comisión total de trading no cambia. La parte del suelo sale de tu reparto actual.",
+"Tổng phí giao dịch của bạn không đổi. Phần giá sàn được lấy từ cách chia hiện có."
+],
+"The floor price depends on what is in the vault. It is not a promise of any price. Exact percentages are still being finalized.": [
+"플로어 가격은 금고에 있는 자금에 따라 달라지며 어떤 가격도 약속하지 않습니다. 정확한 비율은 아직 확정 중입니다.",
+"フロア価格は金庫の中身によって決まり、いかなる価格も約束するものではありません。正確な割合は最終調整中です。",
+"底价取决于金库中的资金,并不承诺任何价格。具体比例仍在确定中。",
+"El precio suelo depende de lo que haya en la bóveda. No promete ningún precio. Los porcentajes exactos aún se están definiendo.",
+"Giá sàn phụ thuộc vào số tiền trong kho. Đây không phải cam kết về bất kỳ mức giá nào. Tỷ lệ chính xác vẫn đang được hoàn thiện."
+],
+"Adding a floor to a Regular launch later is planned, not available yet.": [
+"일반 출시에 나중에 플로어를 추가하는 기능은 계획 중이며 아직 제공되지 않습니다.",
+"レギュラーのローンチに後からフロアを追加する機能は予定中で、まだ利用できません。",
+"为常规发行后续添加底价的功能已在计划中,目前尚不可用。",
+"Añadir un suelo a un lanzamiento Regular más adelante está previsto, pero aún no está disponible.",
+"Việc thêm giá sàn cho bản ra mắt Thường sau này đã được lên kế hoạch, hiện chưa khả dụng."
+],
+"Floor vault": [
+"플로어 금고",
+"フロア金庫",
+"底价金库",
+"Bóveda de suelo",
+"Kho giá sàn"
+],
+"(buys back at the floor price)": [
+"(플로어 가격으로 되사기)",
+"(フロア価格で買い戻し)",
+"(按底价回购)",
+"(recompra al precio suelo)",
+"(mua lại ở giá sàn)"
+],
+"Floor launches need a trading fee with a Floor vault share in the fee split.": [
+"플로어 출시는 거래 수수료와 수수료 배분 내 플로어 금고 몫이 필요합니다.",
+"フロアのローンチには、取引手数料と手数料配分内のフロア金庫分が必要です。",
+"底价发行需要设置交易费,并在费用分配中包含底价金库份额。",
+"Los lanzamientos con suelo necesitan una comisión de trading con una parte para la bóveda de suelo en el reparto.",
+"Ra mắt có giá sàn cần có phí giao dịch và phần kho giá sàn trong cách chia phí."
+],
+"Floor vault share of fees, percent": [
+"수수료 중 플로어 금고 몫, 퍼센트",
+"手数料のフロア金庫分、パーセント",
+"费用中的底价金库份额(百分比)",
+"Parte de comisiones para la bóveda de suelo, porcentaje",
+"Phần phí cho kho giá sàn, phần trăm"
+]
 };

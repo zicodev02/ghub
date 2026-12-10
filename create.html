@@ -10,7 +10,7 @@
 <script src="./tv.js?v=20261208a"></script>
 <script src="./hud.js?v=20261210b"></script>
 <script src="./news.js?v=20261207c"></script>
-<script src="./type.js?v=20261210b"></script><script src="./i18n-dict.js?v=9"></script><script src="./i18n.js?v=1"></script>
+<script src="./type.js?v=20261210b"></script><script src="./i18n-dict.js?v=10"></script><script src="./i18n.js?v=1"></script>
 <script src="./todo.js?v=20261207a"></script>
 <style>.gh-rzr{border:1px solid rgba(92,214,138,.3);background:rgba(92,214,138,.05);border-radius:10px;padding:12px 14px;font-size:13px;color:#BDBDBD}.gh-rzr b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5CD68A;margin-bottom:6px}.gh-rzr ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;line-height:1.5}.gh-foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 @media (max-width:760px){.gh-foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -96,6 +96,11 @@ button:disabled{cursor:not-allowed;opacity:.5}
 .gh-pair-t b{font-weight:700;font-size:14px;text-transform:none}
 .gh-pair-t small{font-size:11px;color:#8F8F8F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gh-pair-tag{font-size:11px;font-weight:700;letter-spacing:.08em;color:#CDA77B;border:1px solid #5A4A12;border-radius:4px;padding:2px 6px}
+.gh-pair.gh-off{cursor:not-allowed;filter:grayscale(1);opacity:.5}.gh-pair.gh-off:hover{border-color:#2A2A2A}.gh-pair.gh-off .gh-pair-tag{color:#A6A6A6;border-color:#3A3A3A}
+.gh-stks{border:1px solid #2A2A2A;border-radius:12px;padding:0 12px;margin-top:2px}.gh-stks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:46px;font-size:12px;font-weight:600;letter-spacing:.1em;color:#A6A6A6}.gh-stks>summary::-webkit-details-marker{display:none}.gh-stks>summary small{font-size:11px;letter-spacing:.04em;color:#6B6B6B;font-weight:500}.gh-stks>summary::after{content:'';margin-left:auto;width:8px;height:8px;border-right:2px solid #8F8F8F;border-bottom:2px solid #8F8F8F;transform:rotate(45deg) translateY(-3px);transition:transform .2s}.gh-stks[open]>summary::after{transform:rotate(225deg) translateY(-1px)}.gh-stks[open]{padding-bottom:12px}
+.gh-lt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gh-lt button{display:flex;flex-direction:column;gap:6px;text-align:left;background:#0C0C0C;border:1px solid #2A2A2A;border-radius:12px;padding:14px;color:#F2F2F2;font:inherit;cursor:pointer}.gh-lt button:hover{border-color:#4A4A4A}.gh-lt button[aria-checked="true"]{border-color:#F26B5E;background:#1A1210;box-shadow:0 0 0 1px #F26B5E inset}.gh-lt button.gh-ltf[aria-checked="true"]{border-color:#9D4DFF;background:#150F22;box-shadow:0 0 0 1px #9D4DFF inset}.gh-lt b{font-size:15px;font-weight:700}.gh-lt small{font-size:13px;color:#A6A6A6;line-height:1.45}
+.gh-flr{border:1px solid #3A2466;background:#110C1C;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:#C9C9C9;line-height:1.5}.gh-flr ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}.gh-flr-h{font-size:12px;font-weight:700;letter-spacing:.1em;color:#B57BFF}.gh-flr-n{font-size:12px;color:#8F8F8F}
+@media (max-width:560px){.gh-lt{grid-template-columns:1fr}}
 .gh-chipb{display:inline-flex;align-items:center;gap:8px;background:#0C0C0C;border:1px solid #2A2A2A;border-radius:999px;padding:8px 14px;color:#D6D6D6;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:38px}
 .gh-chipb:hover{border-color:#4A4A4A}
 .gh-chipb[aria-pressed="true"]{border-color:#F26B5E;color:#fff;background:#1A1210}
@@ -240,12 +245,13 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <div role="radiogroup" aria-label="Pair with" style="display:flex;flex-direction:column;gap:10px">
 <div style="font-size:14px;color:#A6A6A6">Pair your token with</div>
 <div class="gh-pairs">
-<sc-for list="{{ pairsMain }}" as="o" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" class="gh-pair"><span class="gh-pair-ic" style="{{ o.ic }}">{{ o.ini }}</span><span class="gh-pair-t"><b>{{ o.l }}</b><small>{{ o.sub }}</small></span><span class="gh-pair-tag" style="{{ o.tagS }}">{{ o.tag }}</span></button></sc-for>
+<sc-for list="{{ pairsMain }}" as="o" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{ o.on }}" aria-disabled="{{ o.dis }}" onClick="{{ o.pick }}" class="{{ o.cls }}"><span class="gh-pair-ic" style="{{ o.ic }}">{{ o.ini }}</span><span class="gh-pair-t"><b>{{ o.l }}</b><small>{{ o.sub }}</small></span><span class="gh-pair-tag" style="{{ o.tagS }}">{{ o.tag }}</span></button></sc-for>
 </div>
-<div data-gh-sample style="font-size:12px;letter-spacing:.1em;color:#8F8F8F;margin-top:4px">TOKENIZED STOCKS <span style="color:#5A5A5A">· SAMPLE, AVAILABILITY ON GIWA TBD</span></div>
-<div data-gh-sample class="gh-pairs gh-pairs-s">
+<details class="gh-stks"><summary><span>TOKENIZED STOCKS</span><small>Availability on GIWA to be confirmed</small></summary>
+<div class="gh-pairs gh-pairs-s">
 <sc-for list="{{ pairsStock }}" as="o" hint-placeholder-count="6"><button type="button" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" class="gh-pair"><span class="gh-pair-ic" style="{{ o.ic }}">{{ o.ini }}</span><span class="gh-pair-t"><b>{{ o.l }}</b><small>{{ o.sub }}</small></span></button></sc-for>
 </div>
+</details>
 </div>
 <p style="margin:0;font-size:13px;color:#A6A6A6">Standard ERC-20, 18 decimals, fixed supply. No mint function. Supply, fees and launch options are set in the next step.</p>
 </div>
@@ -254,6 +260,19 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:18px">
 <h2 style="margin:0;font-family:'Russo One',var(--gh-cjk),sans-serif;font-weight:400;letter-spacing:-.01em;font-size:24px">Launch settings</h2>
+<div role="radiogroup" aria-label="Launch type" style="display:flex;flex-direction:column;gap:10px">
+<div style="font-size:14px;color:#A6A6A6">Launch type <span style="color:#5A5A5A">(pick one, fixed after launch)</span></div>
+<div class="gh-lt"><button type="button" role="radio" aria-checked="{{ ltReg }}" onClick="{{ pickReg }}"><b>Regular</b><small>Trades as usual. No floor vault.</small></button><button type="button" role="radio" class="gh-ltf" aria-checked="{{ ltFlr }}" onClick="{{ pickFlr }}"><b>Floor</b><small>A locked vault buys your token back at a floor price that can only rise.</small></button></div>
+<sc-if value="{{ isFloor }}" hint-placeholder-val="{{ false }}">
+<div class="gh-flr"><div class="gh-flr-h">HOW FLOOR WORKS</div><ul>
+<li>Your token gets its own Floor vault. It is locked: nobody can withdraw from it, including your team.</li>
+<li>Anyone can sell to the vault at the floor price. Tokens sold to it are burned, so the floor price can only go up over time.</li>
+<li>The vault is funded by a seed of TBA% of your raise at launch, the Floor vault share of your trading fee (minimum TBA%, set in the fee split below) and any creator fee above your cap.</li>
+<li>Your total trading fee stays the same. The floor share comes out of your existing split.</li>
+</ul><div class="gh-flr-n">The floor price depends on what is in the vault. It is not a promise of any price. Exact percentages are still being finalized.</div></div>
+</sc-if>
+<sc-if value="{{ isReg }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;color:#8F8F8F">Adding a floor to a Regular launch later is planned, not available yet.</div></sc-if>
+</div>
 <div style="display:flex;flex-direction:column;gap:10px">
 <div style="font-size:14px;color:#A6A6A6">Total supply <span style="color:#5A5A5A">(minimum 1 billion)</span></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
@@ -529,7 +548,7 @@ class Component extends DCLogic {
     super(props);
     this.state = {
       step: 1, agreed: false, deployed: false,
-      f: { name: '', ticker: '', supply: '1000000000', site: '', tg: '', x: '', pair: 'GHUB', fee: 2, alloc: { team: 30, holders: 40, charity: 0, burn: 10, liq: 20 }, minBal: '', limBy: 'time', limDur: '60', limMc: '', slip: '1', ms: false, msMc: '', msFee: '', feeTo: 'wallet', feeW: '', raise: false, raiseAmt: '', tz: 'UTC', feeH: '', cap: '50000', sc: false, scMode: 'ms', scSteps: [{ p: '10', m: '10000000' }, { p: '20', m: '25000000' }], scPerm: '10', scW: '', rs: false, rsPf: 'x', rsH: '', rsPct: 25, charityW: '', anti: true, antiSecs: 60, devBuy: '', pitch: '', price: '', forSale: '', soft: '', min: '', max: '', start: '', end: '', allow: false, allowList: '', tge: 25, months: 6, lp: 60, lock: 12 }
+      f: { name: '', ticker: '', supply: '1000000000', site: '', tg: '', x: '', pair: 'ETH', ltype: 'regular', fee: 2, alloc: { team: 30, holders: 40, charity: 0, burn: 10, liq: 20, floor: 0 }, minBal: '', limBy: 'time', limDur: '60', limMc: '', slip: '1', ms: false, msMc: '', msFee: '', feeTo: 'wallet', feeW: '', raise: false, raiseAmt: '', tz: 'UTC', feeH: '', cap: '50000', sc: false, scMode: 'ms', scSteps: [{ p: '10', m: '10000000' }, { p: '20', m: '25000000' }], scPerm: '10', scW: '', rs: false, rsPf: 'x', rsH: '', rsPct: 25, charityW: '', anti: false, antiSecs: 60, devBuy: '', pitch: '', price: '', forSale: '', soft: '', min: '', max: '', start: '', end: '', allow: false, allowList: '', tge: 25, months: 6, lp: 60, lock: 12 }
     };
   }
   renderVals() {
@@ -559,7 +578,7 @@ class Component extends DCLogic {
       ],
       2: [
         !(supply >= 1e9) && 'Total supply must be at least 1 billion.',
-        false
+        f.ltype === 'floor' && (!(Number(f.fee) > 0) || !(f.alloc.floor > 0)) && 'Floor launches need a trading fee with a Floor vault share in the fee split.'
       ],
       3: [],
       4: [ !s.agreed && s.tried4 && 'Confirm you understand the terms are final.' ]
@@ -587,18 +606,19 @@ class Component extends DCLogic {
     };
 
     const PAIRS = [
-      { k: 'GHUB', l: '$GHUB', sub: 'GHUB token, the home pair', tag: 'Recommended', c: '#C9302C' },
+      { k: 'GHUB', l: '$GHUB', sub: 'Opens when $GHUB launches', tag: 'Soon', c: '#C9302C', off: 1 },
       { k: 'ETH', l: 'ETH', sub: 'Native token on GIWA', tag: '', c: '#627EEA' },
       { k: 'TSLA', l: 'TSLA', sub: 'Tesla, tokenized', c: '#3A3A3A', st: 1 }, { k: 'NVDA', l: 'NVDA', sub: 'Nvidia, tokenized', c: '#4E7A1E', st: 1 },
       { k: 'AAPL', l: 'AAPL', sub: 'Apple, tokenized', c: '#555', st: 1 }, { k: 'COIN', l: 'COIN', sub: 'Coinbase, tokenized', c: '#1652F0', st: 1 },
       { k: 'MSTR', l: 'MSTR', sub: 'Strategy, tokenized', c: '#B5541B', st: 1 }, { k: 'SPY', l: 'SPY', sub: 'S&P 500 ETF, tokenized', c: '#7A1E5E', st: 1 }
     ];
-    const pairO = PAIRS.find((p) => p.k === f.pair) || PAIRS[0], pu = pairO.k === 'GHUB' ? 'GHUB' : pairO.k === 'ETH' ? 'ETH' : pairO.k + 'x';
+    const pairO = PAIRS.find((p) => p.k === f.pair && !p.off) || PAIRS[1], pu = pairO.k === 'GHUB' ? 'GHUB' : pairO.k === 'ETH' ? 'ETH' : pairO.k + 'x';
     const setFv = (o) => this.setState({ f: Object.assign({}, this.state.f, o), deployed: false });
-    const pairItem = (p) => ({ l: p.l, sub: p.sub, tag: p.tag || '', tagS: p.tag ? '' : 'display:none', ini: p.k === 'GHUB' ? 'G' : p.k.slice(0, 2), ic: 'background:' + p.c, on: p.k === f.pair ? 'true' : 'false', pick: () => setFv({ pair: p.k }) });
+    const pairItem = (p) => ({ l: p.l, sub: p.sub, tag: p.tag || '', tagS: p.tag ? '' : 'display:none', ini: p.k === 'GHUB' ? 'G' : p.k.slice(0, 2), ic: 'background:' + (p.off ? '#3A3A3A' : p.c), cls: 'gh-pair' + (p.off ? ' gh-off' : ''), dis: p.off ? 'true' : 'false', on: p.k === pairO.k ? 'true' : 'false', pick: () => { if (!p.off) setFv({ pair: p.k }); } }); // $GHUB pairing greyed out until the GHUB token launches (Dev, 2026-12-10)
     const short = (n) => isNaN(n) ? '–' : n >= 1e12 ? +(n / 1e12).toFixed(2) + 'T' : n >= 1e9 ? +(n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? +(n / 1e6).toFixed(2) + 'M' : fmt(n, 0);
     const supplyOpts = [1e9, 1e10, 1e11, 1e12].map((v) => ({ l: short(v), on: supply === v ? 'true' : 'false', pick: () => setFv({ supply: String(v) }) }));
-    const TAX = [['team', 'Creator / team wallet', '(dev, marketing, etc.)', '#4DA3FF', 'goes to your team wallet'], ['holders', 'Holders', '(rewards to holders)', '#5CD68A', 'is shared out to holders'], ['charity', 'Charity', '(sent to a charity wallet)', '#CDA77B', 'goes to charity'], ['burn', 'Burn', '(reduces supply)', '#F26B5E', 'is burned'], ['liq', 'Liquidity', '(added to liquidity)', '#B07CFF', 'is added to liquidity']];
+    const TAX0 = [['team', 'Creator / team wallet', '(dev, marketing, etc.)', '#4DA3FF', 'goes to your team wallet'], ['holders', 'Holders', '(rewards to holders)', '#5CD68A', 'is shared out to holders'], ['charity', 'Charity', '(sent to a charity wallet)', '#CDA77B', 'goes to charity'], ['burn', 'Burn', '(reduces supply)', '#F26B5E', 'is burned'], ['liq', 'Liquidity', '(added to liquidity)', '#B07CFF', 'is added to liquidity']];
+    const isFloor = f.ltype === 'floor', TAX = isFloor ? TAX0.concat([['floor', 'Floor vault', '(buys back at the floor price)', '#3FD0C9', 'goes to the Floor vault']]) : TAX0;
     const al = f.alloc, taxTotal = TAX.reduce((t, d) => t + (al[d[0]] || 0), 0), taxUn = 100 - taxTotal;
     const setAl = (k) => (e) => { const v = Math.max(0, Math.min(100, parseInt(String(e.target.value).replace(/[^0-9]/g, '') || '0', 10))); setFv({ alloc: Object.assign({}, this.state.f.alloc, { [k]: v }) }); };
     const taxRows = TAX.map((d) => ({ l: d[1], sub: d[2], v: al[d[0]] || 0, aria: d[1] + ' share of fees, percent', dot: 'background:' + d[3], rng: 'accent-color:' + d[3] + ';width:100%;min-height:26px', set: setAl(d[0]) }));
@@ -652,6 +672,7 @@ class Component extends DCLogic {
     const review = [
       { k: 'Token', v: (f.name || '–') + ' ($' + (f.ticker || '–') + ')' },
       { k: 'Pair', v: pairO.l + (pairO.st ? ' (tokenized stock)' : '') },
+      { k: 'Launch type', v: isFloor ? 'Floor' : 'Regular' },
       { k: 'Total supply', v: fmt(supply, 0) },
       { k: 'Buy limit per wallet', v: !(min > 0) && !(max > 0) ? 'None' : (min > 0 ? fmt(min, 4) : 'No min') + ' to ' + (max > 0 ? fmt(max, 4) + ' ' + pu : 'no max') + (f.limBy === 'mc' ? ', until $' + (num(f.limMc) > 0 ? fmt(num(f.limMc), 0) : '–') + ' MC' : ', for the first ' + ({ 5: '5 min', 15: '15 min', 60: 'hour', 360: '6 hours', 1440: '24 hours' }[f.limDur])) },
       { k: 'Launch', v: launchTxt },
@@ -743,12 +764,16 @@ class Component extends DCLogic {
       raiseOpts: rPre.map((v) => ({ l: short(v) + ' ' + pu, on: num(f.raiseAmt) === v ? 'true' : 'false', pick: () => setFv({ raiseAmt: String(v) }) })),
       raiseNote: num(f.raiseAmt) > 0 ? 'Target: ' + fmt(num(f.raiseAmt), 4) + ' ' + pu + ', open until ' + launchTxt + '.' : 'Pick an amount or type your own.',
       feeTxt, feeSummary, lpRows, slipOpts, safety, msFeeTxt, msFeeV: msFee, toggleMs: () => setFv({ ms: !f.ms, msFee: f.ms ? '' : Math.max(0, fee - 1) }), taxRows, taxTotal, taxUn, donutS, taxWarnS: taxTotal === 100 || fee === 0 ? 'display:none' : '', unS: taxUn === 0 ? '' : 'color:#F26B5E',
-      taxReset: () => setFv({ alloc: { team: 0, holders: 0, charity: 0, burn: 0, liq: 0 } }), charityOn: al.charity > 0,
+      taxReset: () => setFv({ alloc: { team: 0, holders: 0, charity: 0, burn: 0, liq: 0, floor: 0 } }), charityOn: al.charity > 0,
       minBalNote: 'Wallets holding fewer tokens than this are skipped when holder rewards are paid out. 0 means every holder qualifies.',
       limTimeOn: f.limBy === 'time' ? 'true' : 'false', limMcOn: f.limBy === 'mc' ? 'true' : 'false', limIsTime: f.limBy === 'time', limIsMc: f.limBy === 'mc',
       limTime: () => setFv({ limBy: 'time' }), limMc: () => setFv({ limBy: 'mc' }),
       durOpts: [['5', '5 minutes'], ['15', '15 minutes'], ['60', '1 hour'], ['360', '6 hours'], ['1440', '24 hours']].map((o) => ({ v: o[0], l: 'for ' + o[1], sel: o[0] === f.limDur })),
       inpSel: 'background:#0C0C0C;border:1px solid #363636;border-radius:6px;padding:9px 12px;color:#F2F2F2;font:inherit;font-size:14px',
+      // Launch type (Dev, 2026-12-10): Regular or Floor, picked at launch. Floor adds a 'Floor vault' part to the fee split, funded from the existing parts.
+      isFloor, isReg: !isFloor, ltReg: isFloor ? 'false' : 'true', ltFlr: isFloor ? 'true' : 'false',
+      pickReg: () => { if (!isFloor) return; const a = Object.assign({}, al), fl = a.floor || 0; a.floor = 0; if (fl) { const big = TAX0.reduce((m, d) => (a[d[0]] || 0) > (a[m] || 0) ? d[0] : m, 'team'); a[big] = (a[big] || 0) + fl; } setFv({ ltype: 'regular', alloc: a }); },
+      pickFlr: () => { if (isFloor) return; const a = Object.assign({}, al); if (!a.floor) { const big = TAX0.reduce((m, d) => (a[d[0]] || 0) > (a[m] || 0) ? d[0] : m, 'team'), take = Math.min(10, a[big] || 0); a[big] -= take; a.floor = take || 10; } setFv({ ltype: 'floor', alloc: a }); },
       toggleAnti: () => setFv({ anti: !f.anti }), antiSecs: f.antiSecs, antiMax: Math.max(25, Math.min(50, 20 + fee * 3)),
       teamOn: al.team > 0 && fee > 0, feeToSoc: feeSoc,
       feeToOpts: [['wallet', 'Wallet'], ['x', 'X account'], ['yt', 'YouTube channel']].map(([k, l]) => ({ l, on: f.feeTo === k ? 'true' : 'false', pick: () => setFv({ feeTo: k }) })),
