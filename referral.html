@@ -5,8 +5,9 @@
 <title>GHUB Referral</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<script src="./preview.js?v=20261208a"></script>
+<script src="./preview.js?v=20261210a"></script>
 <script src="./support.js"></script>
+<script src="./refapi.js?v=20261210a"></script>
 <script src="./tv.js?v=20261208a"></script>
 <script src="./hud.js?v=20261205b"></script>
 <script src="./news.js?v=20261207c"></script>
@@ -201,6 +202,30 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 .gh-pfm .gh-pfxb{justify-content:flex-start;gap:10px}
 .gh-pfxb .gh-pfx-on{display:none;text-transform:none}html[data-ghx] .gh-pfxb .gh-pfx-off{display:none}html[data-ghx] .gh-pfxb .gh-pfx-on{display:inline}
 .gh-hsel{-webkit-appearance:none;-moz-appearance:none;appearance:none;font-family:inherit !important;font-weight:500 !important;font-size:15px !important;text-transform:uppercase !important;letter-spacing:normal;width:auto !important;padding:0 24px 0 4px !important;cursor:pointer;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 16 16' fill='none' stroke='%23F2F2F2' stroke-width='2.4'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 6px center/10px 10px !important}.gh-hsel option{background:#141414;color:#F2F2F2;text-transform:none}
+.gh-rfx{display:flex;flex-direction:column;gap:10px}
+.gh-rfl{font-size:13px;font-weight:600;letter-spacing:.08em;color:#CDA77B}
+.gh-rfbox{display:flex;flex-wrap:wrap;align-items:center;gap:0;background:#0F0F0F;border:1px solid #2E2E2E;border-radius:12px;padding:4px 6px 4px 14px;transition:border-color .2s,box-shadow .2s}
+.gh-rfbox:focus-within{border-color:#6B6B6B}.gh-rfbox.ok{border-color:#5CD68A;box-shadow:0 0 0 3px rgba(92,214,138,.12)}.gh-rfbox.bad{border-color:#F26B5E;box-shadow:0 0 0 3px rgba(242,107,94,.1)}
+.gh-rfpre{font-size:14px;color:#6B6B6B;text-transform:none;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.gh-rfbox input{flex:1 1 120px;min-width:0;background:transparent;border:0;outline:0;color:#F2F2F2;font:inherit;font-size:15px;font-weight:600;text-transform:none;padding:10px 4px 10px 1px;letter-spacing:.02em}
+.gh-rfbox input::placeholder{color:#4A4A4A;font-weight:500}
+.gh-rfmsg{display:flex;align-items:center;gap:8px;min-height:20px;font-size:13px;color:#8F8F8F;text-transform:none;line-height:1.4}
+.gh-rfmsg i{flex:none;width:8px;height:8px;border-radius:50%;background:#4A4A4A}
+.gh-rfmsg.ok{color:#5CD68A}.gh-rfmsg.ok i{background:#5CD68A}.gh-rfmsg.bad{color:#F26B5E}.gh-rfmsg.bad i{background:#F26B5E}
+.gh-rfmsg.wait i{background:#CDA77B;animation:gh-rfp 1s ease-in-out infinite}@keyframes gh-rfp{50%{opacity:.25}}
+.gh-rfsug{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:#8F8F8F}
+.gh-rfsug button{background:#141414;border:1px solid #2E2E2E;color:#F2F2F2;border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;text-transform:none;cursor:pointer}.gh-rfsug button:hover{border-color:#5CD68A;color:#5CD68A}
+.gh-rfbtn{border:0;border-radius:6px;padding:0 18px;font:inherit;font-weight:600;font-size:15px;min-height:48px;width:100%;cursor:pointer;background:#C9302C;color:#fff;transition:filter .2s,background .2s}
+.gh-rfbtn:hover{filter:brightness(1.1)}.gh-rfbtn.off{background:#262626;color:#6B6B6B;cursor:not-allowed;filter:none}
+.gh-rfrules{margin:2px 0 0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:5px;font-size:13px;line-height:1.5;color:#8F8F8F;text-transform:none}
+.gh-rfok{display:flex;flex-direction:column;gap:10px}
+.gh-rfbadge{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.08em;color:#5CD68A;border:1px solid rgba(92,214,138,.5);background:rgba(92,214,138,.08);border-radius:999px;padding:4px 10px}
+.gh-rflink{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0F0F0F;border:1px solid #2E2E2E;border-radius:12px;padding:8px 8px 8px 14px}
+.gh-rflink span{font-size:14px;color:#F2F2F2;text-transform:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.gh-rflink button{flex:none;background:transparent;color:#F2F2F2;border:1px solid #363636;border-radius:6px;padding:0 12px;font:inherit;font-weight:600;font-size:13px;min-height:34px;cursor:pointer}.gh-rflink button:hover{border-color:#5CD68A}
+.gh-rfshare{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #363636;border-radius:6px;color:#F2F2F2;font-weight:600;font-size:14px}.gh-rfshare:hover{border-color:#6B6B6B}
+.gh-rfmock{font-size:12px;color:#6B6B6B;line-height:1.5;text-transform:none}
+@media (max-width:640px){.gh-rfpre{flex-basis:100%;padding-top:6px;font-size:12px}}
 </style>
 <style>.gh-hud{position:fixed;left:12px;bottom:12px;z-index:9990;pointer-events:none;display:flex;flex-direction:column;gap:1px;min-width:150px;padding:6px 9px 7px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.08);border-radius:4px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);font:600 11px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;color:#8F8F8F;text-transform:none;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 #000}.gh-hud-hd{display:flex;align-items:center;gap:6px;color:#F26B5E;font-size:11px;letter-spacing:.16em}.gh-hud-dot{width:6px;height:6px;border-radius:50%;background:#F2463C;display:inline-block}.gh-hud-r{display:flex;justify-content:space-between;gap:12px}.gh-hud-r span{color:#7A7A7A}.gh-hud-r b{font-weight:600;color:#9BF0A8;white-space:nowrap}.gh-hud-r b i{font-style:normal;color:#6B6B6B;margin-left:4px}.gh-hud-r b em{font-style:normal}.gh-hud-t{color:#CDA77B !important}.gh-hud-r b.gh-hud-na{color:#6B6B6B}@media (max-width:699px){.gh-hud{left:8px;bottom:8px;min-width:0;padding:4px 7px 5px;font-size:11px;background:rgba(0,0,0,.6)}.gh-hud-hd{font-size:11px}.gh-hud-r{gap:8px}}@media print{.gh-hud{display:none}}</style>
 </helmet>
@@ -243,7 +268,20 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 <p style="margin:0;color:#A6A6A6;font-size:16px;line-height:1.6;max-width:640px">A design preview of the GHUB referral program: share your link, and earn a share of the trading fees from everyone who joins through it.</p>
 </section>
 <section style="max-width:1100px;margin:0 auto;padding:0 24px;padding-bottom:96px;display:flex;flex-direction:column;gap:20px">
-<div style="border:1px solid #5A4A12;background:rgba(205,167,123,.07);color:#CDA77B;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6">Referrals are <b>not live yet</b>. Everything on this page is a preview with sample numbers. The reward rate is still to be decided.</div><div data-gh-sample style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><div class="gh-pc" style="padding:18px"><div class="gh-sub" style="letter-spacing:.1em">FRIENDS INVITED</div><div style="font-family:'Russo One',var(--gh-cjk),sans-serif;font-size:26px;margin-top:6px;">0</div><div class="gh-sub" style="margin-top:4px">sample</div></div><div class="gh-pc" style="padding:18px"><div class="gh-sub" style="letter-spacing:.1em">THEIR TRADING VOLUME</div><div style="font-family:'Russo One',var(--gh-cjk),sans-serif;font-size:26px;margin-top:6px;">0 ETH</div><div class="gh-sub" style="margin-top:4px">sample</div></div><div class="gh-pc" style="padding:18px"><div class="gh-sub" style="letter-spacing:.1em">YOU EARNED</div><div style="font-family:'Russo One',var(--gh-cjk),sans-serif;font-size:26px;margin-top:6px;color:#5CD68A">0 ETH</div><div class="gh-sub" style="margin-top:4px">paid in ETH</div></div><div class="gh-pc" style="padding:18px"><div class="gh-sub" style="letter-spacing:.1em">YOUR RATE</div><div style="font-family:'Russo One',var(--gh-cjk),sans-serif;font-size:26px;margin-top:6px;color:#CDA77B">[X]%</div><div class="gh-sub" style="margin-top:4px">of their trading fees</div></div></div><div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start"><div class="gh-pc" style="padding:20px;gap:12px;max-width:460px;width:100%"><span style="font-family:'Russo One',var(--gh-cjk),sans-serif;font-size:20px">Your referral link</span><div style="background:#0F0F0F;border:1px solid #262626;border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:15px;color:#6B6B6B;text-transform:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">ghub/?ref=…</span><button disabled style="background:transparent;color:#6B6B6B;border:1px solid #363636;border-radius:6px;padding:0 12px;font-weight:600;font-size:13px;min-height:34px;cursor:not-allowed;flex:none">Copy</button></div><button disabled style="background:#262626;color:#6B6B6B;border:0;border-radius:6px;padding:14px 18px;font-weight:600;font-size:15px;min-height:48px;width:100%;cursor:not-allowed">Referrals open soon</button><span class="gh-sub">Your link will be tied to your connected wallet. Friends keep their full trade; your share comes out of GHUB's fee.</span></div><div style="flex:1 1 300px;display:flex;flex-direction:column;gap:12px"><div class="gh-pc" style="padding:18px;gap:6px"><b>Share your link</b><span style="color:#A6A6A6;font-size:14px;line-height:1.6">Copy your personal link and send it to friends or post it on X.</span></div><div class="gh-pc" style="padding:18px;gap:6px"><b>Friends trade</b><span style="color:#A6A6A6;font-size:14px;line-height:1.6">Anyone who connects a wallet through your link is linked to you.</span></div><div class="gh-pc" style="padding:18px;gap:6px"><b>You earn</b><span style="color:#A6A6A6;font-size:14px;line-height:1.6">A share of their trading fees lands in your wallet, claimable from your dashboard.</span></div></div></div>
+<div style="border:1px solid #5A4A12;background:rgba(205,167,123,.07);color:#CDA77B;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6">Referrals are <b>not live yet</b>. Everything on this page is a preview with sample numbers. The reward rate is still to be decided.</div><div data-gh-sample style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><div class="gh-pc" style="padding:18px"><div class="gh-sub" style="letter-spacing:.1em">FRIENDS INVITED</div><div style="font-family:'Russo One',var(--gh-cjk),sans-serif;font-size:26px;margin-top:6px;">0</div><div class="gh-sub" style="margin-top:4px">sample</div></div><div class="gh-pc" style="padding:18px"><div class="gh-sub" style="letter-spacing:.1em">THEIR TRADING VOLUME</div><div style="font-family:'Russo One',var(--gh-cjk),sans-serif;font-size:26px;margin-top:6px;">0 ETH</div><div class="gh-sub" style="margin-top:4px">sample</div></div><div class="gh-pc" style="padding:18px"><div class="gh-sub" style="letter-spacing:.1em">YOU EARNED</div><div style="font-family:'Russo One',var(--gh-cjk),sans-serif;font-size:26px;margin-top:6px;color:#5CD68A">0 ETH</div><div class="gh-sub" style="margin-top:4px">paid in ETH</div></div><div class="gh-pc" style="padding:18px"><div class="gh-sub" style="letter-spacing:.1em">YOUR RATE</div><div style="font-family:'Russo One',var(--gh-cjk),sans-serif;font-size:26px;margin-top:6px;color:#CDA77B">[X]%</div><div class="gh-sub" style="margin-top:4px">of their trading fees</div></div></div><div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start"><div class="gh-pc" style="padding:20px;gap:12px;max-width:460px;width:100%"><span style="font-family:'Russo One',var(--gh-cjk),sans-serif;font-size:20px">Your referral link</span><div class="gh-rfx">
+<sc-if value="{{ rf.editing }}" hint-placeholder-val="{{ true }}">
+<label class="gh-rfl" for="gh-rfin">{{ rf.lbl }}</label>
+<div class="{{ rf.boxCls }}"><span class="gh-rfpre gh-notr">{{ rf.pre }}</span><input id="gh-rfin" class="gh-notr" value="{{ rf.code }}" onInput="{{ rf.onInput }}" onKeyDown="{{ rf.onKey }}" maxlength="24" spellcheck="false" placeholder="{{ rf.ph }}" aria-describedby="gh-rfmsg"></div>
+<div id="gh-rfmsg" class="{{ rf.msgCls }}" role="status" aria-live="polite"><i aria-hidden="true"></i><span>{{ rf.msg }}</span></div>
+<sc-if value="{{ rf.hasSug }}" hint-placeholder-val="{{ false }}"><div class="gh-rfsug"><span>{{ rf.sugL }}</span><sc-for list="{{ rf.sugs }}" as="g" hint-placeholder-count="3"><button type="button" class="gh-notr" onClick="{{ g.pick }}">{{ g.t }}</button></sc-for></div></sc-if>
+<button type="button" class="{{ rf.btnCls }}" data-gh-wd="{{ rf.wd }}" onClick="{{ rf.claim }}" aria-disabled="{{ rf.btnOff }}">{{ rf.btn }}</button>
+<ul class="gh-rfrules"><sc-for list="{{ rf.rules }}" as="r" hint-placeholder-count="4"><li>{{ r }}</li></sc-for></ul>
+</sc-if>
+<sc-if value="{{ rf.claimed }}" hint-placeholder-val="{{ false }}">
+<div class="gh-rfok"><span class="gh-rfbadge">✓ {{ rf.okB }}</span><div class="gh-rflink"><span class="gh-notr">{{ rf.link }}</span><button type="button" onClick="{{ rf.copy }}">{{ rf.copyL }}</button></div><a class="gh-rfshare" href="{{ rf.shareHref }}" target="_blank" rel="noopener noreferrer">{{ rf.shareL }}</a><span class="gh-sub">{{ rf.okSub }}</span></div>
+</sc-if>
+<sc-if value="{{ rf.mock }}" hint-placeholder-val="{{ false }}"><span class="gh-rfmock">{{ rf.mockL }}</span></sc-if>
+</div><span class="gh-sub">Your link will be tied to your connected wallet. Friends keep their full trade; your share comes out of GHUB's fee.</span></div><div style="flex:1 1 300px;display:flex;flex-direction:column;gap:12px"><div class="gh-pc" style="padding:18px;gap:6px"><b>Share your link</b><span style="color:#A6A6A6;font-size:14px;line-height:1.6">Copy your personal link and send it to friends or post it on X.</span></div><div class="gh-pc" style="padding:18px;gap:6px"><b>Friends trade</b><span style="color:#A6A6A6;font-size:14px;line-height:1.6">Anyone who connects a wallet through your link is linked to you.</span></div><div class="gh-pc" style="padding:18px;gap:6px"><b>You earn</b><span style="color:#A6A6A6;font-size:14px;line-height:1.6">A share of their trading fees lands in your wallet, claimable from your dashboard.</span></div></div></div>
 </section>
 
 <footer id="risk" style="border-top:1px solid #262626">
@@ -256,7 +294,7 @@ html[data-ghx] .gh-pf-l{display:none}html[data-ghx] .gh-pf-h{display:inline-flex
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":2600}}'>
 class Component extends DCLogic {
-  componentDidMount() { try { const u = new URLSearchParams(location.search), q0 = u.get('q') || '', st0 = u.get('status'); const patch = {}; if (q0) patch.query = q0; if (st0 && /^(all|live|upcoming|ended)$/.test(st0)) patch.tab = st0; else if (q0) patch.tab = 'all'; if (/^(ending|raised|new)$/.test(u.get('sort') || '')) patch.sort = u.get('sort'); if (u.get('open')) patch.openOnly = true; if (/^(utility|meme|custom)$/.test(u.get('type') || '')) { patch.dType = u.get('type'); if (!st0) patch.tab = 'all'; } const dt = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/; if (dt.test(u.get('from') || '')) patch.dFrom = u.get('from'); if (dt.test(u.get('to') || '')) patch.dTo = u.get('to'); if ((patch.dFrom || patch.dTo) && !st0) patch.tab = 'all'; if (Object.keys(patch).length) { this.setState(patch); setTimeout(() => { const el = document.getElementById('sales'); if (el) el.scrollIntoView(); }, 200); } } catch (e) {} this._onKey = (e) => { if (e.key === 'Escape' && this.state.filtersOpen) this.setState({ filtersOpen: false }); const a = document.activeElement; if (e.key === '/' && !(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) { const q = document.getElementById('gh-q'); if (q) { e.preventDefault(); q.focus(); } } }; window.addEventListener('keydown', this._onKey); this._onDown = (e) => { if (this.state.filtersOpen && !(e.target.closest && e.target.closest('.gh-search'))) this.setState({ filtersOpen: false }); }; document.addEventListener('mousedown', this._onDown); this._t0 = Date.now(); this._iv = setInterval(() => this.setState({ tick: Date.now() }), 1000); this.loadEth(); this._ev = setInterval(() => this.loadEth(), 60000); setTimeout(() => this.startZap(), 300); setTimeout(() => this.startBolts(), 400); setTimeout(() => this.startChart(), 350); this._onMore = (e) => { document.querySelectorAll('details.gh-more[open]').forEach((d) => { if (!d.contains(e.target)) d.removeAttribute('open'); }); }; document.addEventListener('click', this._onMore); }
+  componentDidMount() { this._rfInit(); try { const u = new URLSearchParams(location.search), q0 = u.get('q') || '', st0 = u.get('status'); const patch = {}; if (q0) patch.query = q0; if (st0 && /^(all|live|upcoming|ended)$/.test(st0)) patch.tab = st0; else if (q0) patch.tab = 'all'; if (/^(ending|raised|new)$/.test(u.get('sort') || '')) patch.sort = u.get('sort'); if (u.get('open')) patch.openOnly = true; if (/^(utility|meme|custom)$/.test(u.get('type') || '')) { patch.dType = u.get('type'); if (!st0) patch.tab = 'all'; } const dt = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/; if (dt.test(u.get('from') || '')) patch.dFrom = u.get('from'); if (dt.test(u.get('to') || '')) patch.dTo = u.get('to'); if ((patch.dFrom || patch.dTo) && !st0) patch.tab = 'all'; if (Object.keys(patch).length) { this.setState(patch); setTimeout(() => { const el = document.getElementById('sales'); if (el) el.scrollIntoView(); }, 200); } } catch (e) {} this._onKey = (e) => { if (e.key === 'Escape' && this.state.filtersOpen) this.setState({ filtersOpen: false }); const a = document.activeElement; if (e.key === '/' && !(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) { const q = document.getElementById('gh-q'); if (q) { e.preventDefault(); q.focus(); } } }; window.addEventListener('keydown', this._onKey); this._onDown = (e) => { if (this.state.filtersOpen && !(e.target.closest && e.target.closest('.gh-search'))) this.setState({ filtersOpen: false }); }; document.addEventListener('mousedown', this._onDown); this._t0 = Date.now(); this._iv = setInterval(() => this.setState({ tick: Date.now() }), 1000); this.loadEth(); this._ev = setInterval(() => this.loadEth(), 60000); setTimeout(() => this.startZap(), 300); setTimeout(() => this.startBolts(), 400); setTimeout(() => this.startChart(), 350); this._onMore = (e) => { document.querySelectorAll('details.gh-more[open]').forEach((d) => { if (!d.contains(e.target)) d.removeAttribute('open'); }); }; document.addEventListener('click', this._onMore); }
   componentWillUnmount() { window.removeEventListener('keydown', this._onKey); document.removeEventListener('mousedown', this._onDown); clearInterval(this._iv); clearInterval(this._ev); cancelAnimationFrame(this._raf); window.removeEventListener('resize', this._onResize); }
   mkCols() { return ['#F26B5E', '#CDA77B', '#FFD98A', '#B57BFF', '#7FA2FF', '#5CD68A', '#FF6AD5', '#F2F2F2', '#C9302C', '#8FB0FF', '#E8A35C', '#9AE6E0']; }
   mkData() { // sample markets until GHUB contracts are live
@@ -528,6 +566,103 @@ class Component extends DCLogic {
       rec: p(Math.floor(up / 3600)) + ':' + p(Math.floor(up / 60) % 60) + ':' + p(up % 60)
     };
   }
+  _rfInit() {
+    // Custom referral endings: live availability check + claim through window.ghRefApi (refapi.js).
+    const sync = () => {
+      const w = window.ghWallet && window.ghWallet.get && window.ghWallet.get(), a = w && w.a ? w.a : null;
+      if (a === (this.state.rfW || null)) return;
+      this.setState({ rfW: a, rfMine: null });
+      if (a && window.ghRefApi) window.ghRefApi.mine(a).then((m) => { if (this.state.rfW === a) this.setState({ rfMine: m }); });
+    };
+    sync(); this._rfIv = setInterval(sync, 800);
+  }
+  _rfSet(raw) {
+    const api = window.ghRefApi; if (!api) return;
+    const v = String(raw || '').toLowerCase().replace(/\s+/g, '-').slice(0, 24);
+    clearTimeout(this._rfT); const seq = (this._rfSeq = (this._rfSeq || 0) + 1);
+    const r = api.rule(v);
+    if (!v) { this.setState({ rfCode: v, rfSt: 'idle', rfWhy: '', rfSugs: [] }); return; }
+    if (r && r !== 'reserved') { this.setState({ rfCode: v, rfSt: 'invalid', rfWhy: r, rfSugs: [] }); return; }
+    if (r === 'reserved') { this.setState({ rfCode: v, rfSt: 'reserved', rfWhy: r, rfSugs: api.suggest('my' + v.replace(/^(ghub|giwa|upbit|official|support|admin)[-_]?/, '')) }); return; }
+    this.setState({ rfCode: v, rfSt: 'checking', rfWhy: '', rfSugs: [] });
+    this._rfT = setTimeout(() => {
+      api.check(v).then((res) => {
+        if (seq !== this._rfSeq) return;
+        if (res.ok) this.setState({ rfSt: 'ok', rfSugs: [] });
+        else this.setState({ rfSt: res.reason === 'taken' ? 'taken' : res.reason === 'reserved' ? 'reserved' : 'invalid', rfSugs: res.reason === 'taken' ? api.suggest(v) : [] });
+      });
+    }, 350);
+  }
+  _rfClaim() {
+    const api = window.ghRefApi, s = this.state; if (!api || !s.rfW || s.rfSt !== 'ok' || s.rfBusy) return;
+    const v = s.rfCode; this.setState({ rfBusy: true });
+    api.claim(v, s.rfW, null).then((res) => {
+      if (res.ok) this.setState({ rfBusy: false, rfMine: res.ending, rfCode: '', rfSt: 'idle' });
+      else this.setState({ rfBusy: false, rfSt: res.reason === 'has_one' ? 'hasone' : res.reason === 'taken' ? 'taken' : res.reason === 'reserved' ? 'reserved' : 'invalid', rfSugs: res.reason === 'taken' ? api.suggest(v) : [] });
+    });
+  }
+  _rfVals(L) {
+    const s = this.state, api = window.ghRefApi;
+    const D = {
+      en: { lbl: 'Choose your link ending', ph: 'yourname', hint: '3 to 20 characters: letters, numbers, - or _', checking: 'Checking…', ok: '{c} is free. Claim it before someone else does.', taken: '{c} is already taken.', reserved: 'That ending is reserved to stop people pretending to be GHUB or GIWA.', hasone: 'This wallet already has a link ending. Each wallet gets one.',
+        short: 'Too short: use at least 3 characters.', long: 'Too long: 20 characters at most.', chars: 'Use only letters, numbers, - and _.', edge: 'Start and end with a letter or number.', double: 'No two symbols in a row.', addr: 'Endings can\'t look like a wallet address.',
+        sugL: 'Free right now:', connect: 'Connect wallet to claim', claim: 'Claim {c}', pick: 'Pick a free ending', busy: 'Claiming…',
+        rules: ['Each ending can only ever be claimed once. Nobody else can use it, now or later.', 'One ending per wallet, and it can\'t be changed after you claim it, so choose carefully.', 'Capital letters don\'t matter: GHUB and ghub count as the same.', 'Endings that copy GHUB, GIWA, staff roles or wallet addresses are blocked.'],
+        okB: 'Claimed · yours for good', copy: 'Copy', copied: 'Copied', share: 'Share on X', okSub: 'Anyone who opens this link and connects a wallet is linked to you.', tweet: 'Trade new launches on GIWA with me on GHUB',
+        mock: 'Preview: until referrals go live, availability is only checked in this browser.' },
+      ko: { lbl: '링크 끝부분 정하기', ph: '내이름', hint: '3~20자: 영문, 숫자, - 또는 _', checking: '확인 중…', ok: '{c} 사용 가능합니다. 다른 사람보다 먼저 선점하세요.', taken: '{c}은(는) 이미 사용 중입니다.', reserved: 'GHUB나 GIWA를 사칭하지 못하도록 예약된 이름입니다.', hasone: '이 지갑에는 이미 링크 끝부분이 있습니다. 지갑당 하나만 가능합니다.',
+        short: '너무 짧습니다: 3자 이상 입력하세요.', long: '너무 깁니다: 최대 20자입니다.', chars: '영문, 숫자, -, _만 사용할 수 있습니다.', edge: '영문이나 숫자로 시작하고 끝나야 합니다.', double: '기호를 연속으로 쓸 수 없습니다.', addr: '지갑 주소처럼 보이는 이름은 쓸 수 없습니다.',
+        sugL: '지금 사용 가능:', connect: '지갑을 연결하고 선점하기', claim: '{c} 선점하기', pick: '사용 가능한 이름을 고르세요', busy: '선점 중…',
+        rules: ['각 끝부분은 단 한 번만 선점할 수 있습니다. 지금이든 나중이든 다른 사람은 쓸 수 없습니다.', '지갑당 하나이며 선점 후에는 바꿀 수 없으니 신중하게 고르세요.', '대소문자는 구분하지 않습니다: GHUB와 ghub는 같은 이름입니다.', 'GHUB, GIWA, 운영진 직함, 지갑 주소를 흉내 낸 이름은 막혀 있습니다.'],
+        okB: '선점 완료 · 영구 소유', copy: '복사', copied: '복사됨', share: 'X에 공유', okSub: '이 링크로 들어와 지갑을 연결한 사람은 모두 회원님과 연결됩니다.', tweet: 'GHUB에서 GIWA 신규 런치를 함께 거래해요',
+        mock: '미리보기: 추천 기능이 열리기 전까지는 이 브라우저에서만 사용 가능 여부를 확인합니다.' },
+      ja: { lbl: 'リンクの末尾を決める', ph: 'yourname', hint: '3〜20文字：英字、数字、- または _', checking: '確認中…', ok: '{c} は空いています。先に取られる前に確保しましょう。', taken: '{c} はすでに使われています。', reserved: 'GHUBやGIWAへのなりすましを防ぐため予約されています。', hasone: 'このウォレットにはすでにリンク末尾があります。1ウォレットにつき1つです。',
+        short: '短すぎます：3文字以上にしてください。', long: '長すぎます：最大20文字です。', chars: '英字、数字、- と _ のみ使えます。', edge: '英字か数字で始まり、英字か数字で終わる必要があります。', double: '記号を2つ続けて使うことはできません。', addr: 'ウォレットアドレスのような末尾は使えません。',
+        sugL: '今すぐ使える候補：', connect: 'ウォレットを接続して確保', claim: '{c} を確保', pick: '空いている末尾を選んでください', busy: '確保中…',
+        rules: ['各末尾は一度しか確保できません。今後も他の人が使うことはできません。', '1ウォレットにつき1つで、確保後は変更できません。慎重に選んでください。', '大文字と小文字は区別しません：GHUB と ghub は同じです。', 'GHUB、GIWA、運営の肩書き、ウォレットアドレスをまねた末尾はブロックされます。'],
+        okB: '確保済み · ずっとあなたのもの', copy: 'コピー', copied: 'コピーしました', share: 'Xで共有', okSub: 'このリンクを開いてウォレットを接続した人は、あなたに紐づきます。', tweet: 'GHUBでGIWAの新規ローンチを一緒にトレードしよう',
+        mock: 'プレビュー：紹介機能が始まるまでは、このブラウザ内でのみ空き状況を確認します。' },
+      zh: { lbl: '选择你的链接结尾', ph: 'yourname', hint: '3 到 20 个字符：字母、数字、- 或 _', checking: '检查中…', ok: '{c} 可以使用。趁别人之前抢先领取。', taken: '{c} 已被占用。', reserved: '该结尾已被保留，以防有人冒充 GHUB 或 GIWA。', hasone: '这个钱包已经有链接结尾了。每个钱包只能有一个。',
+        short: '太短：至少 3 个字符。', long: '太长：最多 20 个字符。', chars: '只能使用字母、数字、- 和 _。', edge: '必须以字母或数字开头和结尾。', double: '不能连续使用两个符号。', addr: '结尾不能看起来像钱包地址。',
+        sugL: '当前可用：', connect: '连接钱包后领取', claim: '领取 {c}', pick: '请选择一个可用的结尾', busy: '领取中…',
+        rules: ['每个结尾只能被领取一次，现在和以后都不会有其他人能使用。', '每个钱包一个，领取后无法更改，请谨慎选择。', '不区分大小写：GHUB 和 ghub 视为相同。', '模仿 GHUB、GIWA、团队职务或钱包地址的结尾会被拦截。'],
+        okB: '已领取 · 永久归你', copy: '复制', copied: '已复制', share: '分享到 X', okSub: '任何人通过此链接进入并连接钱包，都会与你绑定。', tweet: '来 GHUB 和我一起交易 GIWA 上的新发行代币',
+        mock: '预览：推荐功能上线前，仅在此浏览器内检查是否可用。' },
+      es: { lbl: 'Elige el final de tu enlace', ph: 'tunombre', hint: 'De 3 a 20 caracteres: letras, números, - o _', checking: 'Comprobando…', ok: '{c} está libre. Resérvalo antes que otra persona.', taken: '{c} ya está ocupado.', reserved: 'Ese final está reservado para evitar que alguien se haga pasar por GHUB o GIWA.', hasone: 'Esta wallet ya tiene un final de enlace. Cada wallet tiene uno.',
+        short: 'Muy corto: usa al menos 3 caracteres.', long: 'Muy largo: 20 caracteres como máximo.', chars: 'Usa solo letras, números, - y _.', edge: 'Empieza y termina con una letra o un número.', double: 'No pongas dos símbolos seguidos.', addr: 'El final no puede parecer una dirección de wallet.',
+        sugL: 'Libres ahora:', connect: 'Conecta tu wallet para reservarlo', claim: 'Reservar {c}', pick: 'Elige un final libre', busy: 'Reservando…',
+        rules: ['Cada final solo se puede reservar una vez. Nadie más podrá usarlo, ni ahora ni después.', 'Un final por wallet, y no se puede cambiar después de reservarlo, así que elige bien.', 'No importan las mayúsculas: GHUB y ghub cuentan como lo mismo.', 'Se bloquean los finales que imitan a GHUB, GIWA, cargos del equipo o direcciones de wallet.'],
+        okB: 'Reservado · tuyo para siempre', copy: 'Copiar', copied: 'Copiado', share: 'Compartir en X', okSub: 'Quien abra este enlace y conecte una wallet quedará vinculado a ti.', tweet: 'Opera conmigo los nuevos lanzamientos de GIWA en GHUB',
+        mock: 'Vista previa: hasta que se activen las referencias, la disponibilidad solo se comprueba en este navegador.' },
+      vi: { lbl: 'Chọn phần cuối cho liên kết', ph: 'tencuaban', hint: '3 đến 20 ký tự: chữ cái, số, - hoặc _', checking: 'Đang kiểm tra…', ok: '{c} còn trống. Hãy giữ chỗ trước khi người khác lấy mất.', taken: '{c} đã có người dùng.', reserved: 'Phần cuối này được giữ lại để tránh mạo danh GHUB hoặc GIWA.', hasone: 'Ví này đã có phần cuối liên kết. Mỗi ví chỉ có một.',
+        short: 'Quá ngắn: dùng ít nhất 3 ký tự.', long: 'Quá dài: tối đa 20 ký tự.', chars: 'Chỉ dùng chữ cái, số, - và _.', edge: 'Bắt đầu và kết thúc bằng chữ cái hoặc số.', double: 'Không dùng hai ký hiệu liền nhau.', addr: 'Phần cuối không được giống địa chỉ ví.',
+        sugL: 'Đang trống:', connect: 'Kết nối ví để giữ chỗ', claim: 'Giữ chỗ {c}', pick: 'Chọn một phần cuối còn trống', busy: 'Đang giữ chỗ…',
+        rules: ['Mỗi phần cuối chỉ được giữ chỗ một lần. Không ai khác dùng được, kể cả sau này.', 'Mỗi ví một phần cuối và không đổi được sau khi giữ chỗ, hãy chọn cẩn thận.', 'Không phân biệt chữ hoa thường: GHUB và ghub là như nhau.', 'Phần cuối bắt chước GHUB, GIWA, chức danh đội ngũ hoặc địa chỉ ví sẽ bị chặn.'],
+        okB: 'Đã giữ chỗ · của bạn mãi mãi', copy: 'Sao chép', copied: 'Đã sao chép', share: 'Chia sẻ lên X', okSub: 'Ai mở liên kết này và kết nối ví sẽ được gắn với bạn.', tweet: 'Cùng mình giao dịch các dự án mới trên GIWA tại GHUB',
+        mock: 'Xem trước: cho đến khi tính năng giới thiệu chạy thật, việc kiểm tra chỉ diễn ra trong trình duyệt này.' }
+    };
+    const t = D[L] || D.en, st = s.rfSt || 'idle', c = s.rfCode || '', f = (x) => x.replace('{c}', c);
+    const base = location.origin + location.pathname.replace(/[^/]*$/, '') + '?ref=';
+    const pre = base.replace(/^https?:\/\//, '');
+    const msg = st === 'idle' ? t.hint : st === 'checking' ? t.checking : st === 'ok' ? f(t.ok) : st === 'taken' ? f(t.taken) : st === 'reserved' ? t.reserved : st === 'hasone' ? t.hasone : (t[s.rfWhy] || t.hint);
+    const good = st === 'ok', bad = /^(taken|reserved|invalid|hasone)$/.test(st);
+    const mine = s.rfMine, link = mine ? base + mine : '';
+    const wd = !s.rfW;
+    return {
+      editing: !mine, claimed: !!mine, lbl: t.lbl, ph: t.ph, pre, code: c,
+      onInput: (e) => this._rfSet(e.target.value), onKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this._rfClaim(); } },
+      boxCls: 'gh-rfbox' + (good ? ' ok' : bad ? ' bad' : ''), msgCls: 'gh-rfmsg' + (good ? ' ok' : bad ? ' bad' : st === 'checking' ? ' wait' : ''), msg,
+      hasSug: !!(s.rfSugs && s.rfSugs.length), sugL: t.sugL, sugs: (s.rfSugs || []).map((x) => ({ t: x, pick: () => { this._rfSet(x); const i = document.getElementById('gh-rfin'); if (i) i.focus(); } })),
+      wd: wd ? '' : undefined,
+      btn: wd ? t.connect : s.rfBusy ? t.busy : good ? f(t.claim) : t.pick,
+      btnOff: !wd && !good ? 'true' : 'false', btnCls: 'gh-rfbtn' + (!wd && (!good || s.rfBusy) ? ' off' : ''),
+      claim: () => this._rfClaim(), rules: t.rules,
+      okB: t.okB, link, copyL: s.rfCopied ? t.copied : t.copy, shareL: t.share,
+      copy: () => { const done = () => { this.setState({ rfCopied: true }); clearTimeout(this._rfCp); this._rfCp = setTimeout(() => this.setState({ rfCopied: false }), 1400); }; if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, done); else done(); },
+      shareHref: 'https://x.com/intent/post?text=' + encodeURIComponent(t.tweet) + '&url=' + encodeURIComponent(link), okSub: t.okSub,
+      mock: !!(api && api.mock), mockL: t.mock
+    };
+  }
   constructor(props) { super(props); this.state = { tab: 'live', query: '', sort: 'ending', openOnly: false, view: 'cards', phOpen: false }; }
   renderVals() {
     const s = this.state;
@@ -623,7 +758,7 @@ class Component extends DCLogic {
     ['cards', 'grid', 'list'].forEach((id) => { views[id] = { style: s.view === id ? vOn : vOff, pressed: s.view === id ? 'true' : 'false', pick: () => this.setState({ view: id }) }; });
     return {
       views, vCards: s.view === 'cards', vGrid: s.view === 'grid', vList: s.view === 'list',
-      t: T, lang: L,
+      t: T, lang: L, rf: this._rfVals(L),
       searchPh: this.state.pasteHint ? 'Press Ctrl+V or ⌘V to paste' : this.state.searchFocus ? T.searchLong : T.search,
       searchCls: 'gh-search' + (this.state.searchFocus ? ' gh-sf' : ''),
       sFocus: (e) => { if (e.target.id === 'gh-q' && !this.state.searchFocus) this.setState({ searchFocus: true }); },

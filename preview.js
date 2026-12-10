@@ -13,6 +13,14 @@
   Node.prototype.__ghGuard = true;
 })();
 (function () {
+  // Referral links: remember the first ?ref=<ending> a visitor arrives with, so it can be attached to their
+  // wallet when they connect (backend does the real linking). First link wins; it is never overwritten.
+  try {
+    var r = (new URLSearchParams(location.search).get('ref') || '').trim().toLowerCase();
+    if (/^[a-z0-9][a-z0-9_-]{1,18}[a-z0-9]$/.test(r) && !localStorage.getItem('ghRefBy')) localStorage.setItem('ghRefBy', JSON.stringify({ r: r, t: Date.now() }));
+  } catch (e) {}
+})();
+(function () {
   var K = 'ghDemo', demo = false;
   try {
     var q = new URLSearchParams(location.search).get('demo');
