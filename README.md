@@ -1,5 +1,7 @@
 # GHUB Launchpad
 
+Live at https://hubongiwa.io (GitHub Pages, custom domain set by the `CNAME` file).
+
 Front end for the GHUB token launchpad on GIWA (currently GIWA Sepolia testnet).
 Wallet, network switching and contract calls are mocked; all numbers are sample data.
 
