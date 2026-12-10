@@ -63,6 +63,8 @@
       drawApply(root);
     });
     root.addEventListener('input', function () { put('ghPhDraft', readForm(root)); });
+    // 'Apply for Hub Verified' button inside the launch wizard (Dev, 2026-12-10): opens the form below and scrolls to it
+    document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('[data-gh-apply]')) return; paOpen = true; paMsg = ''; drawApply(root); setTimeout(function () { root.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); });
     drawApply(root);
   }
 

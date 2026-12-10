@@ -6130,6 +6130,7 @@ window.GH_I18N = {
 "Pronto",
 "Sắp có"
 ],
+"Apply for Hub Verified": ["허브 인증 신청", "ハブ認証に申し込む", "申请Hub 认证", "Solicitar Hub Verified", "Đăng ký Hub Verified"],
 "Available post TGE": ["TGE 이후 이용 가능", "TGE後に利用可能", "TGE 后可用", "Disponible después del TGE", "Khả dụng sau TGE"],
 "Availability on GIWA to be confirmed": [
 "GIWA 지원 여부는 추후 확정",
