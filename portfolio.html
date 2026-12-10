@@ -588,7 +588,7 @@ class Component extends DCLogic {
       g.fillText('Market cap now ' + it.now + '  ·  since launch ' + it.since, x + 34, y + 33); });
     // footer
     g.fillStyle = '#6B6B6B'; g.font = '11px Chakra Petch, sans-serif'; g.fillText('SAMPLE DATA. NOT REAL PRICES. GIWA SEPOLIA TESTNET DEMO. NOT FINANCIAL ADVICE.', P, OH - 18);
-    const site = 'zicodev02.github.io/ghub'; g.fillText(site.toUpperCase(), OW - P - g.measureText(site.toUpperCase()).width, OH - 18);
+    const site = 'hubongiwa.io'; g.fillText(site.toUpperCase(), OW - P - g.measureText(site.toUpperCase()).width, OH - 18);
     const name = 'ghub-compare-' + new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '') + '.png';
     out.toBlob((b) => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png');
   }
