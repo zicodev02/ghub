@@ -21,6 +21,7 @@ header .gh-lang{border:0 !important;padding:0 !important;min-height:0 !important
 header .gh-hsel{color:#A6A6A6 !important;padding:0 16px 0 0 !important;height:auto !important;min-height:36px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 16 16' fill='none' stroke='%23A6A6A6' stroke-width='2.4'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0 center/10px 10px !important}
 header .gh-lang:hover,header .gh-lang:hover .gh-hsel{color:#CDA77B !important}
 header .gh-lang:hover .gh-hsel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 16 16' fill='none' stroke='%23CDA77B' stroke-width='2.4'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E") !important}
-header .gh-lang:has(select:focus-visible){outline:1px solid #CDA77B;outline-offset:4px;border-radius:4px}
+header .gh-lang,header .gh-lang:has(select:focus-visible),header .gh-hsel:focus,header .gh-hsel:focus-visible{outline:none !important;box-shadow:none !important;border-color:transparent !important}
+header .gh-lang:has(select:focus-visible),header .gh-lang:has(select:focus-visible) .gh-hsel{color:#CDA77B !important}
 @media (min-width:1200px){header>div>div:has(>.gh-lang){justify-content:flex-end;column-gap:20px !important}}
 @media (max-width:1199px){header .gh-lang{flex:0 0 auto !important}}
