@@ -6130,13 +6130,7 @@ window.GH_I18N = {
 "Pronto",
 "Sắp có"
 ],
-"Opens when $GHUB launches": [
-"$GHUB 출시 후 열립니다",
-"$GHUBのローンチ後に利用可能",
-"$GHUB 上线后开放",
-"Se abre cuando se lance $GHUB",
-"Mở khi $GHUB ra mắt"
-],
+"Available post TGE": ["TGE 이후 이용 가능", "TGE後に利用可能", "TGE 后可用", "Disponible después del TGE", "Khả dụng sau TGE"],
 "Availability on GIWA to be confirmed": [
 "GIWA 지원 여부는 추후 확정",
 "GIWAでの提供は確認中",
