@@ -57,7 +57,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .gh-pr{display:grid;grid-template-columns:22px 1fr auto auto;gap:10px;align-items:center;padding:7px 0;font-size:14px;color:#F2F2F2;border-bottom:1px solid #1C1C1C}
 .gh-pr:last-child{border-bottom:0}
 .gh-pr2{grid-template-columns:1fr auto auto}
-.gh-tr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:7px 0;font-size:13px;border-bottom:1px solid #1C1C1C;animation:gh-trin .5s ease-out}
+.gh-tr>span:first-child{justify-self:start}.gh-tra{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.gh-trp{display:grid;place-items:center;height:18px}.gh-trp>span{margin:0 !important;vertical-align:0 !important;position:static !important;top:auto !important}.gh-trt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:18px}
+.gh-tr{display:grid;grid-template-columns:44px 64px 18px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;font-size:13px;border-bottom:1px solid #1C1C1C;animation:gh-trin .5s ease-out}
 @keyframes gh-trin{from{background:rgba(205,167,123,.08)}to{background:transparent}}
 .gh-mut{color:#6B6B6B}.gh-sub{color:#A6A6A6;font-size:12px}
 .gh-chart{background:#141414;border:1px solid #262626;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
@@ -552,7 +553,7 @@ html.gh-live .gh-grid-c::after,html.gh-live a.gh-phc:not(.gh-phslot)::after{cont
 </div>
 <div class="gh-pc"><div class="gh-pch"><span style="display:flex;align-items:center;gap:8px"><span class="gh-blink" style="width:6px;height:6px;background:#5CD68A" aria-hidden="true"></span>Live trades</span><span class="{{ trHeadCls }}" style="display:flex;align-items:center;gap:8px;letter-spacing:.06em"><span style="{{ trPfp }}" aria-hidden="true">{{ trIni }}</span><span class="gh-tk">{{ trTitle }}</span><button type="button" class="gh-lk" aria-pressed="{{ trLockP }}" onClick="{{ trLockT }}" aria-label="{{ trLockL }}" title="{{ trLockL }}"><svg class="gh-lk-on" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><svg class="gh-lk-off" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg></button></span></div>
 <sc-if value="{{ trEmpty }}" hint-placeholder-val="{{ true }}"><div class="gh-trempty">{{ trHint }}</div></sc-if>
-<div aria-live="off"><sc-for list="{{ trades }}" as="r" hint-placeholder-count="8"><div class="gh-tr"><span style="{{ r.sideS }}">{{ r.side }}</span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.amt }} <span style="{{ r.pfp }}" aria-hidden="true">{{ r.ini }}</span> <span class="{{ r.tkCls }}">{{ r.ticker }}</span></span><span class="gh-sub">{{ r.who }} · {{ r.ago }}</span></div></sc-for></div>
+<div aria-live="off"><sc-for list="{{ trades }}" as="r" hint-placeholder-count="8"><div class="gh-tr"><span style="{{ r.sideS }}">{{ r.side }}</span><span class="gh-tra">{{ r.amt }}</span><span class="gh-trp"><span style="{{ r.pfp }}" aria-hidden="true">{{ r.ini }}</span></span><span class="gh-trt"><span class="{{ r.tkCls }}">{{ r.ticker }}</span></span><span class="gh-sub">{{ r.who }} · {{ r.ago }}</span></div></sc-for></div>
 </div>
 </div>
 </div>
