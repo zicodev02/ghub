@@ -2,6 +2,18 @@
    Live (what visitors see): sample sales, prices and stats are hidden ([data-gh-sample]) and clean empty states show ([data-gh-empty]);
    leftover "sample/demo/preview" wording is stripped. Sample view for design work: open any page with ?demo=1 (remembered in this
    browser until ?demo=0 or the Exit pill). */
+/* Scroll-aware scheduling (2026-12-10, Dev: site felt laggy while scrolling): pages ask ghBusy() and push
+   background work (re-scans, live ticks, reorders) to just after the scroll settles instead of doing it mid-scroll. */
+(function () {
+  var last = -1e9, now = function () { return (window.performance && performance.now()) || Date.now(); };
+  var mark = function () { last = now(); };
+  window.addEventListener('scroll', mark, { passive: true, capture: true });
+  window.addEventListener('wheel', mark, { passive: true });
+  window.addEventListener('touchmove', mark, { passive: true });
+  window.ghBusy = function () { return now() - last < 220; };
+  // run fn after delay ms, waiting for the page to stop scrolling first
+  window.ghIdle = function (fn, delay) { setTimeout(function w() { if (window.ghBusy()) setTimeout(w, 120); else fn(); }, delay || 0); };
+})();
 (function () {
   // Guard against a crash where something other than the page (browser auto-translate, extensions, a late script)
   // moves or replaces a node the page renderer still owns. Without this the whole page can blank out with
@@ -84,7 +96,7 @@
     document.querySelectorAll('a[href*="%5B"],a[href*="["]').forEach(function (x) { if (!x.closest('[data-gh-keep]')) hide(x); });
   }
   var t = 0;
-  function soon() { if (t) return; t = setTimeout(function () { t = 0; obs.disconnect(); run(); obs.observe(document.body, { childList: true, subtree: true, characterData: true }); }, 150); }
+  function soon() { if (t) return; t = 1; window.ghIdle(function () { t = 0; obs.disconnect(); run(); obs.observe(document.body, { childList: true, subtree: true, characterData: true }); }, 150); }
   var obs = new MutationObserver(soon);
   function start() { run(); obs.observe(document.body, { childList: true, subtree: true, characterData: true }); }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);

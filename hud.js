@@ -54,7 +54,7 @@
     hud.style.pointerEvents = pe;
     hud.classList.toggle('gh-hud-dim', hit);
   }
-  function dimSoon() { if (dimT) return; dimT = requestAnimationFrame(function () { dimT = 0; dim(); }); }
+  function dimSoon() { if (dimT) return; dimT = setTimeout(function () { requestAnimationFrame(function () { dimT = 0; dim(); }); }, 140); } // at most ~7 checks a second while scrolling
   window.addEventListener('scroll', dimSoon, { passive: true });
   window.addEventListener('resize', function () { place(); dimSoon(); });
   // drag
@@ -91,5 +91,5 @@
   function scan() { var h = document.querySelector('.gh-hud'); if (h !== hud) { hud = h; apply(); } syncToggle(); }
   new MutationObserver(function () { if (scanT) return; scanT = setTimeout(function () { scanT = 0; scan(); }, 120); }).observe(document.documentElement, { childList: true, subtree: true });
   var tries = 0, iv = setInterval(function () { scan(); if (hud || ++tries > 100) clearInterval(iv); }, 60);
-  setInterval(dim, 1500);
+  setInterval(function () { if (!(window.ghBusy && window.ghBusy())) dim(); }, 1500);
 })();

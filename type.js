@@ -22,7 +22,7 @@
     if (document.documentElement.lang !== lg) document.documentElement.lang = lg;
   }
   var t = 0;
-  function soon() { clearTimeout(t); t = setTimeout(mark, 120); }
+  function soon() { if (t) return; t = 1; var go = function () { t = 0; mark(); }; if (window.ghIdle) window.ghIdle(go, 160); else setTimeout(go, 160); }
   function start() {
     mark();
     new MutationObserver(soon).observe(document.body, { childList: true, subtree: true, characterData: true });
