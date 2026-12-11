@@ -770,6 +770,13 @@ window.GH_I18N = {
 "Solo compara funciones. Cada launchpad es distinto, así que revisa cada uno.",
 "Chỉ so sánh tính năng. Các launchpad khác nhau, hãy tự kiểm tra từng nơi."
 ],
+"GHUB specials": [
+"GHUB 스페셜",
+"GHUBスペシャル",
+"GHUB 特色",
+"Especiales de GHUB",
+"Điểm đặc biệt của GHUB"
+],
 "Only on GHUB": [
 "GHUB에서만",
 "GHUBだけ",
@@ -839,6 +846,20 @@ window.GH_I18N = {
 "为发行前后项目准备的认证精选阵容。项目展示前会经过审核，买家可清楚知道审核了哪些内容。",
 "Una selección verificada y destacada de proyectos antes o después del lanzamiento. Se revisan antes de aparecer, así los compradores saben qué se ha comprobado.",
 "Danh sách nổi bật đã xác minh cho dự án trước hoặc sau khi ra mắt. Dự án được kiểm tra trước khi xuất hiện, nên người mua biết điều gì đã được xét duyệt."
+],
+"Floor launches": [
+"플로어 런치",
+"フロア型ローンチ",
+"底价发行",
+"Lanzamientos Floor",
+"Phát hành Floor"
+],
+"Teams can choose a Floor launch. A locked vault, filled at launch and by a share of every trading fee, buys the token back at a floor price that can only rise.": [
+"팀은 플로어 런치를 선택할 수 있습니다. 출시 시점과 모든 거래 수수료의 일부로 채워지는 잠긴 금고가 오르기만 하는 플로어 가격으로 토큰을 되삽니다.",
+"チームはフロア型ローンチを選べます。ローンチ時とすべての取引手数料の一部で満たされるロックされた金庫が、上がる一方のフロア価格でトークンを買い戻します。",
+"团队可以选择底价发行。锁定金库在发行时注资，并持续获得每笔交易手续费的一部分，以只升不降的底价回购代币。",
+"Los equipos pueden elegir un lanzamiento Floor. Una bóveda bloqueada, financiada al lanzar y con una parte de cada comisión de trading, recompra el token a un precio suelo que solo puede subir.",
+"Các đội có thể chọn phát hành Floor. Một kho bị khóa, được nạp khi phát hành và từ một phần mỗi phí giao dịch, mua lại token ở mức giá sàn chỉ có thể tăng."
 ],
 "Contract safety summary": [
 "컨트랙트 안전 요약",
