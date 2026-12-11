@@ -25,3 +25,12 @@ header .gh-lang,header .gh-lang:has(select:focus-visible),header .gh-hsel:focus,
 header .gh-lang:has(select:focus-visible),header .gh-lang:has(select:focus-visible) .gh-hsel{color:#CDA77B !important}
 @media (min-width:1200px){header>div>div:has(>.gh-lang){justify-content:flex-end;column-gap:20px !important}}
 @media (max-width:1199px){header .gh-lang{flex:0 0 auto !important}}
+
+/* Toggle switches for optional settings (Launch a token), same look as the Card flags switches in Advanced filters */
+input.gh-tg{-webkit-appearance:none;appearance:none;width:32px !important;height:18px !important;min-width:32px;border-radius:99px;background:#3A3A3A;position:relative;cursor:pointer;margin:3px 0 0 !important;padding:0;border:0;flex:none;transition:background .15s}
+input.gh-tg::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#8F8F8F;transition:transform .15s,background .15s}
+html input.gh-tg.gh-tg:checked{background:#C9302C !important}
+input.gh-tg:checked::after{transform:translateX(14px);background:#fff}
+input.gh-tg:focus-visible{outline:2px solid #CDA77B;outline-offset:2px}
+input.gh-tg:disabled{opacity:.4;cursor:not-allowed}
+html .gh-pa-opt input.gh-tg.gh-tg:checked{background:#9D4DFF !important}

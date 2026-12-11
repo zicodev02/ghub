@@ -34,7 +34,7 @@
   var paOpen = false, paMsg = '', applyHashDone = false;
   function drawApply(root) {
     var t = L(), d = get('ghPhDraft', null) || {}, hasDraft = !!get('ghPhDraft', null);
-    var h = '<label class="gh-pa-opt"><input type="checkbox" data-pa="tog"' + (paOpen ? ' checked' : '') + '><span class="gh-pa-ot"><b>' + esc(t.apT) + ' <small>' + esc(t.opt) + '</small></b><span>' + esc(t.apS) + '</span></span></label>';
+    var h = '<label class="gh-pa-opt"><input type="checkbox" class="gh-tg" role="switch" data-pa="tog"' + (paOpen ? ' checked' : '') + '><span class="gh-pa-ot"><b>' + esc(t.apT) + ' <small>' + esc(t.opt) + '</small></b><span>' + esc(t.apS) + '</span></span></label>';
     if (paOpen) {
       h += '<div class="gh-pa-f">' + FIELDS.map(function (f) {
         var v = esc(d[f[0]] || '');
