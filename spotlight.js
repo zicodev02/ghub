@@ -37,6 +37,7 @@
     + '.gh-splc{position:fixed;z-index:9999;pointer-events:none;white-space:pre;--sg1:#C9302C;--sg2:#CDA77B;animation:gh-splz .55s steps(1) 1 both}'
     + '.gh-splc.gh-splv{--sg1:#B57BFF;--sg2:#5AA0FF}'
     + 'html.gh-spl-on .gh-zch{visibility:hidden}'
+    + '.gh-splfc{position:fixed;z-index:9998;pointer-events:none;transition:opacity .35s ease-out}'
     + '.gh-splpill{position:fixed;right:12px;bottom:52px;z-index:9999;display:flex;align-items:center;gap:8px;font:600 11px/1 ui-monospace,monospace;letter-spacing:.08em;color:#E9DDFF;background:rgba(0,0,0,.75);border:1px solid rgba(157,77,255,.5);border-radius:999px;padding:6px 6px 6px 10px;text-transform:uppercase}'
     + '.gh-splpill a{color:#0C0C0C;background:#B57BFF;border-radius:999px;padding:4px 8px;text-decoration:none}';
   document.head.appendChild(st);
@@ -56,7 +57,7 @@
   function boxAt(x, y) {
     var el = document.elementFromPoint(x, y), vw = innerWidth, vh = innerHeight, sect = null;
     for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
-      if (el === ov || el === fl || el === dp || el === pill) return null;
+      if (el === ov || el === fl || el === dp || el === pill || el === fc) return null;
       var r = el.getBoundingClientRect(); if (r.width < 200 || r.height < 90) continue;
       var cs = getComputedStyle(el), boxy = parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderLeftWidth) > 0 || (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') || cs.backgroundImage !== 'none';
       if (/^(HEADER|FOOTER|NAV)$/.test(el.tagName)) return null;
@@ -106,13 +107,33 @@
   var BLUR = '<filter id="b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter><filter id="h" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="24"/></filter>';
   // Stage 2 darkness is drawn as one image: the area outside the old spotlight goes from 82% to fully black, the old
   // spotlight area from clear to black (Dev), and the kept items are cut out so they stay fully bright the whole time.
+  // Floating candles (Dev): the chart canvas itself goes dark with everything else; a copy that keeps only the
+  // coloured candle pixels (no grid, axes, labels, price tag or box) sits on top, so the candles float in black.
+  var fc = null, fcLast = 0;
+  function isFloat(el) { return el && el.tagName === 'CANVAS' && el.classList.contains('gh-tc-cv'); }
+  function floatDraw(force) {
+    var src = keeps.filter(isFloat)[0], now = performance.now(); if (!src) return;
+    if (!force && now - fcLast < 500) return; fcLast = now;
+    var r = vis(src); if (!r || !src.width || !src.height) return;
+    if (!fc) { fc = document.createElement('canvas'); fc.className = 'gh-splfc'; fc.setAttribute('aria-hidden', 'true'); document.body.appendChild(fc); }
+    var W = src.width, H = src.height, k = W / r.width, cut = Math.round(64 * k); // right axis + price tag
+    if (fc.width !== W || fc.height !== H) { fc.width = W; fc.height = H; }
+    fc.style.left = r.left + 'px'; fc.style.top = r.top + 'px'; fc.style.width = r.width + 'px'; fc.style.height = r.height + 'px';
+    var g = fc.getContext('2d'), d; try { d = src.getContext('2d').getImageData(0, 0, W, H); } catch (e) { return; }
+    var a = d.data;
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) { var i = (y * W + x) * 4, mx2 = Math.max(a[i], a[i + 1], a[i + 2]), mn = Math.min(a[i], a[i + 1], a[i + 2]);
+      if (x >= W - cut || a[i + 3] < 200 || mx2 - mn < 70) a[i + 3] = 0; }
+    g.putImageData(d, 0, 0);
+  }
+  function floatOff() { if (fc) { var f = fc; fc = null; f.style.opacity = '0'; setTimeout(function () { f.remove(); }, 400); } }
   function paint() {
     var now = performance.now(), t = (now - dStart) / DEEP_FADE; if (t >= 1 && now - dLast < 1500) return; dLast = now;
     var e = sm(t), aOut = DARK + (1 - DARK) * e, g = Math.round(255 * e / aOut), kb = Math.round(255 * (1 - sm(t * 3))), holes = '';
-    keeps.forEach(function (el, i) { var r = vis(el); if (r) holes += krect(r, kIn[i] ? 'black' : 'rgb(' + kb + ',' + kb + ',' + kb + ')'); });
+    keeps.forEach(function (el, i) { var r = vis(el); if (r && !isFloat(el)) holes += krect(r, kIn[i] ? 'black' : 'rgb(' + kb + ',' + kb + ',' + kb + ')'); });
+    floatDraw();
     var hr = hole ? '<rect x="' + (hole.l + 70) + '" y="' + (hole.t + 70) + '" width="' + Math.max(0, hole.w - 140) + '" height="' + Math.max(0, hole.h - 140) + '" rx="40" fill="rgb(' + g + ',' + g + ',' + g + ')" filter="url(#h)"/>' : '';
     dp.style.backgroundImage = svgUrl('<defs>' + BLUR + '<mask id="m"><rect width="100%" height="100%" fill="white"/>' + hr + holes + '</mask></defs><rect width="100%" height="100%" fill="black" fill-opacity="' + aOut.toFixed(3) + '" mask="url(#m)"/>');
-    var fm = svgUrl('<defs>' + BLUR + '<mask id="m"><rect width="100%" height="100%" fill="white"/>' + keeps.map(function (el) { var r = vis(el); return r ? krect(r, 'black') : ''; }).join('') + '</mask></defs><rect width="100%" height="100%" fill="black" mask="url(#m)"/>');
+    var fm = svgUrl('<defs>' + BLUR + '<mask id="m"><rect width="100%" height="100%" fill="white"/>' + keeps.map(function (el) { var r = vis(el); return r && !isFloat(el) ? krect(r, 'black') : ''; }).join('') + '</mask></defs><rect width="100%" height="100%" fill="black" mask="url(#m)"/>');
     fl.style.webkitMaskImage = fm; fl.style.maskImage = fm; // the black-crushing filter skips the kept items too
   }
   function goDeep() {
@@ -127,7 +148,7 @@
     ov.style.transition = 'none'; ov.classList.remove('gh-spl-in'); void ov.offsetWidth; // the drawn layer takes over at the same darkness
     clearInterval(dIv); dIv = setInterval(paint, 150);
   }
-  function endDeep() { clearInterval(dIv); fl.style.webkitMaskImage = fl.style.maskImage = ''; }
+  function endDeep() { clearInterval(dIv); floatOff(); fl.style.webkitMaskImage = fl.style.maskImage = ''; }
   function bgOf(el) { for (; el && el.nodeType === 1; el = el.parentElement) { var c = getComputedStyle(el).backgroundColor; if (c && c !== 'transparent' && !/,\s*0\)$/.test(c)) return c; } return '#0C0C0C'; }
   function wave() {
     var src = keeps.map(vis).filter(function (r) { return r; }); if (!src.length || !rule) return;
