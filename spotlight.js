@@ -25,8 +25,9 @@
     + '.gh-splf{position:fixed;inset:0;z-index:9997;pointer-events:none;opacity:0;-webkit-backdrop-filter:contrast(1.35) brightness(.96);backdrop-filter:contrast(1.35) brightness(.96);transition:opacity .35s ease-out}'
     + '.gh-splf.gh-spl-in{transition:opacity ' + FADE + 'ms cubic-bezier(.4,0,.6,1);opacity:1}'
     + '.gh-spl.gh-spl-in{transition:opacity ' + FADE + 'ms cubic-bezier(.4,0,.6,1),left 1.2s ease,top 1.2s ease,width 1.2s ease,height 1.2s ease;opacity:1}'
-    + '.gh-spl2{position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:0;background:rgba(0,0,0,.97);-webkit-mask-size:100% 100%;mask-size:100% 100%;transition:opacity .35s ease-out}'
-    + '.gh-spl2.gh-spl-in{transition:opacity ' + DEEP_FADE + 'ms cubic-bezier(.4,0,.6,1);opacity:1}'
+    + '.gh-spl2{position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:0;background-size:100% 100%;transition:opacity .35s ease-out}'
+    + '.gh-spl2.gh-spl-in{opacity:1}'
+    + '.gh-splf{-webkit-mask-size:100% 100%;mask-size:100% 100%}'
     + '@keyframes gh-splj{0%{transform:translateX(-3px) skewX(-4deg);filter:drop-shadow(3px 0 var(--sg1)) drop-shadow(-3px 0 var(--sg2))}22%{transform:translateX(3px);clip-path:inset(34% 0 22% 0);filter:drop-shadow(-2px 0 var(--sg1)) drop-shadow(2px 0 var(--sg2))}44%{transform:none;clip-path:none;filter:none;opacity:.55}66%{opacity:1;transform:translateX(-1px);filter:drop-shadow(2px 0 var(--sg1))}100%{transform:none;filter:none;opacity:1}}'
     + '.gh-splj{--sg1:rgba(201,48,44,.9);--sg2:rgba(205,167,123,.8);animation:gh-splj .5s steps(1) 1 both}'
     + '.gh-splj.gh-splv{--sg1:rgba(181,123,255,.95);--sg2:rgba(90,160,255,.85)}'
@@ -79,38 +80,52 @@
     { at: '.gh-hero', keep: function () { return [document.querySelector('.gh-hero .gh-hcta')]; },
       near: '.gh-hero h1,.gh-hero p,.gh-hero .gh-hcta,.gh-hero .gh-phtoggle' },
     { at: '#sales', keep: function () {
+        var u = mx >= 0 ? document.elementFromPoint(mx, my) : null, pcs = document.querySelectorAll('#sales .gh-pc');
+        if (u && pcs[0] && pcs[0].contains(u)) return [pcs[0]]; // on GHUB's top ten: only the table stays
+        // anywhere else in sales (cards, chart, live trades): the candlesticks and the token card stay
         var cv = document.querySelector('.gh-tc-cv'), card = null, pk = document.querySelector('.gh-peek');
         if (pk && vis(pk)) card = pk;
-        if (!card && mx >= 0) { var u = document.elementFromPoint(mx, my); card = u && u.closest && u.closest('.gh-grid-c'); }
+        if (!card && u && u.closest) card = u.closest('.gh-grid-c');
         if (!card && cv) { var k = cv.getAttribute('data-tok'); document.querySelectorAll('.gh-grid-c[data-k]').forEach(function (c) { if (!card && c.getAttribute('data-k') === k && inGrid(c)) card = c; }); }
         if (card && !inGrid(card) && card !== pk) card = null;
         return [cv, card];
       },
-      near: '#sales .gh-grid-c,#sales .gh-peek,#sales .gh-tc-cv,#sales .gh-tc-id,#sales .gh-tc-px,#sales h2' }
+      near: '#sales .gh-grid-c,#sales .gh-peek,#sales .gh-tc-cv,#sales .gh-tc-id,#sales .gh-tc-px,#sales h2,#sales .gh-pc' }
   ];
-  var rule = null, keeps = [], deep = false, deepT = 0, dx0 = 0, dy0 = 0;
+  var rule = null, keeps = [], deep = false, deepT = 0, dx0 = 0, dy0 = 0, dIv = 0, dStart = 0, dLast = 0, hole = null, kIn = [];
   function ruleAt(x, y) {
     var el = document.elementFromPoint(x, y); if (!el || !el.closest) return null;
     for (var i = 0; i < RULES.length; i++) if (el.closest(RULES[i].at)) return RULES[i];
     return null;
   }
-  function maskFor(list) {
-    var w = innerWidth, h = innerHeight, holes = '';
-    list.forEach(function (el) { var r = vis(el); if (!r) return; var P = 10;
-      holes += '<rect x="' + (r.left - P) + '" y="' + (r.top - P) + '" width="' + (r.width + 2 * P) + '" height="' + (r.height + 2 * P) + '" rx="14" fill="black" filter="url(#b)"/>'; });
-    if (!holes) return '';
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><defs><filter id="b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>'
-      + '<mask id="m"><rect width="100%" height="100%" fill="white"/>' + holes + '</mask></defs><rect width="100%" height="100%" fill="black" mask="url(#m)"/></svg>';
-    return 'url("data:image/svg+xml;utf8,' + encodeURIComponent(svg) + '")';
+  function sm(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+  function svgUrl(body) { return 'url("data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + innerWidth + '" height="' + innerHeight + '">' + body + '</svg>') + '")'; }
+  function krect(r, fill) { var P = 10; return '<rect x="' + (r.left - P) + '" y="' + (r.top - P) + '" width="' + (r.width + 2 * P) + '" height="' + (r.height + 2 * P) + '" rx="14" fill="' + fill + '" filter="url(#b)"/>'; }
+  var BLUR = '<filter id="b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter><filter id="h" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="24"/></filter>';
+  // Stage 2 darkness is drawn as one image: the area outside the old spotlight goes from 82% to fully black, the old
+  // spotlight area from clear to black (Dev), and the kept items are cut out so they stay fully bright the whole time.
+  function paint() {
+    var now = performance.now(), t = (now - dStart) / DEEP_FADE; if (t >= 1 && now - dLast < 1500) return; dLast = now;
+    var e = sm(t), aOut = DARK + (1 - DARK) * e, g = Math.round(255 * e / aOut), kb = Math.round(255 * (1 - sm(t * 3))), holes = '';
+    keeps.forEach(function (el, i) { var r = vis(el); if (r) holes += krect(r, kIn[i] ? 'black' : 'rgb(' + kb + ',' + kb + ',' + kb + ')'); });
+    var hr = hole ? '<rect x="' + (hole.l + 70) + '" y="' + (hole.t + 70) + '" width="' + Math.max(0, hole.w - 140) + '" height="' + Math.max(0, hole.h - 140) + '" rx="40" fill="rgb(' + g + ',' + g + ',' + g + ')" filter="url(#h)"/>' : '';
+    dp.style.backgroundImage = svgUrl('<defs>' + BLUR + '<mask id="m"><rect width="100%" height="100%" fill="white"/>' + hr + holes + '</mask></defs><rect width="100%" height="100%" fill="black" fill-opacity="' + aOut.toFixed(3) + '" mask="url(#m)"/>');
+    var fm = svgUrl('<defs>' + BLUR + '<mask id="m"><rect width="100%" height="100%" fill="white"/>' + keeps.map(function (el) { var r = vis(el); return r ? krect(r, 'black') : ''; }).join('') + '</mask></defs><rect width="100%" height="100%" fill="black" mask="url(#m)"/>');
+    fl.style.webkitMaskImage = fm; fl.style.maskImage = fm; // the black-crushing filter skips the kept items too
   }
-  function setMask() { var m = maskFor(keeps); if (!m) return false; dp.style.webkitMaskImage = m; dp.style.maskImage = m; return true; }
   function goDeep() {
     if (!lit || document.hidden) return;
     var x = mx >= 0 ? mx : innerWidth / 2, y = my >= 0 ? my : innerHeight / 2;
     rule = ruleAt(x, y); if (!rule) return;
-    keeps = rule.keep().filter(function (e) { return e; }); if (!keeps.length || !setMask()) return;
-    deep = true; dx0 = mx; dy0 = my; void dp.offsetWidth; dp.classList.add('gh-spl-in');
+    keeps = rule.keep().filter(function (e) { return e && vis(e); }); if (!keeps.length) return;
+    hole = { l: parseFloat(ov.style.left) || 0, t: parseFloat(ov.style.top) || 0, w: parseFloat(ov.style.width) || 0, h: parseFloat(ov.style.height) || 0 };
+    kIn = keeps.map(function (el) { var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; return cx > hole.l + 60 && cx < hole.l + hole.w - 60 && cy > hole.t + 60 && cy < hole.t + hole.h - 60; });
+    deep = true; dx0 = mx; dy0 = my; dStart = performance.now(); dLast = 0; paint();
+    dp.style.transition = 'none'; dp.classList.add('gh-spl-in'); void dp.offsetWidth; dp.style.transition = '';
+    ov.style.transition = 'none'; ov.classList.remove('gh-spl-in'); void ov.offsetWidth; // the drawn layer takes over at the same darkness
+    clearInterval(dIv); dIv = setInterval(paint, 150);
   }
+  function endDeep() { clearInterval(dIv); fl.style.webkitMaskImage = fl.style.maskImage = ''; }
   function bgOf(el) { for (; el && el.nodeType === 1; el = el.parentElement) { var c = getComputedStyle(el).backgroundColor; if (c && c !== 'transparent' && !/,\s*0\)$/.test(c)) return c; } return '#0C0C0C'; }
   function wave() {
     var src = keeps.map(vis).filter(function (r) { return r; }); if (!src.length || !rule) return;
@@ -146,14 +161,14 @@
     if (document.hidden) { arm(); return; }
     var x = mx >= 0 ? mx : innerWidth / 2, y = my >= 0 ? my : innerHeight / 2;
     target = boxAt(x, y); if (!place()) { arm(); return; }
-    lit = true; document.documentElement.classList.add('gh-spl-on'); void ov.offsetWidth; ov.classList.add('gh-spl-in'); fl.classList.add('gh-spl-in');
-    clearInterval(iv); iv = setInterval(function () { if (lit && !place()) wake(); else if (deep) setMask(); }, 1500); // follow the box if it changes size
+    lit = true; document.documentElement.classList.add('gh-spl-on'); ov.style.transition = ''; void ov.offsetWidth; ov.classList.add('gh-spl-in'); fl.classList.add('gh-spl-in');
+    clearInterval(iv); iv = setInterval(function () { if (lit && !place()) wake(); }, 1500); // follow the box if it changes size
     clearTimeout(deepT); deepT = setTimeout(goDeep, FADE + 300);
   }
   function arm() { clearTimeout(timer); timer = setTimeout(lightUp, WAIT); }
   function wake() {
     clearTimeout(deepT);
-    if (deep) { deep = false; dp.classList.remove('gh-spl-in'); wave(); }
+    if (deep) { deep = false; dp.classList.remove('gh-spl-in'); endDeep(); wave(); }
     if (lit) { lit = false; document.documentElement.classList.remove('gh-spl-on'); ov.classList.remove('gh-spl-in'); fl.classList.remove('gh-spl-in'); clearInterval(iv); }
     arm();
   }

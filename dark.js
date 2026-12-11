@@ -31,6 +31,8 @@
     css.push('html.gh-dark :is(' + sel.join(',') + '){background-color:' + to + ' !important}');
   });
   css.push('html.gh-dark,html.gh-dark body{background-color:rgb(6,6,6) !important}');
+  // Why GHUB keeps a little grey (Dev): enough lift to make the reading parts inviting, still darker than before
+  css.push('html.gh-dark #why.gh-why{background-color:rgb(11,11,11) !important}html.gh-dark #why .gh-why-c{background-color:rgb(16,16,16) !important}html.gh-dark #why .gh-cmp{background-color:rgb(14,14,14) !important}');
   css.push('.gh-dkpill{position:fixed;right:12px;bottom:52px;z-index:9999;display:flex;align-items:center;gap:8px;font:600 11px/1 ui-monospace,monospace;letter-spacing:.08em;color:#E6E6E6;background:rgba(0,0,0,.8);border:1px solid #3A3A3A;border-radius:999px;padding:6px 6px 6px 10px;text-transform:uppercase}'
     + '.gh-dkpill a{color:#0C0C0C;background:#D9D9D9;border-radius:999px;padding:4px 8px;text-decoration:none}');
   var st = document.createElement('style'); st.textContent = css.join('\n'); (document.head || root).appendChild(st);
