@@ -4,8 +4,9 @@
    How: page CSS rules with a dark grey background get a darker override, and inline styles are matched by attribute. */
 (function () {
   var q = new URLSearchParams(location.search).get('dark');
-  try { if (q === '1') localStorage.setItem('ghDark', '1'); if (q === '0') localStorage.removeItem('ghDark'); } catch (e) {}
-  var on = false; try { on = localStorage.getItem('ghDark') === '1'; } catch (e) {}
+  // LIVE for everyone since 2026-12-11 (Dev). ?dark=0 turns it off in this browser, ?dark=1 back on.
+  try { if (q === '0') localStorage.setItem('ghDark', '0'); if (q === '1') localStorage.removeItem('ghDark'); } catch (e) {}
+  var on = true; try { on = localStorage.getItem('ghDark') !== '0'; } catch (e) {}
   if (!on) return;
   var root = document.documentElement; root.classList.add('gh-dark');
 
@@ -65,8 +66,7 @@
   var pill = document.createElement('div'); pill.className = 'gh-dkpill gh-notr'; pill.setAttribute('data-gh-keep', '');
   function label() { var l = L[root.lang] || L.en; pill.innerHTML = l[0] + ' <a href="?dark=0">' + l[1] + '</a>'; }
   function mount() {
-    scan(); label(); document.body.appendChild(pill);
-    if (document.querySelector('.gh-splpill')) pill.style.bottom = '92px'; // stack above the spotlight pill
+    scan(); // no demo pill now that it's live
     setTimeout(scan, 1500); setTimeout(scan, 5000); // styles that scripts add a little later
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();

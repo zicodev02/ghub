@@ -1,11 +1,13 @@
-/* GHUB "spotlight" demo (Dev, 2026-12-10). Off unless the page is opened with ?spotlight=1 (remembered in this
-   browser; ?spotlight=0 or the pill's Exit turns it off). When the visitor stays put, everything around the box
+/* GHUB spotlight (Dev, 2026-12-10; LIVE for everyone since 2026-12-11). On by default on devices with a mouse;
+   ?spotlight=0 turns it off in this browser (?spotlight=1 back on; ?spotlight=fast = short timings for testing). When the visitor stays put, everything around the box
    they're on fades very slowly into darkness; scrolling, a key press or a quick flick of the cursor brings it back.
    One fixed layer with a hole (huge box-shadow), so the page itself is never restyled; only opacity animates. */
 (function () {
   var q = new URLSearchParams(location.search).get('spotlight');
-  try { if (q === '1') localStorage.setItem('ghSpot', '1'); if (q === '0') localStorage.removeItem('ghSpot'); } catch (e) {}
-  var on = q === 'fast'; try { on = on || localStorage.getItem('ghSpot') === '1'; } catch (e) {}
+  try { if (q === '0') localStorage.setItem('ghSpot', '0'); if (q === '1' || q === 'fast') localStorage.removeItem('ghSpot'); } catch (e) {}
+  var on = true; try { on = localStorage.getItem('ghSpot') !== '0'; } catch (e) {}
+  // it follows the cursor, so only where there is one (phones and tablets keep the normal page)
+  if (q !== 'fast' && window.matchMedia && !matchMedia('(hover: hover) and (pointer: fine)').matches) on = false;
   if (!on) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -44,7 +46,7 @@
   var L = { en: ['Spotlight demo', 'Exit'], ko: ['스포트라이트 데모', '끄기'], ja: ['スポットライト デモ', '終了'], zh: ['聚光灯演示', '退出'], es: ['Demo de foco', 'Salir'], vi: ['Bản thử tiêu điểm', 'Thoát'] };
   var pill = document.createElement('div'); pill.className = 'gh-splpill gh-notr'; pill.setAttribute('data-gh-keep', '');
   function label() { var l = L[document.documentElement.lang] || L.en; pill.innerHTML = l[0] + ' <a href="?spotlight=0">' + l[1] + '</a>'; }
-  function mount() { document.body.appendChild(fl); document.body.appendChild(ov); document.body.appendChild(dp); label(); document.body.appendChild(pill); }
+  function mount() { document.body.appendChild(fl); document.body.appendChild(ov); document.body.appendChild(dp); }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
   new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   if (reduce) return;
