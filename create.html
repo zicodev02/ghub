@@ -551,7 +551,7 @@ class Component extends DCLogic {
     super(props);
     this.state = {
       step: 1, agreed: false, deployed: false,
-      f: { name: '', ticker: '', supply: '1000000000', site: '', tg: '', x: '', pair: 'ETH', ltype: 'regular', fee: 2, alloc: { team: 30, holders: 40, charity: 0, burn: 10, liq: 20, floor: 0 }, minBal: '', limBy: 'time', limDur: '60', limMc: '', slip: '1', ms: false, msMc: '', msFee: '', feeTo: 'wallet', feeW: '', raise: false, raiseAmt: '', tz: 'UTC', feeH: '', cap: '50000', sc: false, scMode: 'ms', scSteps: [{ p: '10', m: '10000000' }, { p: '20', m: '25000000' }], scPerm: '10', scW: '', rs: false, rsPf: 'x', rsH: '', rsPct: 25, charityW: '', anti: false, antiSecs: 60, devBuy: '', pitch: '', price: '', forSale: '', soft: '', min: '', max: '', start: '', end: '', allow: false, allowList: '', tge: 25, months: 6, lp: 60, lock: 12 }
+      f: { name: '', ticker: '', supply: '1000000000', site: '', tg: '', x: '', pair: 'ETH', ltype: 'regular', fee: 0, alloc: { team: 0, holders: 0, charity: 0, burn: 0, liq: 0, floor: 0 }, minBal: '', limBy: 'time', limDur: '60', limMc: '', slip: '1', ms: false, msMc: '', msFee: '', feeTo: 'wallet', feeW: '', raise: false, raiseAmt: '', tz: 'UTC', feeH: '', cap: '50000', sc: false, scMode: 'ms', scSteps: [{ p: '10', m: '10000000' }, { p: '20', m: '25000000' }], scPerm: '10', scW: '', rs: false, rsPf: 'x', rsH: '', rsPct: 25, charityW: '', anti: false, antiSecs: 60, devBuy: '', pitch: '', price: '', forSale: '', soft: '', min: '', max: '', start: '', end: '', allow: false, allowList: '', tge: 25, months: 6, lp: 60, lock: 12 }
     };
   }
   renderVals() {
@@ -766,7 +766,7 @@ class Component extends DCLogic {
       toggleRaise: () => { if (rFuture) setFv({ raise: !f.raise }); },
       raiseOpts: rPre.map((v) => ({ l: short(v) + ' ' + pu, on: num(f.raiseAmt) === v ? 'true' : 'false', pick: () => setFv({ raiseAmt: String(v) }) })),
       raiseNote: num(f.raiseAmt) > 0 ? 'Target: ' + fmt(num(f.raiseAmt), 4) + ' ' + pu + ', open until ' + launchTxt + '.' : 'Pick an amount or type your own.',
-      feeTxt, feeSummary, lpRows, slipOpts, safety, msFeeTxt, msFeeV: msFee, toggleMs: () => setFv({ ms: !f.ms, msFee: f.ms ? '' : Math.max(0, fee - 1) }), taxRows, taxTotal, taxUn, donutS, taxWarnS: taxTotal === 100 || fee === 0 ? 'display:none' : '', unS: taxUn === 0 ? '' : 'color:#F26B5E',
+      feeTxt, feeSummary, lpRows, slipOpts, safety, msFeeTxt, msFeeV: msFee, toggleMs: () => setFv({ ms: !f.ms, msFee: f.ms ? '' : Math.max(0, fee - 1) }), taxRows, taxTotal, taxUn, donutS, taxWarnS: taxTotal === 100 || fee === 0 ? 'display:none' : '', unS: taxUn === 0 || fee === 0 ? '' : 'color:#F26B5E',
       taxReset: () => setFv({ alloc: { team: 0, holders: 0, charity: 0, burn: 0, liq: 0, floor: 0 } }), charityOn: al.charity > 0,
       minBalNote: 'Wallets holding fewer tokens than this are skipped when holder rewards are paid out. 0 means every holder qualifies.',
       limTimeOn: f.limBy === 'time' ? 'true' : 'false', limMcOn: f.limBy === 'mc' ? 'true' : 'false', limIsTime: f.limBy === 'time', limIsMc: f.limBy === 'mc',
@@ -776,7 +776,7 @@ class Component extends DCLogic {
       // Launch type (Dev, 2026-12-10): Regular or Floor, picked at launch. Floor adds a 'Floor vault' part to the fee split, funded from the existing parts.
       isFloor, isReg: !isFloor, ltReg: isFloor ? 'false' : 'true', ltFlr: isFloor ? 'true' : 'false',
       pickReg: () => { if (!isFloor) return; const a = Object.assign({}, al), fl = a.floor || 0; a.floor = 0; if (fl) { const big = TAX0.reduce((m, d) => (a[d[0]] || 0) > (a[m] || 0) ? d[0] : m, 'team'); a[big] = (a[big] || 0) + fl; } setFv({ ltype: 'regular', alloc: a }); },
-      pickFlr: () => { if (isFloor) return; const a = Object.assign({}, al); if (!a.floor) { const big = TAX0.reduce((m, d) => (a[d[0]] || 0) > (a[m] || 0) ? d[0] : m, 'team'), take = Math.min(10, a[big] || 0); a[big] -= take; a.floor = take || 10; } setFv({ ltype: 'floor', alloc: a }); },
+      pickFlr: () => { if (isFloor) return; const a = Object.assign({}, al); if (!a.floor) { const big = TAX0.reduce((m, d) => (a[d[0]] || 0) > (a[m] || 0) ? d[0] : m, 'team'), take = Math.min(10, a[big] || 0); a[big] -= take; a.floor = take; } setFv({ ltype: 'floor', alloc: a }); },
       toggleAnti: () => setFv({ anti: !f.anti }), antiSecs: f.antiSecs, antiMax: Math.max(25, Math.min(50, 20 + fee * 3)),
       teamOn: al.team > 0 && fee > 0, feeToSoc: feeSoc,
       feeToOpts: [['wallet', 'Wallet'], ['x', 'X account'], ['yt', 'YouTube channel']].map(([k, l]) => ({ l, on: f.feeTo === k ? 'true' : 'false', pick: () => setFv({ feeTo: k }) })),
