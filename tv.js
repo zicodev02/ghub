@@ -294,7 +294,10 @@ document.addEventListener('click', function (e) {
     '.gh-pfm{gap:4px !important;padding:10px !important;min-width:240px !important}.gh-pfm>a,.gh-pfm>button{padding-top:13px !important;padding-bottom:13px !important}'+
     '.gh-menu hr,.gh-pfm hr{display:none !important}.gh-pfwal{border-bottom:0 !important}' +
     '[role=dialog][aria-label="Launch date"] div,.gh-fpanel div,#gh-filters div{border-top-color:transparent !important}' +
-    '@media (max-width:640px){header .gh-cwb{order:3;flex:none;min-height:38px;padding:0 12px;font-size:13px}}';
+    '@media (max-width:640px){header .gh-cwb{order:3;flex:none;min-height:38px;padding:0 12px;font-size:13px}}' +
+    // My GHUB: boxless, like the network/language pickers next to it (Dev, 2026-12-12)
+    '@media (min-width:641px){header .gh-pf>summary{border:0 !important;padding:0 !important;background:transparent !important;color:#A6A6A6 !important;gap:6px !important}' +
+    'header .gh-pf>summary:hover,header .gh-pf[open]>summary{color:#CDA77B !important}header .gh-pf .gh-pf-av{margin:0 !important}}';
   document.head.appendChild(st);
   function paint() {
     var v = get(), root = document.documentElement;
