@@ -107,7 +107,8 @@ a.gh-mkr:hover{background:#1A1212}
 .gh-faq p{margin:0;padding:0 20px 18px;color:#A6A6A6;line-height:1.6}
 @media (prefers-reduced-motion:reduce){.gh-acttrack{animation:none}}
 .gh-mq{display:none}
-.gh-hype{position:relative;border-color:#5A4A12 !important;box-shadow:0 0 0 1px rgba(205,167,123,.15),0 0 28px rgba(242,180,90,.14);animation:gh-hglow 2.4s ease-in-out infinite}
+.gh-hype{position:relative}
+.gh-card.gh-hype:hover,.gh-card.gh-hype:focus-within{border-color:#5A4A12 !important;box-shadow:0 0 0 1px rgba(205,167,123,.15),0 0 28px rgba(242,180,90,.14);animation:gh-hglow 2.4s ease-in-out infinite}
 .gh-hype .gh-mq{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .gh-mq rect{x:5px;y:5px;width:calc(100% - 10px);height:calc(100% - 10px);rx:13px;fill:none;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:0 14}
 .gh-grid-c .gh-mq rect{rx:9px}
@@ -131,9 +132,10 @@ a.gh-mkr:hover{background:#1A1212}
 .gh-hype .gh-mq-b{animation:gh-chase2 .32s steps(2) infinite,gh-bulb2 1.2s steps(1) infinite}
 @keyframes gh-bulb{0%{stroke:#FFD98A}25%{stroke:#FFFFFF}50%{stroke:#5CFFB0}75%{stroke:#FFD98A}}
 @keyframes gh-bulb2{0%{stroke:#F26B5E}25%{stroke:#FF6AD5}50%{stroke:#F26B5E}75%{stroke:#FFFFFF}}
-.gh-hype{animation:gh-hglow 3s ease-in-out infinite !important}
+.gh-card.gh-hype:hover,.gh-card.gh-hype:focus-within{animation:gh-hglow 3s ease-in-out infinite !important}
 @property --gh-ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 .gh-hype::before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:1;background:conic-gradient(from var(--gh-ang),rgba(205,167,123,.25) 0deg,rgba(205,167,123,.25) 200deg,#C9302C 260deg,#FFD98A 320deg,#FFF4D6 340deg,rgba(205,167,123,.25) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:gh-spin 3.2s linear infinite}
+.gh-card.gh-hype:not(:hover):not(:focus-within)::before{opacity:0 !important}
 .gh-hype.gh-ath::before{animation-delay:-1.6s}
 @keyframes gh-spin{to{--gh-ang:360deg}}
 .gh-hype .gh-mc{transform-origin:80% 70%;font-size:15px}
