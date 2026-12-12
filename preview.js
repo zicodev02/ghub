@@ -36,8 +36,10 @@
   var K = 'ghDemo', demo = false;
   try {
     var q = new URLSearchParams(location.search).get('demo');
-    if (q === '1') localStorage.setItem(K, '1');
-    if (q === '0') localStorage.removeItem(K);
+    if (q === '1' || q === 'wallet') localStorage.setItem(K, '1');
+    if (q === '0') { localStorage.removeItem(K); localStorage.removeItem('gh-w'); }
+    // ?demo=wallet: sample view with a sample wallet already connected, to check the signed-in pages (Dev, 2026-12-12)
+    if (q === 'wallet' && !localStorage.getItem('gh-w')) localStorage.setItem('gh-w', JSON.stringify({ a: '0x7a3f9c2e41b8d05e6f1a2c3b4d5e6f708192a3b4', n: 'MetaMask' }));
     demo = localStorage.getItem(K) === '1';
     localStorage.removeItem('ghLivePreview');
   } catch (e) {}
