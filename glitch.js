@@ -9,7 +9,7 @@
   try { if (q === '0' || q === '1') localStorage.setItem('ghGlitch', q); if (localStorage.getItem('ghGlitch') === '0' && q !== 'fast') return; } catch (e) {}
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var FAST = q === 'fast';
-  var WAIT = FAST ? 500 : 2500;            // ms of stillness before glitches start
+  var WAIT = FAST ? 500 : 5000;            // ms of stillness before glitches start
   var GAP_MIN = FAST ? 1000 : 5000, GAP_MAX = GAP_MIN; // ms between glitches (Dev: once every 5 s)
   var RED = '#C9302C', GOLD = '#CDA77B';
 
