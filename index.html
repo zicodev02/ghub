@@ -384,13 +384,13 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 .gh-pka-bar i+i{background:#F26B5E}
 /* Pumping / New ATH cards: the green bars shimmer and push into the red (Dev, 2026-12-14) */
 .gh-hype .gh-pka-bar{position:relative}
-.gh-hype .gh-pka-bar i:first-child{position:relative;z-index:1;background:linear-gradient(90deg,#2FA862,#5CD68A 60%,#B8FFD0) ,#5CD68A;background-size:100% 100%;box-shadow:0 0 8px rgba(92,214,138,.65);animation:gh-pkpush 1.6s ease-in-out infinite}
+.gh-hype .gh-pka-bar i:first-child{position:relative;z-index:1;animation:gh-pkpush 1.6s ease-in-out infinite,gh-pkstar .6s steps(1) infinite}
 .gh-hype .gh-pka-bar i:first-child::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%) 0 0/60% 100% no-repeat;animation:gh-pkshine 1.8s linear infinite}
-.gh-hype .gh-pka-bar i:first-child::after{content:"";position:absolute;right:-3px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#E9FFF0;box-shadow:0 0 8px 2px rgba(92,214,138,.9);animation:gh-pkedge 1.6s ease-in-out infinite}
+.gh-hype .gh-pka-bar i:first-child::after{content:"";position:absolute;right:-3px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 10px 3px rgba(255,255,255,.85);animation:gh-pkedge 1.6s ease-in-out infinite}
 .gh-hype .gh-pka-bar i+i{animation:gh-pkgive 1.6s ease-in-out infinite;transform-origin:right center}
-.gh-hype.gh-ath .gh-pka-bar i:first-child::before{background-image:linear-gradient(100deg,transparent 30%,rgba(255,228,163,.85) 50%,transparent 70%)}
 .gh-hype .gh-pka-r:nth-child(3) .gh-pka-bar i{animation-delay:-.4s}.gh-hype .gh-pka-r:nth-child(4) .gh-pka-bar i{animation-delay:-.8s}
 .gh-hype .gh-pka-r:nth-child(3) .gh-pka-bar i::before,.gh-hype .gh-pka-r:nth-child(3) .gh-pka-bar i::after{animation-delay:-.4s}.gh-hype .gh-pka-r:nth-child(4) .gh-pka-bar i::before,.gh-hype .gh-pka-r:nth-child(4) .gh-pka-bar i::after{animation-delay:-.8s}
+@keyframes gh-pkstar{0%{background:linear-gradient(90deg,#F2B24A,#FFE4A3);box-shadow:0 0 10px rgba(245,181,74,.9)}20%{background:linear-gradient(90deg,#3FA9FF,#9FDcFF);box-shadow:0 0 10px rgba(80,170,255,.9)}40%{background:#FFFFFF;box-shadow:0 0 12px rgba(255,255,255,.9)}60%{background:linear-gradient(90deg,#1FCB7C,#8CFFC8);box-shadow:0 0 10px rgba(34,224,138,.9)}80%{background:linear-gradient(90deg,#E02DB0,#FF9BE4);box-shadow:0 0 10px rgba(255,46,196,.9)}}
 @keyframes gh-pkpush{0%,100%{margin-right:-2px}45%{margin-right:-9px}60%{margin-right:-7px}}
 @keyframes gh-pkgive{0%,100%{transform:scaleX(1);filter:none}45%{transform:scaleX(.985) translateX(1px);filter:brightness(.8)}60%{transform:scaleX(.99)}}
 @keyframes gh-pkedge{0%,100%{transform:scale(.8);opacity:.75}45%{transform:scale(1.25);opacity:1}}
