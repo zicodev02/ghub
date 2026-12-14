@@ -6278,5 +6278,68 @@ window.GH_I18N = {
 "费用中的底价金库份额(百分比)",
 "Parte de comisiones para la bóveda de suelo, porcentaje",
 "Phần phí cho kho giá sàn, phần trăm"
+],
+"Trading activity": [
+"거래 활동",
+"取引アクティビティ",
+"交易动态",
+"Actividad de trading",
+"Hoạt động giao dịch"
+],
+"buys": [
+"매수",
+"買い",
+"买入",
+"compras",
+"lệnh mua"
+],
+"sells": [
+"매도",
+"売り",
+"卖出",
+"ventas",
+"lệnh bán"
+],
+"vol.": [
+"거래량",
+"出来高",
+"成交量",
+"vol.",
+"KL"
+],
+"buyers": [
+"매수자",
+"買い手",
+"买家",
+"compradores",
+"người mua"
+],
+"sellers": [
+"매도자",
+"売り手",
+"卖家",
+"vendedores",
+"người bán"
+],
+"Liq": [
+"유동성",
+"流動性",
+"流动性",
+"Liq.",
+"Thanh khoản"
+],
+"holders": [
+"보유자",
+"保有者",
+"持有人",
+"titulares",
+"người nắm giữ"
+],
+"Not trading yet": [
+"아직 거래 전",
+"まだ取引されていません",
+"尚未开始交易",
+"Aún sin trading",
+"Chưa giao dịch"
 ]
 };
