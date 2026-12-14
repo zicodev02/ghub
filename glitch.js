@@ -10,7 +10,7 @@
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var FAST = q === 'fast';
   var WAIT = FAST ? 500 : 2500;            // ms of stillness before glitches start
-  var GAP_MIN = FAST ? 250 : 700, GAP_MAX = FAST ? 700 : 2200; // ms between glitches
+  var GAP_MIN = FAST ? 1000 : 5000, GAP_MAX = GAP_MIN; // ms between glitches (Dev: once every 5 s)
   var RED = '#C9302C', GOLD = '#CDA77B';
 
   var st = document.createElement('style');
