@@ -5,6 +5,7 @@
 <title>GHUB Launchpad</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script>try{if(/[?&]bars=green\b/.test(location.search))document.documentElement.classList.add('gh-bgreen')}catch(e){}</script>
 <script src="./preview.js?v=20261212a"></script>
 <script src="./support.js"></script>
 <script src="./tv.js?v=20261212a"></script>
@@ -391,6 +392,8 @@ header:has(.gh-search.gh-sf) .gh-search{max-width:400px !important}
 .gh-hype .gh-pka-r:nth-child(3) .gh-pka-bar i{animation-delay:-.4s}.gh-hype .gh-pka-r:nth-child(4) .gh-pka-bar i{animation-delay:-.8s}
 .gh-hype .gh-pka-r:nth-child(3) .gh-pka-bar i::before,.gh-hype .gh-pka-r:nth-child(3) .gh-pka-bar i::after{animation-delay:-.4s}.gh-hype .gh-pka-r:nth-child(4) .gh-pka-bar i::before,.gh-hype .gh-pka-r:nth-child(4) .gh-pka-bar i::after{animation-delay:-.8s}
 @keyframes gh-pkstar{0%{background:linear-gradient(90deg,#F2B24A,#FFE4A3);box-shadow:0 0 10px rgba(245,181,74,.9)}20%{background:linear-gradient(90deg,#3FA9FF,#9FDcFF);box-shadow:0 0 10px rgba(80,170,255,.9)}40%{background:#FFFFFF;box-shadow:0 0 12px rgba(255,255,255,.9)}60%{background:linear-gradient(90deg,#1FCB7C,#8CFFC8);box-shadow:0 0 10px rgba(34,224,138,.9)}80%{background:linear-gradient(90deg,#E02DB0,#FF9BE4);box-shadow:0 0 10px rgba(255,46,196,.9)}}
+html.gh-bgreen .gh-hype .gh-pka-bar i:first-child{animation-name:gh-pkpush,gh-pkstarg}
+@keyframes gh-pkstarg{0%{background:linear-gradient(90deg,#0E8F4E,#2FD47F);box-shadow:0 0 10px rgba(30,200,110,.85)}20%{background:linear-gradient(90deg,#5CD68A,#B8FFD0);box-shadow:0 0 10px rgba(120,240,170,.9)}40%{background:#D9FFE8;box-shadow:0 0 12px rgba(200,255,220,.9)}60%{background:linear-gradient(90deg,#1FCB7C,#7CFFB5);box-shadow:0 0 10px rgba(34,224,138,.9)}80%{background:linear-gradient(90deg,#00B86B,#3DFFA0);box-shadow:0 0 12px rgba(0,255,140,.85)}}
 @keyframes gh-pkpush{0%,100%{margin-right:-2px}45%{margin-right:-9px}60%{margin-right:-7px}}
 @keyframes gh-pkgive{0%,100%{transform:scaleX(1);filter:none}45%{transform:scaleX(.985) translateX(1px);filter:brightness(.8)}60%{transform:scaleX(.99)}}
 @keyframes gh-pkedge{0%,100%{transform:scale(.8);opacity:.75}45%{transform:scale(1.25);opacity:1}}
