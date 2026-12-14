@@ -6174,12 +6174,12 @@ window.GH_I18N = {
 "(elige uno, fijo tras el lanzamiento)",
 "(chọn một, cố định sau khi ra mắt)"
 ],
-"Regular": [
-"일반",
-"レギュラー",
-"常规",
-"Regular",
-"Thường"
+"Standard": [
+"표준",
+"スタンダード",
+"标准",
+"Estándar",
+"Tiêu chuẩn"
 ],
 "Floor": [
 "플로어",
@@ -6244,12 +6244,12 @@ window.GH_I18N = {
 "El precio suelo depende de lo que haya en la bóveda. No promete ningún precio. Los porcentajes exactos aún se están definiendo.",
 "Giá sàn phụ thuộc vào số tiền trong kho. Đây không phải cam kết về bất kỳ mức giá nào. Tỷ lệ chính xác vẫn đang được hoàn thiện."
 ],
-"Adding a floor to a Regular launch later is planned, not available yet.": [
-"일반 출시에 나중에 플로어를 추가하는 기능은 계획 중이며 아직 제공되지 않습니다.",
-"レギュラーのローンチに後からフロアを追加する機能は予定中で、まだ利用できません。",
-"为常规发行后续添加底价的功能已在计划中,目前尚不可用。",
-"Añadir un suelo a un lanzamiento Regular más adelante está previsto, pero aún no está disponible.",
-"Việc thêm giá sàn cho bản ra mắt Thường sau này đã được lên kế hoạch, hiện chưa khả dụng."
+"Adding a floor to a Standard launch later is planned, not available yet.": [
+"표준 출시에 나중에 플로어를 추가하는 기능은 계획 중이며 아직 제공되지 않습니다.",
+"スタンダードのローンチに後からフロアを追加する機能は予定中で、まだ利用できません。",
+"为标准发行后续添加底价的功能已在计划中,目前尚不可用。",
+"Añadir un suelo a un lanzamiento Estándar más adelante está previsto, pero aún no está disponible.",
+"Việc thêm giá sàn cho bản ra mắt Tiêu chuẩn sau này đã được lên kế hoạch, hiện chưa khả dụng."
 ],
 "Floor vault": [
 "플로어 금고",
