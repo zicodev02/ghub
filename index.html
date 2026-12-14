@@ -696,7 +696,7 @@ class Component extends DCLogic {
       return true;
     };
     document.addEventListener('wheel', (e) => {
-      const g = document.querySelector('.gh-gflow'); if (!g || e.ctrlKey) return; const gr = g.getBoundingClientRect(); if (e.clientX < gr.left || e.clientX > gr.right || e.clientY < gr.top || e.clientY > gr.bottom) return; const tcEl = g.querySelector('.gh-tc'); if (tcEl) { const tr = tcEl.getBoundingClientRect(); if (e.clientX >= tr.left && e.clientX <= tr.right && e.clientY >= tr.top && e.clientY <= tr.bottom) return; }
+      const g = document.querySelector('.gh-gflow'); if (!g || e.ctrlKey) return; if (e.target && e.target.closest && e.target.closest('.gh-peek')) return; // over the enlarged card: let the page scroll so its bottom can be reached (Dev) const gr = g.getBoundingClientRect(); if (e.clientX < gr.left || e.clientX > gr.right || e.clientY < gr.top || e.clientY > gr.bottom) return; const tcEl = g.querySelector('.gh-tc'); if (tcEl) { const tr = tcEl.getBoundingClientRect(); if (e.clientX >= tr.left && e.clientX <= tr.right && e.clientY >= tr.top && e.clientY <= tr.bottom) return; }
       const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY; if (Math.abs(dy) < Math.abs(e.deltaX)) return;
       move(dy, e);
     }, { passive: false });
